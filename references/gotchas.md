@@ -62,11 +62,16 @@ public GCP to Google Cloud Dedicated (Berlin) or Cloud de Confiance by S3NS (Fra
 
 ## Service-Specific Gotchas
 
-- **Compute Engine:** Only `C3`, `M3`, and `A3` (H100 GPU) VM families and `hyperdisk-balanced`
+- **Compute Engine:** Only `C3`, `C4`, `M3`, and `A3` (H100 GPU `-nolssd`, in zones `u-france-east1-b`/`-c` on S3NS) VM families and `hyperdisk-balanced`
   disks are supported. Legacy machine types (`e2-*`, `n1-*`, `n2-*`) and Persistent Disks (`pd-*`)
   will fail. Public OS images must include the sovereign image project prefix
   (`s3ns-system:debian-cloud/debian-12` or `eu0-system:debian-cloud/debian-12`).
 - **GKE is Autopilot only.** Standard mode is not available.
+- **GKE Autopilot A3 GPU `ComputeClass` requirements (S3NS):**
+  - You **must** specify an explicit `-nolssd` `machineType` (`a3-highgpu-{1,2,4,8}g-nolssd` or `a3-edgegpu-8g-nolssd`) in a custom `ComputeClass`. Using `cloud.google.com/gke-accelerator: nvidia-h100-80gb` alone (or `gpu:` without `machineType`) fails to scale up (`NotTriggerScaleUp`) because Autopilot resolves to Local-SSD `a3-highgpu-*` machine types that do not exist in `u-france-east1`.
+  - Partial A3 nodes (`a3-highgpu-{1,2,4}g-nolssd`) require **GKE >= 1.36** (`REGULAR` channel); on GKE `1.35`, the `ComputeClass` controller reports `MachineTypeNotFound` and only `8g-nolssd` works.
+  - Do **not** set `storage.bootDiskType: hyperdisk-balanced` in a `ComputeClass` spec: GKE Warden rejects it (`allowed boot disk types: [pd-balanced]`). Omit `storage.bootDiskType` and Autopilot automatically attaches a `hyperdisk-balanced` boot disk.
+  - Spot VMs **do** work on GKE Autopilot on S3NS (including on A3 GPU nodes), and partial A3 (`1g`) also works in On-Demand on S3NS.
 - **Cloud Run:** Deploys containers from Artifact Registry only; service URLs use
   `*.s3nsrun.fr` (S3NS) or `*.run-berlin-build0.goog` (Berlin). Uses Direct VPC egress only
   (Serverless VPC Access connectors are not supported). Cloud Run functions are not available.
