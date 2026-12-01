@@ -1,7 +1,7 @@
 # Supported services
 
 Source: https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/supported-services
-Last updated: 2026-11-25
+Last updated: 2026-12-01
 
 Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/assured-workloads/access-transparency/docs/tpc-differences) for more details.
 
@@ -98,14 +98,14 @@ Guides
 
 
 
-This page lists all the Cloud de Confiance by S3NS services that write Access Transparency logs.
+This document lists the Cloud de Confiance by S3NS services that write Access Transparency logs.
+Access Transparency is enabled by default for every Cloud de Confiance
+organization. To check that it's enabled for your organization, see
+[Verify that Access Transparency is enabled](/assured-workloads/access-transparency/docs/enable).
 
-*GA* indicates that a log type is generally available for a
-service. *Preview* indicates that a log type is available, but might be changed in
+*GA* indicates that a log type is generally available for a service.
+*Preview* indicates that a log type is available, but might be changed in
 backward-incompatible ways and is not subject to any SLA or deprecation policy.
-
-If you want to enable Access Transparency logs, see
-[Enabling Access Transparency](/assured-workloads/access-transparency/docs/enable#enabling).
 
 ## Supported Cloud de Confiance by S3NS services
 

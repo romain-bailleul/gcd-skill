@@ -1,7 +1,7 @@
 # Storage
 
 Source: https://documentation.s3ns.fr/docs/storage
-Last updated: 2026-11-26
+Last updated: 2026-12-01
 
 - 
 
