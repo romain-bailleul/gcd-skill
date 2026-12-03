@@ -272,7 +272,7 @@ GA
 
 
 
-Access to your data in Gemini Enterprise Agent Platform by personnel isn't always logged. See
+Access to your data in Gemini Enterprise Agent Platform by S3NS personnel isn't always logged. See
 [Limitations of Access Transparency in Agent Platform](/gemini-enterprise-agent-platform/machine-learning/general/access-transparency#limitations)
 for more information.
 
@@ -1927,7 +1927,7 @@ GA
 
 
 
-Access to your data in Gemini Enterprise Agent Platform by personnel isn't always logged. See
+Access to your data in Gemini Enterprise Agent Platform by S3NS personnel isn't always logged. See
 [Limitations of Access Transparency in Agent Platform](/gemini-enterprise-agent-platform/machine-learning/general/access-transparency#limitations)
 for more information.
 
@@ -3114,7 +3114,7 @@ GA
 
 
 
-(except for Vector Search 2.0) Access to your data in Gemini Enterprise Agent Platform by personnel isn't always logged. See
+(except for Vector Search 2.0) Access to your data in Gemini Enterprise Agent Platform by S3NS personnel isn't always logged. See
 [Limitations of Access Transparency in Agent Platform](/gemini-enterprise-agent-platform/machine-learning/general/access-transparency#limitations)
 for more information.
 

@@ -105,7 +105,7 @@ Read product documentation
 
 
 
-Access Transparency records the actions that personnel take when accessing Customer Data stored
+Access Transparency records the actions that S3NS personnel take when accessing Customer Data stored
 on Google Cloud Dedicated in Germany. 
 
 

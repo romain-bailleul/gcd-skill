@@ -184,7 +184,7 @@
   "/asset-inventory/docs/export-bigquery": {
     "title": "Export asset metadata to BigQuery",
     "filename": "asset-inventory_export-bigquery.md",
-    "size": 98047,
+    "size": 98198,
     "url": "https://berlin.devsitetest.how/asset-inventory/docs/export-bigquery",
     "last_updated": "2026-12-01"
   },
@@ -198,7 +198,7 @@
   "/asset-inventory/docs/get-asset-history": {
     "title": "Get asset histories",
     "filename": "asset-inventory_get-asset-history.md",
-    "size": 33193,
+    "size": 33274,
     "url": "https://berlin.devsitetest.how/asset-inventory/docs/get-asset-history",
     "last_updated": "2026-12-01"
   },
@@ -268,7 +268,7 @@
   "/assured-workloads/access-transparency/docs": {
     "title": "Access Transparency documentation",
     "filename": "assured-workloads_access-transparency.md",
-    "size": 1815,
+    "size": 1820,
     "url": "https://berlin.devsitetest.how/assured-workloads/access-transparency/docs",
     "last_updated": "2026-12-01"
   },
@@ -282,23 +282,23 @@
   "/assured-workloads/access-transparency/docs/overview": {
     "title": "Overview of Access Transparency",
     "filename": "assured-workloads_access-transparency_overview.md",
-    "size": 4095,
+    "size": 4158,
     "url": "https://berlin.devsitetest.how/assured-workloads/access-transparency/docs/overview",
     "last_updated": "2026-12-01"
   },
   "/assured-workloads/access-transparency/docs/privileged-access": {
     "title": "Privileged access at Google Cloud Dedicated in Germany",
     "filename": "assured-workloads_access-transparency_privileged-access.md",
-    "size": 3307,
+    "size": 3376,
     "url": "https://berlin.devsitetest.how/assured-workloads/access-transparency/docs/privileged-access",
     "last_updated": "2026-12-01"
   },
   "/assured-workloads/access-transparency/docs/reading-logs": {
     "title": "Understanding and using Access Transparency logs",
     "filename": "assured-workloads_access-transparency_reading-logs.md",
-    "size": 13815,
+    "size": 13868,
     "url": "https://berlin.devsitetest.how/assured-workloads/access-transparency/docs/reading-logs",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-02"
   },
   "/assured-workloads/access-transparency/docs/release-notes": {
     "title": "Access Transparency release notes",
@@ -310,7 +310,7 @@
   "/assured-workloads/access-transparency/docs/supported-services": {
     "title": "Supported services",
     "filename": "assured-workloads_access-transparency_supported-services.md",
-    "size": 18492,
+    "size": 18507,
     "url": "https://berlin.devsitetest.how/assured-workloads/access-transparency/docs/supported-services",
     "last_updated": "2026-12-01"
   },
@@ -359,14 +359,14 @@
   "/bigquery/docs/exporting-data": {
     "title": "Export table data to Cloud Storage",
     "filename": "bigquery_exporting-data.md",
-    "size": 71823,
+    "size": 80091,
     "url": "https://berlin.devsitetest.how/bigquery/docs/exporting-data",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-02"
   },
   "/bigquery/docs/loading-data-cloud-storage-csv": {
     "title": "Load CSV data from Cloud Storage",
     "filename": "bigquery_loading-data-cloud-storage-csv.md",
-    "size": 138033,
+    "size": 138030,
     "url": "https://berlin.devsitetest.how/bigquery/docs/loading-data-cloud-storage-csv",
     "last_updated": "2026-12-01"
   },
@@ -387,7 +387,7 @@
   "/bigquery/docs/quickstarts/quickstart-client-libraries": {
     "title": "Query a public dataset with the BigQuery client libraries",
     "filename": "bigquery_quickstarts_quickstart-client-libraries.md",
-    "size": 42184,
+    "size": 42181,
     "url": "https://berlin.devsitetest.how/bigquery/docs/quickstarts/quickstart-client-libraries",
     "last_updated": "2026-12-01"
   },
@@ -408,9 +408,9 @@
   "/bigquery/docs/tables": {
     "title": "Create and use tables",
     "filename": "bigquery_tables.md",
-    "size": 161156,
+    "size": 159561,
     "url": "https://berlin.devsitetest.how/bigquery/docs/tables",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-02"
   },
   "/bigquery/docs/tpc-differences": {
     "title": "BigQuery in Google Cloud Dedicated versus Google Cloud",
@@ -541,7 +541,7 @@
   "/billing/docs/concepts": {
     "title": "Cloud Billing overview",
     "filename": "billing_concepts.md",
-    "size": 8812,
+    "size": 8816,
     "url": "https://berlin.devsitetest.how/billing/docs/concepts",
     "last_updated": "2026-12-01"
   },
@@ -583,9 +583,9 @@
   "/build/docs/automate-builds": {
     "title": "Quickstart: Automate builds by using Cloud Build",
     "filename": "build_automate-builds.md",
-    "size": 11984,
+    "size": 11972,
     "url": "https://berlin.devsitetest.how/build/docs/automate-builds",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-02"
   },
   "/build/docs/build-push-docker-image": {
     "title": "Quickstart: Build and push a Docker image with Cloud Build",
@@ -1045,7 +1045,7 @@
   "/docs/authentication/get-id-token": {
     "title": "Get an ID token",
     "filename": "authentication_get-id-token.md",
-    "size": 17757,
+    "size": 17793,
     "url": "https://berlin.devsitetest.how/docs/authentication/get-id-token",
     "last_updated": "2026-12-01"
   },
@@ -1360,7 +1360,7 @@
   "/docs/get-started/interact-with-resources": {
     "title": "Ways to interact with Google Cloud Dedicated in Germany",
     "filename": "get-started_interact-with-resources.md",
-    "size": 10163,
+    "size": 10168,
     "url": "https://berlin.devsitetest.how/docs/get-started/interact-with-resources",
     "last_updated": "2026-12-01"
   },
@@ -2055,7 +2055,7 @@
     "filename": "gemini-enterprise-agent-platform_models_model-garden_explore-models.md",
     "size": 5351,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/models/model-garden/explore-models",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-02"
   },
   "/gemini-enterprise-agent-platform/models/open-models/choose-serving-option": {
     "title": "Open models overview",
@@ -2116,7 +2116,7 @@
   "/iam/docs/granting-changing-revoking-access": {
     "title": "Manage access to projects, folders, and organizations",
     "filename": "iam_granting-changing-revoking-access.md",
-    "size": 90447,
+    "size": 90459,
     "url": "https://berlin.devsitetest.how/iam/docs/granting-changing-revoking-access",
     "last_updated": "2026-12-01"
   },
@@ -2209,28 +2209,28 @@
     "filename": "kms.md",
     "size": 3520,
     "url": "https://berlin.devsitetest.how/kms/docs",
-    "last_updated": "2026-11-18"
+    "last_updated": "2026-12-02"
   },
   "/kms/docs/creating-keys": {
     "title": "Create a key",
     "filename": "kms_creating-keys.md",
     "size": 165031,
     "url": "https://berlin.devsitetest.how/kms/docs/creating-keys",
-    "last_updated": "2026-11-18"
+    "last_updated": "2026-12-02"
   },
   "/kms/docs/destroy-restore": {
     "title": "Destroy and restore key versions",
     "filename": "kms_destroy-restore.md",
     "size": 39079,
     "url": "https://berlin.devsitetest.how/kms/docs/destroy-restore",
-    "last_updated": "2026-11-18"
+    "last_updated": "2026-12-02"
   },
   "/kms/docs/importing-a-key": {
     "title": "Import a key version into Cloud KMS",
     "filename": "kms_importing-a-key.md",
     "size": 94096,
     "url": "https://berlin.devsitetest.how/kms/docs/importing-a-key",
-    "last_updated": "2026-11-18"
+    "last_updated": "2026-12-02"
   },
   "/kms/docs/reference/rest": {
     "title": "Cloud Key Management Service (KMS) API",
@@ -2244,63 +2244,63 @@
     "filename": "kms_release-notes.md",
     "size": 4865,
     "url": "https://berlin.devsitetest.how/kms/docs/release-notes",
-    "last_updated": "2026-11-18"
+    "last_updated": "2026-12-02"
   },
   "/kms/docs/retrieve-public-key": {
     "title": "Retrieve a public key",
     "filename": "kms_retrieve-public-key.md",
     "size": 22412,
     "url": "https://berlin.devsitetest.how/kms/docs/retrieve-public-key",
-    "last_updated": "2026-11-18"
+    "last_updated": "2026-12-02"
   },
   "/kms/docs/tpc-differences": {
     "title": "Cloud KMS in Google Cloud Dedicated versus Google Cloud",
     "filename": "kms_tpc-differences.md",
     "size": 5109,
     "url": "https://berlin.devsitetest.how/kms/docs/tpc-differences",
-    "last_updated": "2026-11-18"
+    "last_updated": "2026-12-02"
   },
   "/kubernetes-engine/docs": {
     "title": "Google Kubernetes Engine documentation",
     "filename": "kubernetes-engine.md",
     "size": 3640,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs",
-    "last_updated": "2026-11-20"
+    "last_updated": "2026-12-02"
   },
   "/kubernetes-engine/docs/concepts/kubernetes-engine-overview": {
     "title": "GKE overview",
     "filename": "kubernetes-engine_concepts_kubernetes-engine-overview.md",
     "size": 6896,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/concepts/kubernetes-engine-overview",
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-12-02"
   },
   "/kubernetes-engine/docs/concepts/machine-learning": {
     "title": "Introduction to AI/ML workloads on GKE",
     "filename": "kubernetes-engine_concepts_machine-learning.md",
     "size": 8149,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/concepts/machine-learning",
-    "last_updated": "2026-11-26"
+    "last_updated": "2026-12-02"
   },
   "/kubernetes-engine/docs/how-to/cluster-access-for-kubectl": {
     "title": "Install kubectl and configure cluster access",
     "filename": "kubernetes-engine_how-to_cluster-access-for-kubectl.md",
     "size": 14113,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/how-to/cluster-access-for-kubectl",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/kubernetes-engine/docs/how-to/workload-identity": {
     "title": "Authenticate to Google Cloud Dedicated APIs from GKE workloads",
     "filename": "kubernetes-engine_how-to_workload-identity.md",
     "size": 26694,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/how-to/workload-identity",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/kubernetes-engine/docs/quickstarts/create-cluster": {
     "title": "Quickstart: Create a cluster and deploy a workload",
     "filename": "kubernetes-engine_quickstarts_create-cluster.md",
     "size": 9413,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/quickstarts/create-cluster",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/kubernetes-engine/docs/reference/rest": {
     "title": "Kubernetes Engine API",
@@ -2314,63 +2314,63 @@
     "filename": "kubernetes-engine_release-notes.md",
     "size": 1528560,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/release-notes",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-02"
   },
   "/kubernetes-engine/docs/tpc-differences": {
     "title": "GKE in Google Cloud Dedicated versus Google Cloud",
     "filename": "kubernetes-engine_tpc-differences.md",
     "size": 13820,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/tpc-differences",
-    "last_updated": "2026-11-19"
+    "last_updated": "2026-12-02"
   },
   "/load-balancing/docs": {
     "title": "Cloud Load Balancing documentation",
     "filename": "load-balancing.md",
     "size": 3568,
     "url": "https://berlin.devsitetest.how/load-balancing/docs",
-    "last_updated": "2026-11-13"
+    "last_updated": "2026-12-02"
   },
   "/load-balancing/docs/release-notes": {
     "title": "Cloud Load Balancing release notes",
     "filename": "load-balancing_release-notes.md",
     "size": 21860,
     "url": "https://berlin.devsitetest.how/load-balancing/docs/release-notes",
-    "last_updated": "2026-11-16"
+    "last_updated": "2026-12-02"
   },
   "/load-balancing/docs/tpc-differences": {
     "title": "Cloud Load Balancing in Google Cloud Dedicated versus Google Cloud",
     "filename": "load-balancing_tpc-differences.md",
     "size": 7376,
     "url": "https://berlin.devsitetest.how/load-balancing/docs/tpc-differences",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/logging/docs": {
     "title": "Cloud Logging documentation",
     "filename": "logging.md",
     "size": 3354,
     "url": "https://berlin.devsitetest.how/logging/docs",
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-12-03"
   },
   "/logging/docs/audit": {
     "title": "Cloud Audit Logs overview",
     "filename": "logging_audit.md",
     "size": 20390,
     "url": "https://berlin.devsitetest.how/logging/docs/audit",
-    "last_updated": "2026-11-25"
+    "last_updated": "2026-12-03"
   },
   "/logging/docs/buckets": {
     "title": "Configure log buckets",
     "filename": "logging_buckets.md",
     "size": 26063,
     "url": "https://berlin.devsitetest.how/logging/docs/buckets",
-    "last_updated": "2026-11-25"
+    "last_updated": "2026-12-03"
   },
   "/logging/docs/reference/libraries": {
     "title": "Logging client libraries",
     "filename": "logging_reference_libraries.md",
-    "size": 27612,
+    "size": 27623,
     "url": "https://berlin.devsitetest.how/logging/docs/reference/libraries",
-    "last_updated": "2026-11-25"
+    "last_updated": "2026-12-02"
   },
   "/logging/docs/reference/v2/rest": {
     "title": "Cloud Logging API",
@@ -2384,154 +2384,154 @@
     "filename": "logging_release-notes.md",
     "size": 3450,
     "url": "https://berlin.devsitetest.how/logging/docs/release-notes",
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-12-03"
   },
   "/logging/docs/tpc-differences": {
     "title": "Logging in Google Cloud Dedicated versus Google Cloud",
     "filename": "logging_tpc-differences.md",
     "size": 5677,
     "url": "https://berlin.devsitetest.how/logging/docs/tpc-differences",
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-12-03"
   },
   "/logging/docs/view/building-queries": {
     "title": "Build and save queries by using the Logging query language",
     "filename": "logging_view_building-queries.md",
     "size": 22944,
     "url": "https://berlin.devsitetest.how/logging/docs/view/building-queries",
-    "last_updated": "2026-11-25"
+    "last_updated": "2026-12-03"
   },
   "/logging/docs/view/logs-viewer-interface": {
     "title": "View and analyze log entries",
     "filename": "logging_view_logs-viewer-interface.md",
     "size": 39608,
     "url": "https://berlin.devsitetest.how/logging/docs/view/logs-viewer-interface",
-    "last_updated": "2026-11-25"
+    "last_updated": "2026-12-03"
   },
   "/logging/docs/write-query-log-entries-gcloud": {
     "title": "Quickstart: Write and query log entries with the gcloud CLI",
     "filename": "logging_write-query-log-entries-gcloud.md",
     "size": 11918,
     "url": "https://berlin.devsitetest.how/logging/docs/write-query-log-entries-gcloud",
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-12-03"
   },
   "/managed-spark/docs": {
     "title": "Managed Service for Apache Spark documentation",
     "filename": "managed-spark.md",
     "size": 3789,
     "url": "https://berlin.devsitetest.how/managed-spark/docs",
-    "last_updated": "2026-11-24"
+    "last_updated": "2026-12-02"
   },
   "/managed-spark/docs/gcloud-installation": {
     "title": "gcloud CLI",
     "filename": "managed-spark_gcloud-installation.md",
     "size": 1416,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/gcloud-installation",
-    "last_updated": "2026-11-24"
+    "last_updated": "2026-12-02"
   },
   "/managed-spark/docs/guides/images": {
     "title": "Create a Managed Service for Apache Spark custom image",
     "filename": "managed-spark_guides_images.md",
     "size": 23852,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/guides/images",
-    "last_updated": "2026-11-24"
+    "last_updated": "2026-12-02"
   },
   "/managed-spark/docs/quickstarts/update-cluster-console": {
     "title": "Quickstart: Create a cluster by using the Google Cloud Dedicated console",
     "filename": "managed-spark_quickstarts_update-cluster-console.md",
     "size": 8952,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/quickstarts/update-cluster-console",
-    "last_updated": "2026-11-24"
+    "last_updated": "2026-12-02"
   },
   "/managed-spark/docs/reference/libraries": {
     "title": "Dataproc client libraries",
     "filename": "managed-spark_reference_libraries.md",
     "size": 22100,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/reference/libraries",
-    "last_updated": "2026-11-24"
+    "last_updated": "2026-12-02"
   },
   "/managed-spark/docs/release-notes": {
     "title": "Managed Service for Apache Spark release notes",
     "filename": "managed-spark_release-notes.md",
     "size": 2338,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/release-notes",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-02"
   },
   "/managed-spark/docs/support/diagnose-command": {
     "title": "View cluster diagnostic data",
     "filename": "managed-spark_support_diagnose-command.md",
     "size": 16371,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/support/diagnose-command",
-    "last_updated": "2026-11-24"
+    "last_updated": "2026-12-02"
   },
   "/managed-spark/docs/tpc-differences": {
     "title": "Managed Service for Apache Spark in Google Cloud Dedicated versus Google Cloud",
     "filename": "managed-spark_tpc-differences.md",
     "size": 6992,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/tpc-differences",
-    "last_updated": "2026-11-24"
+    "last_updated": "2026-12-02"
   },
   "/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example": {
     "title": "Write a MapReduce job with the BigQuery connector",
     "filename": "managed-spark_tutorials_bigquery-connector-mapreduce-example.md",
     "size": 21657,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example",
-    "last_updated": "2026-11-24"
+    "last_updated": "2026-12-02"
   },
   "/managed-spark/docs/tutorials/gcs-connector-spark-tutorial": {
     "title": "Use the Cloud Storage connector with Apache Spark",
     "filename": "managed-spark_tutorials_gcs-connector-spark-tutorial.md",
     "size": 22411,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/tutorials/gcs-connector-spark-tutorial",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/monitoring/docs": {
     "title": "Cloud Monitoring documentation",
     "filename": "monitoring.md",
     "size": 2733,
     "url": "https://berlin.devsitetest.how/monitoring/docs",
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-12-03"
   },
   "/monitoring/docs/reference/libraries": {
     "title": "Monitoring client libraries",
     "filename": "monitoring_reference_libraries.md",
-    "size": 39123,
+    "size": 39126,
     "url": "https://berlin.devsitetest.how/monitoring/docs/reference/libraries",
-    "last_updated": "2026-11-13"
+    "last_updated": "2026-12-02"
   },
   "/monitoring/docs/release-notes": {
     "title": "Monitoring release notes",
     "filename": "monitoring_release-notes.md",
     "size": 3450,
     "url": "https://berlin.devsitetest.how/monitoring/docs/release-notes",
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-12-03"
   },
   "/monitoring/docs/tpc-differences": {
     "title": "Monitoring in Google Cloud Dedicated versus Google Cloud",
     "filename": "monitoring_tpc-differences.md",
     "size": 4229,
     "url": "https://berlin.devsitetest.how/monitoring/docs/tpc-differences",
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-12-03"
   },
   "/nat/docs": {
     "title": "Cloud NAT documentation",
     "filename": "nat.md",
     "size": 2324,
     "url": "https://berlin.devsitetest.how/nat/docs",
-    "last_updated": "2026-11-13"
+    "last_updated": "2026-12-02"
   },
   "/nat/docs/release-notes": {
     "title": "Cloud NAT release notes",
     "filename": "nat_release-notes.md",
     "size": 1876,
     "url": "https://berlin.devsitetest.how/nat/docs/release-notes",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/nat/docs/tpc-differences": {
     "title": "Cloud NAT in Google Cloud Dedicated versus Google Cloud",
     "filename": "nat_tpc-differences.md",
     "size": 4903,
     "url": "https://berlin.devsitetest.how/nat/docs/tpc-differences",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/network-connectivity/docs": {
     "title": "Network Connectivity",
@@ -2545,70 +2545,70 @@
     "filename": "network-connectivity_interconnect.md",
     "size": 4748,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/interconnect",
-    "last_updated": "2026-11-13"
+    "last_updated": "2026-12-02"
   },
   "/network-connectivity/docs/interconnect/tpc-differences": {
     "title": "Cloud Interconnect in Google Cloud Dedicated versus Google Cloud",
     "filename": "network-connectivity_interconnect_tpc-differences.md",
     "size": 4216,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/interconnect/tpc-differences",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/network-connectivity/docs/release-notes": {
     "title": "Release notes",
     "filename": "network-connectivity_release-notes.md",
     "size": 1223,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/release-notes",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/network-connectivity/docs/router": {
     "title": "Cloud Router documentation",
     "filename": "network-connectivity_router.md",
     "size": 4016,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/router",
-    "last_updated": "2026-11-13"
+    "last_updated": "2026-12-02"
   },
   "/network-connectivity/docs/router/tpc-differences": {
     "title": "Cloud Router in Google Cloud Dedicated versus Google Cloud",
     "filename": "network-connectivity_router_tpc-differences.md",
     "size": 4876,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/router/tpc-differences",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/network-connectivity/docs/vpn": {
     "title": "Cloud VPN documentation",
     "filename": "network-connectivity_vpn.md",
     "size": 3393,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/vpn",
-    "last_updated": "2026-11-13"
+    "last_updated": "2026-12-02"
   },
   "/network-connectivity/docs/vpn/concepts/tpc-differences": {
     "title": "Cloud VPN in Google Cloud Dedicated versus Google Cloud",
     "filename": "network-connectivity_vpn_concepts_tpc-differences.md",
     "size": 3574,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/vpn/concepts/tpc-differences",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/network-tiers/docs": {
     "title": "Network Service Tiers documentation",
     "filename": "network-tiers.md",
     "size": 1787,
     "url": "https://berlin.devsitetest.how/network-tiers/docs",
-    "last_updated": "2026-11-13"
+    "last_updated": "2026-12-02"
   },
   "/network-tiers/docs/release-notes": {
     "title": "Network Service Tiers release notes",
     "filename": "network-tiers_release-notes.md",
     "size": 1624,
     "url": "https://berlin.devsitetest.how/network-tiers/docs/release-notes",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/network-tiers/docs/tpc-differences": {
     "title": "Network Service Tiers in Google Cloud Dedicated versus Google Cloud",
     "filename": "network-tiers_tpc-differences.md",
     "size": 3138,
     "url": "https://berlin.devsitetest.how/network-tiers/docs/tpc-differences",
-    "last_updated": "2026-11-10"
+    "last_updated": "2026-12-02"
   },
   "/organization-policy": {
     "title": "Organization Policy Service documentation",
@@ -2718,9 +2718,9 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 218442,
+    "size": 183699,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-03"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -2783,7 +2783,7 @@
     "filename": "resource-manager_release-notes.md",
     "size": 2282,
     "url": "https://berlin.devsitetest.how/resource-manager/docs/release-notes",
-    "last_updated": "2026-11-13"
+    "last_updated": "2026-12-02"
   },
   "/resource-manager/docs/tags/tags-creating-and-managing": {
     "title": "Create and manage tags",
@@ -3231,14 +3231,14 @@
     "filename": "sql_release-notes.md",
     "size": 65513,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-03"
   },
   "/sql/docs/tpc-differences": {
     "title": "Cloud SQL in Google Cloud Dedicated versus Google Cloud",
     "filename": "sql_tpc-differences.md",
     "size": 7616,
     "url": "https://berlin.devsitetest.how/sql/docs/tpc-differences",
-    "last_updated": "2026-11-24"
+    "last_updated": "2026-12-02"
   },
   "/storage-transfer/docs": {
     "title": "Storage Transfer Service",
