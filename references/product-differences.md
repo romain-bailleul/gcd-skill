@@ -439,10 +439,11 @@ All products share these platform-wide constraints:
 
 ## Compute Engine
 
-**Machine types:** Only three series available:
+**Machine types:** Available series:
 - **C3** - up to 176 vCPUs (bare metal instances unavailable)
+- **C4** - general-purpose (verified live on S3NS, including Spot VMs)
 - **M3** - up to 128 vCPUs (memory-optimized)
-- **A3 Edge** - `a3-edgegpu-8g-nolssd` only (NVIDIA H100 GPUs, no local SSD)
+- **A3 High & A3 Edge** - NVIDIA H100 (80GB) GPUs without Local SSD (`a3-highgpu-{1,2,4,8}g-nolssd` and `a3-edgegpu-8g-nolssd`); on S3NS available in zones `u-france-east1-b` and `u-france-east1-c` only (not `-a`)
 
 All other series (N2, E2, T2A, etc.), AMD, and Arm-based types are unavailable. TPUs are unavailable.
 
@@ -562,11 +563,11 @@ Google Accounts, Google Groups, and Cloud Identity are unavailable.
 
 **Cluster modes:** Autopilot only. Standard clusters are unavailable.
 
-**Compute:** C3 and A3 machine series only. GPU available on A3 Edge (`a3-edgegpu-8g-nolssd`) with custom ComputeClass. TPUs unavailable.
+**Compute:** C3 and A3 machine series. NVIDIA H100 (80GB) GPUs require a custom `ComputeClass` with explicit `-nolssd` `machineType` (`a3-highgpu-{1,2,4,8}g-nolssd` or `a3-edgegpu-8g-nolssd`, zones `u-france-east1-b`/`-c` on S3NS). Partial A3 nodes (`a3-highgpu-{1,2,4}g-nolssd`) require **GKE >= 1.36** (`REGULAR` channel); GKE `1.35` only recognizes `8g-nolssd` (`MachineTypeNotFound` on `1g`/`2g`/`4g`). TPUs unavailable.
 
-**Storage:** Hyperdisk Balanced only. No fallback to Persistent Disk.
+**Storage:** Hyperdisk Balanced only. No fallback to Persistent Disk. Do **not** set `storage.bootDiskType: hyperdisk-balanced` inside a `ComputeClass` (rejected by GKE Warden); omit it and Autopilot automatically attaches `hyperdisk-balanced`.
 
-**Node configuration unavailable:** Arm workloads, Spot VMs, compact placement.
+**Node configuration:** Spot VMs **are available** on GKE Autopilot on S3NS (native `autopilot-spot` and custom A3 Spot `ComputeClass`es verified live — see [empirical-observations.md](empirical-observations.md)). Unavailable: Arm workloads, compact placement.
 
 **Release channels:** Stable and Regular only. Rapid channel features may be preview-only.
 
