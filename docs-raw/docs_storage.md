@@ -1,7 +1,7 @@
 # Storage
 
 Source: https://berlin.devsitetest.how/docs/storage
-Last updated: 2026-12-01
+Last updated: 2026-12-03
 
 - 
 
