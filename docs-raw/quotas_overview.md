@@ -102,6 +102,8 @@ Guides
 
 
 
+
+
 Google Cloud Dedicated in Germany uses quotas to help maintain fairness and reduce
 spikes in resource use and availability. A quota restricts how much of a
 Google Cloud Dedicated resource your Google Cloud Dedicated project can use. Quotas

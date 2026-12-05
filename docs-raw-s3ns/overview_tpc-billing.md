@@ -81,6 +81,8 @@ Get started
 
 
 
+
+
 Your partner, S3NS, handles pricing and billing in
 Cloud de Confiance. If you have any questions about pricing or billing, contact
 [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/).

@@ -81,6 +81,8 @@ Get started
 
 
 
+
+
 Pricing and billing information for Google Cloud Dedicated in Germany will be provided after this preview.
 
 ## What is Cloud Billing?

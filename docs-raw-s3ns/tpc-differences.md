@@ -81,6 +81,8 @@ Get started
 
 
 
+
+
 Cloud de Confiance by S3NS is a local, isolated cloud based on
 Google Cloud, with its own subset of Google Cloud
 products, features, and workflows. This page explains the key

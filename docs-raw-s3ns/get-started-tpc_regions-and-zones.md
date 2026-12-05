@@ -81,6 +81,8 @@ Get started
 
 
 
+
+
 In both Google Cloud and
 Cloud de Confiance by S3NS, regions and zones are logical
 abstractions of the underlying physical machines that power each cloud.

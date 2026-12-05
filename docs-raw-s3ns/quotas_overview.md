@@ -102,6 +102,8 @@ Guides
 
 
 
+
+
 Cloud de Confiance by S3NS uses quotas to help maintain fairness and reduce
 spikes in resource use and availability. A quota restricts how much of a
 Cloud de Confiance resource your Cloud de Confiance project can use. Quotas

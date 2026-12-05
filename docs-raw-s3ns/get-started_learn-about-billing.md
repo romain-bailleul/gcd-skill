@@ -131,6 +131,8 @@ Get started
 
 
 
+
+
 Cloud Billing is a collection of services and tools that helps you track,
 understand, pay for, and optimize your costs on Cloud de Confiance by S3NS and
 Google Maps Platform.

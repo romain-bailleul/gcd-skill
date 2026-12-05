@@ -97,6 +97,8 @@ Infrastructure as code
 
 
 
+
+
 This guide aims to clarify how Terraform interacts with Cloud de Confiance by S3NS APIs
 (while differentiating between public and private APIs), and explain key concepts
 like API enablement and resource import. This understanding is crucial for

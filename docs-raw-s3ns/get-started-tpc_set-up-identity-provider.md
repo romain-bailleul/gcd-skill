@@ -81,6 +81,8 @@ Get started
 
 
 
+
+
 An important first step in setting up Cloud de Confiance by S3NS is
 setting up an identity provider (IdP), so that members of your organization can
 sign in to Cloud de Confiance, and be authorized

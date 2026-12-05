@@ -81,6 +81,8 @@ Get started
 
 
 
+
+
 Google Cloud Dedicated in Germany is a local, isolated cloud based on
 Google Cloud, with its own subset of Google Cloud
 products, features, and workflows. This page explains the key

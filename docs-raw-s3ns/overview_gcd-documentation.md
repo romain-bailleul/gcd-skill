@@ -81,6 +81,8 @@ Get started
 
 
 
+
+
 Just as Cloud de Confiance is based on the same
 technology as Google Cloud, Cloud de Confiance
 documentation is based on Google Cloud's documentation,

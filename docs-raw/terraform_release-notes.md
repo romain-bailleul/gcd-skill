@@ -141,6 +141,8 @@ Resources
 
 
 
+
+
 This page contains the release notes for Terraform on Google Cloud documentation updates.
 
 For Google Provider updates, see the [terraform-provider-google/CHANGELOG.md](https://github.com/hashicorp/terraform-provider-google/blob/main/CHANGELOG.md).

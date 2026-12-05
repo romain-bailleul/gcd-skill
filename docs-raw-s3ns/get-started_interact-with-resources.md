@@ -97,6 +97,8 @@ Get started
 
 
 
+
+
 Cloud de Confiance by S3NS provides a wide range of interfaces and tools to help you be more
 productive. Whether you prefer a point-and-click graphical interface, a
 cloud-hosted development environment, or an AI-assisted command-line,

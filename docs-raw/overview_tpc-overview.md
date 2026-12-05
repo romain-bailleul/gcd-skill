@@ -86,6 +86,8 @@ Get started
 
 
 
+
+
 Google Cloud Dedicated in Germany is a cloud platform based in Berlin, Germany
 that provides the benefits of Google's cloud technology and services, while
 offering strong data and operational sovereignty guarantees. Google Cloud Dedicated

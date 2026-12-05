@@ -156,6 +156,8 @@ Guides
 
 
 
+
+
 If you are running your application outside of Cloud de Confiance, you need to
 provide credentials that are recognized by Cloud de Confiance to
 use Cloud de Confiance services.

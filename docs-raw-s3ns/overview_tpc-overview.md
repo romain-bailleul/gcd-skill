@@ -86,6 +86,8 @@ Get started
 
 
 
+
+
 Cloud de Confiance by S3NS is a cloud platform based in France
 that provides the benefits of Google's cloud technology and services, while
 offering strong data and operational sovereignty guarantees. Cloud de Confiance

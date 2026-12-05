@@ -81,6 +81,8 @@ Get started
 
 
 
+
+
 When you first onboard to Cloud de Confiance, you
 are provided with a new empty
 [organization](/resource-manager/docs/cloud-platform-resource-hierarchy#organizations).
