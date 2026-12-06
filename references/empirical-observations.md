@@ -114,6 +114,12 @@ machine. `storage.projects.hmacKeys.create` is served.
 **2026-11-11, functional.** `gcloud storage sign-url --impersonate-service-account=SA`
 produced a V4 signed URL through `signBlob`, and a request to that URL returned HTTP 200.
 
+## Additional mirror Discovery APIs
+
+- **2026-12-06:** `apikeys.s3nsapis.fr` serves an unmodified GCP Discovery mirror (0 omitted methods); verify runtime availability with calibrated probes.
+- **2026-12-06:** `cloudresourcemanager.s3nsapis.fr` serves an unmodified GCP Discovery mirror (0 omitted methods); verify runtime availability with calibrated probes.
+- **2026-12-06:** `essentialcontacts.s3nsapis.fr` serves an unmodified GCP Discovery mirror (0 omitted methods); verify runtime availability with calibrated probes.
+
 ## How to reproduce
 
 ```bash
