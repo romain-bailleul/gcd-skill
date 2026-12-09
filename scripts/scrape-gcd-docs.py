@@ -246,6 +246,7 @@ COMMON_PRODUCT_PAGES = [
     "/resource-manager/docs/limits",
     "/resource-manager/docs/listing-all-resources",
     "/resource-manager/docs/manage-google-cloud-resources",
+    "/resource-manager/docs/managing-notification-contacts",
     "/resource-manager/docs/reference/essentialcontacts/rest",
     "/resource-manager/docs/release-notes",
     "/resource-manager/docs/tags/tags-creating-and-managing",
@@ -273,6 +274,8 @@ COMMON_PRODUCT_PAGES = [
 NETWORKING_PRODUCT_PAGES = [
     "/network-connectivity/docs/interconnect",
     "/network-connectivity/docs/interconnect/tpc-differences",
+    "/network-connectivity/docs/network-connectivity-center",
+    "/network-connectivity/docs/network-connectivity-center/tpc-differences",
     "/network-connectivity/docs/router",
     "/network-connectivity/docs/router/tpc-differences",
     "/network-connectivity/docs/vpn",
@@ -792,6 +795,12 @@ def discover_links_from_page(
                 # that does not have a static list in COMMON_PRODUCT_PAGES
                 if is_allowed_product_subpage(link, matched_prod):
                     new_paths.append(link)
+    elif path not in PRODUCT_DISCOVERY_EXCLUDED_HUBS:
+        # Sub-product pages (e.g. /network-connectivity/docs/network-connectivity-center)
+        # still link to their own tpc-differences pages inside <article>.
+        for link in extract_links(article_html):
+            if "tpc-differences" in link:
+                new_paths.append(link)
 
     return new_paths, new_products
 
