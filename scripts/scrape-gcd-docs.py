@@ -34,7 +34,10 @@ Usage:
 import argparse
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import gzip
+import hashlib
 import html
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -43,6 +46,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 # -- Region configurations ----------------------------------------------------
 
@@ -500,6 +504,8 @@ def is_fallback_redirect(requested_path: str, final_url: str, page_html: str) ->
     final_path = parsed.path.rstrip("/") or "/"
 
     if req_norm not in FALLBACK_REDIRECT_PATHS:
+        if parsed.fragment == "redirect":
+            return True, final_path
         if final_path in FALLBACK_REDIRECT_PATHS:
             return True, final_path
         title = extract_title(page_html)
@@ -509,88 +515,322 @@ def is_fallback_redirect(requested_path: str, final_url: str, page_html: str) ->
     return False, final_path
 
 
+_VOID_HTML_TAGS = frozenset({
+    "area", "base", "br", "col", "embed", "hr", "img",
+    "input", "link", "meta", "param", "source", "track", "wbr",
+})
+_SKIP_HTML_TAGS = frozenset({
+    "script", "style", "noscript", "nav", "header", "footer", "aside", "svg",
+    "button", "devsite-language-selector", "devsite-toc", "devsite-feedback",
+    "devsite-page-rating", "devsite-thumbs-rating", "devsite-book-nav",
+    "devsite-snackbar", "devsite-hat",
+})
+_SKIP_HTML_CLASSES = frozenset({
+    "devsite-nav", "devsite-breadcrumb", "devsite-breadcrumb-list",
+    "devsite-toc", "devsite-doc-set-nav-row", "devsite-page-rating",
+    "devsite-content-footer", "devsite-article-meta", "devsite-content-data",
+    "devsite-floating-action-buttons", "devsite-banner", "nocontent",
+    "feedback-widget", "copy-button", "doc-page-nav",
+})
+_HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
+_LICENSE_MARKERS = (
+    "except as otherwise noted, the content of this page is licensed",
+    "java is a registered trademark of oracle",
+)
+
+
+class _DevSiteMarkdownConverter(HTMLParser):
+    """Stdlib DOM-aware HTML-to-Markdown converter tailored for DevSite docs."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._out: list[str] = []
+        self._skip_depth = 0
+        self._in_pre = False
+        self._pre_buf: list[str] = []
+        self._in_code = False
+        self._code_buf: list[str] = []
+        self._heading_level = 0
+        self._heading_buf: list[str] = []
+        self._link_href: str | None = None
+        self._link_buf: list[str] = []
+        self._in_strong = False
+        self._in_em = False
+        self._in_blockquote = False
+        self._list_depth = 0
+        self._li_depth = 0
+        self._in_table = False
+        self._table_rows: list[tuple[bool, list[str]]] = []
+        self._row_cells: list[str] = []
+        self._row_is_header = False
+        self._in_cell = False
+        self._cell_buf: list[str] = []
+
+    def _emit(self, text: str) -> None:
+        if self._in_pre:
+            self._pre_buf.append(text)
+        elif self._in_code:
+            self._code_buf.append(text)
+        elif self._link_href is not None:
+            self._link_buf.append(text)
+        elif self._heading_level:
+            self._heading_buf.append(text)
+        elif self._in_cell:
+            self._cell_buf.append(text)
+        else:
+            self._out.append(text)
+
+    def _close_inline_emphasis(self) -> None:
+        if self._in_strong:
+            self._in_strong = False
+            self._emit("**")
+        if self._in_em:
+            self._in_em = False
+            self._emit("*")
+
+    def _flush_table(self) -> None:
+        if not self._table_rows:
+            return
+        max_cols = max((len(cells) for _, cells in self._table_rows), default=0)
+        if max_cols == 0:
+            self._table_rows.clear()
+            return
+        lines: list[str] = []
+        first_is_header, first_cells = self._table_rows[0]
+        if first_is_header:
+            padded = first_cells + [""] * (max_cols - len(first_cells))
+            lines.append("| " + " | ".join(padded) + " |")
+            lines.append("| " + " | ".join(["---"] * max_cols) + " |")
+            body_rows = self._table_rows[1:]
+        else:
+            # Headless 2-col tables (DevSite tpc-differences) need an empty GFM header row.
+            lines.append("| " + " | ".join([""] * max_cols) + " |")
+            lines.append("| " + " | ".join(["---"] * max_cols) + " |")
+            body_rows = self._table_rows
+        for _, cells in body_rows:
+            padded = cells + [""] * (max_cols - len(cells))
+            lines.append("| " + " | ".join(padded) + " |")
+        self._out.append("\n\n" + "\n".join(lines) + "\n\n")
+        self._table_rows.clear()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.lower()
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        classes = set(attr_map.get("class", "").split())
+
+        if self._skip_depth > 0:
+            if tag not in _VOID_HTML_TAGS:
+                self._skip_depth += 1
+            return
+        if tag in _SKIP_HTML_TAGS or (classes & _SKIP_HTML_CLASSES):
+            if tag not in _VOID_HTML_TAGS:
+                self._skip_depth = 1
+            return
+
+        if tag == "pre":
+            self._in_pre = True
+            self._pre_buf = []
+        elif self._in_pre:
+            return
+        elif tag == "code":
+            self._in_code = True
+            self._code_buf = []
+        elif tag in _HEADING_TAGS:
+            self._heading_level = int(tag[1])
+            self._heading_buf = []
+        elif tag == "a":
+            self._link_href = attr_map.get("href", "").strip()
+            self._link_buf = []
+        elif tag in ("strong", "b"):
+            if not self._in_strong:
+                self._in_strong = True
+                self._emit("**")
+        elif tag in ("em", "i"):
+            if not self._in_em:
+                self._in_em = True
+                self._emit("*")
+        elif tag == "br":
+            self._emit(" " if (self._in_cell or self._li_depth > 0) else "\n")
+        elif tag == "p":
+            self._emit(" " if (self._in_cell or self._li_depth > 0) else "\n\n")
+        elif tag == "blockquote":
+            self._in_blockquote = True
+            self._emit("\n\n> ")
+        elif tag in ("ul", "ol"):
+            self._list_depth += 1
+            if not self._in_cell:
+                self._emit("\n")
+        elif tag == "li":
+            self._li_depth += 1
+            if self._in_cell:
+                self._emit(" - ")
+            else:
+                indent = "  " * max(0, self._list_depth - 1)
+                self._emit(f"\n{indent}- ")
+        elif tag == "table":
+            self._in_table = True
+            self._table_rows = []
+        elif tag == "tr" and self._in_table:
+            self._row_cells = []
+            self._row_is_header = False
+        elif tag in ("td", "th") and self._in_table:
+            self._in_cell = True
+            self._cell_buf = []
+            if tag == "th":
+                self._row_is_header = True
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if self._skip_depth > 0:
+            if tag not in _VOID_HTML_TAGS:
+                self._skip_depth -= 1
+            return
+
+        if tag == "pre" and self._in_pre:
+            self._in_pre = False
+            code_text = "".join(self._pre_buf).strip("\n")
+            self._pre_buf = []
+            if self._in_cell:
+                self._emit(" `" + " ".join(code_text.split()) + "` ")
+            else:
+                self._emit(f"\n\n```\n{code_text}\n```\n\n")
+        elif self._in_pre:
+            return
+        elif tag == "code" and self._in_code:
+            self._in_code = False
+            code_text = " ".join("".join(self._code_buf).split())
+            self._code_buf = []
+            if code_text:
+                self._emit(f"`{code_text}`")
+        elif tag in _HEADING_TAGS and self._heading_level:
+            # Handle mismatched DevSite heading tags like <h3>Related products</h2>.
+            level = self._heading_level
+            self._heading_level = 0
+            text = " ".join("".join(self._heading_buf).split())
+            self._heading_buf = []
+            if text:
+                if self._in_cell:
+                    self._emit(f" **{text}** ")
+                else:
+                    self._emit(f"\n\n{'#' * level} {text}\n\n")
+        elif tag == "a" and self._link_href is not None:
+            href = self._link_href
+            self._link_href = None
+            label = " ".join("".join(self._link_buf).split())
+            self._link_buf = []
+            if label and href:
+                self._emit(f"[{label}]({href})")
+            elif label:
+                self._emit(label)
+        elif tag in ("strong", "b"):
+            if self._in_strong:
+                self._in_strong = False
+                self._emit("**")
+        elif tag in ("em", "i"):
+            if self._in_em:
+                self._in_em = False
+                self._emit("*")
+        elif tag == "p":
+            self._close_inline_emphasis()
+            self._emit(" " if (self._in_cell or self._li_depth > 0) else "\n\n")
+        elif tag == "blockquote" and self._in_blockquote:
+            self._in_blockquote = False
+            self._emit("\n\n")
+        elif tag in ("ul", "ol"):
+            self._list_depth = max(0, self._list_depth - 1)
+            if not self._in_cell:
+                self._emit("\n")
+        elif tag == "li":
+            self._close_inline_emphasis()
+            self._li_depth = max(0, self._li_depth - 1)
+            if not self._in_cell:
+                self._emit("\n")
+        elif tag in ("td", "th") and self._in_cell:
+            self._close_inline_emphasis()
+            self._in_cell = False
+            cell_text = " ".join("".join(self._cell_buf).replace("\xa0", " ").split())
+            cell_text = cell_text.replace("|", "\\|")
+            self._cell_buf = []
+            self._row_cells.append(cell_text)
+        elif tag == "tr" and self._in_table:
+            if any(c.strip() for c in self._row_cells):
+                self._table_rows.append((self._row_is_header, self._row_cells))
+            self._row_cells = []
+        elif tag == "table" and self._in_table:
+            self._in_table = False
+            self._flush_table()
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth > 0:
+            return
+        if self._in_pre:
+            self._pre_buf.append(data)
+            return
+        if self._li_depth > 0 and not self._in_cell:
+            data = re.sub(r"[\r\n]+", " ", data)
+        self._emit(data)
+
+    def get_markdown(self) -> str:
+        if self._table_rows:
+            self._flush_table()
+        return "".join(self._out)
+
+
 def html_to_markdown(content: str) -> str:
-    """Convert HTML content to clean markdown."""
-    text = content
-
-    text = re.sub(r"<script[^>]*>.*?</script>", "", text, flags=re.DOTALL)
-    text = re.sub(r"<style[^>]*>.*?</style>", "", text, flags=re.DOTALL)
-    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
-
-    for tag in ["nav", "header", "footer", "aside"]:
-        text = re.sub(rf"<{tag}[^>]*>.*?</{tag}>", "", text,
-                       flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(
-        r'<div[^>]*class="[^"]*devsite-(?:nav|breadcrumb|toc)[^"]*"[^>]*>.*?</div>',
-        "", text, flags=re.DOTALL)
-
-    for i in range(6, 0, -1):
-        text = re.sub(
-            rf"<h{i}[^>]*>(.*?)</h{i}>",
-            lambda m, lv=i: "\n" + "#" * lv + " " + m.group(1).strip() + "\n",
-            text, flags=re.DOTALL)
-
-    def _clean_pre(m: re.Match) -> str:
-        inner = re.sub(r"</?(?:strong|b|em|i)\b[^>]*>", "", m.group(1), flags=re.IGNORECASE)
-        return "\n```\n" + html.unescape(inner).strip() + "\n```\n"
-
-    text = re.sub(
-        r"<pre[^>]*><code[^>]*>(.*?)</code></pre>",
-        _clean_pre,
-        text, flags=re.DOTALL)
-    text = re.sub(
-        r"<pre[^>]*>(.*?)</pre>",
-        _clean_pre,
-        text, flags=re.DOTALL)
-
-    text = re.sub(
-        r"<code[^>]*>(.*?)</code>",
-        lambda m: "`" + html.unescape(m.group(1)).strip() + "`",
-        text, flags=re.DOTALL)
-
-    text = re.sub(r'<a[^>]*href="([^"]*)"[^>]*>(.*?)</a>',
-                  r"[\2](\1)", text, flags=re.DOTALL)
-
-    # Fix malformed duplicate or unclosed inline emphasis tags inside table cells (e.g. <td><strong>Foo<strong></td>)
-    text = re.sub(
-        r"<(strong|b|em|i)\b[^>]*>([^<]*?)(?:<\1\b[^>]*>)?(?=\s*</(?:td|th|li|p)\b)",
-        r"<\1>\2</\1>",
-        text,
-        flags=re.IGNORECASE,
-    )
-    text = re.sub(r"<strong\b[^>]*>(.*?)</strong>", r"**\1**", text, flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"<b\b[^>]*>(.*?)</b>", r"**\1**", text, flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"<em\b[^>]*>(.*?)</em>", r"*\1*", text, flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"<i\b[^>]*>(.*?)</i>", r"*\1*", text, flags=re.DOTALL | re.IGNORECASE)
-
-    text = re.sub(r"<li[^>]*>", "\n- ", text, flags=re.DOTALL)
-    text = re.sub(r"</li>", "", text)
-    text = re.sub(r"<[uo]l[^>]*>", "\n", text, flags=re.DOTALL)
-    text = re.sub(r"</[uo]l>", "\n", text)
-
-    text = re.sub(r"<tr[^>]*>", "\n| ", text, flags=re.DOTALL)
-    text = re.sub(r"</tr>", " |", text)
-    text = re.sub(r"<t[hd][^>]*>", "", text, flags=re.DOTALL)
-    text = re.sub(r"</t[hd]>", " | ", text)
-
-    text = re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)
-    text = re.sub(r"<p[^>]*>", "\n\n", text, flags=re.DOTALL)
-    text = re.sub(r"</p>", "\n", text)
-
-    text = re.sub(
-        r"<blockquote[^>]*>(.*?)</blockquote>",
-        lambda m: "\n> " + m.group(1).strip() + "\n",
-        text, flags=re.DOTALL)
-
-    text = re.sub(r"<[^>]+>", " ", text)
+    """Convert DevSite HTML content to clean, compact GFM markdown (stdlib DOM parser)."""
+    converter = _DevSiteMarkdownConverter()
+    converter.feed(content)
+    converter.close()
+    text = converter.get_markdown()
     text = html.unescape(text)
     # Escaped markers (&lt;!--) only become real after unescaping: strip them again.
     text = re.sub(r"<!--|--!?>", "", text)
+    text = text.replace("\xa0", " ")
 
-    text = re.sub(r"[ \t]+", " ", text)
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    text = re.sub(r"^ +", "", text, flags=re.MULTILINE)
-    return text.strip()
+    cleaned_lines: list[str] = []
+    in_fence = False
+    for raw_line in text.splitlines():
+        if raw_line.strip().startswith("```"):
+            in_fence = not in_fence
+            cleaned_lines.append(raw_line.strip())
+            continue
+        if in_fence:
+            cleaned_lines.append(raw_line.rstrip())
+            continue
+        stripped_low = raw_line.strip().lower()
+        if any(marker in stripped_low for marker in _LICENSE_MARKERS):
+            continue
+        # Preserve indentation on nested list items, collapse internal runs of spaces.
+        lead_match = re.match(r"^( *- )", raw_line)
+        if lead_match:
+            prefix = lead_match.group(1)
+            body = re.sub(r"[ \t]+", " ", raw_line[len(prefix):]).strip()
+            if body:
+                cleaned_lines.append(prefix + body)
+        else:
+            line = re.sub(r"[ \t]+", " ", raw_line).strip()
+            cleaned_lines.append(line)
+
+    result = "\n".join(cleaned_lines)
+    result = re.sub(r"\n{3,}", "\n\n", result)
+    return result.strip()
+
+
+def content_sha256(markdown: str) -> str:
+    """Return a stable SHA-256 digest of the normalized markdown body (excluding headers)."""
+    return hashlib.sha256(markdown.strip().encode("utf-8")).hexdigest()
+
+
+def _strip_duplicate_h1(markdown: str, title: str) -> str:
+    """Drop a leading '# <title>' line when crawl_and_scrape already prepends it."""
+    if not title or not markdown.startswith("# "):
+        return markdown
+    first_line, _, rest = markdown.partition("\n")
+    h1_norm = " ".join(first_line[2:].split()).lower()
+    title_norm = " ".join(title.split()).lower()
+    if h1_norm == title_norm:
+        return rest.lstrip("\n")
+    return markdown
 
 
 def path_to_filename(path: str) -> str:
@@ -673,6 +913,26 @@ class SameHostHttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+SITEMAP_TPC_MARKERS = ("/tpc-differences", "/tpc-key-differences")
+
+
+def _decode_response_bytes(raw_bytes: bytes, resp) -> str:
+    """Decode HTTP body bytes, transparently gunzipping when Content-Encoding is gzip."""
+    headers = getattr(resp, "headers", None)
+    encoding = ""
+    if headers is not None and hasattr(headers, "get"):
+        val = headers.get("Content-Encoding")
+        if isinstance(val, str):
+            encoding = val.lower()
+    if "gzip" in encoding or raw_bytes[:2] == b"\x1f\x8b":
+        try:
+            raw_bytes = gzip.decompress(raw_bytes)
+        except OSError:
+            pass
+    return raw_bytes.decode("utf-8", errors="replace")
+
+
 def fetch_http(base_url: str, path: str, extra_headers: dict[str, str]) -> dict | None:
     """Fetch a DevSite page via standard HTTP (SSR).
 
@@ -683,7 +943,8 @@ def fetch_http(base_url: str, path: str, extra_headers: dict[str, str]) -> dict 
     url = base_url + path
     headers = {
         "User-Agent": "Mozilla/5.0 (compatible; GCD-Docs-Scraper/3.0)",
-        "Accept": "text/html,application/xhtml+xml",
+        "Accept": "text/html,application/xhtml+xml,application/xml",
+        "Accept-Encoding": "gzip",
         **extra_headers,
     }
     for attempt in range(MAX_RETRIES):
@@ -694,10 +955,11 @@ def fetch_http(base_url: str, path: str, extra_headers: dict[str, str]) -> dict 
                     return {"gone": resp.status}
                 final_url = resp.geturl()
                 raw_bytes = resp.read()
-                page_html = raw_bytes.decode("utf-8", errors="replace")
-                redirected, final_path = is_fallback_redirect(path, final_url, page_html)
-                if redirected:
-                    return {"redirect_to": final_path}
+                page_html = _decode_response_bytes(raw_bytes, resp)
+                if not path.endswith(".xml"):
+                    redirected, final_path = is_fallback_redirect(path, final_url, page_html)
+                    if redirected:
+                        return {"redirect_to": final_path}
                 return {"html": page_html, "final_url": final_url}
         except urllib.error.HTTPError as e:
             if e.code in GONE_HTTP_STATUSES:
@@ -715,6 +977,98 @@ def fetch_http(base_url: str, path: str, extra_headers: dict[str, str]) -> dict 
 
     print(f"  [FAILED] {path}", file=sys.stderr)
     return None
+
+
+def parse_sitemap_xml(xml_text: str) -> tuple[str, list[str]]:
+    """Parse a sitemapindex or urlset XML document into (kind, list_of_loc_urls)."""
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return "", []
+    kind = root.tag.rsplit("}", 1)[-1]
+    if kind == "sitemapindex":
+        locs = [
+            loc.text.strip()
+            for loc in root.findall(".//sm:sitemap/sm:loc", SITEMAP_NS)
+            if loc.text and loc.text.strip()
+        ]
+        return kind, locs
+    if kind == "urlset":
+        locs = [
+            loc.text.strip()
+            for loc in root.findall(".//sm:url/sm:loc", SITEMAP_NS)
+            if loc.text and loc.text.strip()
+        ]
+        return kind, locs
+    return "", []
+
+
+def filter_sitemap_paths(urls: list[str], base_url: str) -> tuple[list[str], list[str]]:
+    """Keep same-host tpc-differences pages and top-level product /<slug>/docs landings."""
+    base_host = urllib.parse.urlsplit(base_url).hostname
+    paths: set[str] = set()
+    products: set[str] = set()
+    for url in urls:
+        parsed = urllib.parse.urlsplit(url)
+        if parsed.scheme != "https" or parsed.hostname != base_host:
+            continue
+        path = parsed.path.rstrip("/")
+        if not path or not path.startswith("/"):
+            continue
+        is_tpc = any(path.endswith(marker) for marker in SITEMAP_TPC_MARKERS)
+        parts = path.lstrip("/").split("/")
+        is_top_landing = (
+            len(parts) == 2
+            and parts[1] == "docs"
+            and parts[0] not in IGNORED_PRODUCT_SLUGS
+            and parts[0] not in ("docs", "products", "release-notes")
+        )
+        if is_tpc or is_top_landing:
+            paths.add(path)
+            prod = infer_product_from_link(path)
+            if prod:
+                products.add(prod)
+    return sorted(paths), sorted(products)
+
+
+def discover_sitemap_paths(
+    base_url: str,
+    extra_headers: dict[str, str],
+    workers: int = DEFAULT_WORKERS,
+) -> tuple[list[str], list[str]]:
+    """Discover tpc-differences and top-level product landing paths via /sitemap.xml.
+
+    Fetches through ``fetch_http`` so same-host HTTPS enforcement, retries, gzip,
+    and unit-test mocks apply automatically. Returns ([], []) if sitemap.xml is absent.
+    """
+    root_res = fetch_http(base_url, "/sitemap.xml", extra_headers)
+    if not root_res or "html" not in root_res:
+        return [], []
+    kind, locs = parse_sitemap_xml(root_res["html"])
+    if kind == "urlset":
+        return filter_sitemap_paths(locs, base_url)
+    if kind != "sitemapindex":
+        return [], []
+
+    base_host = urllib.parse.urlsplit(base_url).hostname
+    sub_paths: list[str] = []
+    for loc in locs:
+        parsed = urllib.parse.urlsplit(loc)
+        if parsed.scheme == "https" and parsed.hostname == base_host and parsed.path.startswith("/"):
+            sub_paths.append(parsed.path)
+
+    all_urls: list[str] = []
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = [executor.submit(fetch_http, base_url, sp, extra_headers) for sp in sub_paths]
+        for future in as_completed(futures):
+            res = future.result()
+            if not res or "html" not in res:
+                continue
+            sub_kind, sub_locs = parse_sitemap_xml(res["html"])
+            if sub_kind == "urlset":
+                all_urls.extend(sub_locs)
+
+    return filter_sitemap_paths(all_urls, base_url)
 
 
 def discover_links_from_page(
@@ -925,6 +1279,7 @@ def crawl_and_scrape(
     use_playwright: bool = False,
     workers: int = DEFAULT_WORKERS,
     force: bool = False,
+    use_sitemap: bool = True,
 ) -> dict:
     """Crawl and scrape all documentation pages for a region."""
     region_config = REGIONS[region]
@@ -953,6 +1308,13 @@ def crawl_and_scrape(
     secnum_prods, secnum_probes = discover_products_from_secnumcloud(secnum_payload)
     products.update(secnum_prods)
 
+    sitemap_paths: list[str] = []
+    if use_sitemap:
+        sitemap_paths, sitemap_prods = discover_sitemap_paths(base_url, extra_headers, workers=workers)
+        if sitemap_paths:
+            print(f"Sitemap discovery: {len(sitemap_paths)} candidate pages across {len(sitemap_prods)} products")
+        products.update(sitemap_prods)
+
     discovered: set[str] = set()
     to_visit: deque[str] = deque()
     visited: set[str] = set()
@@ -960,13 +1322,14 @@ def crawl_and_scrape(
     failed_paths: set[str] = set()
 
     # Seed paths: top-level hubs + product seeds + curated sub-pages + PREMI3NS probes
-    # + every previously saved page, so a page is re-checked directly even when the
-    # hub that links to it fails this run.
+    # + sitemap discoveries + every previously saved page, so a page is re-checked directly
+    # even when the hub that links to it fails this run.
     seeds = ["/docs", "/products", "/release-notes"]
     for product in sorted(products):
         seeds.extend(product_seed_paths(product))
     seeds.extend(product_pages)
     seeds.extend(secnum_probes)
+    seeds.extend(sitemap_paths)
     seeds.extend(sorted(previous_manifest))
 
     for p in seeds:
@@ -1147,7 +1510,7 @@ def crawl_and_scrape(
         title = extract_title(page_html)
         last_updated = extract_last_updated(page_html)
         article_html = extract_article_content(page_html)
-        markdown = html_to_markdown(article_html)
+        markdown = _strip_duplicate_h1(html_to_markdown(article_html), title)
 
         if not markdown or len(markdown) < 50:
             print(f"  SKIP (too short) {path}")
@@ -1172,6 +1535,7 @@ def crawl_and_scrape(
             "size": len(full_content),
             "url": f"{base_url}{path}",
             "last_updated": last_updated,
+            "sha256": content_sha256(markdown),
         }
         date_tag = f" [{last_updated}]" if last_updated else ""
         print(f"  SAVED {filename} ({len(full_content)} chars){date_tag}")
@@ -1430,6 +1794,8 @@ def main():
                         help="Only fetch and update S3NS SecNumCloud qualification status")
     parser.add_argument("--force", action="store_true",
                         help="Override the >20%% page-drop safety check")
+    parser.add_argument("--no-sitemap", action="store_true",
+                        help="Skip /sitemap.xml discovery pass")
     args = parser.parse_args()
 
     urllib.request.install_opener(urllib.request.build_opener(SameHostHttpsRedirectHandler))
@@ -1454,6 +1820,7 @@ def main():
             use_playwright=args.use_playwright,
             workers=args.workers,
             force=args.force,
+            use_sitemap=not args.no_sitemap,
         )
 
         if not manifest:

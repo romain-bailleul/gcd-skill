@@ -180,15 +180,21 @@ def compare_pages(old_dir: Path, new_dir: Path, changes: RegionChanges) -> None:
     for path in sorted(old_manifest.keys() - new_manifest.keys()):
         changes.removed.append(make_page(path, old_manifest[path]))
     for path in sorted(old_manifest.keys() & new_manifest.keys()):
-        old_lines = read_page(old_dir, old_manifest[path])
-        new_lines = read_page(new_dir, new_manifest[path])
+        old_entry, new_entry = old_manifest[path], new_manifest[path]
+        old_sha, new_sha = old_entry.get("sha256"), new_entry.get("sha256")
+        if isinstance(old_sha, str) and old_sha and old_sha == new_sha:
+            if old_entry.get("last_updated") != new_entry.get("last_updated"):
+                changes.redated += 1
+            continue
+        old_lines = read_page(old_dir, old_entry)
+        new_lines = read_page(new_dir, new_entry)
         if old_lines == new_lines:
             continue
         old_text, new_text = without_date_header(old_lines), without_date_header(new_lines)
         if old_text == new_text:
             changes.redated += 1
         else:
-            changes.changed.append(changed_page(make_page(path, new_manifest[path]), old_text, new_text))
+            changes.changed.append(changed_page(make_page(path, new_entry), old_text, new_text))
 
 
 def compare_region(old_dir: Path, new_dir: Path) -> RegionChanges:
