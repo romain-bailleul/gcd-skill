@@ -1976,11 +1976,17 @@ Name format |
 
 
 
+| 
 
+`bigtableadmin.googleapis.com/AppProfile`
+| 
 
 
 
+`//bigtable.googleapis.com/projects/ PROJECT_ID /instances/ INSTANCE /appProfiles/ APP_PROFILE `
 
+| 
+|
 
 
 
@@ -1998,11 +2004,17 @@ Name format |
 
 
 
+| 
 
+`bigtableadmin.googleapis.com/AuthorizedView`
+| 
 
 
 
+`//bigtable.googleapis.com/projects/ PROJECT_ID /instances/ INSTANCE /tables/ TABLE /authorizedViews/ AUTHORIZED_VIEW `
 
+| 
+|
 
 
 
@@ -2020,11 +2032,17 @@ Name format |
 
 
 
+| 
 
+`bigtableadmin.googleapis.com/Backup`
+| 
 
 
 
+`//bigtable.googleapis.com/projects/ PROJECT_ID /instances/ INSTANCE /clusters/ CLUSTER /backups/ BACKUP `
 
+| 
+|
 
 
 
@@ -2042,11 +2060,17 @@ Name format |
 
 
 
+| 
 
+`bigtableadmin.googleapis.com/Cluster`
+| 
 
 
 
+`//bigtable.googleapis.com/projects/ PROJECT_ID /instances/ INSTANCE /clusters/ CLUSTER `
 
+| 
+|
 
 
 
@@ -2064,11 +2088,17 @@ Name format |
 
 
 
+| 
 
+`bigtableadmin.googleapis.com/Instance`
+| 
 
 
 
+`//bigtable.googleapis.com/projects/ PROJECT_ID /instances/ INSTANCE `
 
+| 
+|
 
 
 
@@ -2076,6 +2106,111 @@ Name format |
 
 
 
+
+
+
+
+
+
+
+
+
+
+| 
+
+`bigtableadmin.googleapis.com/LogicalView`
+| 
+
+
+
+`//bigtable.googleapis.com/projects/ PROJECT_ID /instances/ INSTANCE /logicalViews/ LOGICAL_VIEW `
+
+| 
+|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+| 
+
+`bigtableadmin.googleapis.com/MaterializedView`
+| 
+
+
+
+`//bigtable.googleapis.com/projects/ PROJECT_ID /instances/ INSTANCE /materializedViews/ MATERIALIZED_VIEW `
+
+| 
+|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+| 
+
+`bigtableadmin.googleapis.com/SchemaBundle`
+| 
+
+
+
+`//bigtable.googleapis.com/projects/ PROJECT_ID /instances/ INSTANCE /tables/ TABLE /schemaBundles/ SCHEMA_BUNDLE `
+
+| 
+|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+| 
+
+`bigtableadmin.googleapis.com/Table`
+| 
+
+
+
+`//bigtable.googleapis.com/projects/ PROJECT_ID /instances/ INSTANCE /tables/ TABLE `
+
+| 
+|
 
 
 
@@ -2287,17 +2422,25 @@ Name format |
 
 
 
+| 
 
+`cloudasset.googleapis.com/Feed`
+| 
 
 
 
+`//cloudasset.googleapis.com/folders/ FOLDER_NUMBER /feeds/ FEED_ID `
 
 
 
+`//cloudasset.googleapis.com/organizations/ ORGANIZATION_ID /feeds/ FEED_ID `
 
 
 
+`//cloudasset.googleapis.com/projects/ PROJECT_NUMBER /feeds/ FEED_ID `
 
+| 
+|
 
 
 
@@ -2341,11 +2484,17 @@ Name format |
 
 
 
+| 
 
+`cloudbuild.googleapis.com/BitbucketServerConfig`
+| 
 
 
 
+`//cloudbuild.googleapis.com/projects/ PROJECT_NUMBER /locations/ LOCATION /bitbucketServerConfigs/ BITBUCKET_SERVER_CONFIG `
 
+| 
+|
 
 
 
@@ -2363,11 +2512,17 @@ Name format |
 
 
 
+| 
 
+`cloudbuild.googleapis.com/Build`
+| 
 
 
 
+`//cloudbuild.googleapis.com/projects/ PROJECT_NUMBER /locations/ LOCATION /builds/ BUILD `
 
+| 
+|
 
 
 
@@ -2385,11 +2540,17 @@ Name format |
 
 
 
+| 
 
+`cloudbuild.googleapis.com/BuildTrigger`
+| 
 
 
 
+`//cloudbuild.googleapis.com/projects/ PROJECT_NUMBER /locations/ LOCATION /triggers/ TRIGGER `
 
+| 
+|
 
 
 
@@ -2407,12 +2568,133 @@ Name format |
 
 
 
+| 
 
+`cloudbuild.googleapis.com/Connection`
+| 
 
 
 
+`//cloudbuild.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /connections/ CONNECTION `
 
+| 
+|
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+| 
+
+`cloudbuild.googleapis.com/GithubEnterpriseConfig`
+| 
+
+
+
+`//cloudbuild.googleapis.com/projects/ PROJECT_NUMBER /locations/ LOCATION /githubEnterpriseConfigs/ GITHUB_ENTERPRISE_CONFIG `
+
+| 
+|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+| 
+
+`cloudbuild.googleapis.com/GlobalTriggerSettings`
+| 
+
+
+
+`//cloudbuild.googleapis.com/projects/ PROJECT_NUMBER /global_trigger_settings`
+
+
+
+`//cloudbuild.googleapis.com/projects/ PROJECT_NUMBER /locations/ LOCATION /globalTriggerSettings/ GLOBAL_TRIGGER_SETTING `
+
+| 
+|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+| 
+
+`cloudbuild.googleapis.com/Repository`
+| 
+
+
+
+`//cloudbuild.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /connections/ CONNECTION /repositories/ REPOSITORY `
+
+| 
+|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+| 
+
+`cloudbuild.googleapis.com/WorkerPool`
+| 
+
+
+
+`//cloudbuild.googleapis.com/projects/ PROJECT_NUMBER /locations/ LOCATION /workerPools/ WORKER_POOL `
+
+| 
+|
 
 
 
@@ -2900,6 +3182,29 @@ Name format |
 
 
 
+| 
+
+`cloudquotas.googleapis.com/QuotaPreference`
+| 
+
+
+
+`//cloudquotas.googleapis.com/folders/ FOLDER_ID /locations/ LOCATION /quotaPreferences/ QUOTA_PREFERENCE `
+
+
+
+`//cloudquotas.googleapis.com/organizations/ ORGANIZATION_ID /locations/ LOCATION /quotaPreferences/ QUOTA_PREFERENCE `
+
+
+
+`//cloudquotas.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /quotaPreferences/ QUOTA_PREFERENCE `
+
+| 
+|
+
+
+
+
 
 
 
@@ -3135,6 +3440,21 @@ Name format |
 
 
 
+
+
+
+
+| 
+
+`composer.googleapis.com/Environment`
+| 
+
+
+
+`//composer.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /environments/ ENVIRONMENT `
+
+| 
+|
 
 
 
@@ -6212,6 +6532,29 @@ Name format |
 
 
 
+| 
+
+`essentialcontacts.googleapis.com/Contact`
+| 
+
+
+
+`//essentialcontacts.googleapis.com/folders/ FOLDER_ID /contacts/ CONTACT `
+
+
+
+`//essentialcontacts.googleapis.com/organizations/ ORGANIZATION_ID /contacts/ CONTACT `
+
+
+
+`//essentialcontacts.googleapis.com/projects/ PROJECT_ID /contacts/ CONTACT `
+
+| 
+|
+
+
+
+
 
 
 
@@ -6464,6 +6807,17 @@ Name format |
 
 
 
+| 
+
+`file.googleapis.com/Backup`
+| 
+
+
+
+`//file.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /backups/ BACKUP `
+
+| 
+|
 
 
 
@@ -6481,11 +6835,45 @@ Name format |
 
 
 
+| 
+
+`file.googleapis.com/Instance`
+| 
+
+
+
+`//file.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /instances/ INSTANCE `
+
+| 
+|
 
 
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+| 
+
+`file.googleapis.com/Snapshot`
+| 
+
+
+
+`//file.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /instances/ INSTANCE /snapshots/ SNAPSHOT `
+
+| 
+|
 
 
 
@@ -11396,11 +11784,17 @@ Name format |
 
 
 
+| 
 
+`run.googleapis.com/DomainMapping`
+| 
 
 
 
+`//run.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /domainmappings/ DOMAIN_MAPPING `
 
+| 
+|
 
 
 
@@ -11418,11 +11812,17 @@ Name format |
 
 
 
+| 
 
+`run.googleapis.com/Execution`
+| 
 
 
 
+`//run.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /executions/ EXECUTION `
 
+| 
+|
 
 
 
@@ -11440,11 +11840,17 @@ Name format |
 
 
 
+| 
 
+`run.googleapis.com/Job`
+| 
 
 
 
+`//run.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /jobs/ JOB `
 
+| 
+|
 
 
 
@@ -11462,11 +11868,17 @@ Name format |
 
 
 
+| 
 
+`run.googleapis.com/Revision`
+| 
 
 
 
+`//run.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /revisions/ REVISION `
 
+| 
+|
 
 
 
@@ -11484,11 +11896,17 @@ Name format |
 
 
 
+| 
 
+`run.googleapis.com/Service`
+| 
 
 
 
+`//run.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /services/ SERVICE `
 
+| 
+|
 
 
 
@@ -11506,11 +11924,17 @@ Name format |
 
 
 
+| 
 
+`run.googleapis.com/WorkerPool`
+| 
 
 
 
+`//run.googleapis.com/projects/ PROJECT_ID /locations/ LOCATION /workerPools/ WORKER_POOL `
 
+| 
+|
 
 
 
@@ -11574,6 +11998,98 @@ Name format |
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+| 
+
+`secretmanager.googleapis.com/Secret`
+| 
+
+
+
+`//secretmanager.googleapis.com/projects/ PROJECT_NUMBER /locations/ LOCATION /secrets/ SECRET `
+
+
+
+`//secretmanager.googleapis.com/projects/ PROJECT_NUMBER /secrets/ SECRET `
+
+| 
+|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+| 
+
+`secretmanager.googleapis.com/SecretVersion`
+| 
+
+
+
+`//secretmanager.googleapis.com/projects/ PROJECT_NUMBER /locations/ LOCATION /secrets/ SECRET /versions/ VERSION `
+
+
+
+`//secretmanager.googleapis.com/projects/ PROJECT_NUMBER /secrets/ SECRET /versions/ VERSION `
+
+| 
+|
 
 
 

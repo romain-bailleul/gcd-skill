@@ -1,7 +1,7 @@
 # Attach service accounts to resources
 
 Source: https://berlin.devsitetest.how/iam/docs/attach-service-accounts
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/iam/docs/tpc-differences) for more details.
 
@@ -1176,7 +1176,23 @@ Attaching a service account when creating a resource |
 
 
 
+| 
+Managed Service for Apache Airflow | 
 
+[Environments](/composer/docs/how-to/managing/creating)
+| 
+|
+
+
+
+
+
+| 
+Cloud Run | 
+
+[Services](/run/docs/securing/service-identity)
+| 
+|
 
 
 

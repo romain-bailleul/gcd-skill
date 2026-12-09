@@ -162,6 +162,20 @@ Guides
 This page describes some ways to acquire a Google-signed OpenID Connect (OIDC)
 ID token.
 
+You need a Google-signed ID token for the following authentication
+use cases:
+
+
+
+- 
+[
+Accessing a Cloud Run service](/run/docs/authenticating/service-to-service)
+
+
+
+
+
+
 
 
 For information about ID token contents and lifetimes, see
@@ -195,6 +209,12 @@ ID token](#connecting-service)
 account](#impersonation)
 
 
+
+- 
+[Generate a generic ID token for development with
+Cloud Run and Cloud Run functions](#generic-dev)
+
+
 If you need an ID token to be accepted by an application not hosted on
 Google Cloud Dedicated, you can probably use these methods. However, you should
 determine what ID token claims the application requires.
@@ -218,8 +238,19 @@ Compute Engine](/compute/docs/instances/verifying-instance-identity#request_sign
 
 
 - 
+[Cloud Run](/run/docs/container-contract#metadata-server)
+
+
+
+- 
 [
 Google Kubernetes Engine](/kubernetes-engine/docs/concepts/workload-identity#instance_metadata)
+
+
+
+- 
+[
+Cloud Build](/build/docs/securing-builds/authorize-service-to-service-access)
 
 
 To retrieve an ID token from the metadata server, you query the identity
@@ -502,7 +533,7 @@ Set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable to
 
 
 ```
-import [ google ](https://berlin.devsitetest.how/python/docs/reference/googleapis-common-protos/latest)
+import [ google ](https://berlin.devsitetest.how/python/docs/reference/pubsub/latest)
 from google.auth import compute_engine 
 import google.auth.transport.requests 
 import google.oauth2.credentials 
@@ -518,7 +549,7 @@ url: The url or target audience to obtain the ID token for.
 Examples: http://www.example.com 
 """ 
 
-request = [ google ](https://berlin.devsitetest.how/python/docs/reference/googleapis-common-protos/latest) . auth . transport . [ requests ](https://berlin.devsitetest.how/python/docs/reference/google-resumable-media/latest/google.resumable_media.requests.html) . [ Request ](https://berlin.devsitetest.how/python/docs/reference/policytroubleshooter-iam/latest/google.cloud.policytroubleshooter_iam_v3.types.ConditionContext.Request.html) () 
+request = [ google ](https://berlin.devsitetest.how/python/docs/reference/pubsub/latest) . auth . transport . [ requests ](https://berlin.devsitetest.how/python/docs/reference/google-resumable-media/latest/google.resumable_media.requests.html) . [ Request ](https://berlin.devsitetest.how/python/docs/reference/policytroubleshooter-iam/latest/google.cloud.policytroubleshooter_iam_v3.types.ConditionContext.Request.html) () 
 # Set the target audience. 
 # Setting "use_metadata_identity_endpoint" to "True" will make the request use the default application 
 # credentials. Optionally, you can also specify a specific service account to use by mentioning 
@@ -653,9 +684,30 @@ service account.
 
 
 - 
-Consult the product documentation to identify the required roles to invoke
-the target service. Grant these roles to the service account on the target
+
+
+Identify the required roles to invoke the target service. Grant these
+roles to the service account on the target service:
+
+
+
+
+
+
+- 
+For [
+Cloud Run services](/run/docs/authenticating/service-to-service#set-up-sa),
+grant the Cloud Run Invoker role (`roles/run.invoker`).
+
+
+
+
+- 
+For other target services, see the product documentation for the
 service.
+
+
+
 
 
 - 
@@ -694,6 +746,24 @@ curl -X POST \
 -H "Content-Type: application/json" \ 
 -d '{"audience": " AUDIENCE ", "includeEmail": "true"}' \ 
 https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/ SERVICE_ACCOUNT_EMAIL :generateIdToken
+```
+
+
+### Generate a generic ID token for development with Cloud Run and Cloud Run functions
+
+You can use the gcloud CLI to get an ID token for your user
+credentials that can be used with any Cloud Run service or
+Cloud Run function that the caller has the required IAM permissions to
+invoke. This token will not work for any other application.
+
+- 
+
+To generate a generic ID token, you use the
+[`gcloud auth print-identity-token` command](/sdk/gcloud/reference/auth/print-identity-token):
+
+
+```
+gcloud auth print-identity-token
 ```
 
 
