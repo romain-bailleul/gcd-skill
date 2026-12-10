@@ -114,6 +114,42 @@ machine. `storage.projects.hmacKeys.create` is served.
 **2026-11-11, functional.** `gcloud storage sign-url --impersonate-service-account=SA`
 produced a V4 signed URL through `signBlob`, and a request to that URL returned HTTP 200.
 
+## GKE Autopilot: Spot VMs, A3 H100 (`-nolssd`) and the GKE 1.36 threshold
+
+**2026-11-30, functional.** Probed on a live GKE Autopilot cluster and Compute Engine project
+in `u-france-east1`:
+
+- **Available A3 and C4 machine types:** `gcloud compute machine-types list` in
+  `u-france-east1` returns `a3-highgpu-1g-nolssd`, `a3-highgpu-2g-nolssd`,
+  `a3-highgpu-4g-nolssd`, `a3-highgpu-8g-nolssd`, and `a3-edgegpu-8g-nolssd` in zones
+  `u-france-east1-b` and `u-france-east1-c` only (not `-a`). `C4` VMs also run in
+  `u-france-east1` (a `c4-highcpu-2` Spot VM observed `RUNNING`).
+- **Spot VMs work on GKE Autopilot (including A3 GPUs):** The built-in `autopilot-spot`
+  `ComputeClass` reports `Health: Crd is healthy.`, and custom A3 `ComputeClass`es with
+  `spot: true` provisioned live `Ready` Spot nodes (`cloud.google.com/gke-provisioning=spot`,
+  `cloud.google.com/gke-spot=true`) for `a3-highgpu-1g-nolssd`, `a3-highgpu-8g-nolssd`, and
+  `a3-edgegpu-8g-nolssd`, running GPU pods end to end.
+- **GKE 1.36 unlocks partial A3 (`1g`/`2g`/`4g`):**
+  - On GKE `1.35.6-gke.1250000` (`STABLE`), `a3-highgpu-{1,2,4}g-nolssd` reported
+    `MachineTypeNotFound` in `ComputeClass.status.conditions`; only `a3-highgpu-8g-nolssd` and
+    `a3-edgegpu-8g-nolssd` reported `Healthy` and scaled up.
+  - After upgrading the same cluster to GKE `1.36.4-gke.2377000` (`REGULAR`), all three
+    partial types (`a3-highgpu-{1,2,4}g-nolssd`) flipped to `Health: Crd is healthy.`, and
+    `a3-highgpu-1g-nolssd` provisioned live `Ready` nodes in **both Spot and On-Demand**
+    (On-Demand succeeded on S3NS even though generic Compute Engine docs restrict partial A3
+    types to Spot/Flex-start).
+- **Explicit `-nolssd` `machineType` is mandatory:** Requesting GPUs via
+  `cloud.google.com/gke-accelerator: nvidia-h100-80gb` alone, or via a `ComputeClass` with
+  `gpu:` only (no `machineType`), emits `NotTriggerScaleUp` because Autopilot maps to
+  Local-SSD `a3-highgpu-*` types unavailable in `u-france-east1`.
+- **Warden rejects `storage.bootDiskType: hyperdisk-balanced` in `ComputeClass`:** Setting it
+  fails admission (`allowed boot disk types: [pd-balanced]`). Omitting `storage.bootDiskType`
+  passes admission and provisions A3 nodes with `cloud.google.com/gke-boot-disk: hyperdisk-balanced`.
+
+⇒ On S3NS GKE Autopilot, treat Spot VMs as available, require GKE >= `1.36` for partial A3
+(`1g`/`2g`/`4g`), always specify `-nolssd` `machineType` explicitly in `ComputeClass`, and
+omit `storage.bootDiskType`.
+
 ## How to reproduce
 
 ```bash
