@@ -150,6 +150,77 @@ in `u-france-east1`:
 (`1g`/`2g`/`4g`), always specify `-nolssd` `machineType` explicitly in `ComputeClass`, and
 omit `storage.bootDiskType`.
 
+## Compute Engine MIG Autohealing: regional health checks only and sovereign probe IP range
+
+**2026-12-08, functional.** Probed on a live regional Managed Instance Group in `u-france-east1`:
+
+- **Global health checks (`--global`) send zero probes:** The Compute Engine API accepts
+  creating a global health check and attaching it to a regional MIG, but no global probers
+  run on S3NS. Instances remain permanently in `detailedHealthState: UNKNOWN` with zero
+  packets reaching the VM (even with an `ALLOW tcp:443 0.0.0.0/0` logged rule), causing
+  the MIG to recreate healthy VMs continuously once `initialDelay` expires.
+- **Regional health checks (`--region=u-france-east1`) work immediately:** Switching the
+  same MIG to a regional health check delivers `User-Agent: GoogleHC/1.0` probes within
+  ~1 second and transitions instances to `HEALTHY`.
+- **Firewall source range is `177.222.80.0/23`:** Probes arrived from `177.222.80.56`–`58`
+  (IPv6: `2a13:7500:8301:b029:0:2b::/96`), **not** public GCP's `130.211.0.0/22` and
+  `35.191.0.0/16` (still shown in the unpatched S3NS autohealing guide).
+
+⇒ Always use **regional** health checks (`--region=u-france-east1`) for S3NS MIG
+autohealing and allow ingress from `177.222.80.0/23`.
+
+## Private Service Connect (PSC) endpoints to S3NS APIs (`all-apis` and `vpc-sc`)
+
+**2026-12-07, functional.** Probed on a VPC in `u-france-east1` with a private VM (no external
+IP, Private Google Access disabled):
+
+- Creating global PSC forwarding rules targeting both `all-apis` and `vpc-sc` succeeded.
+- Service Directory automatically created the private DNS zone `p.s3nsapis.fr.` mapping
+  `<service>-<endpoint>.p.s3nsapis.fr` to the internal PSC address.
+- Authenticated HTTPS requests from the private VM reached S3NS APIs end to end over the
+  PSC endpoint.
+
+⇒ PSC endpoints for S3NS APIs (`all-apis` and `vpc-sc`) are functional end to end, with
+automatic `p.s3nsapis.fr.` DNS registration.
+
+## Cloud Filestore: Regional 1 TiB performance flag and Instance Replication unavailable
+
+**2026-12-09, functional.** Probed on `file.s3nsapis.fr` in `u-france-east1`:
+
+- **Regional tier + snapshots work:** Provisioning a `REGIONAL` 1 TiB instance over
+  `DIRECT_PEERING` succeeds when an explicit performance flag is supplied (for example
+  `--performance=max-iops=12000`), and snapshots reach `state: READY`.
+- **Instance Replication is unavailable and hangs if attempted:** `file v1` omits
+  `pauseReplica` and `resumeReplica` (while `v1beta1` still mirrors them). Creating a
+  same-region standby replica with `--source-instance` is not rejected at pre-flight and
+  hangs in `state: CREATING` for ~55 minutes (blocking `filestore instances delete --force`
+  until cancelled or timed out).
+
+⇒ On S3NS Filestore, pass `--performance=max-iops=12000` for 1 TiB Regional instances and
+treat Instance Replication (`--source-instance`, `promoteReplica`, `pauseReplica`,
+`resumeReplica`) as unavailable.
+
+## Cloud SQL: Enterprise Plus C3 tier naming (`db-perf-optimized-C-*`) and PSC
+
+**2026-12-09, functional.** Probed on `sqladmin.s3nsapis.fr` in `u-france-east1`:
+
+- PostgreSQL 16 `ENTERPRISE_PLUS` instances provision cleanly with machine type
+  **`db-perf-optimized-C-4`** (not `db-perf-optimized-N-*`), `HYPERDISK_BALANCED` storage,
+  and Private Service Connect (`--enable-private-service-connect`).
+- Point-in-time recovery (PITR), read replicas, connectors, and import/export all succeeded.
+
+⇒ Use `db-perf-optimized-C-*` machine types with `HYPERDISK_BALANCED` and PSC for Cloud SQL
+Enterprise Plus on S3NS.
+
+## Cloud IAP returns HTTP 501 UNIMPLEMENTED
+
+**2026-12-09, liveness.** Authenticated calls to `iap.s3nsapis.fr`
+(`v1` `projects.iap_tunnel.locations.destGroups.list`) return **`HTTP 501 UNIMPLEMENTED`**
+with message *"This API is not currently supported in Partner Clouds"*, even when `iap`
+appears in `gcloud services list --available`.
+
+⇒ Treat Cloud IAP as unavailable on S3NS.
+
 ## How to reproduce
 
 ```bash

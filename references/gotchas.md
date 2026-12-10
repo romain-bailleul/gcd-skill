@@ -66,6 +66,14 @@ public GCP to Google Cloud Dedicated (Berlin) or Cloud de Confiance by S3NS (Fra
   disks are supported. Legacy machine types (`e2-*`, `n1-*`, `n2-*`) and Persistent Disks (`pd-*`)
   will fail. Public OS images must include the sovereign image project prefix
   (`s3ns-system:debian-cloud/debian-12` or `eu0-system:debian-cloud/debian-12`).
+- **Compute Engine MIG Autohealing (S3NS):** Always attach a **regional** health check
+  (`--region=u-france-east1`) and allow ingress from **`177.222.80.0/23`** (IPv6:
+  `2a13:7500:8301:b029:0:2b::/96`), not public GCP's `130.211.0.0/22` or `35.191.0.0/16`.
+  Global health checks (`--global`) are accepted by the API but send zero probes, leaving
+  instances in `UNKNOWN` and triggering continuous autohealing recreations.
+- **Private Service Connect (PSC) endpoints for S3NS APIs:** `all-apis` and `vpc-sc`
+  endpoints work end to end and automatically register `<service>-<endpoint>.p.s3nsapis.fr`
+  in a private Service Directory DNS zone (`p.s3nsapis.fr.`).
 - **GKE is Autopilot only.** Standard mode is not available.
 - **GKE Autopilot A3 GPU `ComputeClass` requirements (S3NS):**
   - You **must** specify an explicit `-nolssd` `machineType` (`a3-highgpu-{1,2,4,8}g-nolssd` or `a3-edgegpu-8g-nolssd`) in a custom `ComputeClass`. Using `cloud.google.com/gke-accelerator: nvidia-h100-80gb` alone (or `gpu:` without `machineType`) fails to scale up (`NotTriggerScaleUp`) because Autopilot resolves to Local-SSD `a3-highgpu-*` machine types that do not exist in `u-france-east1`.
@@ -90,7 +98,13 @@ public GCP to Google Cloud Dedicated (Berlin) or Cloud de Confiance by S3NS (Fra
 - **Managed Airflow (Cloud Composer):** Only **Composer 3** Highly Resilient environments in
   **Large** or **Custom** sizes are supported (Small and Medium sizes are unavailable).
 - **Filestore:** Only the **Regional** tier (`1 TiB`–`9.75 TiB`) using **Direct Peering** is supported
-  (Basic, Zonal, Enterprise tiers and Private Services Access are unavailable).
+  (Basic, Zonal, Enterprise tiers and Private Services Access are unavailable). On S3NS, 1 TiB
+  Regional creation requires an explicit performance flag (e.g. `--performance=max-iops=12000`),
+  and **Instance Replication** (`--source-instance`, `promoteReplica`, `pauseReplica`,
+  `resumeReplica`) is unavailable (creating a same-region replica hangs ~55 min in `CREATING`).
+- **Cloud SQL (S3NS):** Enterprise Plus runs on C3 with **`db-perf-optimized-C-*`** machine
+  types (e.g. `db-perf-optimized-C-4`, not `N-*`), `HYPERDISK_BALANCED` storage, and Private
+  Service Connect (`--enable-private-service-connect`).
 - **Cloud Monitoring:** Native custom dashboards and alerting UI are unavailable in the console.
   Query metrics via **PromQL** or export them via the Prometheus API to self-hosted Grafana.
 
@@ -103,9 +117,9 @@ public GCP to Google Cloud Dedicated (Berlin) or Cloud de Confiance by S3NS (Fra
   you **must** map `google.posix_username` so `gcloud compute ssh` can provision POSIX accounts.
 - **Use `gcloud compute ssh` when possible.** It handles key generation,
   metadata-based key distribution, and firewall rule setup automatically.
-- **IAP TCP forwarding is unavailable.** You cannot tunnel SSH through
-  Identity-Aware Proxy. If VMs lack public IPs, use a bastion host with
-  plain SSH for the second hop.
+- **IAP is unavailable (`HTTP 501 UNIMPLEMENTED`).** You cannot tunnel SSH through
+  Identity-Aware Proxy (`iap.s3nsapis.fr` returns *"This API is not currently supported in
+  Partner Clouds"*). If VMs lack public IPs, use a bastion host with plain SSH for the second hop.
 - **Interactive serial console access is unavailable.** If a VM is
   unreachable via SSH, you cannot fall back to the interactive serial console.
 
