@@ -1,143 +1,7 @@
 # Overview of getting inferences on Gemini platform
 
 Source: https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/predictions
-Last updated: 2026-12-09
-
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/gemini-enterprise-agent-platform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-AI and ML
-
-](https://documentation.s3ns.fr/docs/ai-ml)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Gemini platform
-
-](https://documentation.s3ns.fr/gemini-enterprise-agent-platform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Models
-
-](https://documentation.s3ns.fr/gemini/platform/models)
-
-
-
-
-
-
-
-
-
-
-
-
-# Overview of getting inferences on Gemini platform 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Last updated: 2026-12-10
 
 An inference is the output of a trained machine learning model. This page
 provides an overview of the workflow for getting inferences from your models on
@@ -145,20 +9,7 @@ Gemini platform.
 
 Gemini platform supports online inferences:
 
-
-- 
-**Online inferences** are synchronous requests made to
-a model that is deployed to an
-[`Endpoint`](/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints).
-Therefore, before sending a request, you must first deploy the
-[`Model`](/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models)
-resource to an endpoint. This associates
-[compute resources](/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute) with
-the model so that the model can serve online inferences with
-low latency. Use online inferences when you are making requests in
-response to application input or in situations that require timely
-inference.
-
+- **Online inferences** are synchronous requests made to a model that is deployed to an [`Endpoint`](/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints). Therefore, before sending a request, you must first deploy the [`Model`](/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models) resource to an endpoint. This associates [compute resources](/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute) with the model so that the model can serve online inferences with low latency. Use online inferences when you are making requests in response to application input or in situations that require timely inference.
 
 ## Test your model locally
 
@@ -179,8 +30,7 @@ requests from your client.
 
 ## Get inferences from custom trained models
 
-To get inferences, you must first [import your
-model](/gemini-enterprise-agent-platform/machine-learning/model-registry/import-model).
+To get inferences, you must first [import your model](/gemini-enterprise-agent-platform/machine-learning/model-registry/import-model).
 After it's imported, it becomes a
 [`Model`](/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models) resource
 that is visible in
@@ -188,14 +38,11 @@ that is visible in
 
 Then, read the following documentation to learn how to get inferences:
 
-[Deploy a model to an
-endpoint](/gemini-enterprise-agent-platform/machine-learning/general/deployment)
-and [get online
-inferences](/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions).
+[Deploy a model to an endpoint](/gemini-enterprise-agent-platform/machine-learning/general/deployment)
+and [get online inferences](/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions).
 
 ## What's next
 
-- Learn about [Compute resources for
-inference](/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute).
+- Learn about [Compute resources for inference](/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute).
 
 - Learn about [Gemini platform differences in Cloud de Confiance versus Google Cloud](/gemini-enterprise-agent-platform/tpc-differences).

@@ -3,122 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/quotas/configure-vpc-service-controls
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/quotas/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Quotas
-
-](https://documentation.s3ns.fr/docs/quotas)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/docs/quotas/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Configure VPC Service Controls for Cloud Quotas 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud de Confiance by S3NS Virtual Private Cloud (VPC) Service Controls lets you set up a
 secure perimeter to guard against data exfiltration. Configure
 Cloud Quotas with
@@ -140,8 +24,7 @@ To set up an egress rule, see the VPC Service Controls instructions for
 VPC Service Controls is only enforced on the following
 Cloud Quotas actions:
 
-- [Quota preference](/docs/quotas/api-overview#quota_preference) creation,
-update, get and list.
+- [Quota preference](/docs/quotas/api-overview#quota_preference) creation, update, get and list.
 
 - [Quota info](/docs/quotas/api-overview#quota_info) get and list.
 
@@ -157,22 +40,15 @@ For reference information, see the
 Follow these steps to restrict the Cloud Quotas API to your
 VPC service perimeter:
 
-- 
+- Follow the instructions to [set up the Cloud Quotas API](/docs/quotas/development-environment).
 
-Follow the instructions to [set up the Cloud Quotas API](/docs/quotas/development-environment).
+- Follow the [VPC Service Controls Quickstart](/vpc-service-controls/docs/set-up-service-perimeter) to complete the following tasks:
 
-- 
+  - [Create a service perimeter](/vpc-service-controls/docs/set-up-service-perimeter#set-up-perimeter).
 
-Follow the [VPC Service Controls Quickstart](/vpc-service-controls/docs/set-up-service-perimeter)
-to complete the following tasks:
+  - [Add projects to the perimeter](/vpc-service-controls/docs/set-up-service-perimeter#add-projects-perimeter) that you want to protect.
 
-- [Create a service perimeter](/vpc-service-controls/docs/set-up-service-perimeter#set-up-perimeter).
-
-- [Add projects to the perimeter](/vpc-service-controls/docs/set-up-service-perimeter#add-projects-perimeter) that you want to protect.
-
-- Restrict the Cloud Quotas API. For example, see these instructions that
-add [other Cloud de Confiance by S3NS APIs to the VPC service
-perimeter](/vpc-service-controls/docs/set-up-service-perimeter#secure-services-perimeter).
+  - Restrict the Cloud Quotas API. For example, see these instructions that add [other Cloud de Confiance by S3NS APIs to the VPC service perimeter](/vpc-service-controls/docs/set-up-service-perimeter#secure-services-perimeter).
 
 After setting up your service perimeter, VPC Service Controls checks calls
 to the Cloud Quotas API to help make sure that the calls originate
@@ -182,8 +58,6 @@ from within the same perimeter.
 
 - Learn about [VPC Service Controls](/vpc-service-controls/docs/overview).
 
-- See the Cloud Quotas entry in the
-[VPC Service Controls supported products table](/vpc-service-controls/docs/supported-products#table_quotas).
+- See the Cloud Quotas entry in the [VPC Service Controls supported products table](/vpc-service-controls/docs/supported-products#table_quotas).
 
-- Refer to the description of the Cloud Quotas
-[API resource model](/docs/quotas/api-overview#api_resource_model) for examples.
+- Refer to the description of the Cloud Quotas [API resource model](/docs/quotas/api-overview#api_resource_model) for examples.

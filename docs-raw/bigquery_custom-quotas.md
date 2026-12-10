@@ -3,143 +3,6 @@
 Source: https://berlin.devsitetest.how/bigquery/docs/custom-quotas
 Last updated: 2026-12-08
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/bigquery/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Data analytics
-
-](https://berlin.devsitetest.how/docs/data)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-BigQuery
-
-](https://berlin.devsitetest.how/bigquery/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/bigquery/docs/introduction)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Create custom query quotas
-
-
-
 This document describes how to set or modify custom query quotas to control costs.
 To learn how BigQuery analysts can estimate and control costs,
 see [Estimate and control costs](/bigquery/docs/best-practices-costs).
@@ -155,17 +18,9 @@ control costs at the project level or at the user level.
 To set custom cost controls, you can update one or both of the following
 query quotas:
 
-- 
+- `QueryUsagePerDay`: Project-level custom quotas limit the aggregate usage of all users in that project.
 
-`QueryUsagePerDay`: Project-level custom quotas limit the aggregate usage of all users in that
-project.
-
-- 
-
-`QueryUsagePerUserPerDay`: User-level custom quota is separately applied to all users and
-[service accounts](/docs/authentication#user_accounts_and_service_accounts)
-within a project. Regardless of the per user limit, the total usage for all
-users in the project combined can never exceed the query usage per day limit.
+- `QueryUsagePerUserPerDay`: User-level custom quota is separately applied to all users and [service accounts](/docs/authentication#user_accounts_and_service_accounts) within a project. Regardless of the per user limit, the total usage for all users in the project combined can never exceed the query usage per day limit.
 
 The default limit for the `QueryUsagePerDay` quota is 200 Tebibytes (TiB) of
 data processed per project per day. The default limit for the
@@ -183,78 +38,6 @@ For more information about BigQuery quotas that you can set, see
 
 ## Required role
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 To get the permission that
 you need to change your quota,
 
@@ -262,18 +45,7 @@ ask your administrator to grant you the
 Quota Administrator (`role/servicemanagement.quotaAdmin`)
 IAM role on your project.
 
-
-
-
-
-
 For more information about granting roles, see [Manage access to projects, folders, and organizations](/iam/docs/granting-changing-revoking-access).
-
-
-
-
-
-
 
 This predefined role contains the
 `serviceusage.quotas.update`
@@ -281,24 +53,10 @@ permission,
 which is required to
 change your quota.
 
-
-
-
-
-
-
 You might also be able to get
 this permission
 with [custom roles](/iam/docs/creating-custom-roles) or
 other [predefined roles](/iam/docs/roles-overview#predefined).
-
-
-
-
-
-
-
-
 
 ## Set or modify custom quotas
 
@@ -306,52 +64,26 @@ You can set a custom quota or modify an existing custom quota for any quota
 displayed on the **Quotas & System Limits** page of the Google Cloud Dedicated console. When
 you request a lower quota, the change takes effect within a few minutes. If you
 request a higher quota, your request goes through an approval process, which can
-take more time. For more information, see [Request a quota
-adjustment](/docs/quotas/help/request_increase).
+take more time. For more information, see [Request a quota adjustment](/docs/quotas/help/request_increase).
 
 To set or update a custom cost control, such as limiting the amount of
 BigQuery data that can be processed each day, do the following:
 
-- 
+- In the Google Cloud Dedicated console, open the **IAM & Admin** > **Quotas & System Limits** page: [Go to Quotas & System Limits](https://console.cloud.berlin-build0.goog/iam-admin/quotas)
 
-In the Google Cloud Dedicated console, open the
-**IAM & Admin**  > **Quotas & System Limits** page:
+- Use the **Service** filter in the **Filter** search box to filter for the BigQuery API.
 
-[Go to Quotas & System Limits](https://console.cloud.berlin-build0.goog/iam-admin/quotas) 
+- Select the quotas that you want to adjust. For example, to limit the amount of data that be queried per day at both the project level and user level, select **Query usage per day** and **Query usage per day per user**. You might need to page through the list to find them. After you select a quota, a toolbar appears.
 
-- 
+- In the toolbar, click edit **Edit**. The **Quota changes** dialog opens.
 
-Use the **Service** filter in the **Filter** search box to filter for the
-BigQuery API.
+- If **Unlimited** is selected, deselect it.
 
-- 
+- Enter the quota value in TiB that you want in the **New value** field.
 
-Select the quotas that you want to adjust. For example, to limit the
-amount of data that be queried per day at both the project level and
-user level, select **Query usage per day** and **Query usage per day
-per user**. You might need to page through the list to find them. After
-you select a quota, a toolbar appears.
+- Click **Done**.
 
-- 
-
-In the toolbar, click edit **Edit**.
-The **Quota changes** dialog opens.
-
-- 
-
-If **Unlimited** is selected, deselect it.
-
-- 
-
-Enter the quota value in TiB that you want in the **New value** field.
-
-- 
-
-Click **Done**.
-
-- 
-
-Click **Submit request**.
+- Click **Submit request**.
 
 For more information about viewing and managing quotas, see
 [View and manage quotas](/docs/quotas/view-manage).
@@ -364,11 +96,9 @@ exceed it. The message names the quota that you exceeded: `QueryUsagePerDay` for
 a project-level custom quota, or `QueryUsagePerUserPerDay` for a user-level
 custom quota:
 
-- `Custom quota exceeded: Your usage exceeded the custom quota for
-QueryUsagePerDay, which is set by your administrator.`
+- `Custom quota exceeded: Your usage exceeded the custom quota for QueryUsagePerDay, which is set by your administrator.`
 
-- `Custom quota exceeded: Your usage exceeded the custom quota for
-QueryUsagePerUserPerDay, which is set by your administrator.`
+- `Custom quota exceeded: Your usage exceeded the custom quota for QueryUsagePerUserPerDay, which is set by your administrator.`
 
 To diagnose and resolve these errors, see
 [Troubleshoot custom daily query quota errors](/bigquery/docs/troubleshoot-quotas#ts-custom-daily-query-quota).
@@ -390,38 +120,11 @@ within a project.
 The following table describes the remaining quota as the 10 users
 run queries throughout the day.
 
-
-
-| 
-Usage | 
-Remaining quota | 
-|
-
-| 
-Each of the 10 users queries 4 TBs | 
-**Project level**: 10 TBs remain.
-
-**User level**: 6 TBs per user remain, but only up to 10 TBs
-total. | 
-|
-
-| 
-The service account queries another 6 TBs | 
-**Project level**: 4 TBs remain.
-
-**User level**: The service account can no longer use
-BigQuery. 6 TBs per user remain for the other users, but
-only up to 4 TBs total. | 
-|
-
-| 
-One user queries another 4 TBs | 
-**Project level**: 0 TBs remain.
-
-**User level**: Various TBs remain, but no one can use
-BigQuery because the project-level quota has been exceeded. | 
-|
-
+| Usage | Remaining quota |
+| --- | --- |
+| Each of the 10 users queries 4 TBs | **Project level**: 10 TBs remain. **User level**: 6 TBs per user remain, but only up to 10 TBs total. |
+| The service account queries another 6 TBs | **Project level**: 4 TBs remain. **User level**: The service account can no longer use BigQuery. 6 TBs per user remain for the other users, but only up to 4 TBs total. |
+| One user queries another 4 TBs | **Project level**: 0 TBs remain. **User level**: Various TBs remain, but no one can use BigQuery because the project-level quota has been exceeded. |
 
 With no remaining quota, BigQuery stops working for everyone in
 that project.
@@ -432,15 +135,12 @@ that project.
 
 - Learn how to [estimate and control costs](/bigquery/docs/best-practices-costs).
 
-- Learn how to analyze [BigQuery audit logs](/bigquery/docs/introduction-audit-workloads)
-to monitor query costs and BigQuery usage.
+- Learn how to analyze [BigQuery audit logs](/bigquery/docs/introduction-audit-workloads) to monitor query costs and BigQuery usage.
 
-- 
+- To learn about billing, alerts, and visualizing data, see the following topics:
 
-To learn about billing, alerts, and visualizing data, see the following topics:
+  - [Create, edit, or delete budgets and budget alerts](/billing/docs/how-to/budgets)
 
-- [Create, edit, or delete budgets and budget alerts](/billing/docs/how-to/budgets)
+  - [Export Cloud Billing data to BigQuery](/billing/docs/how-to/export-data-bigquery)
 
-- [Export Cloud Billing data to BigQuery](/billing/docs/how-to/export-data-bigquery)
-
-- [Visualize your costs with Data Studio](/billing/docs/how-to/visualize-data)
+  - [Visualize your costs with Data Studio](/billing/docs/how-to/visualize-data)

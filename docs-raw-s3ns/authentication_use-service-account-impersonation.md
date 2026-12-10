@@ -3,161 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/authentication/use-service-account-impersonation
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/authentication/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://documentation.s3ns.fr/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud SDK
-
-](https://documentation.s3ns.fr/sdk/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Authentication
-
-](https://documentation.s3ns.fr/docs/authentication)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/sdk/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Use service account impersonation 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 When the principal you are using doesn't have the permissions you need to
 accomplish your task, or you want to use a service account in a development
 environment, you can use *service account impersonation*.
@@ -187,8 +32,6 @@ APIs and ensure that you have the required roles.
 To impersonate a service account, you need to enable the
 Service Account Credentials API in your project.
 
-
-
 **Roles required to enable APIs**
 
 To enable APIs, you need the `serviceusage.services.enable` permission. If you
@@ -197,102 +40,17 @@ Owner role (`roles/owner`). Otherwise, you can get this permission through the
 Service Usage Admin role (`roles/serviceusage.serviceUsageAdmin`).
 [Learn how to grant roles](/iam/docs/granting-changing-revoking-access).
 
-
-
 [Enable the API](https://console.cloud.s3nscloud.fr/apis/enableflow?apiid=iamcredentials.googleapis.com)
 
 ### Required roles
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 To get the permission that
 you need to impersonate a service account,
 
 ask your administrator to grant you the
-[Service Account Token Creator ](/iam/docs/roles-permissions/iam#iam.serviceAccountTokenCreator) (`roles/iam.serviceAccountTokenCreator`) IAM role on the service account.
-
-
-
-
-
+[Service Account Token Creator](/iam/docs/roles-permissions/iam#iam.serviceAccountTokenCreator) (`roles/iam.serviceAccountTokenCreator`) IAM role on the service account.
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](/iam/docs/granting-changing-revoking-access).
-
-
-
-
-
-
 
 This predefined role contains the
 `iam.serviceAccounts.getAccessToken`
@@ -300,24 +58,10 @@ permission,
 which is required to
 impersonate a service account.
 
-
-
-
-
-
-
 You might also be able to get
 this permission
 with [custom roles](/iam/docs/creating-custom-roles) or
 other [predefined roles](/iam/docs/roles-overview#predefined).
-
-
-
-
-
-
-
-
 
 You must grant these roles to your account, even when you are working in a
 project that you created.
@@ -351,11 +95,9 @@ To use impersonation for a specific gcloud CLI command, you use the
 following command lists storage buckets, using the identity and access provided
 by the specified service account:
 
-
 ```
-gcloud storage buckets list --impersonate-service-account = SERVICE_ACCT_EMAIL 
+gcloud storage buckets list --impersonate-service-account=SERVICE_ACCT_EMAIL
 ```
-
 
 When you use this flag, the gcloud CLI requests short-lived
 credentials for the specified service account and uses them to authenticate
@@ -369,11 +111,9 @@ To set up the gcloud CLI to use the identity and access provided by
 a service account by default, you use the
 [gcloud CLI config command](/sdk/gcloud/reference/config):
 
-
 ```
-gcloud config set auth/impersonate_service_account SERVICE_ACCT_EMAIL 
+gcloud config set auth/impersonate_service_account SERVICE_ACCT_EMAIL
 ```
-
 
 With this config property set, the gcloud CLI requests short-lived
 credentials for the specified service account and uses them to authenticate
@@ -384,18 +124,15 @@ required permission on the service account.
 To stop using service account impersonation by default for `gcloud` commands,
 unset the property with the following command:
 
-
 ```
 gcloud config unset auth/impersonate_service_account
 ```
-
 
 ## Set up Application Default Credentials for using client libraries
 
 You can use service account impersonation to set up a local Application Default Credentials (ADC) file. Client
 libraries that support impersonation can use those credentials automatically. Local ADC files
 created by using impersonation are supported in the following languages:
-
 
 - C#
 
@@ -409,11 +146,9 @@ created by using impersonation are supported in the following languages:
 
 Use service account impersonation to create a local ADC file:
 
-
 ```
-gcloud auth application-default login --impersonate-service-account SERVICE_ACCT_EMAIL 
+gcloud auth application-default login --impersonate-service-account SERVICE_ACCT_EMAIL
 ```
-
 
 You can now use client libraries using the supported languages the same way you would after
 setting up a local ADC file with user credentials. Credentials are automatically found by the
@@ -422,8 +157,7 @@ authentication libraries. For more information, see
 
 Credentials from a local ADC file generated by using service account impersonation are not
 supported by all of the authentication libraries. For more information, see
-[
-Error returned for local credentials from service account impersonation](/docs/authentication/troubleshoot-adc#local-impersonated).
+[Error returned for local credentials from service account impersonation](/docs/authentication/troubleshoot-adc#local-impersonated).
 
 ## Generate and manage short-lived credentials
 

@@ -3,126 +3,6 @@
 Source: https://documentation.s3ns.fr/filestore/docs/overview
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Storage
-
-](https://documentation.s3ns.fr/docs/storage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Filestore
-
-](https://documentation.s3ns.fr/filestore/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/filestore/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Filestore overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Filestore instances are fully managed file servers on Cloud de Confiance by S3NS that
 can be connected to a number of client types:
 
@@ -182,10 +62,7 @@ For more information, see the following resources:
 Filestore offers multiple service tiers that vary in capacity,
 performance, and features. Each service tier is tailored for specific use cases:
 
-
-- **Regional tier:** The only service tier available in Cloud de Confiance,
-with capacity from 1 TiB to 9.75 TiB. Recommended for
-mission-critical workloads requiring high availability.
+- **Regional tier:** The only service tier available in Cloud de Confiance, with capacity from 1 TiB to 9.75 TiB. Recommended for mission-critical workloads requiring high availability.
 
 For details, see [Service tiers](/filestore/docs/service-tiers).
 
@@ -193,52 +70,10 @@ For details, see [Service tiers](/filestore/docs/service-tiers).
 
 Filestore supports the following file system protocols:
 
-
-
-
-| 
-Protocol | 
-Supported service tiers | 
-Highlights | 
-|
-
-
-
-| 
-NFSv3 | 
-All service tiers | 
-
-
-
-
-- Supports bidirectional communication between the client and server.
-
-
-- Supports [VPC Network Peering](/vpc/docs/vpc-peering).
-
-
-
-| 
-|
-
-| 
-NFSv4.1 | 
-[zonal, regional, and enterprise service tiers](/filestore/docs/service-tiers) | 
-
-
-
-
-- Supports client and server authentication, message integrity checks, and in-transit data encryption.
-
-
-- Supports [VPC Network Peering](/vpc/docs/vpc-peering).
-
-
-
-| 
-|
-
-
+| Protocol | Supported service tiers | Highlights |
+| --- | --- | --- |
+| NFSv3 | All service tiers | - Supports bidirectional communication between the client and server. - Supports [VPC Network Peering](/vpc/docs/vpc-peering). |
+| NFSv4.1 | [zonal, regional, and enterprise service tiers](/filestore/docs/service-tiers) | - Supports client and server authentication, message integrity checks, and in-transit data encryption. - Supports [VPC Network Peering](/vpc/docs/vpc-peering). |
 
 For help understanding which protocol may be right for you, see
 [About supported protocols](/filestore/docs/about-supported-protocols).
@@ -270,7 +105,7 @@ following resources:
 ## Performance
 
 [Custom performance](/filestore/docs/custom-performance) lets you define the performance settings for
-your Filestore instances independently of the specified capacity. 
+your Filestore instances independently of the specified capacity.
 This means you can optimize your Filestore instances for your workload
 requirements and scale your file shares to meet the demands of your applications
 without resizing the capacity.
@@ -356,12 +191,8 @@ While NFS data access continues without interruption, operations through the Clo
 
 - Learn about [Filestore differences in Cloud de Confiance versus Google Cloud](/filestore/docs/tpc-differences).
 
-- Learn more about Filestore's
-[service tiers](/filestore/docs/service-tiers)
-to decide which service tier is right for you.
+- Learn more about Filestore's [service tiers](/filestore/docs/service-tiers) to decide which service tier is right for you.
 
-- [Compare the relative advantages of block, file, and object
-storage](/architecture/storage-advisor#review_the_storage_options).
+- [Compare the relative advantages of block, file, and object storage](/architecture/storage-advisor#review_the_storage_options).
 
-- [Review the storage options for HPC workloads in
-Cloud de Confiance by S3NS](/architecture/parallel-file-systems-for-hpc#storage-options-for-hpc-workloads-in-google-cloud).
+- [Review the storage options for HPC workloads in Cloud de Confiance by S3NS](/architecture/parallel-file-systems-for-hpc#storage-options-for-hpc-workloads-in-google-cloud).

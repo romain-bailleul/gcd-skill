@@ -3,142 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/terraform/resource-management/import
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/terraform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://documentation.s3ns.fr/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Terraform on Google Cloud
-
-](https://documentation.s3ns.fr/docs/terraform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/docs/terraform/terraform-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Import your Cloud de Confiance by S3NS resources into Terraform state 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Terraform can import existing infrastructure. This allows you to take resources
 you've created by some other means and bring them under Terraform management.
 
@@ -148,55 +12,39 @@ Terraform supports multiple ways to import resources:
 
 - [One at a time](#import-resources-one-at-a-time) by using the [`terraform import`](https://developer.hashicorp.com/terraform/cli/commands/import) subcommand.
 
-- [In bulk](#import-resources-in-bulk-in-code) by including an [`import` block in the
-configuration](https://developer.hashicorp.com/terraform/tutorials/state/state-import) (requires Terraform version 1.5 or later).
+- [In bulk](#import-resources-in-bulk-in-code) by including an [`import` block in the configuration](https://developer.hashicorp.com/terraform/tutorials/state/state-import) (requires Terraform version 1.5 or later).
 
 ## Import resources one at a time
 
 The `import` command takes two arguments—the resource address and ID.
-The [resource address](https://developer.hashicorp.com/terraform/cli/state/resource-addressing) 
+The [resource address](https://developer.hashicorp.com/terraform/cli/state/resource-addressing)
 is an identifier that points to a resource instance within a configuration.
 The ID is an identifier that identifies a resource in Cloud de Confiance by S3NS
 that is being imported. Format for the ID differs based on resource type and
-[is documented](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket#import) 
+[is documented](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket#import)
 for each resource supported by the provider. We recommend using the full
 identifier, which includes the project ID when supported.
 
-- 
-
-Identify the resource address to be imported.
-
+- Identify the resource address to be imported.
 
 ```
 resource "google_storage_bucket" "sample" {
-name = "my-bucket"
-project = "sample-project"
-location = "US"
-force_destroy = true
+ name          = "my-bucket"
+ project       = "sample-project"
+ location      = "US"
+ force_destroy = true
 }
 ```
 
+For a sample resource such as Cloud Storage bucket defined earlier, this is `google_storage_bucket.sample`.
 
-For a sample resource such as Cloud Storage bucket defined earlier,
-this is `google_storage_bucket.sample`.
+- To identify the resource ID format, see the [provider import documentation](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket#import) for the `google_storage_bucket` resource. In this case, it is of the form `project/name`, so the resource ID for the preceding sample is `sample-project/my-bucket`.
 
-- 
-
-To identify the resource ID format, see the [provider import
-documentation](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket#import) for the `google_storage_bucket` resource. In this case, it is of the
-form `project/name`, so the resource ID for the preceding sample is
-`sample-project/my-bucket`.
-
-- 
-
-Construct the `import` statement by using the resource address and ID, as
-follows:
-
+- Construct the `import` statement by using the resource address and ID, as follows:
 
 ```
 terraform import google_storage_bucket.sample sample-project/my-bucket
 ```
-
 
 Output:
 
@@ -211,34 +59,26 @@ The resources that were imported are shown above. These resources are now in
 your Terraform state and will henceforth be managed by Terraform.
 ```
 
-
 ### Import resources within modules
 
 Modules encapsulate one or more resources within a Terraform configuration.
 Because importing requires a resource address, each resource within a module has to
 be imported individually.
 
-- 
-
-Identify the resources within a module to be imported.
-
+- Identify the resources within a module to be imported.
 
 ```
 module "gcs_bucket" {
-source = "terraform-google-modules/cloud-storage/google//modules/simple_bucket"
-version = "~> 3.4"
+ source  = "terraform-google-modules/cloud-storage/google//modules/simple_bucket"
+ version = "~> 3.4"
 
-name = "my-bucket"
-project_id = "sample-project"
-location = "us-east1"
+ name       = "my-bucket"
+ project_id = "sample-project"
+ location   = "us-east1"
 }
 ```
 
-
-To identify resource addresses, you can inspect [module contents](https://github.com/terraform-google-modules/terraform-google-cloud-storage/blob/v3.4.0/modules/simple_bucket/main.tf).
-Alternatively, apply the configuration and use the errors surfaced by the
-provider. For example:
-
+To identify resource addresses, you can inspect [module contents](https://github.com/terraform-google-modules/terraform-google-cloud-storage/blob/v3.4.0/modules/simple_bucket/main.tf). Alternatively, apply the configuration and use the errors surfaced by the provider. For example:
 
 ```
 terraform apply
@@ -246,43 +86,29 @@ module.gcs_bucket.google_storage_bucket.bucket: Creating...
 ╷
 │ Error: googleapi: Error 409: Your previous request to create the named bucket succeeded and you already own it., conflict
 │
-│ with module.gcs_bucket.google_storage_bucket.bucket,
+│   with module.gcs_bucket.google_storage_bucket.bucket,
 ```
 
+By using the preceding log, you can identify the resource address that needs to be imported as `module.gcs_bucket.google_storage_bucket.bucket`.
 
-By using the preceding log, you can identify the resource address that needs to be
-imported as `module.gcs_bucket.google_storage_bucket.bucket`.
-
-- 
-
-To identify the resource ID format, see the [provider import
-documentation](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket#import) for the `google_storage_bucket` resource. In this case, it is of
-the form `project/name`. The name can be identified from the plan output.
-
-Output:
+- To identify the resource ID format, see the [provider import documentation](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket#import) for the `google_storage_bucket` resource. In this case, it is of the form `project/name`. The name can be identified from the plan output. Output:
 
 ```
 module.gcs_bucket.google_storage_bucket.bucket will be created
 + resource "google_storage_bucket" "bucket" {
-+ name = "my-bucket"
-+ project = "sample-project"
-...
-}
+    + name                        = "my-bucket"
+    + project                     = "sample-project"
+    ...
+  }
 ```
-
 
 For the preceding sample, the resource ID is `sample-project/my-bucket`.
 
-- 
-
-Construct the `import` statement by using the resource address and ID, as
-follows:
-
+- Construct the `import` statement by using the resource address and ID, as follows:
 
 ```
 terraform import module.gcs_bucket.google_storage_bucket.bucket sample-project/my-bucket
 ```
-
 
 Output:
 
@@ -297,7 +123,6 @@ The resources that were imported are shown above. These resources are now in
 your Terraform state and will henceforth be managed by Terraform.
 ```
 
-
 ## Import resources in bulk with a configuration-driven `import` block
 
 Terraform version 1.5 lets you add an `import` block to your Terraform
@@ -309,36 +134,21 @@ writing the code manually.
 
 The `import` block takes two parameters:
 
-- 
+- `id`: The provider-defined resource ID of the cloud resource to be imported. For the accepted provider-defined resource ID, see the **Import** section for the resource in Hashicorp's Google provider documentation. For example, `projects/{project}/global/networks/{name}` is a resource ID for a VPC network, as shown on the [`google_compute_network` reference page](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_network#import).
 
-`id`: The provider-defined resource ID of the cloud resource to be imported.
-
-For the accepted provider-defined resource ID, see the **Import** section for
-the resource in Hashicorp's Google provider documentation. For example,
-`projects/{project}/global/networks/{name}` is a resource ID for a
-VPC network, as shown on the
-[`google_compute_network` reference page](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_network#import).
-
-- 
-
-`to`: The Terraform [resource
-address](https://developer.hashicorp.com/terraform/cli/state/resource-addressing)
-to be created. Usually in the form
-RESOURCE TYPE . NAME .
+- `to`: The Terraform [resource address](https://developer.hashicorp.com/terraform/cli/state/resource-addressing) to be created. Usually in the form RESOURCE TYPE.NAME.
 
 Here’s an example of an `import` block for a Virtual Private Cloud network:
 
-
 ```
 import {
-# Provider-defined resource ID of the cloud resource to be imported
-id = "projects/ PROJECT_ID /global/networks/my-network"
+  # Provider-defined resource ID of the cloud resource to be imported
+  id = "projects/PROJECT_ID/global/networks/my-network"
 
-# Terraform resource address to be created
-to = google_compute_network.my_network
+  # Terraform resource address to be created
+  to = google_compute_network.my_network
 }
 ```
-
 
 If you have manually created your resource block, execute `terraform plan` to
 preview the import operation.
@@ -348,16 +158,13 @@ If you want Terraform to generate the resource blocks for you, use the
 
 For example:
 
-
 ```
-terraform plan -generate-config-out = generated_resources.tf 
+ terraform plan -generate-config-out=generated_resources.tf
 ```
-
 
 After reviewing the generated code, run the `terraform apply` operation to
 import the configuration to the Terraform state.
 
 ## Next steps
 
-- [Store state in a Cloud Storage
-bucket](/docs/terraform/resource-management/store-state).
+- [Store state in a Cloud Storage bucket](/docs/terraform/resource-management/store-state).

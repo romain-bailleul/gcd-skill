@@ -3,137 +3,18 @@
 Source: https://documentation.s3ns.fr/docs/quotas/quota-project
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/quotas/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Quotas
-
-](https://documentation.s3ns.fr/docs/quotas)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/docs/quotas/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Quota project overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This document describes the *quota project* and how the quota project is
 determined. Make sure that your quota project is set correctly to help avoid
 errors and failed requests to the Cloud APIs.
 
 You must specify a quota project because every request to a Cloud de Confiance by S3NS API is
 counted against a quota and because quotas are enforced by project. For more
-information, see [How to set the quota
-project](/docs/quotas/set-quota-project) 
+information, see [How to set the quota project](/docs/quotas/set-quota-project)
 .
 
 Note for gcloud CLI users: the *quota project* is sometimes referred
-to as the *billing project*. This is because the [`billing_project`
-flag](/sdk/gcloud/reference#--billing-project) 
-takes precedence over the [`billing/quota_project`
-property](/sdk/gcloud/reference/config/set#quota_project) in your
+to as the *billing project*. This is because the [`billing_project` flag](/sdk/gcloud/reference#--billing-project)
+takes precedence over the [`billing/quota_project` property](/sdk/gcloud/reference/config/set#quota_project) in your
 gcloud CLI configuration.
 
 ## How the quota project is determined
@@ -167,40 +48,15 @@ project cannot be identified. The quota project can be set in multiple ways and
 is verified by checking the following options. They appear in the order of
 precedence:
 
-- 
+- **Specified in request**: The quota project that was specified in the [request](/docs/quotas/set-quota-project#set-project-programmatically). (When using client libraries, you can also use [environment variables](/docs/quotas/set-quota-project#set-project-variable) in your requests.)
 
-**Specified in request**: The quota project that was specified in the
-[request](/docs/quotas/set-quota-project#set-project-programmatically).
-(When using client libraries, you can also use [environment
-variables](/docs/quotas/set-quota-project#set-project-variable) 
-in your requests.)
+- **API key**: If you use an API key to provide credentials for a request, the project associated with the API key is used as the quota project.
 
-- 
+- **Google Cloud CLI credentials**: If you use the gcloud CLI to get your access token, and you've authenticated to the gcloud CLI with your user credentials, the gcloud CLI shared project is sometimes used as the quota project. However, not all client-based APIs fall back on the shared project.
 
-**API key**: If you use an API key to provide credentials for a
-request, the project associated with the API key is used as the quota
-project.
+- **Service account**: If the principal for the API call is a service account, including by impersonation, the project associated with the service account is used as the quota project.
 
-- 
-
-**Google Cloud CLI credentials**: If you use the gcloud CLI
-to get your access token, and you've authenticated to the
-gcloud CLI with your user credentials, the gcloud CLI
-shared project is sometimes used as the quota project. However, not all
-client-based APIs fall back on the shared project.
-
-- 
-
-**Service account**: If the principal for the API call is a service
-account, including by impersonation, the project associated with the service
-account is used as the quota project.
-
-- 
-
-**Workforce identity federation**: If the principal for the API is a
-workforce identity federation user, the
-[workforce pools user project](/iam/docs/workforce-identity-federation#workforce-pools-user-project) 
-is used as the quota project.
+- **Workforce identity federation**: If the principal for the API is a workforce identity federation user, the [workforce pools user project](/iam/docs/workforce-identity-federation#workforce-pools-user-project) is used as the quota project.
 
 If none of the previous checks yield a quota project, the request fails.
 
@@ -220,24 +76,11 @@ out-of-quota error message.
 The method for identifying the quota project depends on how your project is
 configured:
 
-- 
+- If an API method is configured to use a resource-based API, the client project uses the resource project as the quota project.
 
-If an API method is configured to use a resource-based API, the client
-project uses the resource project as the quota project.
+- If a user project override is in place, use the [`gcloud [command] --log-http` command](/sdk/gcloud/reference#--log-http) to print a log and check the quota project that appears in the `x-goog-user-project` field.
 
-- 
-
-If a user project override is in place, use the
-[`gcloud [command] --log-http` command](/sdk/gcloud/reference#--log-http)
-to print a log and check the quota project that appears in the
-`x-goog-user-project` field.
-
-- 
-
-If an API key was used for authentication, use the
-[`gcloud [command] --log-http` command](/sdk/gcloud/reference#--log-http)
-to print a log and check the quota project that appears in the
-`x-goog-api-key` field.
+- If an API key was used for authentication, use the [`gcloud [command] --log-http` command](/sdk/gcloud/reference#--log-http) to print a log and check the quota project that appears in the `x-goog-api-key` field.
 
 For other configurations, the quota project doesn't appear in HTTP headers.
 
@@ -253,33 +96,16 @@ checked for
 
 ## What's next
 
-- 
+- Learn how to set the [quota project](/docs/quotas/set-quota-project)
 
-Learn how to set the [quota
-project](/docs/quotas/set-quota-project) 
+- Learn more about [Application Default Credentials](/docs/authentication/application-default-credentials)
 
-- 
+- Get more information about [authentication](/docs/authentication)
 
-Learn more about [Application Default
-Credentials](/docs/authentication/application-default-credentials) 
+- Understand [quotas](/docs/quotas/overview)
 
-- 
+- For gcloud CLI users:
 
-Get more information about
-[authentication](/docs/authentication) 
+  - For more information about gcloud CLI configurations, see the [`gcloud config`](/sdk/gcloud/reference/config) reference documentation
 
-- 
-
-Understand [quotas](/docs/quotas/overview)
-
-- 
-
-For gcloud CLI users:
-
-- For more information about
-gcloud CLI configurations, see the
-[`gcloud config`](/sdk/gcloud/reference/config) 
-reference documentation
-
-- For more information about the `--billing_project` flag, see the [
-Google Cloud SDK reference](/sdk/gcloud/reference#--billing-project)
+  - For more information about the `--billing_project` flag, see the [Google Cloud SDK reference](/sdk/gcloud/reference#--billing-project)

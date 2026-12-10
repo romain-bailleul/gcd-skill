@@ -3,86 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/get-started/access-apis
 Last updated: 2026-12-08
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://documentation.s3ns.fr/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Set up API access 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud de Confiance APIs help you programmatically access Cloud de Confiance
 services from the command line, through automated scripts, or in your own
 applications.
@@ -103,11 +23,9 @@ To set up API access, implement the following:
 To make sure you can set up APIs and use tools, ask your administrators to
 complete the following tasks:
 
-- Create an account that you use to sign in and use Cloud de Confiance
-products, including Cloud de Confiance console and Google Cloud CLI.
+- Create an account that you use to sign in and use Cloud de Confiance products, including Cloud de Confiance console and Google Cloud CLI.
 
-- Create a project that serves as an access boundary for your
-Cloud de Confiance resources.
+- Create a project that serves as an access boundary for your Cloud de Confiance resources.
 
 - Enable billing on your project so you can pay for service and API usage.
 
@@ -145,10 +63,6 @@ To choose and install a library, see
 
 ## What's next?
 
-- 
+- [Understand authentication in Cloud de Confiance by S3NS](/docs/get-started/authentication)
 
-[Understand authentication in Cloud de Confiance by S3NS](/docs/get-started/authentication)
-
-- 
-
-[Cloud de Confiance samples](/docs/samples)
+- [Cloud de Confiance samples](/docs/samples)

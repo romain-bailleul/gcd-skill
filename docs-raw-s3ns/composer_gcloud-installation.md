@@ -3,153 +3,12 @@
 Source: https://documentation.s3ns.fr/composer/docs/gcloud-installation
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/composer/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Data analytics
-
-](https://documentation.s3ns.fr/docs/data)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Managed Service for Apache Airflow
-
-](https://documentation.s3ns.fr/composer/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Reference
-
-](https://documentation.s3ns.fr/composer/docs/apis)
-
-
-
-
-
-
-
-
-
-
-
-
-# Using Google Cloud CLI with Managed Airflow 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page describes how to get started using Google Cloud CLI with
 Managed Service for Apache Airflow environments.
 
 ## Before you begin
 
-- Google Cloud CLI uses Cloud Composer API to run
-`gcloud composer` commands, so you must
-[enable the API](/composer/docs/latest/enable-composer-service).
+- Google Cloud CLI uses Cloud Composer API to run `gcloud composer` commands, so you must [enable the API](/composer/docs/latest/enable-composer-service).
 
 - Install [Google Cloud CLI](/sdk/docs/install) on your local client.
 
@@ -164,11 +23,9 @@ the [Google Cloud CLI documentation](/sdk/docs).
 You can get help for the tool, resources, and commands by using the `--help`
 flag:
 
-
 ```
 gcloud composer environments --help
 ```
-
 
 The help displayed with the `--help` flag is also available in the
 [Google Cloud CLI reference](/sdk/gcloud/reference/composer) for `gcloud composer`.
@@ -180,47 +37,31 @@ location by using the `--location` flag or by setting the default location.
 
 To set the default project and location for Managed Airflow:
 
-- 
-
-Set the default project by running the following command:
-
+- Set the default project by running the following command:
 
 ```
-gcloud config set project PROJECT_ID 
+gcloud config set project PROJECT_ID
 ```
-
 
 Replace the following:
 
-- `PROJECT_ID`: the [Project ID](/resource-manager/docs/creating-managing-projects) of the
-project where your Managed Airflow environment is located.
+  - `PROJECT_ID`: the [Project ID](/resource-manager/docs/creating-managing-projects) of the project where your Managed Airflow environment is located.
 
-- 
-
-Configure the Managed Airflow location by running the following
-command:
-
+- Configure the Managed Airflow location by running the following command:
 
 ```
-gcloud config set composer/location LOCATION 
+gcloud config set composer/location LOCATION
 ```
-
 
 Replace the following:
 
-- `LOCATION`: the region where the environment is located, such as
-`us-central1` or `europe-west1`.
+  - `LOCATION`: the region where the environment is located, such as `us-central1` or `europe-west1`.
 
-- 
-
-(Optional) To list the configuration for Google Cloud CLI, you can run the
-following command:
-
+- (Optional) To list the configuration for Google Cloud CLI, you can run the following command:
 
 ```
 gcloud config list
 ```
-
 
 ## What's next
 

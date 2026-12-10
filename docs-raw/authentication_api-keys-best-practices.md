@@ -3,161 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/authentication/api-keys-best-practices
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/authentication/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://berlin.devsitetest.how/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud SDK
-
-](https://berlin.devsitetest.how/sdk/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Authentication
-
-](https://berlin.devsitetest.how/docs/authentication)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/sdk/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Best practices for managing API keys 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 When you use API keys in your applications, ensure that they are kept secure
 during both storage and transmission. Publicly exposing your API keys can lead
 to unexpected charges on your account or unauthorized access to your data. To
@@ -206,22 +51,11 @@ following least-privilege security practices.
 Here's why you should migrate from using an authorization key to more secure
 practices as soon as possible:
 
-- 
+- API keys are sent alongside requests. This makes it more likely that the key might be exposed or logged.
 
-API keys are sent alongside requests. This makes it more likely that the key
-might be exposed or logged.
+- API keys are bearer credentials. This means that if someone steals an authorization key, they can use it to authenticate as that service account and access the same resources that service account can.
 
-- 
-
-API keys are bearer credentials. This means that if someone steals an
-authorization key, they can use it to authenticate as that service account and
-access the same resources that service account can.
-
-- 
-
-Authorization keys obscure the identity of the end user in audit logs. To
-track the actions of individual users, make sure each user has their own set
-of credentials.
+- Authorization keys obscure the identity of the end user in audit logs. To track the actions of individual users, make sure each user has their own set of credentials.
 
 ## Implement strong monitoring and logging
 

@@ -3,102 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/terraform/understanding-apis-and-terraform
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/iac/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Infrastructure as code
-
-](https://berlin.devsitetest.how/docs/iac)
-
-
-
-
-
-
-
-
-
-
-
-
-# Understanding Google Cloud Dedicated in Germany APIs and Terraform 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This guide aims to clarify how Terraform interacts with Google Cloud Dedicated in Germany APIs
 (while differentiating between public and private APIs), and explain key concepts
 like API enablement and resource import. This understanding is crucial for
@@ -142,17 +46,15 @@ resource" is fundamental to using Terraform effectively with Google Cloud Dedica
 
 **Example (Terraform):**
 
-
 ```
-```hcl 
-resource "google_project_service" "compute_api" { 
-project = "your-gcp-project-id" 
-service = "compute.googleapis.com" 
-disable_on_destroy = false 
-} 
-``` 
+```hcl
+resource "google_project_service" "compute_api" {
+project = "your-gcp-project-id"
+service = "compute.googleapis.com"
+disable_on_destroy = false
+}
 ```
-
+```
 
 **Important Note:** The `google_project_service` resource is designed exclusively for managing the enablement state of **publicly accessible Google Cloud Dedicated in Germany APIs**. It is not intended for, and won't work with, internal or private APIs. Attempting to use it for private APIs will result in errors, as those APIs are not exposed through the public API surface for such management.
 
@@ -166,13 +68,11 @@ disable_on_destroy = false
 
 **Example (Terraform CLI):**
 
-
 ```
-```bash 
-terraform import google_compute_instance.my_instance projects/your-gcp-project-id/zones/us-central 1 -a/instances/my-vm 
-``` 
+```bash
+terraform import google_compute_instance.my_instance projects/your-gcp-project-id/zones/us-central1-a/instances/my-vm
 ```
-
+```
 
 ## Addressing Concerns about Private APIs (e.g., `dataproc-control.googleapis.com`)
 

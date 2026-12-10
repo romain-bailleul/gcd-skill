@@ -3,86 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/gcd-solutions/health-insurance
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://berlin.devsitetest.how/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Health insurance risk analysis with BigQuery ML and Gemma 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 In highly regulated environments such as the healthcare and insurance sectors,
 providers often need to perform tasks like analyzing health risks and verifying customer claims, while keeping
 data strictly within the relevant jurisdiction.
@@ -101,100 +21,38 @@ You can deploy this solution by following the accompanying [reference implementa
 This solution is designed for national healthcare agencies or regulated
 insurance providers. It serves the following stakeholders:
 
-- **Auditors and claims investigators** who review showroom dashboards to verify
-submitted claim documents, audit flagged cases, and interact with the AI
-assistant.
+- **Auditors and claims investigators** who review showroom dashboards to verify submitted claim documents, audit flagged cases, and interact with the AI assistant.
 
-- **Data scientists** who securely access raw data using JupyterLab environments to
-build, validate, and run health risk analysis models.
+- **Data scientists** who securely access raw data using JupyterLab environments to build, validate, and run health risk analysis models.
 
 ## Core capabilities
 
-- **Sovereign health modeling**: Use BigQuery ML to screen claims
-and customer datasets to identify health risk factors without moving data
-outside the sovereign boundary.
+- **Sovereign health modeling**: Use BigQuery ML to screen claims and customer datasets to identify health risk factors without moving data outside the sovereign boundary.
 
-- **AI claim verification**: Run localized document checks using
-open-weight Gemma LLM to verify claim details against database records.
+- **AI claim verification**: Run localized document checks using open-weight Gemma LLM to verify claim details against database records.
 
-- **Interactive chatbot widget**: Query active database claims and receive
-real-time, context-aware answers using the AI assistant chatbot.
+- **Interactive chatbot widget**: Query active database claims and receive real-time, context-aware answers using the AI assistant chatbot.
 
-- **Seamless JupyterLab analytics**: Access a dedicated Jupyter environment
-preloaded with direct database connection variables and Workload Identity
-bindings.
+- **Seamless JupyterLab analytics**: Access a dedicated Jupyter environment preloaded with direct database connection variables and Workload Identity bindings.
 
-- **Internationalization**: Instantly switch UI language between
-English, French, and German.
+- **Internationalization**: Instantly switch UI language between English, French, and German.
 
 ## Architecture
-
-
 
 ## Components
 
 The following technologies and Google Cloud Dedicated in Germany services are used in this solution:
 
-
-
-| 
-Component | 
-Tech | 
-Purpose | 
-|
-
-
-
-
-| 
-**Database** | 
-[Cloud SQL](/sql/docs) | 
-Storage for insurance claims, plans, and customers. | 
-|
-
-| 
-**Other storage** | 
-[Cloud Storage](/storage/docs) | 
-Storage for claims documentation. | 
-|
-
-| 
-**DWH** | 
-[BigQuery](/bigquery/docs) | 
-Data warehouse analytical tables and big data storage. | 
-|
-
-| 
-**Model** | 
-[BigQuery ML](/bigquery/docs/bqml-introduction) | 
-Machine learning analysis on health risk scores. | 
-|
-
-| 
-**LLM** | 
-Gemma | 
-Open-weight model (google/gemma-3-27b-it) for claim document verification and chatbot widget. | 
-|
-
-| 
-**Container infrastructure** | 
-[GKE](/kubernetes-engine/docs) | 
-Container infrastructure for the claim application and JupyterHub server. | 
-|
-
-| 
-**Analysis** | 
-JupyterLab | 
-Dedicated notebooks preloaded with active data. | 
-|
-
-| 
-**App** | 
-Node.js | 
-Web app showroom dashboard. | 
-|
-
-
+| Component | Tech | Purpose |
+| --- | --- | --- |
+| **Database** | [Cloud SQL](/sql/docs) | Storage for insurance claims, plans, and customers. |
+| **Other storage** | [Cloud Storage](/storage/docs) | Storage for claims documentation. |
+| **DWH** | [BigQuery](/bigquery/docs) | Data warehouse analytical tables and big data storage. |
+| **Model** | [BigQuery ML](/bigquery/docs/bqml-introduction) | Machine learning analysis on health risk scores. |
+| **LLM** | Gemma | Open-weight model (google/gemma-3-27b-it) for claim document verification and chatbot widget. |
+| **Container infrastructure** | [GKE](/kubernetes-engine/docs) | Container infrastructure for the claim application and JupyterHub server. |
+| **Analysis** | JupyterLab | Dedicated notebooks preloaded with active data. |
+| **App** | Node.js | Web app showroom dashboard. |
 
 ## Reference implementation
 

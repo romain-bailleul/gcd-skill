@@ -1,155 +1,7 @@
 # Google Cloud Hyperdisk overview
 
 Source: https://documentation.s3ns.fr/compute/docs/disks/hyperdisks
-Last updated: 2026-12-08
-
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/compute/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Compute
-
-](https://documentation.s3ns.fr/docs/compute-area)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Compute Engine
-
-](https://documentation.s3ns.fr/compute/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/compute/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Google Cloud Hyperdisk overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Last updated: 2026-12-09
 
 This document describes the features of Google Cloud Hyperdisk.
 Hyperdisk is the fastest and most efficient durable disk for
@@ -171,78 +23,25 @@ on-premises storage area network (SAN).
 
 Hyperdisk volumes have the following features:
 
-- 
+- **Function as physical disks**: you can use a Hyperdisk volume with a compute instance as if it were a physical disk attached to the instance. When you read to or write from a Hyperdisk volume, data is transmitted over the network.
 
-**Function as physical disks**: you can use a Hyperdisk
-volume with a compute instance as if it were a physical disk attached to the
-instance. When you read to or write from a Hyperdisk volume,
-data is transmitted over the network.
+- **Higher performance**: Hyperdisk offers higher IOPS and throughput than Persistent Disk by leveraging Google's Titanium storage offload technology.
 
-- 
+- **Customizable performance**: you can choose the performance—IOPS or throughput—of each Hyperdisk volume. You can also increase or decrease a Hyperdisk volume's performance while it's in use.
 
-**Higher performance**: Hyperdisk offers higher IOPS and
-throughput than Persistent Disk by leveraging Google's Titanium
-storage offload technology.
+- **Support for high availability**: in the unlikely event of a zonal or regional outage, you can ensure high availability for your data by enabling one or both of the following features:
 
-- 
+  - To protect your data in case of a zonal outage, use [Hyperdisk Balanced High Availability](/compute/docs/disks/about-regional-persistent-disk). Data on Hyperdisk Balanced High Availability volumes is synchronously replicated across two zones within the same region to protect against up to one zonal outage.
 
-**Customizable performance**: you can choose the performance—IOPS or
-throughput—of each Hyperdisk volume. You can also
-increase or decrease a Hyperdisk volume's performance while
-it's in use.
+  - To protect your data from a regional outage, maintain a replica of your data in another region by using [Asynchronous Replication](/compute/docs/disks/async-pd/about). When you enable Asynchronous Replication for a disk, data in one region is continuously copied to a replica in a secondary region. If a regional outage occurs, you can [failover](/compute/docs/disks/async-pd/failover-failback) your data to a secondary region. Asynchronous Replication is available for Hyperdisk Balanced, Hyperdisk Balanced High Availability, and Hyperdisk Extreme volumes.
 
-- 
+- **Portability**: you can change the compute instance that a Hyperdisk volume is attached to.
 
-**Support for high availability**: in the unlikely event of a zonal or
-regional outage, you can ensure high availability for your data by enabling
-one or both of the following features:
+- **Shareable between VMs**: for high availability workloads, certain Hyperdisk types can be shared by multiple VMs. Each VM has simultaneous read-write or read-only access to the volume.
 
-- 
+- **Support for pooled capacity and performance**: to simplify planning, avoid overprovisioning storage, and reduce costs, you can purchase Hyperdisk storage and performance in bulk by using Hyperdisk Storage Pools.
 
-To protect your data in case of a zonal outage, use
-[Hyperdisk Balanced High Availability](/compute/docs/disks/about-regional-persistent-disk).
-Data on Hyperdisk Balanced High Availability volumes is synchronously replicated across two zones
-within the same region to protect against up to one zonal outage.
-
-- 
-
-To protect your data from a regional outage, maintain a replica of your
-data in another region by using
-[Asynchronous Replication](/compute/docs/disks/async-pd/about).
-When you enable Asynchronous Replication for a disk, data in one region is
-continuously copied to a replica in a secondary region. If a regional
-outage occurs, you can [failover](/compute/docs/disks/async-pd/failover-failback)
-your data to a secondary region. Asynchronous Replication is available for
-Hyperdisk Balanced, Hyperdisk Balanced High Availability, and Hyperdisk Extreme volumes.
-
-- 
-
-**Portability**: you can change the compute instance that a
-Hyperdisk volume is attached to.
-
-- 
-
-**Shareable between VMs**: for high availability workloads, certain
-Hyperdisk types can be shared by multiple VMs. Each VM has
-simultaneous read-write or read-only access to the volume.
-
-- 
-
-**Support for pooled capacity and performance**: to simplify planning,
-avoid overprovisioning storage, and reduce costs, you can purchase
-Hyperdisk storage and performance in bulk by using
-Hyperdisk Storage Pools.
-
-- 
-
-**Torn write protection**: Hyperdisk offers built-in protection
-against torn writes, which prevents data corruption if a write operation is
-interrupted by events like a power failure or system crash.
-For more information, see [Torn write protection](#torn-write-protection).
-
-
-
-
+- **Torn write protection**: Hyperdisk offers built-in protection against torn writes, which prevents data corruption if a write operation is interrupted by events like a power failure or system crash. For more information, see [Torn write protection](#torn-write-protection).
 
 ## Choose a Hyperdisk type for your workload
 
@@ -273,171 +72,13 @@ indicates the number of read and write operations that the volume can
 perform per second. **Throughput** indicates the amount of data that
 can be read from or written to the volume per second.
 
-
-
-
-| 
-Workload type | 
-Recommended
-Hyperdisk type | 
-Unique features | 
-Max IOPS and throughput per volume | 
-|
-
-
-
-| 
-
-
-
-
-- Most enterprise applications
-
-- Boot disks
-
-- Virtual desktops
-
-- Postgres, MySQL
-
-
-| 
-[Hyperdisk Balanced](/compute/docs/disks/hd-types/hyperdisk-balanced) | 
-
-
-
-
-- Designed to be the best fit for the majority of workloads
-
-- Best combination of price and performance
-
-- Supports simultaneous read-write access to the same volume from up to
-8 instances
-
-
-| 
-
-**IOPS**: 160,000
-
-**Throughput**: 2,400 MiB/s
-| 
-|
-
-| 
-
-
-
-
-- Highly-available, mission-critical applications that require a
-[recovery
-point objective](/architecture/dr-scenarios-planning-guide#basics_of_dr_planning) of 0
-
-
-| 
-[Hyperdisk Balanced High Availability](/compute/docs/disks/hd-types/hyperdisk-balanced-ha) | 
-
-
-
-
-- Offers data replication in two zones within the same region for
-quick failover
-
-- Supports simultaneous read-write access to the same volume from up to
-8 instances
-
-
-| 
-
-**IOPS**: 100,000
-
-**Throughput**: 2,400 MiB/s
-| 
-|
-
-| 
-
-
-
-
-- SAP HANA
-
-- High-end SQL Server, Oracle, and in-memory RDBMS
-
-
-| 
-[Hyperdisk Extreme](/compute/docs/disks/hd-types/hyperdisk-extreme) | 
-
-
-- Offers the highest IOPS
-| 
-
-**IOPS**: 350,000
-
-**Throughput**: 5,000 MiB/s 1 
-| 
-|
-
-| 
-
-
-
-
-- High-performance computing (HPC)
-
-- Machine learning, AI inference or training
-
-- Accelerator-optimized workloads
-
-
-| 
-[Hyperdisk ML](/compute/docs/disks/hd-types/hyperdisk-ml) | 
-
-
-
-
-- Supports attaching a single volume in read-only mode to up to
-2,500 instances.
-
-- Offers the highest read-only throughput
-
-
-| 
-
-**IOPS**: 33,554,432 2 
-
-**Throughput**: 2,097,152 MiB/s
-| 
-|
-
-| 
-
-
-
-
-- Scale out analytics workloads like Hadoop, Spark, and Kafka
-
-- Cold disks
-
-
-| 
-[Hyperdisk Throughput](/compute/docs/disks/hd-types/hyperdisk-throughput) | 
-
-
-
-
-- High throughput for bandwidth and capacity-intensive applications that
-don't need high IOPS
-
-- Cost-effective data disks for cost-sensitive applications
-
-
-| 
-**IOPS**: 9,600 2 
-
-**Throughput**: 2,400 MiB/s | 
-|
-
-
-
+| Workload type | Recommended Hyperdisk type | Unique features | Max IOPS and throughput per volume |
+| --- | --- | --- | --- |
+| - Most enterprise applications - Boot disks - Virtual desktops - Postgres, MySQL | [Hyperdisk Balanced](/compute/docs/disks/hd-types/hyperdisk-balanced) | - Designed to be the best fit for the majority of workloads - Best combination of price and performance - Supports simultaneous read-write access to the same volume from up to 8 instances | **IOPS**: 160,000 **Throughput**: 2,400 MiB/s |
+| - Highly-available, mission-critical applications that require a [recovery point objective](/architecture/dr-scenarios-planning-guide#basics_of_dr_planning) of 0 | [Hyperdisk Balanced High Availability](/compute/docs/disks/hd-types/hyperdisk-balanced-ha) | - Offers data replication in two zones within the same region for quick failover - Supports simultaneous read-write access to the same volume from up to 8 instances | **IOPS**: 100,000 **Throughput**: 2,400 MiB/s |
+| - SAP HANA - High-end SQL Server, Oracle, and in-memory RDBMS | [Hyperdisk Extreme](/compute/docs/disks/hd-types/hyperdisk-extreme) | - Offers the highest IOPS | **IOPS**: 350,000 **Throughput**: 5,000 MiB/s1 |
+| - High-performance computing (HPC) - Machine learning, AI inference or training - Accelerator-optimized workloads | [Hyperdisk ML](/compute/docs/disks/hd-types/hyperdisk-ml) | - Supports attaching a single volume in read-only mode to up to 2,500 instances. - Offers the highest read-only throughput | **IOPS**: 33,554,4322 **Throughput**: 2,097,152 MiB/s |
+| - Scale out analytics workloads like Hadoop, Spark, and Kafka - Cold disks | [Hyperdisk Throughput](/compute/docs/disks/hd-types/hyperdisk-throughput) | - High throughput for bandwidth and capacity-intensive applications that don't need high IOPS - Cost-effective data disks for cost-sensitive applications | **IOPS**: 9,6002 **Throughput**: 2,400 MiB/s |
 
 1 You can't specify a throughput level for Hyperdisk Extreme
 volumes. The provisioned throughput is based on the IOPS level you specify.
@@ -446,123 +87,41 @@ volumes. The provisioned throughput is based on the IOPS level you specify.
 Hyperdisk ML volumes. The provisioned IOPS is based on the throughput level you
 specify.
 
-
 ## Hyperdisk size limits
 
 The following table lists the size limits for each Hyperdisk
 type.
 
+| Disk type | Minimum size | Maximum size | Default size |
+| --- | --- | --- | --- |
+| Hyperdisk Balanced | 4 GiB | 64 TiB1 | 100 GiB |
+| Hyperdisk Balanced High Availability | 4 GiB | 64 TiB | 100 GiB |
+| Hyperdisk Extreme | 64 GiB | 64 TiB | 1 TiB |
+| Hyperdisk Throughput | 2 TiB | 32 TiB | 2 TiB |
+| Hyperdisk ML | 4 GiB | 64 TiB | 100 GiB |
 
-
-
-| 
-Disk type | 
-
-
-Minimum size | 
-Maximum size | 
-Default size | 
-
-|
-
-
-
-
-
-| 
-Hyperdisk Balanced | 
-
-
-4 GiB | 
-64 TiB 1 | 
-100 GiB | 
-
-|
-
-
-| 
-Hyperdisk Balanced High Availability | 
-
-
-4 GiB | 
-64 TiB | 
-100 GiB | 
-
-|
-
-
-| 
-Hyperdisk Extreme | 
-
-
-64 GiB | 
-64 TiB | 
-1 TiB | 
-
-|
-
-| 
-Hyperdisk Throughput | 
-
-
-2 TiB | 
-32 TiB | 
-2 TiB | 
-
-|
-
-| 
-Hyperdisk ML | 
-
-
-4 GiB | 
-64 TiB | 
-100 GiB | 
-
-|
-
-
-
-
-
-
-
-1 
+1
 **[Preview](https://documentation.s3ns.fr/products#product-launch-stages)**:
-C4 supports a maximum disk size of 128 TiB. For access to
+C4 supports a maximum disk size of 128 TiB. For access to
 this feature, contact
 [hyperdisk-questions@google.com](https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=hyperdisk-questions@google.com).
-
 
 ## Hyperdisk performance
 
 The following is a summary of key Hyperdisk performance concepts:
 
-- You can configure the performance (IOPS and/or throughput) limit and size of
-each Hyperdisk volume. You can also increase or decrease a
-Hyperdisk volume's performance without changing its size.
+- You can configure the performance (IOPS and/or throughput) limit and size of each Hyperdisk volume. You can also increase or decrease a Hyperdisk volume's performance without changing its size.
 
-- The performance limit you specify is referred to as the
-*provisioned performance*. The provisioned performance isn't the expected
-performance, rather, it's the maximum performance the disk can achieve.
+- The performance limit you specify is referred to as the *provisioned performance*. The provisioned performance isn't the expected performance, rather, it's the maximum performance the disk can achieve.
 
-- The actual performance for a Hyperdisk volume is the observed
-performance while the volume is in use.
+- The actual performance for a Hyperdisk volume is the observed performance while the volume is in use.
 
-- For a Hyperdisk volume to reach its provisioned performance,
-you must attach it to a compute instance that supports the same level
-of performance or higher.
+- For a Hyperdisk volume to reach its provisioned performance, you must attach it to a compute instance that supports the same level of performance or higher.
 
-- A new Hyperdisk volume can immediately achieve its provisioned
-performance and doesn't need to be pre-warmed.
-
-
-
-
+- A new Hyperdisk volume can immediately achieve its provisioned performance and doesn't need to be pre-warmed.
 
 For a discussion of how Hyperdisk performance works, see
 [About Hyperdisk performance](/compute/docs/disks/hyperdisk-performance).
-
 
 For performance limits for each Hyperdisk type, see
 [Hyperdisk performance limits](/compute/docs/disks/hyperdisk-perf-limits).
@@ -587,10 +146,10 @@ written to the disk. The resulting mix of old and new data can compromise data
 integrity.
 
 Google Cloud Hyperdisk offers built-in *torn write protection*. All
-Hyperdisk types support an atomic write unit of 128 KB and
-an atomic write boundary of 1 MB. When you write to a
-Hyperdisk volume, writes up to 128 KB are atomic as long as
-they don't cross any offset on the disk that is a multiple of 1 MB.
+Hyperdisk types support an atomic write unit of 128 KB and
+an atomic write boundary of 1 MB. When you write to a
+Hyperdisk volume, writes up to 128 KB are atomic as long as
+they don't cross any offset on the disk that is a multiple of 1 MB.
 This atomicity ensures that multi-block write operations result in one of the
 following outcomes:
 
@@ -623,946 +182,114 @@ If a machine series doesn't support Hyperdisk, use Persistent Disk.
 
 Select one or more machine series to see the supported Hyperdisk types.
 
-
-
-
-
-
-
-
-A2 
-A3 (H100) 
-A3 (H200) 
-A4 
-A4X 
-A4X Max 
-A5X 
-C2 
-C2D 
-C3 
-C3D 
-C4 
-C4A 
-C4D 
-C4N 
-E2 
-G2 
-G4 
-H3 
-H4D 
-M1 
-M2 
-M3 
-M4 
-M4N 
-N1 
-N1+GPU 
-N2 
-N2D 
-N4 
-N4A 
-N4D 
-T2A 
-T2D 
-[TPU v2](/tpu/docs/v2) 
-[TPU v3](/tpu/docs/v3) 
-[TPU v4](/tpu/docs/v4) 
-[TPU v5e](/tpu/docs/v5e) 
-[TPU v5p](/tpu/docs/v5p) 
-[TPU v6e](/tpu/docs/v6e) 
-[TPU7x](/tpu/docs/tpu7x) 
-X4 
-X5 
-Z3 
-Z4D 
-Z4M 
-
-
-
-
-
-Clear all 
-
-
-
-
-
-
-
-
-
-| 
-Machine series | 
-Hyperdisk Balanced | 
-Hyperdisk Balanced HA | 
-Hyperdisk Extreme | 
-Hyperdisk Throughput | 
-Hyperdisk ML | 
-|
-
-
-
-
-
-
-
-
-
-
-| 
-A2 | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-
-| 
-|
-| 
-A3 (H100) | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-A3 (H200) | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-|
-| 
-A4 | 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-|
-| 
-A4X | 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-|
-| 
-A4X Max | 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-A5X | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-C2 | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-C2D | 
-
-** 1 **
-| 
-
-** 1 **
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-C3 | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-C3D | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-C4 | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-C4A | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-C4D | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-C4N | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-E2 | 
-
-** 1 **
-| 
-
-** 1 **
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-G2 | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-
-| 
-
-
-| 
-|
-| 
-G4 | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-H3 | 
-
-
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-
-| 
-
-**—** 
-| 
-|
-| 
-H4D | 
-
-
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-M1 | 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-M2 | 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-M3 | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-**—** 
-| 
-|
-| 
-M4 | 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-
-
-| 
-
-**—** 
-| 
-|
-| 
-M4N | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-N1 | 
-
-** 1 **
-| 
-
-** 1 **
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-N1+GPU | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-N2 | 
-
-** 1 **
-| 
-
-** 1 **
-| 
-
-
-| 
-
-
-| 
-
-**—** 
-| 
-|
-| 
-N2D | 
-
-** 1 **
-| 
-
-** 1 **
-| 
-
-**—** 
-| 
-
-
-| 
-
-**—** 
-| 
-|
-| 
-N4 | 
-
-
-| 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-
-
-| 
-|
-| 
-N4A | 
-
-
-| 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-
-
-| 
-|
-| 
-N4D | 
-
-
-| 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-
-
-| 
-|
-| 
-T2A | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-T2D | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-
-| 
-
-**—** 
-| 
-|
-| 
-[TPU v2](/tpu/docs/v2) | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-[TPU v3](/tpu/docs/v3) | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-[TPU v4](/tpu/docs/v4) | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-[TPU v5e](/tpu/docs/v5e) | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-
-| 
-|
-| 
-[TPU v5p](/tpu/docs/v5p) | 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-
-| 
-|
-| 
-[TPU v6e](/tpu/docs/v6e) | 
-
-
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-
-| 
-|
-| 
-[TPU7x](/tpu/docs/tpu7x) | 
-
-
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-
-
-| 
-|
-| 
-X4 | 
-
-
-| 
-
-**—** 
-| 
-
-
-| 
-
-**—** 
-| 
-
-**—** 
-| 
-|
-| 
-X5 | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-Z3 | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-**—** 
-| 
-|
-| 
-Z4D | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-|
-| 
-Z4M | 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-
-
-| 
-| 
-
+[A2](/compute/docs/accelerator-optimized-machines#a2-vms)
+[A3 (H100)](/compute/docs/gpus#h100-gpus)
+[A3 (H200)](/compute/docs/gpus#h200-gpus)
+[A4](/compute/docs/accelerator-optimized-machines#a4-vms)
+[A4X](/compute/docs/accelerator-optimized-machines#a4x-vms)
+[A4X Max](/compute/docs/accelerator-optimized-machines#a4x-vms)
+[A5X](/compute/docs/accelerator-optimized-machines#a5x-instances)
+[C2](/compute/docs/compute-optimized-machines#c2_machine_types)
+[C2D](/compute/docs/compute-optimized-machines#c2d_machine_types)
+[C3](/compute/docs/general-purpose-machines#c3_series)
+[C3D](/compute/docs/general-purpose-machines#c3d_machine_types)
+[C4](/compute/docs/general-purpose-machines#c4_series)
+[C4A](/compute/docs/general-purpose-machines#c4a_series)
+[C4D](/compute/docs/general-purpose-machines#c4d_series)
+[C4N](/compute/docs/network-optimized-machines#c4n_series)
+[E2](/compute/docs/general-purpose-machines#e2_machine_types)
+[G2](/compute/docs/accelerator-optimized-machines#g2-vms)
+[G4](/compute/docs/accelerator-optimized-machines#g4-series)
+[H3](/compute/docs/compute-optimized-machines#h3_series)
+[H4D](/compute/docs/compute-optimized-machines#h4d_series)
+[M1](/compute/docs/memory-optimized-machines#m1_machine_types)
+[M2](/compute/docs/memory-optimized-machines#m2_machine_types)
+[M3](/compute/docs/memory-optimized-machines#m3_machine_types)
+[M4](/compute/docs/memory-optimized-machines#m4_machine_types)
+[M4N](/compute/docs/network-optimized-machines#m4n_series)
+[N1](/compute/docs/general-purpose-machines#n1_machines)
+[N1+GPU](/compute/docs/gpus)
+[N2](/compute/docs/general-purpose-machines#n2_series)
+[N2D](/compute/docs/general-purpose-machines#n2d_machines)
+[N4](/compute/docs/general-purpose-machines#n4_series)
+[N4A](/compute/docs/general-purpose-machines#n4a_series)
+[N4D](/compute/docs/general-purpose-machines#n4d_series)
+[T2A](/compute/docs/general-purpose-machines#t2a_machines)
+[T2D](/compute/docs/general-purpose-machines#t2d_machines)
+[TPU v2](/tpu/docs/v2)
+[TPU v3](/tpu/docs/v3)
+[TPU v4](/tpu/docs/v4)
+[TPU v5e](/tpu/docs/v5e)
+[TPU v5p](/tpu/docs/v5p)
+[TPU v6e](/tpu/docs/v6e)
+[TPU7x](/tpu/docs/tpu7x)
+[X4](/compute/docs/memory-optimized-machines#x4_series)
+[X5](/compute/docs/memory-optimized-machines#x5_series)
+[Z3](/compute/docs/storage-optimized-machines#z3_series)
+[Z4D](/compute/docs/storage-optimized-machines#z4d_series)
+[Z4M](/compute/docs/storage-optimized-machines#z4m_series)
+
+| Machine series | Hyperdisk Balanced | Hyperdisk Balanced HA | Hyperdisk Extreme | Hyperdisk Throughput | Hyperdisk ML |
+| --- | --- | --- | --- | --- | --- |
+| [A2](/compute/docs/accelerator-optimized-machines#a2-vms) | **—** | **—** | **—** | **—** | |
+| [A3 (H100)](/compute/docs/gpus#h100-gpus) | | | | | |
+| [A3 (H200)](/compute/docs/gpus#h200-gpus) | | | | **—** | |
+| [A4](/compute/docs/accelerator-optimized-machines#a4-vms) | | **—** | | | |
+| [A4X](/compute/docs/accelerator-optimized-machines#a4x-vms) | | **—** | | **—** | |
+| [A4X Max](/compute/docs/accelerator-optimized-machines#a4x-vms) | | **—** | | | |
+| [A5X](/compute/docs/accelerator-optimized-machines#a5x-instances) | | | | | |
+| [C2](/compute/docs/compute-optimized-machines#c2_machine_types) | **—** | **—** | **—** | **—** | **—** |
+| [C2D](/compute/docs/compute-optimized-machines#c2d_machine_types) | **1** | **1** | **—** | **—** | **—** |
+| [C3](/compute/docs/general-purpose-machines#c3_series) | | | | | |
+| [C3D](/compute/docs/general-purpose-machines#c3d_machine_types) | | | | | |
+| [C4](/compute/docs/general-purpose-machines#c4_series) | | | | | |
+| [C4A](/compute/docs/general-purpose-machines#c4a_series) | | | | | |
+| [C4D](/compute/docs/general-purpose-machines#c4d_series) | | | | | |
+| [C4N](/compute/docs/network-optimized-machines#c4n_series) | | | | | |
+| [E2](/compute/docs/general-purpose-machines#e2_machine_types) | **1** | **1** | **—** | **—** | **—** |
+| [G2](/compute/docs/accelerator-optimized-machines#g2-vms) | **—** | **—** | **—** | | |
+| [G4](/compute/docs/accelerator-optimized-machines#g4-series) | | | | | |
+| [H3](/compute/docs/compute-optimized-machines#h3_series) | | **—** | **—** | | **—** |
+| [H4D](/compute/docs/compute-optimized-machines#h4d_series) | | **—** | **—** | **—** | **—** |
+| [M1](/compute/docs/memory-optimized-machines#m1_machine_types) | | **—** | | **—** | **—** |
+| [M2](/compute/docs/memory-optimized-machines#m2_machine_types) | | **—** | | **—** | **—** |
+| [M3](/compute/docs/memory-optimized-machines#m3_machine_types) | | | | | **—** |
+| [M4](/compute/docs/memory-optimized-machines#m4_machine_types) | | **—** | | | **—** |
+| [M4N](/compute/docs/network-optimized-machines#m4n_series) | | | | | |
+| [N1](/compute/docs/general-purpose-machines#n1_machines) | **1** | **1** | **—** | **—** | **—** |
+| [N1+GPU](/compute/docs/gpus) | **—** | **—** | **—** | **—** | **—** |
+| [N2](/compute/docs/general-purpose-machines#n2_series) | **1** | **1** | | | **—** |
+| [N2D](/compute/docs/general-purpose-machines#n2d_machines) | **1** | **1** | **—** | | **—** |
+| [N4](/compute/docs/general-purpose-machines#n4_series) | | | **—** | | |
+| [N4A](/compute/docs/general-purpose-machines#n4a_series) | | | **—** | | |
+| [N4D](/compute/docs/general-purpose-machines#n4d_series) | | | **—** | | |
+| [T2A](/compute/docs/general-purpose-machines#t2a_machines) | **—** | **—** | **—** | **—** | **—** |
+| [T2D](/compute/docs/general-purpose-machines#t2d_machines) | **—** | **—** | **—** | | **—** |
+| [TPU v2](/tpu/docs/v2) | **—** | **—** | **—** | **—** | **—** |
+| [TPU v3](/tpu/docs/v3) | **—** | **—** | **—** | **—** | **—** |
+| [TPU v4](/tpu/docs/v4) | **—** | **—** | **—** | **—** | **—** |
+| [TPU v5e](/tpu/docs/v5e) | **—** | **—** | **—** | **—** | |
+| [TPU v5p](/tpu/docs/v5p) | **—** | **—** | **—** | **—** | |
+| [TPU v6e](/tpu/docs/v6e) | | **—** | **—** | **—** | |
+| [TPU7x](/tpu/docs/tpu7x) | | **—** | **—** | **—** | |
+| [X4](/compute/docs/memory-optimized-machines#x4_series) | | **—** | | **—** | **—** |
+| [X5](/compute/docs/memory-optimized-machines#x5_series) | | | | | |
+| [Z3](/compute/docs/storage-optimized-machines#z3_series) | | | | | **—** |
+| [Z4D](/compute/docs/storage-optimized-machines#z4d_series) | | | | | |
+| [Z4M](/compute/docs/storage-optimized-machines#z4m_series) | | | | | |
 
 1 To design your workload for flexibility
 and use Hyperdisk Balanced or Hyperdisk Balanced High Availability with this machine series,
 [contact your account team](/tam).
-
-
 
 ### Design for flexibility on older machine series
 
 Hyperdisk Balanced and Hyperdisk Balanced High Availability are also available with select previous generation
 machine families to help you design for flexibility across multiple generations.
 
-- 
+- Hyperdisk Balanced and Hyperdisk Balanced High Availability on previous generations are intended for long-term disks that will survive beyond the duration of the instance.
 
-Hyperdisk Balanced and Hyperdisk Balanced High Availability on previous generations are intended for long-term
-disks that will survive beyond the duration of the instance.
-
-- 
-
-For use-cases in which the life of the disk coincides with the life of the
-instance, for example a boot disk, use the block storage defaults: Persistent Disk
-with 1st- and 2nd-generation machine series, and Hyperdisk with
-more recent generation instances. For example, if you need a boot disk with an
-N2 instance, then you should use a Balanced or SSD Persistent Disk volume instead of
-a Hyperdisk volume.
+- For use-cases in which the life of the disk coincides with the life of the instance, for example a boot disk, use the block storage defaults: Persistent Disk with 1st- and 2nd-generation machine series, and Hyperdisk with more recent generation instances. For example, if you need a boot disk with an N2 instance, then you should use a Balanced or SSD Persistent Disk volume instead of a Hyperdisk volume.
 
 To use Hyperdisk with these machine series, [contact your account team](/tam).
 
@@ -1571,62 +298,39 @@ To use Hyperdisk with these machine series, [contact your account team](/tam).
 This section lists the restrictions that apply to the machine series
 that each Hyperdisk type supports.
 
-
 - For Hyperdisk Extreme, the following restrictions apply:
 
+  - A3 machine types require at least 104 vCPUs so `a3-highgpu-1g` and `a3-highgpu-2g` aren't supported.
 
+  - C3 machine type require at least 88 vCPUs.
 
-- A3 machine types require at least 104 vCPUs so `a3-highgpu-1g` and
-`a3-highgpu-2g` aren't supported.
+  - C3D machine types require at least 60 vCPUs.
 
-- C3 machine type require at least 88 vCPUs.
+  - C4 and G4 machine types require at least 96 vCPUs.
 
-- C3D machine types require at least 60 vCPUs.
+  - M1 machine types require at least 80 vCPUs.
 
-- C4 and G4 machine types require at least 96 vCPUs.
+  - C4A, C4D, M3, and M4 machine types require at least 64 vCPUs.
 
-- M1 machine types require at least 80 vCPUs.
-
-- C4A, C4D, M3, and M4 machine types require at least 64 vCPUs.
-
-- N2 machine types require at least 80 vCPUs; Custom N2 machine types aren't
-supported
-
-
+  - N2 machine types require at least 80 vCPUs; Custom N2 machine types aren't supported
 
 - For Hyperdisk Throughput, the following restrictions apply:
 
+  - You can't use Hyperdisk Throughput on bare metal instances, with the exception of A5X, A4X Max, and C4D bare metal instances.
 
+  - Additional limitations apply to attaching Hyperdisk Throughput volumes to certain machine series, including C4, C4A, and N4. For more information, see [Limitations for attaching Hyperdisk Throughput volumes to 4th-generation instances](/compute/docs/disks/hd-types/hyperdisk-throughput#gen4-vm-issues).
 
-- You can't use Hyperdisk Throughput on bare metal instances, with the exception of
-A5X, A4X Max, and C4D bare metal instances.
+- To use Hyperdisk Balanced and Hyperdisk Balanced High Availability with the following machine series, you must [contact your account team](/tam):
 
-- Additional limitations apply to attaching Hyperdisk Throughput volumes to certain machine series,
-including C4, C4A, and N4. For more information, see
-[
-Limitations for attaching Hyperdisk Throughput volumes to 4th-generation instances](/compute/docs/disks/hd-types/hyperdisk-throughput#gen4-vm-issues).
+  - C2D
 
+  - E2
 
+  - N1
 
+  - N2
 
-
-- To use Hyperdisk Balanced and Hyperdisk Balanced High Availability with the following machine series, you must
-[contact your account team](/tam):
-
-
-
-- C2D
-
-- E2
-
-- N1
-
-- N2
-
-- N2D
-
-
-
+  - N2D
 
 ## Regional availability for Hyperdisk
 
@@ -1635,42 +339,13 @@ Some Hyperdisk types are available in all
 others are available only in specific locations. The following table summarizes
 regional availability for each Hyperdisk type.
 
-
-
-
-| 
-Hyperdisk type | 
-Supported regions | 
-|
-
-
-
-| 
-Hyperdisk Balanced | 
-Available in all zones and regions | 
-|
-
-| 
-Hyperdisk Balanced High Availability | 
-Available in all zones and regions except for [AI zones](/compute/docs/regions-zones/ai-zones) | 
-|
-
-| 
-Hyperdisk Extreme | 
-Available in all zones and regions | 
-|
-
-| 
-Hyperdisk ML | 
-Available in all zones and regions | 
-|
-
-| 
-Hyperdisk Throughput | 
-Available in all zones and regions | 
-|
-
-
+| Hyperdisk type | Supported regions |
+| --- | --- |
+| Hyperdisk Balanced | Available in all zones and regions |
+| Hyperdisk Balanced High Availability | Available in all zones and regions except for [AI zones](/compute/docs/regions-zones/ai-zones) |
+| Hyperdisk Extreme | Available in all zones and regions |
+| Hyperdisk ML | Available in all zones and regions |
+| Hyperdisk Throughput | Available in all zones and regions |
 
 ## When to use Hyperdisk pools with your workload
 
@@ -1691,115 +366,27 @@ As a general guideline, if your workload has one or more of the following
 requirements within a single project and zone, you should use
 Hyperdisk pools for your workload:
 
-
-
-
-| 
-Workload type | 
-Thresholds for using Hyperdisk pools | 
-Recommended pool type | 
-|
-
-
-
-| 
-
-
-
-Accelerator (GPU / TPU) instances with attached boot and scratch disks
-
-
-
-Parallel file systems like HDFS or Lustre with high concurrent usage
-
-| 
-
-
-
-
-- 1 PiB or more of provisioned capacity per zone
-
-- 1 TiB/s or more of provisioned throughput performance
-
-- 10 million (10,000,000) or more provisioned IOPS
-
-
-| 
-
-
-
-
-- Hyperdisk Exapools
-
-- Hyperdisk Storage Pools
-
-
-| 
-|
-
-| 
-
-
-
-Large enterprise workloads such as enterprise apps, DBMS, or line
-of business apps
-
-
-
-AI/ML and HPC simulation workloads
-
-| 
-
-
-
-
-- 20 TiB or more of provisioned capacity per zone
-
-
-| 
-
-
-
-
-- Hyperdisk Storage Pools
-
-
-| 
-|
-
-
+| Workload type | Thresholds for using Hyperdisk pools | Recommended pool type |
+| --- | --- | --- |
+| Accelerator (GPU / TPU) instances with attached boot and scratch disks Parallel file systems like HDFS or Lustre with high concurrent usage | - 1 PiB or more of provisioned capacity per zone - 1 TiB/s or more of provisioned throughput performance - 10 million (10,000,000) or more provisioned IOPS | - Hyperdisk Exapools - Hyperdisk Storage Pools |
+| Large enterprise workloads such as enterprise apps, DBMS, or line of business apps AI/ML and HPC simulation workloads | - 20 TiB or more of provisioned capacity per zone | - Hyperdisk Storage Pools |
 
 The following are examples of workloads that are suitable for
 Hyperdisk pools:
 
+- Example workloads for **Hyperdisk Exapools**:
 
-- 
+  - AI/ML workloads spanning 4,000 TPU VMs and using 2 PiB of Hyperdisk Balanced with provisioned performance of 20,000,000 IOPS and 3 TiB/s throughput, driving concurrent aggregate peak throughput of 500 GiB/s.
 
-Example workloads for **Hyperdisk Exapools**:
+  - AI/ML training workloads with 15,000 GPU instances using Hyperdisk Balanced for boot and scratch disks with a total capacity of 8 PiB, driving a concurrent aggregate peak throughput of 1 TiB/s.
 
+  - Parallel file system with 6 PiB or more of capacity and concurrent aggregate peaks of 800 GiB/s of read heavy throughput.
 
-- AI/ML workloads spanning 4,000 TPU VMs and using 2 PiB of Hyperdisk Balanced with provisioned
-performance of 20,000,000 IOPS and 3 TiB/s throughput, driving concurrent aggregate
-peak throughput of 500 GiB/s.
+- Example workloads for **Hyperdisk Storage Pools**:
 
-- AI/ML training workloads with 15,000 GPU instances using Hyperdisk Balanced for boot and scratch
-disks with a total capacity of 8 PiB, driving a concurrent aggregate peak throughput of
-1 TiB/s.
+  - AI/ML and HPC simulation workloads with 1,000 GPU instances using Hyperdisk Balanced volumes in conjunction with Local SSD as shared cache.
 
-- Parallel file system with 6 PiB or more of capacity and concurrent aggregate peaks
-of 800 GiB/s of read heavy throughput.
-
-
-- 
-
-Example workloads for **Hyperdisk Storage Pools**:
-
-
-- AI/ML and HPC simulation workloads with 1,000 GPU instances using Hyperdisk Balanced volumes in
-conjunction with Local SSD as shared cache.
-
-- Workload spread across several databases and applications, with 100 TiB of provisioned
-capacity across multiple volumes used by both databases and applications.
+  - Workload spread across several databases and applications, with 100 TiB of provisioned capacity across multiple volumes used by both databases and applications.
 
 You can use Hyperdisk Balanced or Hyperdisk Throughput volumes with Hyperdisk pools.
 For more information about pools, see
@@ -1812,25 +399,15 @@ simultaneously attaching the same volume to multiple instances.
 
 The following scenarios are supported:
 
-- 
+- Concurrent read-write access to a single volume from multiple instances. Recommended for clustered file systems and highly available workloads like SQL Server Failover Cluster Infrastructure. Supported for the following Hyperdisk types:
 
-Concurrent read-write access to a single volume from multiple instances.
-Recommended for clustered file systems and highly available workloads like
-SQL Server Failover Cluster Infrastructure. Supported for the following
-Hyperdisk types:
+  - Hyperdisk Balanced
 
-- Hyperdisk Balanced
+  - Hyperdisk Extreme
 
-- Hyperdisk Extreme
+  - Hyperdisk Balanced High Availability
 
-- Hyperdisk Balanced High Availability
-
-- 
-
-Concurrent read-only access to a single volume from multiple instances.
-This scenario is more cost effective than having multiple disks with the same
-data. Recommended for accelerator-optimized machine learning workloads.
-Supported for Hyperdisk ML volumes.
+- Concurrent read-only access to a single volume from multiple instances. This scenario is more cost effective than having multiple disks with the same data. Recommended for accelerator-optimized machine learning workloads. Supported for Hyperdisk ML volumes.
 
 To learn about disk sharing, see
 [Share a disk between instances](/compute/docs/disks/sharing-disks-between-vms).
@@ -1910,24 +487,9 @@ The table below shows durability for each disk type's design. 99.999% durability
 means that with 1,000 Hyperdisk volumes, you would likely go a
 hundred years without losing a single one.
 
-
-
-| 
-Hyperdisk Balanced | 
-Hyperdisk Extreme | 
-Hyperdisk ML | 
-Hyperdisk Throughput | 
-Hyperdisk Balanced High Availability | 
-|
-
-| 
-Better than 99.999% | 
-Better than 99.9999% | 
-Better than 99.999% | 
-Better than 99.999% | 
-Better than 99.9999% | 
-|
-
+| Hyperdisk Balanced | Hyperdisk Extreme | Hyperdisk ML | Hyperdisk Throughput | Hyperdisk Balanced High Availability |
+| --- | --- | --- | --- | --- |
+| Better than 99.999% | Better than 99.9999% | Better than 99.999% | Better than 99.999% | Better than 99.9999% |
 
 ## Supported disk interfaces
 
@@ -1942,20 +504,13 @@ the volume isn't attached to any instances or if the instance is suspended or
 stopped. You are charged per GiB per month. Additionally, you are billed for the
 following:
 
-- Hyperdisk Balanced charges a monthly rate for the provisioned IOPS and provisioned
-throughput (in MiB/s) in excess of the baseline values of
-3,000 IOPS and
-140 MiB/s throughput.
+- Hyperdisk Balanced charges a monthly rate for the provisioned IOPS and provisioned throughput (in MiB/s) in excess of the baseline values of 3,000 IOPS and 140 MiB/s throughput.
 
 - Hyperdisk Extreme charges a monthly rate based on the provisioned IOPS.
 
-- Hyperdisk ML charges a monthly rate based on the provisioned throughput
-(in MiB/s).
-There is no additional charge for attaching multiple VMs to a single
-Hyperdisk ML volume.
+- Hyperdisk ML charges a monthly rate based on the provisioned throughput (in MiB/s). There is no additional charge for attaching multiple VMs to a single Hyperdisk ML volume.
 
-- Hyperdisk Throughput charges a monthly rate based on the provisioned throughput
-(in MiB/s).
+- Hyperdisk Throughput charges a monthly rate based on the provisioned throughput (in MiB/s).
 
 Because the data for regional disks is written to two locations,
 the cost of Hyperdisk Balanced High Availability storage is twice the cost of Hyperdisk Balanced storage.
@@ -1981,33 +536,25 @@ Hyperdisk.
 
 ## Limitations for Hyperdisk
 
-- You can't create a [machine image](/compute/docs/machine-images) from a
-Hyperdisk volume.
+- You can't create a [machine image](/compute/docs/machine-images) from a Hyperdisk volume.
 
-- You can't [create an image](/compute/docs/images/create-delete-deprecate-private-images#create_image)
-from a Hyperdisk Extreme, Hyperdisk Throughput, or Hyperdisk Balanced High Availability volume.
+- You can't [create an image](/compute/docs/images/create-delete-deprecate-private-images#create_image) from a Hyperdisk Extreme, Hyperdisk Throughput, or Hyperdisk Balanced High Availability volume.
 
 - You can't create an instant snapshot from a Hyperdisk ML or Hyperdisk Throughput volume.
 
 - Hyperdisk Extreme, Hyperdisk ML and Hyperdisk Throughput volumes can't be used as boot disks.
 
-- You can attach a Hyperdisk ML volume to up to 100 VMs at most once every
-30 seconds.
+- You can attach a Hyperdisk ML volume to up to 100 VMs at most once every 30 seconds.
 
-- You can't create a Hyperdisk ML disk in read-write mode from a snapshot or a
-disk image. You must create the disk in read-only mode.
+- You can't create a Hyperdisk ML disk in read-write mode from a snapshot or a disk image. You must create the disk in read-only mode.
 
-- If you enable read-only mode for a Hyperdisk ML volume, you can't re-enable
-read-write mode.
+- If you enable read-only mode for a Hyperdisk ML volume, you can't re-enable read-write mode.
 
-- If you create a volume in multi-writer mode, see
-[additional limitations](/compute/docs/disks/sharing-disks-between-vms#mw-limitations).
+- If you create a volume in multi-writer mode, see [additional limitations](/compute/docs/disks/sharing-disks-between-vms#mw-limitations).
 
-- If you create a Hyperdisk Balanced volume in Confidential mode, see
-[additional limitations](/compute/docs/disks/customer-managed-encryption#limitations).
+- If you create a Hyperdisk Balanced volume in Confidential mode, see [additional limitations](/compute/docs/disks/customer-managed-encryption#limitations).
 
-- Confidential VMs with AMD SEV on C3D machine types don't support
-Hyperdisk Balanced and Hyperdisk Throughput.
+- Confidential VMs with AMD SEV on C3D machine types don't support Hyperdisk Balanced and Hyperdisk Throughput.
 
 ## What's next
 
@@ -2015,8 +562,7 @@ Hyperdisk Balanced and Hyperdisk Throughput.
 
 - Learn how to [clone a Hyperdisk volume](/compute/docs/disks/clone-duplicate-disks).
 
-- Learn about [synchronous disk replication](/compute/docs/disks/about-regional-persistent-disk)
-with Hyperdisk Balanced High Availability.
+- Learn about [synchronous disk replication](/compute/docs/disks/about-regional-persistent-disk) with Hyperdisk Balanced High Availability.
 
 - Learn about [Hyperdisk pools](/compute/docs/disks/storage-pools).
 

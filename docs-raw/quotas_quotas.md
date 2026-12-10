@@ -1,132 +1,14 @@
 # Quotas and system limits
 
 Source: https://berlin.devsitetest.how/docs/quotas/quotas
-Last updated: 2026-12-03
-
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/quotas/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Quotas
-
-](https://berlin.devsitetest.how/docs/quotas)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Resources
-
-](https://berlin.devsitetest.how/docs/quotas/quotas)
-
-
-
-
-
-
-
-
-
-
-
-
-# Quotas and system limits 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Last updated: 2026-12-10
 
 Cloud Quotas uses quotas and system limits to maintain fair resource
 allocation, prevent service overloads, and help you manage resource use.
 
 Quotas and system limits are similar but differ in the following ways:
 
-
-- *Quotas* have default values, but you can typically request
-adjustments.
+- *Quotas* have default values, but you can typically request adjustments.
 
 - *System limits* are fixed values that can't be changed.
 
@@ -142,14 +24,11 @@ help you to manage your own Google Cloud Dedicated resources.
 
 The Cloud Quotas system does the following:
 
-
 - Monitors your consumption of Google Cloud Dedicated products and services
 
 - Restricts your consumption of those resources
 
-- Provides a way to
-[request changes to the quota value](/docs/quotas/help/request_increase)
-and [automate quota adjustments](/docs/quotas/quota-adjuster)
+- Provides a way to [request changes to the quota value](/docs/quotas/help/request_increase) and [automate quota adjustments](/docs/quotas/quota-adjuster)
 
 In most cases, when you attempt to consume more of a resource than its quota
 allows, the system blocks access to the resource, and the task that
@@ -158,7 +37,7 @@ you're trying to perform fails.
 Quotas generally apply at the Google Cloud Dedicated project
 level. Your use of a resource in one project doesn't affect
 your available quota in another project. Within a Google Cloud Dedicated project, quotas
-are shared across all applications and IP addresses. 
+are shared across all applications and IP addresses.
 
 For more information, see the
 [Cloud Quotas overview](/docs/quotas/overview).
@@ -167,31 +46,11 @@ For more information, see the
 
 The following quotas apply to Cloud Quotas API requests:
 
-
-
-| 
-Quota | 
-Value | 
-|
-
-
-
-| 
-Read requests per minute, per project | 
-1200 | 
-|
-
-| 
-Update requests per minute, per project | 
-60 | 
-|
-
-| 
-Quota increase requests per day, per project | 
-300 | 
-|
-
-
+| Quota | Value |
+| --- | --- |
+| Read requests per minute, per project | 1200 |
+| Update requests per minute, per project | 60 |
+| Quota increase requests per day, per project | 300 |
 
 ## Request a quota adjustment
 

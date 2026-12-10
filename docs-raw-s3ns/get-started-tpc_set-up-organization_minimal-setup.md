@@ -3,86 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/get-started-tpc/set-up-organization/minimal-setup
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://documentation.s3ns.fr/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Minimal setup 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 When you first onboard to Cloud de Confiance, you
 are provided with a new empty
 [organization](/resource-manager/docs/cloud-platform-resource-hierarchy#organizations).
@@ -97,8 +17,7 @@ For options for a full enterprise setup, see [Set up your organization](/docs/ge
 
 Ensure the following:
 
-- You have [an identity provider (IdP) configured for your organization](/docs/get-started-tpc/set-up-identity-provider) and
-that you are able to sign in with your ID.
+- You have [an identity provider (IdP) configured for your organization](/docs/get-started-tpc/set-up-identity-provider) and that you are able to sign in with your ID.
 
 - You have [set up the Google Cloud CLI](/docs/get-started-tpc/setup-gcloud) for use with Cloud de Confiance.
 
@@ -106,31 +25,24 @@ that you are able to sign in with your ID.
 
 To add your project and network, do the following:
 
-- [Create a project](/resource-manager/docs/creating-managing-projects) in
-your organization.
+- [Create a project](/resource-manager/docs/creating-managing-projects) in your organization.
 
-- 
-
-Create and configure a VPC network called `default` in your
-project with the following commands:
-
+- Create and configure a VPC network called `default` in your project with the following commands:
 
 ```
 gcloud compute networks create default
-gcloud compute firewall-rules create default-allow-internal --allow = tcp:1-65535,udp:1-65535,icmp --source-ranges 10 .128.0.0/9
-gcloud compute firewall-rules create default-allow-ssh --allow = tcp:22
-gcloud compute firewall-rules create default-allow-rdp --allow = tcp:3389
-gcloud compute firewall-rules create default-allow-icmp --allow = icmp
+gcloud compute firewall-rules create default-allow-internal --allow=tcp:1-65535,udp:1-65535,icmp --source-ranges 10.128.0.0/9
+gcloud compute firewall-rules create default-allow-ssh --allow=tcp:22
+gcloud compute firewall-rules create default-allow-rdp --allow=tcp:3389
+gcloud compute firewall-rules create default-allow-icmp --allow=icmp
 ```
-
 
 You can now go on to try out our services.
 
 ## No default network
 
 If you're familiar with Google Cloud, you might not expect
-to have to create a network: in Google Cloud, a [default
-VPC network](/vpc/docs/vpc#default-network) (with pre-populated
+to have to create a network: in Google Cloud, a [default VPC network](/vpc/docs/vpc#default-network) (with pre-populated
 IPV4 firewall rules) is created automatically for each project. A Cloud de Confiance
 project, however, does *not* have a default network, so you need to create one
 yourself for you and your team members to get started.

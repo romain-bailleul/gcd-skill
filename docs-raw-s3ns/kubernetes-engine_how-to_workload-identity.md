@@ -3,199 +3,6 @@
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs/how-to/workload-identity
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/kubernetes-engine/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Application hosting
-
-](https://documentation.s3ns.fr/docs/application-hosting)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Kubernetes Engine (GKE)
-
-](https://documentation.s3ns.fr/kubernetes-engine/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-GKE security
-
-](https://documentation.s3ns.fr/kubernetes-engine/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/security-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Authenticate to Cloud de Confiance APIs from GKE workloads 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-[
-
-Autopilot
-
-
-](/kubernetes-engine/docs/concepts/autopilot-overview)
-
-
-
-
-
-
-
-
-
-[
-
-Standard
-
-
-](/kubernetes-engine/docs/concepts/choose-cluster-mode)
-
-
-
-
-
-
-
-
 This page shows you how to more securely access Cloud de Confiance APIs from
 your workloads that run in Google Kubernetes Engine (GKE) clusters by using
 *Workload Identity Federation for GKE*.
@@ -211,66 +18,27 @@ Before reading this page, ensure that you're familiar with
 
 ## Before you begin
 
-
 Before you start, make sure that you have performed the following tasks:
 
+- Enable the Google Kubernetes Engine API.
 
+[Enable Google Kubernetes Engine API](https://console.cloud.s3nscloud.fr/apis/enableflow?apiid=container.googleapis.com)
 
-- 
-Enable
+- To use the Google Cloud CLI for this task, [install](/sdk/docs/install) and then [initialize](/sdk/docs/initialize) the gcloud CLI. If you previously installed the gcloud CLI, get the latest version by running the `gcloud components update` command. Earlier gcloud CLI versions might not support running the commands in this document.
 
+- Ensure that the Cloud de Confiance APIs that you want to access are supported by Workload Identity Federation for GKE. For a list of supported APIs, see [Supported products and limitations](/iam/docs/federated-identity-supported-services). If the API isn't supported or if your use case is blocked by the limitations of Workload Identity Federation for that service, see [Alternative: link Kubernetes ServiceAccounts to IAM](#kubernetes-sa-to-iam) in this page.
 
+- Ensure that you have enabled the IAM Service Account Credentials API. [Enable IAM Credentials API](https://console.cloud.s3nscloud.fr/apis/api/iamcredentials.googleapis.com/overview)
 
+- Ensure that you have the following [IAM roles](/iam/docs/roles-permissions/container):
 
+  - `roles/container.admin`
 
-the Google Kubernetes Engine API.
+  - `roles/iam.serviceAccountAdmin`
 
-[
+- Ensure that you understand the [limitations of Workload Identity Federation for GKE](/kubernetes-engine/docs/concepts/workload-identity#restrictions).
 
-Enable Google Kubernetes Engine API
-
-](https://console.cloud.s3nscloud.fr/apis/enableflow?apiid=container.googleapis.com)
-
-- To use the Google Cloud CLI for this task,
-[install](/sdk/docs/install) and then
-[initialize](/sdk/docs/initialize) the
-gcloud CLI. If you previously installed the gcloud CLI, get the latest
-version by running the `gcloud components update` command. Earlier gcloud CLI versions might not support running the commands in this document.
-
-
-
-- Ensure that the Cloud de Confiance APIs that you want to access are supported
-by Workload Identity Federation for GKE. For a list of supported APIs, see
-[Supported products and limitations](/iam/docs/federated-identity-supported-services).
-If the API isn't supported or if your use case is blocked by the
-limitations of Workload Identity Federation for that service, see
-[Alternative: link Kubernetes ServiceAccounts to IAM](#kubernetes-sa-to-iam)
-in this page.
-
-- 
-
-Ensure that you have enabled the IAM Service Account Credentials API.
-
-[Enable
-IAM Credentials API](https://console.cloud.s3nscloud.fr/apis/api/iamcredentials.googleapis.com/overview)
-
-- 
-
-Ensure that you have the following [IAM roles](/iam/docs/roles-permissions/container):
-
-- `roles/container.admin`
-
-- `roles/iam.serviceAccountAdmin`
-
-- 
-
-Ensure that you understand the [limitations of Workload Identity Federation for GKE](/kubernetes-engine/docs/concepts/workload-identity#restrictions).
-
-- 
-
-Ensure that you have an existing Autopilot or Standard
-cluster. To create a new cluster, see
-[Create an Autopilot cluster](/kubernetes-engine/docs/how-to/creating-an-autopilot-cluster).
+- Ensure that you have an existing Autopilot or Standard cluster. To create a new cluster, see [Create an Autopilot cluster](/kubernetes-engine/docs/how-to/creating-an-autopilot-cluster).
 
 ## Enable Workload Identity Federation for GKE on clusters and node pools
 
@@ -286,93 +54,39 @@ You can enable Workload Identity Federation for GKE on an existing Standard clus
 using the gcloud CLI or the Cloud de Confiance console. Existing node pools
 are unaffected, but any new node pools in the cluster use Workload Identity Federation for GKE.
 
-
-
 ### gcloud
 
-- 
+- In the Cloud de Confiance console, activate Cloud Shell. [Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true) At the bottom of the Cloud de Confiance console, a [Cloud Shell](/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-
-
-
-
-
-
-In the Cloud de Confiance console, activate Cloud Shell.
-
-
-
-[Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true)
-
-
-
-At the bottom of the Cloud de Confiance console, a
-[Cloud Shell](/shell/docs/how-cloud-shell-works)
-session starts and displays a command-line prompt. Cloud Shell is a shell environment
-with the Google Cloud CLI
-already installed and with values already set for
-your current project. It can take a few seconds for the session to initialize.
-
-
-
-
-
-
-
-- 
-
-To enable Workload Identity Federation for GKE on an existing cluster, run the following
-command:
-
+- To enable Workload Identity Federation for GKE on an existing cluster, run the following command:
 
 ```
-gcloud container clusters update CLUSTER_NAME \ 
---location = LOCATION \ 
---workload-pool = PROJECT_ID .s3ns.svc.id.goog
+gcloud container clusters update CLUSTER_NAME \
+    --location=LOCATION \
+    --workload-pool=PROJECT_ID.s3ns.svc.id.goog
 ```
-
 
 Replace the following:
 
-- ` CLUSTER_NAME `: the name of your existing cluster.
+  - `CLUSTER_NAME`: the name of your existing cluster.
 
-- ` LOCATION `: the Compute Engine
-[region or zone](/compute/docs/regions-zones/viewing-regions-zones) of
-the cluster control plane, such as `us-central1` or `us-central1-a`.
+  - `LOCATION`: the Compute Engine [region or zone](/compute/docs/regions-zones/viewing-regions-zones) of the cluster control plane, such as `us-central1` or `us-central1-a`.
 
-- ` PROJECT_ID `: your Cloud de Confiance project ID.
-
-
+  - `PROJECT_ID`: your Cloud de Confiance project ID.
 
 ### Console
 
 To enable Workload Identity Federation for GKE on an existing cluster, do the following:
 
-- 
+- Go to the **Google Kubernetes Engine** page in Cloud de Confiance console. [Go to Google Kubernetes Engine](https://console.cloud.s3nscloud.fr/kubernetes/list)
 
-Go to the **Google Kubernetes Engine** page in Cloud de Confiance console.
+- In the cluster list, click the name of the cluster you want to modify.
 
-[Go to Google Kubernetes Engine](https://console.cloud.s3nscloud.fr/kubernetes/list)
+- On the cluster details page, in the **Security** section, click edit **Edit Workload Identity**.
 
-- 
+- In the **Edit Workload Identity** dialog, select the **Enable Workload Identity** checkbox.
 
-In the cluster list, click the name of the cluster you want to modify.
-
-- 
-
-On the cluster details page, in the **Security** section, click
-edit **Edit Workload Identity**.
-
-- 
-
-In the **Edit Workload Identity** dialog, select the **Enable Workload Identity** checkbox.
-
-- 
-
-Click **Save changes**.
-
-
-
+- Click **Save changes**.
 
 ### Migrate existing workloads to Workload Identity Federation for GKE
 
@@ -384,13 +98,10 @@ enabled, or update existing node pools to enable Workload Identity Federation fo
 You can only enable Workload Identity Federation for GKE on a node pool if Workload Identity Federation for GKE
 is enabled on the cluster.
 
-
 **Best practice**:
 
 Create new node pools if you also need to modify your
 applications to be compatible with Workload Identity Federation for GKE.
-
-
 
 #### Create a new node pool
 
@@ -398,29 +109,23 @@ All new node pools that you create default to using Workload Identity Federation
 cluster has Workload Identity Federation for GKE enabled. To create a new node pool with
 Workload Identity Federation for GKE enabled, run the following command:
 
-
 ```
-gcloud container node-pools create NODEPOOL_NAME \ 
---cluster = CLUSTER_NAME \ 
---location = CONTROL_PLANE_LOCATION \ 
---workload-metadata = GKE_METADATA
+gcloud container node-pools create NODEPOOL_NAME \
+    --cluster=CLUSTER_NAME \
+    --location=CONTROL_PLANE_LOCATION \
+    --workload-metadata=GKE_METADATA
 ```
-
 
 Replace the following:
 
-- ` NODEPOOL_NAME `: the name of the new node pool.
+- `NODEPOOL_NAME`: the name of the new node pool.
 
-- ` CLUSTER_NAME `: the name of the existing cluster that has
-Workload Identity Federation for GKE enabled.
+- `CLUSTER_NAME`: the name of the existing cluster that has Workload Identity Federation for GKE enabled.
 
-- ` CONTROL_PLANE_LOCATION `: the Compute Engine
-[region or zone](/compute/docs/regions-zones/viewing-regions-zones) of
-the cluster control plane, such as `us-central1` or `us-central1-a`.
+- `CONTROL_PLANE_LOCATION`: the Compute Engine [region or zone](/compute/docs/regions-zones/viewing-regions-zones) of the cluster control plane, such as `us-central1` or `us-central1-a`.
 
 The `--workload-metadata=GKE_METADATA` flag configures the node pool to use
 the GKE metadata server.
-
 
 **Best practice**:
 
@@ -428,105 +133,44 @@ Include the flag
 so that node pool creation fails if Workload Identity Federation for GKE is not enabled on the
 cluster.
 
-
-
 #### Update an existing node pool
 
 You can manually enable Workload Identity Federation for GKE on existing node pools after you
 enable Workload Identity Federation for GKE on the cluster.
 
-
-
 ### gcloud
 
-- 
+- In the Cloud de Confiance console, activate Cloud Shell. [Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true) At the bottom of the Cloud de Confiance console, a [Cloud Shell](/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-
-
-
-
-
-
-In the Cloud de Confiance console, activate Cloud Shell.
-
-
-
-[Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true)
-
-
-
-At the bottom of the Cloud de Confiance console, a
-[Cloud Shell](/shell/docs/how-cloud-shell-works)
-session starts and displays a command-line prompt. Cloud Shell is a shell environment
-with the Google Cloud CLI
-already installed and with values already set for
-your current project. It can take a few seconds for the session to initialize.
-
-
-
-
-
-
-
-- 
-
-To modify an existing node pool to use Workload Identity Federation for GKE, run the following
-command:
-
+- To modify an existing node pool to use Workload Identity Federation for GKE, run the following command:
 
 ```
-gcloud container node-pools update NODEPOOL_NAME \ 
---cluster = CLUSTER_NAME \ 
---location = CONTROL_PLANE_LOCATION \ 
---workload-metadata = GKE_METADATA
+gcloud container node-pools update NODEPOOL_NAME \
+    --cluster=CLUSTER_NAME \
+    --location=CONTROL_PLANE_LOCATION \
+    --workload-metadata=GKE_METADATA
 ```
 
-
-If a cluster has Workload Identity Federation for GKE enabled, you can selectively disable it on a
-specific node pool by explicitly specifying
-`--workload-metadata=GCE_METADATA`.
-
-
+If a cluster has Workload Identity Federation for GKE enabled, you can selectively disable it on a specific node pool by explicitly specifying `--workload-metadata=GCE_METADATA`.
 
 ### Console
 
 To modify an existing node pool to use Workload Identity Federation for GKE, perform the following
 steps:
 
-- 
+- Go to the **Google Kubernetes Engine** page in Cloud de Confiance console. [Go to Google Kubernetes Engine](https://console.cloud.s3nscloud.fr/kubernetes/list)
 
-Go to the **Google Kubernetes Engine** page in Cloud de Confiance console.
+- In the cluster list, click the name of the cluster that you want to modify.
 
-[Go to Google Kubernetes Engine](https://console.cloud.s3nscloud.fr/kubernetes/list)
+- Click the **Nodes** tab.
 
-- 
+- In the **Node Pools** section, click the name of the node pool that you want to modify.
 
-In the cluster list, click the name of the cluster that you want to modify.
+- On the **Node pool details** page, click edit **Edit**.
 
-- 
+- On the **Edit node pool** page, in the **Security** section, select the **Enable GKE Metadata Server** checkbox.
 
-Click the **Nodes** tab.
-
-- 
-
-In the **Node Pools** section, click the name of the node pool that you
-want to modify.
-
-- 
-
-On the **Node pool details** page, click edit **Edit**.
-
-- 
-
-On the **Edit node pool** page, in the **Security** section, select the
-**Enable GKE Metadata Server** checkbox.
-
-- 
-
-Click **Save**.
-
-
-
+- Click **Save**.
 
 ## Configure applications to use Workload Identity Federation for GKE
 
@@ -546,105 +190,65 @@ section.
 
 ### Configure authorization and principals
 
-- 
-
-Get credentials for your cluster:
-
+- Get credentials for your cluster:
 
 ```
-gcloud container clusters get-credentials CLUSTER_NAME \ 
---location = CONTROL_PLANE_LOCATION 
+gcloud container clusters get-credentials CLUSTER_NAME \
+    --location=CONTROL_PLANE_LOCATION
 ```
-
 
 Replace the following:
 
-- ` CLUSTER_NAME `: the name of your cluster
-that has Workload Identity Federation for GKE enabled.
+  - `CLUSTER_NAME`: the name of your cluster that has Workload Identity Federation for GKE enabled.
 
-- ` CONTROL_PLANE_LOCATION `: the Compute Engine
-[region or zone](/compute/docs/regions-zones/viewing-regions-zones) of
-the cluster control plane, such as `us-central1` or `us-central1-a`.
+  - `CONTROL_PLANE_LOCATION`: the Compute Engine [region or zone](/compute/docs/regions-zones/viewing-regions-zones) of the cluster control plane, such as `us-central1` or `us-central1-a`.
 
-- 
-
-Create a namespace to use for the Kubernetes service account. You can also
-use the `default` namespace or any existing namespace.
-
+- Create a namespace to use for the Kubernetes service account. You can also use the `default` namespace or any existing namespace.
 
 ```
-kubectl create namespace NAMESPACE 
+kubectl create namespace NAMESPACE
 ```
 
-
-- 
-
-Create a Kubernetes ServiceAccount for your application to use. You can
-also use any existing Kubernetes ServiceAccount in any namespace. If you
-don't assign a ServiceAccount to your workload, Kubernetes assigns the
-`default` ServiceAccount in the namespace.
-
+- Create a Kubernetes ServiceAccount for your application to use. You can also use any existing Kubernetes ServiceAccount in any namespace. If you don't assign a ServiceAccount to your workload, Kubernetes assigns the `default` ServiceAccount in the namespace.
 
 ```
-kubectl create serviceaccount KSA_NAME \ 
---namespace NAMESPACE 
+kubectl create serviceaccount KSA_NAME \
+    --namespace NAMESPACE
 ```
-
 
 Replace the following:
 
-- ` KSA_NAME `: the name of your new Kubernetes
-ServiceAccount.
+  - `KSA_NAME`: the name of your new Kubernetes ServiceAccount.
 
-- ` NAMESPACE `: the name of the Kubernetes namespace
-for the ServiceAccount.
+  - `NAMESPACE`: the name of the Kubernetes namespace for the ServiceAccount.
 
-- 
-
-Create an IAM allow policy that references the Kubernetes
-ServiceAccount. As a good practice, grant permissions to specific
-Cloud de Confiance resources that your application needs to access. You must
-have relevant IAM permissions to create allow policies in
-your project.
-
-For example, the following command grants the
-[Kubernetes Engine Cluster Viewer](/iam/docs/roles-permissions/container#container.clusterViewer)
-(`roles/container.clusterViewer`) role to the ServiceAccount that you
-created:
-
+- Create an IAM allow policy that references the Kubernetes ServiceAccount. As a good practice, grant permissions to specific Cloud de Confiance resources that your application needs to access. You must have relevant IAM permissions to create allow policies in your project. For example, the following command grants the [Kubernetes Engine Cluster Viewer](/iam/docs/roles-permissions/container#container.clusterViewer) (`roles/container.clusterViewer`) role to the ServiceAccount that you created:
 
 ```
-gcloud projects add-iam-policy-binding projects/ PROJECT_ID \ 
---role = roles/container.clusterViewer \ 
---member = principal://iam.googleapis.com/projects/ PROJECT_NUMBER /locations/global/workloadIdentityPools/ PROJECT_ID .s3ns.svc.id.goog/subject/ns/ NAMESPACE /sa/ KSA_NAME \ 
---condition = None
+gcloud projects add-iam-policy-binding projects/PROJECT_ID \
+    --role=roles/container.clusterViewer \
+    --member=principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PROJECT_ID.s3ns.svc.id.goog/subject/ns/NAMESPACE/sa/KSA_NAME \
+    --condition=None
 ```
-
 
 Replace the following:
 
-- ` PROJECT_ID `: your Cloud de Confiance project ID.
+  - `PROJECT_ID`: your Cloud de Confiance project ID.
 
-- ` PROJECT_NUMBER `: your numerical Cloud de Confiance
-project number.
+  - `PROJECT_NUMBER`: your numerical Cloud de Confiance project number.
 
-You can grant roles on any Cloud de Confiance resource that supports
-IAM allow policies. The syntax of the principal identifier
-depends on the Kubernetes resource. For a list of supported identifiers, see
-[Principal identifiers for Workload Identity Federation for GKE](/kubernetes-engine/docs/concepts/workload-identity#principal-id-examples).
+You can grant roles on any Cloud de Confiance resource that supports IAM allow policies. The syntax of the principal identifier depends on the Kubernetes resource. For a list of supported identifiers, see [Principal identifiers for Workload Identity Federation for GKE](/kubernetes-engine/docs/concepts/workload-identity#principal-id-examples).
 
 ### Optional: Configure service mesh options
 
 If you use Istio or Cloud Service Mesh to manage your environment, add the following
 annotation to the `metadata.annotations` field in your Pod specification:
 
-
 ```
 metadata:
-annotations:
-proxy.istio.io/config: '{ "holdApplicationUntilProxyStarts": true }'
+  annotations:
+    proxy.istio.io/config: '{ "holdApplicationUntilProxyStarts": true }'
 ```
-
 
 This annotation prevents your containers from starting until the service mesh
 proxy is ready to redirect traffic from your applications.
@@ -656,155 +260,107 @@ the bucket to the Kubernetes ServiceAccount that you created in the previous
 section. You then deploy a workload and test that the container can list
 clusters in the project.
 
-- 
-
-Create an empty Cloud Storage bucket:
-
+- Create an empty Cloud Storage bucket:
 
 ```
-gcloud storage buckets create gs:// BUCKET 
+gcloud storage buckets create gs://BUCKET
 ```
 
+Replace `BUCKET` with a name for your new bucket.
 
-Replace ` BUCKET ` with a name for your new bucket.
-
-- 
-
-Grant the
-[Storage Object Viewer](/iam/docs/roles-permissions/storage#storage.objectViewer)
-(`roles/storage.objectViewer`) role to the ServiceAccount that you
-created:
-
+- Grant the [Storage Object Viewer](/iam/docs/roles-permissions/storage#storage.objectViewer) (`roles/storage.objectViewer`) role to the ServiceAccount that you created:
 
 ```
-gcloud storage buckets add-iam-policy-binding gs:// BUCKET \ 
---role = roles/storage.objectViewer \ 
---member = principal://iam.googleapis.com/projects/ PROJECT_NUMBER /locations/global/workloadIdentityPools/ PROJECT_ID .s3ns.svc.id.goog/subject/ns/ NAMESPACE /sa/ KSA_NAME \ 
---condition = None
+gcloud storage buckets add-iam-policy-binding gs://BUCKET \
+    --role=roles/storage.objectViewer \
+    --member=principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PROJECT_ID.s3ns.svc.id.goog/subject/ns/NAMESPACE/sa/KSA_NAME \
+    --condition=None
 ```
-
 
 Replace the following:
 
-- ` PROJECT_ID `: your Cloud de Confiance project ID.
+  - `PROJECT_ID`: your Cloud de Confiance project ID.
 
-- ` PROJECT_NUMBER `: your numerical Cloud de Confiance
-project number.
+  - `PROJECT_NUMBER`: your numerical Cloud de Confiance project number.
 
-- ` NAMESPACE `: the Kubernetes namespace that contains
-the ServiceAccount.
+  - `NAMESPACE`: the Kubernetes namespace that contains the ServiceAccount.
 
-- ` KSA_NAME `: the name of the ServiceAccount.
+  - `KSA_NAME`: the name of the ServiceAccount.
 
-- 
-
-Save the following manifest as `test-app.yaml`:
-
+- Save the following manifest as `test-app.yaml`:
 
 ```
-apiVersion : v1 
-kind : Pod 
-metadata : 
-name : test-pod 
-namespace : NAMESPACE 
-spec : 
-serviceAccountName : KSA_NAME 
-containers : 
-- name : test-pod 
-image : google/cloud-sdk:slim 
-command : [ "sleep" , "infinity" ] 
-resources : 
-requests : 
-cpu : 500m 
-memory : 512Mi 
-ephemeral-storage : 10Mi 
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-pod
+  namespace: NAMESPACE
+spec:
+  serviceAccountName: KSA_NAME
+  containers:
+  - name: test-pod
+    image: google/cloud-sdk:slim
+    command: ["sleep","infinity"]
+    resources:
+      requests:
+        cpu: 500m
+        memory: 512Mi
+        ephemeral-storage: 10Mi
 ```
 
-
-- 
-
-**In Standard clusters only**, add the following to the `template.spec`
-field to place the Pods on node pools that use Workload Identity Federation for GKE.
-
-Skip this step in Autopilot clusters, which reject this nodeSelector
-because every node uses Workload Identity Federation for GKE.
-
+- **In Standard clusters only**, add the following to the `template.spec` field to place the Pods on node pools that use Workload Identity Federation for GKE. Skip this step in Autopilot clusters, which reject this nodeSelector because every node uses Workload Identity Federation for GKE.
 
 ```
-spec : 
-nodeSelector : 
-iam.gke.io/gke-metadata-server-enabled : "true" 
+spec:
+  nodeSelector:
+    iam.gke.io/gke-metadata-server-enabled: "true"
 ```
 
-
-- 
-
-Apply the configuration to your cluster:
-
+- Apply the configuration to your cluster:
 
 ```
 kubectl apply -f test-app.yaml
 ```
 
-
-- 
-
-Wait for the Pod to become ready. To check the status of the Pod, run the
-following command:
-
+- Wait for the Pod to become ready. To check the status of the Pod, run the following command:
 
 ```
-kubectl get pods --namespace = NAMESPACE 
+kubectl get pods --namespace=NAMESPACE
 ```
-
 
 When the Pod is ready, the output is similar to the following:
 
-
 ```
-NAME READY STATUS RESTARTS AGE
-test-pod 1/1 Running 0 5m27s
-```
-
-
-- 
-
-Open a shell session in the Pod:
-
-
-```
-kubectl exec -it pods/test-pod --namespace = NAMESPACE -- /bin/bash
+NAME       READY   STATUS    RESTARTS   AGE
+test-pod   1/1     Running   0          5m27s
 ```
 
-
-- 
-
-Get a list of objects in the bucket:
-
+- Open a shell session in the Pod:
 
 ```
-curl -X GET -H "Authorization: Bearer $( gcloud auth print-access-token ) " \ 
-"https://storage.googleapis.com/storage/v1/b/ BUCKET /o" 
+kubectl exec -it pods/test-pod --namespace=NAMESPACE -- /bin/bash
 ```
 
+- Get a list of objects in the bucket:
+
+```
+curl -X GET -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+    "https://storage.googleapis.com/storage/v1/b/BUCKET/o"
+```
 
 The output is the following:
 
-
 ```
 {
-"kind": "storage#objects"
+  "kind": "storage#objects"
 }
 ```
-
 
 This output shows that your Pod can access objects in the bucket.
 
 ### Alternative: link Kubernetes ServiceAccounts to IAM
 
-
 **Best practice**:
-
 
 Use IAM principal identifiers to configure
 Workload Identity Federation for GKE. However, this federated identity has specific [limitations](/iam/docs/federated-identity-supported-services) for each
@@ -812,118 +368,76 @@ supported Cloud de Confiance API. If these limitations apply to you, use the
 following steps to configure access to those APIs from your GKE
 workloads.
 
-
-
-- 
-
-Create a Kubernetes namespace:
-
+- Create a Kubernetes namespace:
 
 ```
-kubectl create namespace NAMESPACE 
+kubectl create namespace NAMESPACE
 ```
 
-
-- 
-
-Create a Kubernetes ServiceAccount:
-
+- Create a Kubernetes ServiceAccount:
 
 ```
-kubectl create serviceaccount KSA_NAME \ 
---namespace = NAMESPACE 
+kubectl create serviceaccount KSA_NAME \
+    --namespace=NAMESPACE
 ```
 
-
-- 
-
-Create an IAM service account. You can also use any existing
-IAM service account in any project in your organization.
-
+- Create an IAM service account. You can also use any existing IAM service account in any project in your organization.
 
 ```
-gcloud iam service-accounts create IAM_SA_NAME \ 
---project = IAM_SA_PROJECT_ID 
+gcloud iam service-accounts create IAM_SA_NAME \
+    --project=IAM_SA_PROJECT_ID
 ```
-
 
 Replace the following:
 
-- ` IAM_SA_NAME `: a name for your new IAM
-service account.
+  - `IAM_SA_NAME`: a name for your new IAM service account.
 
-- ` IAM_SA_PROJECT_ID `: the project ID for your
-IAM service account.
+  - `IAM_SA_PROJECT_ID`: the project ID for your IAM service account.
 
-For information on authorizing IAM service accounts to access Cloud de Confiance by S3NS
-APIs, see [Understanding service accounts](/iam/docs/understanding-service-accounts).
+For information on authorizing IAM service accounts to access Cloud de Confiance by S3NS APIs, see [Understanding service accounts](/iam/docs/understanding-service-accounts).
 
-- 
-
-Grant your IAM service account the roles that it needs on
-specific Cloud de Confiance APIs:
-
+- Grant your IAM service account the roles that it needs on specific Cloud de Confiance APIs:
 
 ```
-gcloud projects add-iam-policy-binding IAM_SA_PROJECT_ID \ 
---member "serviceAccount: IAM_SA_NAME @ IAM_SA_PROJECT_ID .s3ns.iam.gserviceaccount.com" \ 
---role " ROLE_NAME " 
+gcloud projects add-iam-policy-binding IAM_SA_PROJECT_ID \
+    --member "serviceAccount:IAM_SA_NAME@IAM_SA_PROJECT_ID.s3ns.iam.gserviceaccount.com" \
+    --role "ROLE_NAME"
 ```
 
+Replace `ROLE_NAME` with the name of the role, like `roles/spanner.viewer`.
 
-Replace ` ROLE_NAME ` with the name of the role, like
-`roles/spanner.viewer`.
-
-- 
-
-Create an IAM allow policy that gives the Kubernetes
-ServiceAccount access to impersonate the IAM service account:
-
+- Create an IAM allow policy that gives the Kubernetes ServiceAccount access to impersonate the IAM service account:
 
 ```
-gcloud iam service-accounts add-iam-policy-binding IAM_SA_NAME @ IAM_SA_PROJECT_ID .s3ns.iam.gserviceaccount.com \ 
---role roles/iam.workloadIdentityUser \ 
---member "serviceAccount: PROJECT_ID .s3ns.svc.id.goog[ NAMESPACE / KSA_NAME ]" 
+gcloud iam service-accounts add-iam-policy-binding IAM_SA_NAME@IAM_SA_PROJECT_ID.s3ns.iam.gserviceaccount.com \
+    --role roles/iam.workloadIdentityUser \
+    --member "serviceAccount:PROJECT_ID.s3ns.svc.id.goog[NAMESPACE/KSA_NAME]"
 ```
 
+The member name must include the namespace and Kubernetes ServiceAccount name. For example, `serviceAccount:example-project.s3ns.svc.id.goog[example-namespace/example-serviceaccount]`.
 
-The member name must include the namespace and Kubernetes ServiceAccount
-name. For example, `serviceAccount:example-project.s3ns.svc.id.goog[example-namespace/example-serviceaccount]`.
-
-- 
-
-Annotate the Kubernetes ServiceAccount so that GKE sees the
-link between the service accounts:
-
+- Annotate the Kubernetes ServiceAccount so that GKE sees the link between the service accounts:
 
 ```
-kubectl annotate serviceaccount KSA_NAME \ 
---namespace NAMESPACE \ 
-iam.gke.io/gcp-service-account = IAM_SA_NAME @ IAM_SA_PROJECT_ID .s3ns.iam.gserviceaccount.com
+kubectl annotate serviceaccount KSA_NAME \
+    --namespace NAMESPACE \
+    iam.gke.io/gcp-service-account=IAM_SA_NAME@IAM_SA_PROJECT_ID.s3ns.iam.gserviceaccount.com
 ```
 
+Both the IAM allow policy **and** the annotation are required when you use this method.
 
-Both the IAM allow policy **and** the annotation are
-required when you use this method.
-
-- 
-
-Optional: Annotate the Kubernetes ServiceAccount so that your applications
-get the identifier in the IAM principal identifier syntax:
-
+- Optional: Annotate the Kubernetes ServiceAccount so that your applications get the identifier in the IAM principal identifier syntax:
 
 ```
-kubectl annotate serviceaccount KSA_NAME \ 
---namespace = NAMESPACE \ 
-iam.gke.io/return-principal-id-as-email = "true" 
+kubectl annotate serviceaccount KSA_NAME \
+    --namespace=NAMESPACE \
+    iam.gke.io/return-principal-id-as-email="true"
 ```
-
 
 ## Use Workload Identity Federation for GKE from your code
 
 Authenticating to Cloud de Confiance services from your code is the same process
-as authenticating using the [Compute Engine metadata
-server](/compute/docs/storing-retrieving-metadata). When you use Workload Identity Federation for GKE, your
+as authenticating using the [Compute Engine metadata server](/compute/docs/storing-retrieving-metadata). When you use Workload Identity Federation for GKE, your
 requests to the instance metadata server are routed to the
 [GKE metadata server](/kubernetes-engine/docs/concepts/workload-identity#metadata_server).
 Existing code that authenticates using the instance metadata server (like code
@@ -941,61 +455,37 @@ these services in your cluster.
 To configure a *quota project* with Workload Identity Federation for GKE, do the
 following:
 
-- 
-
-Grant the `serviceusage.services.use` permission on the quota project
-to the Kubernetes service account.
-
+- Grant the `serviceusage.services.use` permission on the quota project to the Kubernetes service account.
 
 ```
-gcloud projects add-iam-policy-binding QUOTA_PROJECT_ID \ 
---role = roles/serviceusage.serviceUsageConsumer \ 
---member = 'principal://iam.googleapis.com/projects/ PROJECT_NUMBER /locations/global/workloadIdentityPools/ PROJECT_ID .s3ns.svc.id.goog/subject/ns/ NAMESPACE /sa/ KSA_NAME ' \ 
+gcloud projects add-iam-policy-binding QUOTA_PROJECT_ID \
+    --role=roles/serviceusage.serviceUsageConsumer \
+    --member='principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PROJECT_ID.s3ns.svc.id.goog/subject/ns/NAMESPACE/sa/KSA_NAME' \
 ```
 
+Replace `QUOTA_PROJECT_ID` with the project ID of the quota project.
 
-Replace ` QUOTA_PROJECT_ID ` with the project ID
-of the quota project.
-
-- 
-
-Annotate the Kubernetes service account with the quota project:
-
+- Annotate the Kubernetes service account with the quota project:
 
 ```
-kubectl annotate serviceaccount KSA_NAME \ 
---namespace NAMESPACE \ 
-iam.gke.io/credential-quota-project = QUOTA_PROJECT_ID 
+kubectl annotate serviceaccount KSA_NAME \
+    --namespace NAMESPACE \
+    iam.gke.io/credential-quota-project=QUOTA_PROJECT_ID
 ```
-
 
 To verify the configuration works correctly, do the following:
 
-- 
+- Create a Pod and start a shell session. See the Kubernetes documentation to [Get a Shell to a Running Container](https://kubernetes.io/docs/tasks/debug/debug-application/get-shell-running-container/).
 
-Create a Pod and start a shell session. See the Kubernetes documentation
-to [Get a Shell to a Running Container](https://kubernetes.io/docs/tasks/debug/debug-application/get-shell-running-container/).
-
-- 
-
-Make a request to the metadata server:
-
+- Make a request to the metadata server:
 
 ```
 curl -H "Metadata-Flavor: Google" http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token
 ```
 
+- Go to the **IAM Service Accounts Credentials API** page in the Cloud de Confiance console for your quota project: [Go to APIs](https://console.cloud.s3nscloud.fr/apis/api/iamcredentials.googleapis.com/metrics)
 
-- 
-
-Go to the **IAM Service Accounts Credentials API** page
-in the Cloud de Confiance console for your quota project:
-
-[Go to APIs](https://console.cloud.s3nscloud.fr/apis/api/iamcredentials.googleapis.com/metrics)
-
-- 
-
-Check for changes in traffic.
+- Check for changes in traffic.
 
 ## Clean up
 
@@ -1011,129 +501,69 @@ that you created in the
 For example, to revoke access to an Artifact Registry repository, run the following
 command:
 
-
 ```
-gcloud artifacts repositories remove-iam-policy-binding REPOSITORY_NAME \ 
---location = REPOSITORY_LOCATION \ 
---member = 'principal://iam.googleapis.com/projects/ PROJECT_NUMBER /locations/global/workloadIdentityPools/ PROJECT_ID .s3ns.svc.id.goog/subject/ns/ NAMESPACE /sa/ KSA_NAME ' \ 
---role = 'roles/artifactregistry.reader' \ 
---all
+gcloud artifacts repositories remove-iam-policy-binding REPOSITORY_NAME \
+    --location=REPOSITORY_LOCATION \
+    --member='principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PROJECT_ID.s3ns.svc.id.goog/subject/ns/NAMESPACE/sa/KSA_NAME' \
+    --role='roles/artifactregistry.reader' \
+    --all
 ```
-
 
 ### Disable Workload Identity Federation for GKE
 
 You can only disable Workload Identity Federation for GKE on Standard
 clusters.
 
-
-
 ### gcloud
 
-- 
+- In the Cloud de Confiance console, activate Cloud Shell. [Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true) At the bottom of the Cloud de Confiance console, a [Cloud Shell](/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-
-
-
-
-
-
-In the Cloud de Confiance console, activate Cloud Shell.
-
-
-
-[Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true)
-
-
-
-At the bottom of the Cloud de Confiance console, a
-[Cloud Shell](/shell/docs/how-cloud-shell-works)
-session starts and displays a command-line prompt. Cloud Shell is a shell environment
-with the Google Cloud CLI
-already installed and with values already set for
-your current project. It can take a few seconds for the session to initialize.
-
-
-
-
-
-
-
-- 
-
-Disable Workload Identity Federation for GKE on each node pool:
-
+- Disable Workload Identity Federation for GKE on each node pool:
 
 ```
-gcloud container node-pools update NODEPOOL_NAME \ 
---cluster = CLUSTER_NAME \ 
---location = CONTROL_PLANE_LOCATION \ 
---workload-metadata = GCE_METADATA
+gcloud container node-pools update NODEPOOL_NAME \
+    --cluster=CLUSTER_NAME \
+    --location=CONTROL_PLANE_LOCATION \
+    --workload-metadata=GCE_METADATA
 ```
-
 
 Repeat this command for every node pool in the cluster.
 
-- 
-
-Disable Workload Identity Federation for GKE in the cluster:
-
+- Disable Workload Identity Federation for GKE in the cluster:
 
 ```
-gcloud container clusters update CLUSTER_NAME \ 
---location = CONTROL_PLANE_LOCATION \ 
---disable-workload-identity
+gcloud container clusters update CLUSTER_NAME \
+    --location=CONTROL_PLANE_LOCATION \
+    --disable-workload-identity
 ```
-
-
-
 
 ### Console
 
-- 
+- Go to the **Google Kubernetes Engine** page in Cloud de Confiance console. [Go to Google Kubernetes Engine](https://console.cloud.s3nscloud.fr/kubernetes/list)
 
-Go to the **Google Kubernetes Engine** page in Cloud de Confiance console.
+- In the cluster list, click the name of the cluster that you want to modify.
 
-[Go to Google Kubernetes Engine](https://console.cloud.s3nscloud.fr/kubernetes/list)
+- Click the **Nodes** tab.
 
-- 
+- To disable Workload Identity Federation for GKE on each node pool, do the following for each node pool in the **Node Pools** section:
 
-In the cluster list, click the name of the cluster that you want to modify.
+  - Click the name of the node pool that you want to modify.
 
-- 
+  - On the **Node pool details** page, click edit **Edit**.
 
-Click the **Nodes** tab.
+  - On the **Edit node pool** page, in the **Security** section, clear the **Enable GKE Metadata Server** checkbox.
 
-- 
+  - Click **Save**.
 
-To disable Workload Identity Federation for GKE on each node pool, do the following for
-each node pool in the **Node Pools** section:
+- To disable Workload Identity Federation for GKE for the cluster, do the following:
 
-- Click the name of the node pool that you want to modify.
+  - Click the **Details** tab.
 
-- On the **Node pool details** page, click edit **Edit**.
+  - In the **Security** section, next to **Workload Identity**, click edit **Edit**.
 
-- On the **Edit node pool** page, in the **Security** section, clear the
-**Enable GKE Metadata Server** checkbox.
+  - In the **Edit Workload Identity** dialog, clear the **Enable Workload Identity** checkbox.
 
-- Click **Save**.
-
-- 
-
-To disable Workload Identity Federation for GKE for the cluster, do the following:
-
-- Click the **Details** tab.
-
-- In the **Security** section, next to **Workload Identity**, click
-edit **Edit**.
-
-- In the **Edit Workload Identity** dialog, clear the
-**Enable Workload Identity** checkbox.
-
-- Click **Save changes**.
-
-
-
+  - Click **Save changes**.
 
 ## Disable Workload Identity Federation for GKE in your organization
 

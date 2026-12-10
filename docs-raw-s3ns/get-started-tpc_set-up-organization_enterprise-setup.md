@@ -3,86 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/get-started-tpc/set-up-organization/enterprise-setup
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://documentation.s3ns.fr/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Enterprise setup with the Fabric FAST toolkit 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page introduces you to Fabric FAST and how to use it to configure a
 production-ready organization in
 Cloud de Confiance. Fabric FAST is a highly
@@ -98,43 +18,23 @@ initial resource setup, but provides links to Fabric FAST's extensive
 documentation for further details.
 
 If you have a smaller organization, or are developing a proof-of-concept, or if
-you are less familiar with Terraform, consider our [Basic
-setup](/docs/get-started-tpc/set-up-organization/basic-setup), which provides
+you are less familiar with Terraform, consider our [Basic setup](/docs/get-started-tpc/set-up-organization/basic-setup), which provides
 you with a relatively simple organization that's ready to deploy workloads in a
-single step. For more details, see [Which Fabric FAST setup is for
-me?](/docs/get-started-tpc/set-up-organization#which-setup).
+single step. For more details, see [Which Fabric FAST setup is for me?](/docs/get-started-tpc/set-up-organization#which-setup).
 
 ## What should I know first?
 
 Before you read this guide, you should:
 
-- 
+- Understand the basic Cloud de Confiance concepts described in the [Cloud de Confiance overview](/docs/overview/tpc-overview).
 
-Understand the basic Cloud de Confiance
-concepts described in the [Cloud de Confiance
-overview](/docs/overview/tpc-overview).
+- Understand the Cloud de Confiance [resource hierarchy](/resource-manager/docs/cloud-platform-resource-hierarchy), including organizations, folders, and projects.
 
-- 
+- Understand [organization policies](/organization-policy/overview).
 
-Understand the Cloud de Confiance [resource
-hierarchy](/resource-manager/docs/cloud-platform-resource-hierarchy),
-including organizations, folders, and projects.
+- Be familiar with using [Terraform](https://developer.hashicorp.com/terraform/intro).
 
-- 
-
-Understand [organization policies](/organization-policy/overview).
-
-- 
-
-Be familiar with using
-[Terraform](https://developer.hashicorp.com/terraform/intro).
-
-- 
-
-If you are already familiar with setting up resources for
-Google Cloud, we recommend that you review the key
-[differences between Cloud de Confiance and
-Google Cloud](/docs/get-started-tpc/differences).
+- If you are already familiar with setting up resources for Google Cloud, we recommend that you review the key [differences between Cloud de Confiance and Google Cloud](/docs/get-started-tpc/differences).
 
 If you have used Fabric FAST on Google Cloud, you can skip ahead
 to [Before you begin](#before_you_begin).
@@ -164,66 +64,45 @@ administrators as you add new stages.
 
 The Fabric FAST stages are:
 
-- **Organization setup**: Combines the organization-level bootstrap together
-with the initial configuration of the resource hierarchy. This stage
-configures high level Identity and Access Management (IAM) and organization policies,
-and the initial layers of the resource hierarchy that partitions the org
-into different environments and scopes. Fabric FAST provides a special
-`classic-gcd` dataset for this stage for use with your universe.
+- **Organization setup**: Combines the organization-level bootstrap together with the initial configuration of the resource hierarchy. This stage configures high level Identity and Access Management (IAM) and organization policies, and the initial layers of the resource hierarchy that partitions the org into different environments and scopes. Fabric FAST provides a special `classic-gcd` dataset for this stage for use with your universe.
 
-- **VPC-SC**: Implements a VPC Service Controls configuration, and includes resource
-auto-discovery.
+- **VPC-SC**: Implements a VPC Service Controls configuration, and includes resource auto-discovery.
 
-- **Networking**: Manages centralized network resources, and provides a way to
-share them to application and service teams. This stage provides several
-different design as YAML datasets, including hub-and-spoke with VPC
-peerings, VPNs, NVAs and NCC.
+- **Networking**: Manages centralized network resources, and provides a way to share them to application and service teams. This stage provides several different design as YAML datasets, including hub-and-spoke with VPC peerings, VPNs, NVAs and NCC.
 
-- **Project factory**: Allows simplified management of folder hierarchies and
-projects using YAML-based configuration files, helping you set up groups of
-projects for management by different application teams or business units.
+- **Project factory**: Allows simplified management of folder hierarchies and projects using YAML-based configuration files, helping you set up groups of projects for management by different application teams or business units.
 
-- **Security**: Manages centralized security configurations and resources like
-Cloud KMS, and provides a space for additional security-related
-resources. Typically this stage is owned by a central security team.
+- **Security**: Manages centralized security configurations and resources like Cloud KMS, and provides a space for additional security-related resources. Typically this stage is owned by a central security team.
 
 All of these stages except organization setup are optional, and their use depends on
 actual requirements. This guide focuses on the **Organization setup** stage. You
-can read more about the resources created in this stage in the [Fabric FAST
-documentation](https://github.com/GoogleCloudPlatform/cloud-foundation-fabric/blob/master/fast/stages/0-org-setup/README.md#classic-fast-dataset).
+can read more about the resources created in this stage in the [Fabric FAST documentation](https://github.com/GoogleCloudPlatform/cloud-foundation-fabric/blob/master/fast/stages/0-org-setup/README.md#classic-fast-dataset).
 
 ## Before you begin
 
 Ensure the following:
 
-- You have [an identity provider (IdP) configured for your organization](/docs/get-started-tpc/set-up-identity-provider) and
-that you are signed in to Cloud de Confiance with your administrator ID.
+- You have [an identity provider (IdP) configured for your organization](/docs/get-started-tpc/set-up-identity-provider) and that you are signed in to Cloud de Confiance with your administrator ID.
 
 - You have [set up the Google Cloud CLI](/docs/get-started-tpc/setup-gcloud) for use with Cloud de Confiance.
 
 - You have the `git` and `terraform` tools installed on your local machine:
 
-- [Install Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+  - [Install Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
-- [Install Terraform](/docs/terraform/install-configure-terraform) (minimum version 1.12)
+  - [Install Terraform](/docs/terraform/install-configure-terraform) (minimum version 1.12)
 
-- 
+- You have the following information ready:
 
-You have the following information ready:
+  - Your chosen [principal](/iam/docs/principals-overview#workforce) who should be granted administrator permissions for your organization. This can either be your own ID or (recommended) an administrator user group of which you are a member.
 
-- Your chosen [principal](/iam/docs/principals-overview#workforce) who should be granted administrator permissions for your organization. This can either be your own ID or (recommended) an administrator user group of which you are a member.
+  - Your chosen [essential contact](/resource-manager/docs/manage-essential-contacts) email address for core projects
 
-- Your chosen [essential contact](/resource-manager/docs/manage-essential-contacts) email address for core projects
-
-- 
-
-Your [organization resource](/resource-manager/docs/cloud-platform-resource-hierarchy#organizations) ID. You can find this in the Cloud de Confiance console, or by running the following Google Cloud CLI command:
-
+  - Your [organization resource](/resource-manager/docs/cloud-platform-resource-hierarchy#organizations) ID. You can find this in the Cloud de Confiance console, or by running the following Google Cloud CLI command:
 
 ```
 gcloud organizations list
 ```
-
 
 This lists all the organizations to which you belong (there should only be one!) and their corresponding IDs.
 
@@ -231,71 +110,60 @@ This lists all the organizations to which you belong (there should only be one!)
 
 Run the following commands to grant the principal running the deployment the required IAM permissions:
 
-
 ```
-export FAST_PRINCIPAL = " PRINCIPAL_ID " 
+export FAST_PRINCIPAL="PRINCIPAL_ID"
 
-export FAST_ORG_ID = " ORG_ID " 
+export FAST_ORG_ID="ORG_ID"
 
-# set needed roles (billing role only needed for organization-owned account) 
-export FAST_ROLES = "\ 
-roles/billing.admin \ 
-roles/logging.admin \ 
-roles/iam.organizationRoleAdmin \ 
-roles/orgpolicy.policyAdmin \ 
-roles/resourcemanager.folderAdmin \ 
-roles/resourcemanager.organizationAdmin \ 
-roles/resourcemanager.projectCreator \ 
-roles/resourcemanager.tagAdmin \ 
-roles/owner" 
+# set needed roles (billing role only needed for organization-owned account)
+export FAST_ROLES="\
+  roles/billing.admin \
+  roles/logging.admin \
+  roles/iam.organizationRoleAdmin \
+  roles/orgpolicy.policyAdmin \
+  roles/resourcemanager.folderAdmin \
+  roles/resourcemanager.organizationAdmin \
+  roles/resourcemanager.projectCreator \
+  roles/resourcemanager.tagAdmin \
+  roles/owner"
 
-for role in $FAST_ROLES ; do 
-gcloud organizations add-iam-policy-binding $FAST_ORG_ID \ 
---member $FAST_PRINCIPAL --role $role --condition None
-done 
+for role in $FAST_ROLES; do
+  gcloud organizations add-iam-policy-binding $FAST_ORG_ID \
+    --member $FAST_PRINCIPAL --role $role --condition None
+done
 ```
-
 
 Replace the following:
 
-- ` PRINCIPAL_ID `: An identifier for the relevant principal. You can learn more about how to specify identities and groups from Workforce Identity Federation in [Principal identifiers](/iam/docs/principal-identifiers).
+- `PRINCIPAL_ID`: An identifier for the relevant principal. You can learn more about how to specify identities and groups from Workforce Identity Federation in [Principal identifiers](/iam/docs/principal-identifiers).
 
-- ` ORG_ID `: Your organization resource ID.
+- `ORG_ID`: Your organization resource ID.
 
 ### Create a temporary project
 
 Fabric FAST Terraform requires at least one existing project to run, because organization policy services are not automatically available at the organization root during initial setup. If this is your first time applying the Terraform in an empty organization, create a temporary project at the root of your new organization with the following steps:
 
-- [Create a project](/resource-manager/docs/creating-managing-projects) in
-your organization and make a note of its project ID.
+- [Create a project](/resource-manager/docs/creating-managing-projects) in your organization and make a note of its project ID.
 
-- 
-
-Set the project as your current project for the Google Cloud CLI:
-
+- Set the project as your current project for the Google Cloud CLI:
 
 ```
-gcloud config set project PROJECT_ID 
+gcloud config set project PROJECT_ID
 ```
 
-
-- 
-
-Enable the required services in your project by running the following command:
-
+- Enable the required services in your project by running the following command:
 
 ```
-gcloud services enable \ 
-bigquery.googleapis.com \ 
-cloudbilling.googleapis.com \ 
-cloudresourcemanager.googleapis.com \ 
-essentialcontacts.googleapis.com \ 
-iam.googleapis.com \ 
-logging.googleapis.com \ 
-orgpolicy.googleapis.com \ 
-serviceusage.googleapis.com
+gcloud services enable \
+ bigquery.googleapis.com \
+ cloudbilling.googleapis.com \
+ cloudresourcemanager.googleapis.com \
+ essentialcontacts.googleapis.com \
+ iam.googleapis.com \
+ logging.googleapis.com \
+ orgpolicy.googleapis.com \
+ serviceusage.googleapis.com
 ```
-
 
 You can delete this project if you like once you have finished your setup.
 
@@ -303,19 +171,15 @@ You can delete this project if you like once you have finished your setup.
 
 Clone the Fabric FAST repository to your local machine by running the following command:
 
-
 ```
 git clone https://github.com/GoogleCloudPlatform/cloud-foundation-fabric.git
 ```
 
-
 After the files are copied to your machine, change to the Fabric FAST organization setup stage root directory as your working directory to get started.
-
 
 ```
 cd cloud-foundation-fabric/fast/stages/0-org-setup
 ```
-
 
 ## Apply the Organization setup Terraform
 
@@ -341,5 +205,4 @@ customization to work with Cloud de Confiance.
 
 ## What's next
 
-- Explore your organization and verify your setup by trying a [suggested
-tutorial](/docs/get-started-tpc/suggested-tutorials)
+- Explore your organization and verify your setup by trying a [suggested tutorial](/docs/get-started-tpc/suggested-tutorials)

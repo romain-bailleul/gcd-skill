@@ -3,142 +3,6 @@
 Source: https://berlin.devsitetest.how/iam/docs/configuring-temporary-access
 Last updated: 2026-12-08
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/iam/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Security
-
-](https://berlin.devsitetest.how/docs/security)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-IAM
-
-](https://berlin.devsitetest.how/iam/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/iam/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Configure temporary access 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This topic describes how to set temporary (expiring) access to Google Cloud Dedicated in Germany
 resources using conditional role bindings in your allow policies. By using the
 [date/time attributes](/iam/docs/conditions-attribute-reference#date-time), you
@@ -148,245 +12,11 @@ time or on a scheduled and recurring basis.
 
 ## Before you begin
 
-- Read [Conditions Overview](/iam/docs/conditions-overview) to understand the
-basics of Identity and Access Management (IAM) conditional role bindings.
+- Read [Conditions Overview](/iam/docs/conditions-overview) to understand the basics of Identity and Access Management (IAM) conditional role bindings.
 
-- Review the
-[date/time attributes](/iam/docs/conditions-attribute-reference#date-time)
-that can be used in a condition expression. Date/time attributes are
-recognized by all Google Cloud Dedicated services.
+- Review the [date/time attributes](/iam/docs/conditions-attribute-reference#date-time) that can be used in a condition expression. Date/time attributes are recognized by all Google Cloud Dedicated services.
 
 ### Required roles
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 To get the permissions that
 you need to manage conditional role bindings,
@@ -394,171 +24,47 @@ you need to manage conditional role bindings,
 ask your administrator to grant you the
 following IAM roles:
 
+- To manage access to projects: [Project IAM Admin](/iam/docs/roles-permissions/resourcemanager#resourcemanager.projectIamAdmin) (`roles/resourcemanager.projectIamAdmin`) on the project
 
+- To manage access to folders: [Folder Admin](/iam/docs/roles-permissions/resourcemanager#resourcemanager.folderAdmin) (`roles/resourcemanager.folderAdmin`) on the folder
 
+- To manage access to projects, folders, and organizations: [Organization Admin](/iam/docs/roles-permissions/resourcemanager#resourcemanager.organizationAdmin) (`roles/resourcemanager.organizationAdmin`) on the organization
 
-
-
-
-
-
-
-
-
-- 
-To manage access to projects:
-[Project IAM Admin ](/iam/docs/roles-permissions/resourcemanager#resourcemanager.projectIamAdmin) (`roles/resourcemanager.projectIamAdmin`)
-on the project
-
-
-
-
-
-- 
-To manage access to folders:
-[Folder Admin ](/iam/docs/roles-permissions/resourcemanager#resourcemanager.folderAdmin) (`roles/resourcemanager.folderAdmin`)
-on the folder
-
-
-
-
-
-- 
-To manage access to projects, folders, and organizations:
-[Organization Admin ](/iam/docs/roles-permissions/resourcemanager#resourcemanager.organizationAdmin) (`roles/resourcemanager.organizationAdmin`)
-on the organization
-
-
-
-
-
-- 
-To manage access to almost all Google Cloud Dedicated resources:
-[Security Admin ](/iam/docs/roles-permissions/iam#iam.securityAdmin) (`roles/iam.securityAdmin`)
-on the project, folder, or organization whose resources you want to manage access to
-
-
-
-
-
-
-
-
-
+- To manage access to almost all Google Cloud Dedicated resources: [Security Admin](/iam/docs/roles-permissions/iam#iam.securityAdmin) (`roles/iam.securityAdmin`) on the project, folder, or organization whose resources you want to manage access to
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](/iam/docs/granting-changing-revoking-access).
-
-
-
-
-
-
-
 
 These predefined roles contain
 
 the permissions required to manage conditional role bindings. To see the exact permissions that are
 required, expand the **Required permissions** section:
 
-
-
-
-
-
 #### Required permissions
-
-
 
 The following permissions are required to manage conditional role bindings:
 
+- To manage access to projects:
 
+  - `resourcemanager.projects.getIamPolicy` on the project
 
+  - `resourcemanager.projects.setIamPolicy` on the project
 
+- To manage access to folders:
 
-- 
-To manage access to projects:
+  - `resourcemanager.folders.getIamPolicy` on the folder
 
+  - `resourcemanager.folders.setIamPolicy` on the folder
 
+- To manage access to organizations:
 
+  - `resourcemanager.organizations.getIamPolicy` on the organization
 
-- 
-`resourcemanager.projects.getIamPolicy`
-on the project
-
-
-- 
-`resourcemanager.projects.setIamPolicy`
-on the project
-
-
-
-
-
-
-
-- 
-To manage access to folders:
-
-
-
-
-- 
-`resourcemanager.folders.getIamPolicy`
-on the folder
-
-
-- 
-`resourcemanager.folders.setIamPolicy`
-on the folder
-
-
-
-
-
-
-
-- 
-To manage access to organizations:
-
-
-
-
-- 
-`resourcemanager.organizations.getIamPolicy`
-on the organization
-
-
-- 
-`resourcemanager.organizations.setIamPolicy`
-on the organization
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  - `resourcemanager.organizations.setIamPolicy` on the organization
 
 You might also be able to get
 these permissions
 with [custom roles](/iam/docs/creating-custom-roles) or
 other [predefined roles](/iam/docs/roles-overview#predefined).
-
-
-
-
-
-
-
-
 
 ## Grant temporary access
 
@@ -576,146 +82,43 @@ binding.
 
 To grant expirable access to a project resource:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ### Console
 
+- In the Google Cloud Dedicated console, go to the **IAM** page. [Go to the IAM page](https://console.cloud.berlin-build0.goog/iam-admin/iam)
 
+- From the list of principals, locate the desired principal and click the * edit* button.
 
+- From the **Edit permissions** panel, locate the desired role to configure a condition for. Then under **IAM condition (optional)**, click **Add IAM condition**.
 
+- In the **Edit condition** panel, enter a title and optional description for the condition.
 
+- You can add a condition expression using either the **Condition builder** or the **Condition editor**. The condition builder provides an interactive interface to select your desired condition type, operator, and other applicable details about the expression. The condition editor provides a text-based interface to manually enter an expression using [CEL syntax](/iam/docs/conditions-overview#cel). **Condition builder**:
 
-- 
+  - From the **Condition type** drop-down, select **Expiring Access**.
 
-In the Google Cloud Dedicated console, go to the **IAM** page.
+  - From the **Operator** drop-down, select **by**.
 
+  - From the **Time** drop-down, click the * date_range* button to select from a date and time range.
 
-[Go to the IAM page](https://console.cloud.berlin-build0.goog/iam-admin/iam)
+  - Click **Save** to apply the condition.
 
-- 
-
-From the list of principals, locate the desired principal and click the
-* 
-edit * button.
-
-- 
-
-From the **Edit permissions** panel, locate the desired role to
-configure a condition for. Then under **IAM condition (optional)**, click
-**Add IAM condition**.
-
-- 
-
-In the **Edit condition** panel, enter a title and optional
-description for the condition.
-
-- 
-
-You can add a condition expression using either the **Condition
-builder** or the **Condition editor**. The condition
-builder provides an interactive interface to select your desired
-condition type, operator, and other applicable details about the
-expression. The condition editor provides a text-based interface to
-manually enter an expression using
-[CEL syntax](/iam/docs/conditions-overview#cel).
-
-**Condition builder**:
-
-- From the **Condition type** drop-down, select **Expiring
-Access**.
-
-- From the **Operator** drop-down, select **by**.
-
-- From the **Time** drop-down, click the
-*
-date_range *
-button to select from a date and time range.
-
-- Click **Save** to apply the condition.
-
-- After the **Edit condition** panel is closed, click **Save**
-again from the **Edit permissions** panel to update your allow policy.
+  - After the **Edit condition** panel is closed, click **Save** again from the **Edit permissions** panel to update your allow policy.
 
 **Condition editor**:
 
-- 
-
-Click the **Condition editor** tab and enter the following
-expression (replacing the timestamp with your own):
-
+  - Click the **Condition editor** tab and enter the following expression (replacing the timestamp with your own):
 
 ```
-request.time 
+request.time < timestamp("2020-07-01T00:00:00.000Z")
+```
 
-- 
+  - After entering your expression, you can optionally choose to validate the CEL syntax by clicking **Run Linter** above the text box on the top-right.
 
-After entering your expression, you can optionally choose to validate
-the CEL syntax by clicking **Run Linter** above the text box on the
-top-right.
+  - Click **Save** to apply the condition.
 
-- 
+  - After the **Edit condition** panel is closed, click **Save** again from the **Edit permissions** panel to update your allow policy.
 
-Click **Save** to apply the condition.
-
-- 
-
-After the **Edit condition** panel is closed, click **Save**
-again from the **Edit permissions** panel to update your allow policy.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### gcloud 
-
-
-
-
-
+### gcloud
 
 Allow policies are set using the
 [read-modify-write](/iam/docs/granting-changing-revoking-access#policy-overview)
@@ -728,122 +131,76 @@ example, the JSON version of the allow policy is downloaded to a path on disk.
 
 Command:
 
-
 ```
-gcloud projects get-iam-policy project-id --format=json > filepath 
+gcloud projects get-iam-policy project-id --format=json > filepath
 ```
-
 
 The JSON format of the allow policy is downloaded:
 
-
 ```
-{ 
-"bindings" : [ 
-{ 
-"members" : [ 
-"principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com" 
-], 
-"role" : "roles/owner" 
-}, 
-{ 
-"members" : [ 
-"principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group" 
-], 
-"role" : "roles/iam.securityReviewer" 
-} 
-], 
-"etag" : "BwWKmjvelug=" , 
-"version" : 1 
-} 
+{
+  "bindings": [
+    {
+      "members": [
+        "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
+      ],
+      "role": "roles/owner"
+    },
+    {
+      "members": [
+        "principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
+      ],
+      "role": "roles/iam.securityReviewer"
+    }
+  ],
+  "etag": "BwWKmjvelug=",
+  "version": 1
+}
 ```
-
 
 To configure the allow policy with expirable access, add the following
 highlighted condition expression (replacing the timestamp with your own). The
 gcloud CLI updates the version automatically:
 
-
 ```
-{ 
-"bindings" : [ 
-{ 
-"members" : [ 
-"principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com" 
-], 
-"role" : "roles/owner" 
-}, 
-{ 
-"members" : [ 
-"principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group" 
-], 
-"role" : "roles/iam.securityReviewer" , 
-"condition" : { 
-"title" : "Expires_July_1_2020" , 
-"description" : "Expires on July 1, 2020" , 
-"expression" : 
-"request.time 
-} 
-} 
-], 
-"etag" : "BwWKmjvelug=" , 
-"version" : 3 
-} 
+{
+  "bindings": [
+    {
+      "members": [
+        "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
+      ],
+      "role": "roles/owner"
+    },
+    {
+      "members": [
+        "principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
+      ],
+      "role": "roles/iam.securityReviewer",
+      "condition": {
+        "title": "Expires_July_1_2020",
+        "description": "Expires on July 1, 2020",
+        "expression":
+          "request.time < timestamp('2020-07-01T00:00:00.000Z')"
+      }
+    }
+  ],
+  "etag": "BwWKmjvelug=",
+  "version": 3
+}
 ```
-
 
 Next, set the new allow policy by executing the
 [`gcloud projects set-iam-policy`](/sdk/gcloud/reference/projects/set-iam-policy)
 command:
 
-
 ```
-gcloud projects set-iam-policy project-id filepath 
+gcloud projects set-iam-policy project-id filepath
 ```
-
 
 The new allow policy is applied, and the group's role grant will expire at
 the specified time.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### REST 
-
-
-
-
-
+### REST
 
 Use the [read-modify-write](/iam/docs/granting-changing-revoking-access#policy-overview)
 pattern to allow access until a specific time.
@@ -851,219 +208,54 @@ pattern to allow access until a specific time.
 **First, read the allow policy for the project:**
 
 The Resource Manager API's
-`[projects.getIamPolicy](/resource-manager/reference/rest/v1/projects/getIamPolicy)`
+`projects.getIamPolicy`
 
 method gets a project's allow policy.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Before using any of the request data,
 make the following replacements:
 
+- `PROJECT_ID`: Your Google Cloud Dedicated project ID. Project IDs are alphanumeric strings, like `my-project`.
 
-- ` PROJECT_ID `: Your Google Cloud Dedicated project
-ID. Project IDs are alphanumeric strings, like `my-project`.
-
-- ` POLICY_VERSION `: The policy version to be
-returned. Requests should specify the most recent policy version, which is policy version
-3. See [Specifying
-a policy version when getting a policy](/iam/docs/allow-policies#specifying-version-get) for details.
+- `POLICY_VERSION`: The policy version to be returned. Requests should specify the most recent policy version, which is policy version 3. See [Specifying a policy version when getting a policy](/iam/docs/allow-policies#specifying-version-get) for details.
 
 HTTP method and URL:
 
-
-
 ```
-POST https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :getIamPolicy
+POST https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:getIamPolicy
 ```
-
-
 
 Request JSON body:
 
-
-
 ```
 {
-"options": {
-"requestedPolicyVersion": POLICY_VERSION 
-}
+  "options": {
+    "requestedPolicyVersion": POLICY_VERSION
+  }
 }
 ```
-
-
 
 To send your request, expand one of these options:
 
-
-
 #### curl (Linux, macOS, or Cloud Shell)
-
-
-
-
-
-
-
-
-
-
 
 Save the request body in a file named `request.json`,
 and execute the following command:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-curl -X POST \
--H "Authorization: Bearer $(gcloud auth print-access-token)" \
--H "Content-Type: application/json; charset=utf-8" \
--d @request.json \
-"https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :getIamPolicy"
+curl -X POST \     -H "Authorization: Bearer $(gcloud auth print-access-token)" \     -H "Content-Type: application/json; charset=utf-8" \     -d @request.json \     "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:getIamPolicy"
 ```
-
-
-
-
 
 #### PowerShell (Windows)
 
-
-
-
-
-
-
-
-
-
-
 Save the request body in a file named `request.json`,
 and execute the following command:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-$cred = gcloud auth print-access-token
-$headers = @{ "Authorization" = "Bearer $cred" }
-
-Invoke-WebRequest `
--Method POST `
--Headers $headers `
--ContentType: "application/json; charset=utf-8" `
--InFile request.json `
--Uri "https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :getIamPolicy" | Select-Object -Expand Content
+$cred = gcloud auth print-access-token$headers = @{ "Authorization" = "Bearer $cred" }Invoke-WebRequest `    -Method POST `    -Headers $headers `    -ContentType: "application/json; charset=utf-8" `    -InFile request.json `    -Uri "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:getIamPolicy" | Select-Object -Expand Content
 ```
-
-
-
-
 
 #### APIs Explorer (browser)
-
-
-
 
 Copy the request body and open the
 
@@ -1073,296 +265,130 @@ You can interact with this tool to send requests.
 
 Paste the request body in this tool, complete any other required fields, and click **Execute**.
 
-
-
-
-
-
-
 You should receive a JSON response similar to the following:
 
-
-
-
-
-
 ```
 {
-"version": 1,
-"etag": "BwWKmjvelug=",
-"bindings": [
-{
-"role": "roles/owner",
-"members": [
-"principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
-]
-},
-{
-"role": "roles/iam.securityReviewer",
-"members": [
-"principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
-]
-}
-]
+  "version": 1,
+  "etag": "BwWKmjvelug=",
+  "bindings": [
+    {
+      "role": "roles/owner",
+      "members": [
+        "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
+      ]
+    },
+    {
+      "role": "roles/iam.securityReviewer",
+      "members": [
+        "principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
+      ]
+    }
+  ]
 }
 ```
-
-
 
 **Next, modify the allow policy so that it allows access until a specific
 time.** Make sure to change the `version` field to the value
 `3`:
 
-
 ```
-{ 
-"version" : 3 , 
-"etag" : "BwWKmjvelug=" , 
-"bindings" : [ 
-{ 
-"role" : "roles/owner" , 
-"members" : [ 
-"principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com" 
-] 
-}, 
-{ 
-"role" : "roles/iam.securityReviewer" , 
-"members" : [ 
-"principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group" 
-], 
-"condition" : { 
-"title" : "Expires_July_1_2020" , 
-"description" : "Expires on July 1, 2020" , 
-"expression" : 
-"request.time 
-} 
-} 
-] 
-} 
+{
+  "version": 3,
+  "etag": "BwWKmjvelug=",
+  "bindings": [
+    {
+      "role": "roles/owner",
+      "members": [
+        "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
+      ]
+    },
+    {
+      "role": "roles/iam.securityReviewer",
+      "members": [
+        "principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
+      ],
+      "condition": {
+        "title": "Expires_July_1_2020",
+        "description": "Expires on July 1, 2020",
+        "expression":
+          "request.time < timestamp('2020-07-01T00:00:00.000Z')"
+      }
+    }
+  ]
+}
 ```
-
 
 **Finally, write the updated allow policy:**
 
 The Resource Manager API's
-`[projects.setIamPolicy](/resource-manager/reference/rest/v1/projects/setIamPolicy)`
+`projects.setIamPolicy`
 
 method sets the allow policy in the request as the project's new allow policy.
-
-
-
-
-
-
-
-
-
-
-
 
 Before using any of the request data,
 make the following replacements:
 
-
-- ` PROJECT_ID `: Your Google Cloud Dedicated project
-ID. Project IDs are alphanumeric strings, like `my-project`.
+- `PROJECT_ID`: Your Google Cloud Dedicated project ID. Project IDs are alphanumeric strings, like `my-project`.
 
 HTTP method and URL:
 
-
-
 ```
-POST https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :setIamPolicy
+POST https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:setIamPolicy
 ```
-
-
 
 Request JSON body:
 
-
-
 ```
 {
-"policy": {
-"version": 3,
-"etag": "BwWKmjvelug=",
-"bindings": [
-{
-"role": "roles/owner",
-"members": [
-"principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
-]
-},
-{
-"role": "roles/iam.securityReviewer",
-"members": [
-"principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
-],
-"condition": {
-"title": "Expires_July_1_2020",
-"description": "Expires on July 1, 2020",
-"expression":
-"request.time 
-
+  "policy": {
+    "version": 3,
+    "etag": "BwWKmjvelug=",
+    "bindings": [
+      {
+        "role": "roles/owner",
+        "members": [
+          "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
+        ]
+      },
+      {
+        "role": "roles/iam.securityReviewer",
+        "members": [
+          "principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
+        ],
+        "condition": {
+          "title": "Expires_July_1_2020",
+          "description": "Expires on July 1, 2020",
+          "expression":
+            "request.time < timestamp('2020-07-01T00:00:00.000Z')"
+        }
+      }
+    ]
+  }
+}
+```
 
 To send your request, expand one of these options:
 
-
-
 #### curl (Linux, macOS, or Cloud Shell)
-
-
-
-
-
-
-
-
-
-
 
 Save the request body in a file named `request.json`,
 and execute the following command:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-curl -X POST \
--H "Authorization: Bearer $(gcloud auth print-access-token)" \
--H "Content-Type: application/json; charset=utf-8" \
--d @request.json \
-"https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :setIamPolicy"
+curl -X POST \     -H "Authorization: Bearer $(gcloud auth print-access-token)" \     -H "Content-Type: application/json; charset=utf-8" \     -d @request.json \     "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:setIamPolicy"
 ```
-
-
-
-
 
 #### PowerShell (Windows)
 
-
-
-
-
-
-
-
-
-
-
 Save the request body in a file named `request.json`,
 and execute the following command:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-$cred = gcloud auth print-access-token
-$headers = @{ "Authorization" = "Bearer $cred" }
-
-Invoke-WebRequest `
--Method POST `
--Headers $headers `
--ContentType: "application/json; charset=utf-8" `
--InFile request.json `
--Uri "https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :setIamPolicy" | Select-Object -Expand Content
+$cred = gcloud auth print-access-token$headers = @{ "Authorization" = "Bearer $cred" }Invoke-WebRequest `    -Method POST `    -Headers $headers `    -ContentType: "application/json; charset=utf-8" `    -InFile request.json `    -Uri "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:setIamPolicy" | Select-Object -Expand Content
 ```
-
-
-
-
 
 #### APIs Explorer (browser)
-
-
-
 
 Copy the request body and open the
 
@@ -1372,31 +398,7 @@ You can interact with this tool to send requests.
 
 Paste the request body in this tool, complete any other required fields, and click **Execute**.
 
-
-
-
-
 The response contains the updated allow policy.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Manage access based on days/hours of the week
 
@@ -1413,207 +415,80 @@ Google Cloud Dedicated during the work week and during scheduled work hours.
 To grant access to a project resource for only certain days or hours of the
 week on a recurring basis:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ### Console
 
+- In the Google Cloud Dedicated console, go to the **IAM** page. [Go to the IAM page](https://console.cloud.berlin-build0.goog/iam-admin/iam)
 
+- From the list of principals, locate the desired principal and click the * edit* button.
 
+- From the **Edit permissions** panel, locate the desired role to configure a condition for. Then under **IAM condition (optional)**, click **Add IAM condition**.
 
+- In the **Edit condition** panel, enter a title and optional description for the condition.
 
+- You can add a condition expression using either the **Condition builder** or the **Condition editor**. The condition builder provides an interactive interface to select your desired condition type, operator, and other applicable details about the expression. The condition editor provides a text-based interface to manually enter an expression using [CEL syntax](/iam/docs/conditions-overview#cel). **Condition builder**:
 
-- 
+  - Click **Add**.
 
-In the Google Cloud Dedicated console, go to the **IAM** page.
+  - From the **Condition type** drop-down, select **Time** *arrow_right* **Schedule** * arrow_right* **Day of Week**.
 
-[Go to the IAM page](https://console.cloud.berlin-build0.goog/iam-admin/iam)
+  - From the **Operator** drop-down, select **After or On**.
 
-- 
+  - From the **Day of Week** drop-down, select **Monday**.
 
-From the list of principals, locate the desired principal and click the
-* 
-edit * button.
+  - From the **Choose a time zone** drop-down, select your desired time zone from the list.
 
-- 
+  - Ensure that the **And** operator is selected on the left, and then click **Add** again.
 
-From the **Edit permissions** panel, locate the desired role to
-configure a condition for. Then under **IAM condition (optional)**, click
-**Add IAM condition**.
+  - From the **Condition type** drop-down, select **Time** *arrow_right* **Schedule** *arrow_right* **Day of Week**.
 
-- 
+  - From the **Operator** drop-down, select **Before or On**.
 
-In the **Edit condition** panel, enter a title and optional description
-for the condition.
+  - From the **Day of Week** drop-down, select **Friday**.
 
-- 
+  - From the **Choose a time zone** drop-down, select your desired time zone from the list.
 
-You can add a condition expression using either the **Condition
-builder** or the **Condition editor**. The condition
-builder provides an interactive interface to select your desired
-condition type, operator, and other applicable details about the
-expression. The condition editor provides a text-based interface to
-manually enter an expression using
-[CEL syntax](/iam/docs/conditions-overview#cel).
+At this point, you've configured access only on Monday through Friday. Now, you will configure access from 9 AM (09:00) to 5 PM (17:00).
 
-**Condition builder**:
+  - Ensure that the **And** operator is selected on the left, and then click **Add** again.
 
-- Click **Add**.
+  - From the **Condition type** drop-down, select **Time** *arrow_right* **Schedule** *arrow_right* **Hour of Day**.
 
-- From the **Condition type** drop-down, select **Time**
-* arrow_right *
-**Schedule**
-* arrow_right *
-**Day of Week**.
+    - From the **Operator** drop-down, select **After or On**.
 
-- From the **Operator** drop-down, select **After or On**.
+    - From the **Hour of Day** drop-down, select **9** (9 AM).
 
-- From the **Day of Week** drop-down, select **Monday**.
+    - From the **Choose a time zone** drop-down, select your desired time zone from the list.
 
-- From the **Choose a time zone** drop-down, select your desired time
-zone from the list.
+    - From the **Condition type** drop-down, select **Time** *arrow_right* **Schedule** *arrow_right* **Hour of Day**.
 
-- Ensure that the **And** operator is selected on the left, and then
-click **Add** again.
+    - From the **Operator** drop-down, select **Before or On**. Note that for this selection, "on" will logically evaluate to all times between 17:00 (5 PM) and 17:59 (5:59 PM). To set access to expire at 4:59 PM, ensure the hour is set to 16 instead of 17.
 
-- From the **Condition type** drop-down, select **Time**
-* arrow_right *
-**Schedule**
-* arrow_right *
-**Day of Week**.
+    - From the **Hour of Day** drop-down, select **17** (5 PM).
 
-- From the **Operator** drop-down, select **Before or On**.
+    - From the **Choose a time zone** drop-down, select your desired time zone from the list.
 
-- From the **Day of Week** drop-down, select **Friday**.
+    - Click **Save** to apply the condition.
 
-- From the **Choose a time zone** drop-down, select your desired time
-zone from the list.
+    - Once the **Edit condition** panel is closed, click **Save** again from the **Edit permissions** panel to update your allow policy.
 
-At this point, you've configured access only on Monday through Friday.
-Now, you will configure access from 9 AM (09:00) to 5 PM (17:00).
+You've now configured access from Monday to Friday, 9 AM to 5 PM. **Condition editor**:
 
-- Ensure that the **And** operator is selected on the left, and then
-click **Add** again.
-
-- 
-
-From the **Condition type** drop-down, select **Time**
-* arrow_right *
-**Schedule**
-* arrow_right *
-**Hour of Day**.
-
-- From the **Operator** drop-down, select **After or On**.
-
-- From the **Hour of Day** drop-down, select **9** (9 AM).
-
-- From the **Choose a time zone** drop-down, select your desired time
-zone from the list.
-
-- From the **Condition type** drop-down, select **Time**
-* arrow_right *
-**Schedule**
-* arrow_right *
-**Hour of Day**.
-
-- From the **Operator** drop-down, select **Before or On**. Note
-that for this selection, "on" will logically evaluate to all times
-between 17:00 (5 PM) and 17:59 (5:59 PM). To set access to expire at
-4:59 PM, ensure the hour is set to 16 instead of 17.
-
-- From the **Hour of Day** drop-down, select **17** (5 PM).
-
-- From the **Choose a time zone** drop-down, select your desired time
-zone from the list.
-
-- Click **Save** to apply the condition.
-
-- Once the **Edit condition** panel is closed, click **Save**
-again from the **Edit permissions** panel to update your allow policy.
-
-You've now configured access from Monday to Friday, 9 AM to 5 PM.
-
-**Condition editor**:
-
-- 
-
-Click the **Condition editor** tab and enter the following
-expression (replacing the placeholder values with your own):
-
+    - Click the **Condition editor** tab and enter the following expression (replacing the placeholder values with your own):
 
 ```
 request.time.getHours("Europe/Berlin") >= 9 &&
-request.time.getHours("Europe/Berlin") = 1 &&
-request.time.getDayOfWeek("Europe/Berlin") 
+request.time.getHours("Europe/Berlin") <= 17 &&
+request.time.getDayOfWeek("Europe/Berlin") >= 1 &&
+request.time.getDayOfWeek("Europe/Berlin") <= 5
+```
 
-- 
+    - After entering your expression, you can optionally choose to validate the CEL syntax by clicking **Run Linter** above the text box on the top-right.
 
-After entering your expression, you can optionally choose to validate
-the CEL syntax by clicking **Run Linter** above the text box on the
-top-right.
+    - Click **Save** to apply the condition.
 
-- 
+    - Once the **Edit condition** panel is closed, click **Save** again from the **Edit permissions** panel to update your allow policy.
 
-Click **Save** to apply the condition.
-
-- 
-
-Once the **Edit condition** panel is closed, click **Save**
-again from the **Edit permissions** panel to update your allow policy.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### gcloud 
-
-
-
-
-
+### gcloud
 
 Allow policies are set using the
 [read-modify-write](/iam/docs/granting-changing-revoking-access#policy-overview)
@@ -1626,120 +501,75 @@ example, the JSON version of the allow policy is downloaded to a path on disk.
 
 Command:
 
-
 ```
-gcloud projects get-iam-policy project-id --format=json > filepath 
+gcloud projects get-iam-policy project-id --format=json > filepath
 ```
-
 
 The JSON format of the allow policy is downloaded:
 
-
 ```
-{ 
-"bindings" : [ 
-{ 
-"members" : [ 
-"principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com" 
-], 
-"role" : "roles/owner" 
-}, 
-{ 
-"members" : [ 
-"principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group" 
-], 
-"role" : "roles/bigquery.dataViewer" 
-} 
-], 
-"etag" : "BwWKmjvelug=" , 
-"version" : 1 
-} 
+{
+  "bindings": [
+    {
+      "members": [
+        "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
+      ],
+      "role": "roles/owner"
+    },
+    {
+      "members": [
+        "principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
+      ],
+      "role": "roles/bigquery.dataViewer"
+    }
+  ],
+  "etag": "BwWKmjvelug=",
+  "version": 1
+}
 ```
-
 
 To configure the allow policy with scheduled access, add the following
 highlighted condition expression (replacing the timestamp with your own). The
 gcloud CLI updates the version automatically:
 
-
 ```
-{ 
-"bindings" : [ 
-{ 
-"members" : [ 
-"principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com" 
-], 
-"role" : "roles/owner" 
-}, 
-{ 
-"members" : [ 
-"principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group" 
-], 
-"role" : "roles/bigquery.dataViewer" , 
-"condition" : { 
-"title" : "Business_hours" , 
-"description" : "Business hours Monday-Friday" , 
-"expression" : "request.time.getHours('Europe/Berlin') >= 9 && request.time.getHours('Europe/Berlin') = 1 && request.time.getDayOfWeek('Europe/Berlin') 
-} 
-} 
-], 
-"etag" : "BwWKmjvelug=" , 
-"version" : 3 
-} 
+{
+  "bindings": [
+    {
+      "members": [
+        "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
+      ],
+      "role": "roles/owner"
+    },
+    {
+      "members": [
+        "principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
+      ],
+      "role": "roles/bigquery.dataViewer",
+      "condition": {
+        "title": "Business_hours",
+        "description": "Business hours Monday-Friday",
+        "expression": "request.time.getHours('Europe/Berlin') >= 9 && request.time.getHours('Europe/Berlin') <= 17 && request.time.getDayOfWeek('Europe/Berlin') >= 1 && request.time.getDayOfWeek('Europe/Berlin') <= 5"
+      }
+    }
+  ],
+  "etag": "BwWKmjvelug=",
+  "version": 3
+}
 ```
-
 
 Next, set the new allow policy by executing the
 [`gcloud projects set-iam-policy`](/sdk/gcloud/reference/projects/set-iam-policy)
 command:
 
-
 ```
-gcloud projects set-iam-policy project-id filepath 
+gcloud projects set-iam-policy project-id filepath
 ```
-
 
 The new allow policy is applied, and the group's role grant will allow access
 between the specified days and times.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### REST 
-
-
-
-
+### REST
 
 Use the [read-modify-write](/iam/docs/granting-changing-revoking-access#policy-overview)
 pattern to allow scheduled access.
@@ -1747,219 +577,54 @@ pattern to allow scheduled access.
 **First, read the allow policy for the project:**
 
 The Resource Manager API's
-`[projects.getIamPolicy](/resource-manager/reference/rest/v1/projects/getIamPolicy)`
+`projects.getIamPolicy`
 
 method gets a project's allow policy.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Before using any of the request data,
 make the following replacements:
 
+- `PROJECT_ID`: Your Google Cloud Dedicated project ID. Project IDs are alphanumeric strings, like `my-project`.
 
-- ` PROJECT_ID `: Your Google Cloud Dedicated project
-ID. Project IDs are alphanumeric strings, like `my-project`.
-
-- ` POLICY_VERSION `: The policy version to be
-returned. Requests should specify the most recent policy version, which is policy version
-3. See [Specifying
-a policy version when getting a policy](/iam/docs/allow-policies#specifying-version-get) for details.
+- `POLICY_VERSION`: The policy version to be returned. Requests should specify the most recent policy version, which is policy version 3. See [Specifying a policy version when getting a policy](/iam/docs/allow-policies#specifying-version-get) for details.
 
 HTTP method and URL:
 
-
-
 ```
-POST https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :getIamPolicy
+POST https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:getIamPolicy
 ```
-
-
 
 Request JSON body:
 
-
-
 ```
 {
-"options": {
-"requestedPolicyVersion": POLICY_VERSION 
-}
+  "options": {
+    "requestedPolicyVersion": POLICY_VERSION
+  }
 }
 ```
-
-
 
 To send your request, expand one of these options:
 
-
-
 #### curl (Linux, macOS, or Cloud Shell)
-
-
-
-
-
-
-
-
-
-
 
 Save the request body in a file named `request.json`,
 and execute the following command:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-curl -X POST \
--H "Authorization: Bearer $(gcloud auth print-access-token)" \
--H "Content-Type: application/json; charset=utf-8" \
--d @request.json \
-"https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :getIamPolicy"
+curl -X POST \     -H "Authorization: Bearer $(gcloud auth print-access-token)" \     -H "Content-Type: application/json; charset=utf-8" \     -d @request.json \     "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:getIamPolicy"
 ```
-
-
-
-
 
 #### PowerShell (Windows)
 
-
-
-
-
-
-
-
-
-
-
 Save the request body in a file named `request.json`,
 and execute the following command:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-$cred = gcloud auth print-access-token
-$headers = @{ "Authorization" = "Bearer $cred" }
-
-Invoke-WebRequest `
--Method POST `
--Headers $headers `
--ContentType: "application/json; charset=utf-8" `
--InFile request.json `
--Uri "https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :getIamPolicy" | Select-Object -Expand Content
+$cred = gcloud auth print-access-token$headers = @{ "Authorization" = "Bearer $cred" }Invoke-WebRequest `    -Method POST `    -Headers $headers `    -ContentType: "application/json; charset=utf-8" `    -InFile request.json `    -Uri "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:getIamPolicy" | Select-Object -Expand Content
 ```
-
-
-
-
 
 #### APIs Explorer (browser)
-
-
-
 
 Copy the request body and open the
 
@@ -1969,41 +634,28 @@ You can interact with this tool to send requests.
 
 Paste the request body in this tool, complete any other required fields, and click **Execute**.
 
-
-
-
-
-
-
 You should receive a JSON response similar to the following:
 
-
-
-
-
-
 ```
 {
-"version": 1,
-"etag": "BwWKmjvelug=",
-"bindings": [
-{
-"role": "roles/owner",
-"members": [
-"principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
-]
-},
-{
-"role": "roles/bigquery.dataViewer",
-"members": [
-"principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
-]
-}
-]
+  "version": 1,
+  "etag": "BwWKmjvelug=",
+  "bindings": [
+    {
+      "role": "roles/owner",
+      "members": [
+        "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
+      ]
+    },
+    {
+      "role": "roles/bigquery.dataViewer",
+      "members": [
+        "principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
+      ]
+    }
+  ]
 }
 ```
-
-
 
 **Next, modify the allow policy to allow scheduled access.**
 
@@ -2011,256 +663,103 @@ Add the following highlighted condition expression (replacing the timestamp with
 your own). Ensure that you've updated the `version` value to
 `3`:
 
-
 ```
-{ 
-"etag" : "BwWKmjvelug=" , 
-"version" : 3 , 
-"bindings" : [ 
-{ 
-"role" : "roles/owner" , 
-"members" : [ 
-"principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com" 
-] 
-}, 
-{ 
-"role" : "roles/bigquery.dataViewer" , 
-"members" : [ 
-"principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group" 
-], 
-"condition" : { 
-"title" : "Business_hours" , 
-"description" : "Business hours Monday-Friday" , 
-"expression" : 
-"request.time.getHours('Europe/Berlin') >= 9 &&
-request.time.getHours('Europe/Berlin') &&
-request.time.getDayOfWeek('Europe/Berlin') >= 1 &&
-request.time.getDayOfWeek('Europe/Berlin') 
-} 
-} 
-] 
-} 
+{
+  "etag": "BwWKmjvelug=",
+  "version": 3,
+  "bindings": [
+    {
+      "role": "roles/owner",
+      "members": [
+        "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
+      ]
+    },
+    {
+      "role": "roles/bigquery.dataViewer",
+      "members": [
+        "principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
+      ],
+      "condition": {
+        "title": "Business_hours",
+        "description": "Business hours Monday-Friday",
+        "expression":
+          "request.time.getHours('Europe/Berlin') >= 9 &&
+          request.time.getHours('Europe/Berlin') <= 17 &&
+          request.time.getDayOfWeek('Europe/Berlin') >= 1 &&
+          request.time.getDayOfWeek('Europe/Berlin') <= 5"
+      }
+    }
+  ]
+}
 ```
-
 
 The Resource Manager API's
-`[projects.setIamPolicy](/resource-manager/reference/rest/v1/projects/setIamPolicy)`
+`projects.setIamPolicy`
 
 method sets the allow policy in the request as the project's new allow policy.
-
-
-
-
-
-
-
-
-
-
-
 
 Before using any of the request data,
 make the following replacements:
 
-
-- ` PROJECT_ID `: Your Google Cloud Dedicated project
-ID. Project IDs are alphanumeric strings, like `my-project`.
+- `PROJECT_ID`: Your Google Cloud Dedicated project ID. Project IDs are alphanumeric strings, like `my-project`.
 
 HTTP method and URL:
 
-
-
 ```
-POST https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :setIamPolicy
+POST https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:setIamPolicy
 ```
-
-
 
 Request JSON body:
 
-
-
 ```
 {
-"policy": {
-"etag": "BwWKmjvelug=",
-"version": 3,
-"bindings": [
-{
-"role": "roles/owner",
-"members": [
-"principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
-]
-},
-{
-"role": "roles/bigquery.dataViewer",
-"members": [
-"principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
-],
-"condition": {
-"title": "Business_hours",
-"description": "Business hours Monday-Friday",
-"expression": "request.time.getHours('Europe/Berlin') >= 9 && request.time.getHours('Europe/Berlin') = 1 && request.time.getDayOfWeek('Europe/Berlin') 
-
+  "policy": {
+    "etag": "BwWKmjvelug=",
+    "version": 3,
+    "bindings": [
+      {
+        "role": "roles/owner",
+        "members": [
+          "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/my-user@example.com"
+        ]
+      },
+      {
+        "role": "roles/bigquery.dataViewer",
+        "members": [
+          "principalSet://iam.googleapis.com/locations/global/workforcePools/my-pool/group/my-group"
+        ],
+        "condition": {
+          "title": "Business_hours",
+          "description": "Business hours Monday-Friday",
+          "expression": "request.time.getHours('Europe/Berlin') >= 9 && request.time.getHours('Europe/Berlin') <= 17 && request.time.getDayOfWeek('Europe/Berlin') >= 1 && request.time.getDayOfWeek('Europe/Berlin') <= 5"
+        }
+      }
+    ]
+  }
+}
+```
 
 To send your request, expand one of these options:
 
-
-
 #### curl (Linux, macOS, or Cloud Shell)
-
-
-
-
-
-
-
-
-
-
 
 Save the request body in a file named `request.json`,
 and execute the following command:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-curl -X POST \
--H "Authorization: Bearer $(gcloud auth print-access-token)" \
--H "Content-Type: application/json; charset=utf-8" \
--d @request.json \
-"https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :setIamPolicy"
+curl -X POST \     -H "Authorization: Bearer $(gcloud auth print-access-token)" \     -H "Content-Type: application/json; charset=utf-8" \     -d @request.json \     "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:setIamPolicy"
 ```
-
-
-
-
 
 #### PowerShell (Windows)
 
-
-
-
-
-
-
-
-
-
-
 Save the request body in a file named `request.json`,
 and execute the following command:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-$cred = gcloud auth print-access-token
-$headers = @{ "Authorization" = "Bearer $cred" }
-
-Invoke-WebRequest `
--Method POST `
--Headers $headers `
--ContentType: "application/json; charset=utf-8" `
--InFile request.json `
--Uri "https://cloudresourcemanager.googleapis.com/v1/projects/ PROJECT_ID :setIamPolicy" | Select-Object -Expand Content
+$cred = gcloud auth print-access-token$headers = @{ "Authorization" = "Bearer $cred" }Invoke-WebRequest `    -Method POST `    -Headers $headers `    -ContentType: "application/json; charset=utf-8" `    -InFile request.json `    -Uri "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:setIamPolicy" | Select-Object -Expand Content
 ```
-
-
-
-
 
 #### APIs Explorer (browser)
-
-
-
 
 Copy the request body and open the
 
@@ -2270,30 +769,7 @@ You can interact with this tool to send requests.
 
 Paste the request body in this tool, complete any other required fields, and click **Execute**.
 
-
-
-
-
 The response contains the updated allow policy.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## What's next
 

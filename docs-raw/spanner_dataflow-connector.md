@@ -3,141 +3,6 @@
 Source: https://berlin.devsitetest.how/spanner/docs/dataflow-connector
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/spanner/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Databases
-
-](https://berlin.devsitetest.how/docs/databases)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Spanner
-
-](https://berlin.devsitetest.how/spanner/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/spanner/docs/create-query-database-console)
-
-
-
-
-
-
-
-
-
-
-
-
-# Import, export, and modify data using Dataflow 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page describes how to use the Dataflow connector for
 Spanner to import, export, and modify data in Spanner
 GoogleSQL-dialect databases and PostgreSQL-dialect databases.
@@ -156,22 +21,16 @@ not supported by [Partitioned DML](/spanner/docs/dml-partitioned), such as table
 that require a JOIN. When working with individual databases, there are other
 methods you can use to import and export data:
 
-- Use the Google Cloud Dedicated console to [export](/spanner/docs/export) an individual database from
-Spanner to Cloud Storage in [Avro](https://en.wikipedia.org/wiki/Apache_Avro)
-format.
+- Use the Google Cloud Dedicated console to [export](/spanner/docs/export) an individual database from Spanner to Cloud Storage in [Avro](https://en.wikipedia.org/wiki/Apache_Avro) format.
 
-- Use the Google Cloud Dedicated console to [import](/spanner/docs/import) a database back into
-Spanner from files you exported to Cloud Storage.
+- Use the Google Cloud Dedicated console to [import](/spanner/docs/import) a database back into Spanner from files you exported to Cloud Storage.
 
-- Use the REST API or Google Cloud CLI to run [export](/dataflow/docs/templates/provided-templates#cloud_spanner_to_gcs_avro) or [import](/dataflow/docs/templates/provided-templates#gcs_avro_to_cloud_spanner)
-jobs from Spanner to Cloud Storage and back also using
-Avro format.
+- Use the REST API or Google Cloud CLI to run [export](/dataflow/docs/templates/provided-templates#cloud_spanner_to_gcs_avro) or [import](/dataflow/docs/templates/provided-templates#gcs_avro_to_cloud_spanner) jobs from Spanner to Cloud Storage and back also using Avro format.
 
 The Dataflow connector for Spanner is part of the
 [Apache Beam Java SDK](https://beam.apache.org/documentation/sdks/javadoc/current/), and it provides an API for performing the previous
 actions. For more information about some of the concepts discussed in this page,
-such as `PCollection` objects and transforms, see the [Apache Beam programming
-guide](https://beam.apache.org/documentation/programming-guide/).
+such as `PCollection` objects and transforms, see the [Apache Beam programming guide](https://beam.apache.org/documentation/programming-guide/).
 
 ## Add the connector to your Maven project
 
@@ -182,22 +41,20 @@ your `pom.xml` file as a dependency.
 For example, assuming that your `pom.xml` file sets `beam.version` to the
 appropriate version number, you would add the following dependency:
 
-
 ```
-
-org.apache.beam 
-beam-sdks-java-io-google-cloud-platform 
-${beam.version} 
-
+<dependency>
+    <groupId>org.apache.beam</groupId>
+    <artifactId>beam-sdks-java-io-google-cloud-platform</artifactId>
+    <version>${beam.version}</version>
+</dependency>
 ```
-
 
 ## Read data from Spanner
 
 To read from Spanner, apply the [`SpannerIO.read`](https://beam.apache.org/documentation/sdks/javadoc/current/org/apache/beam/sdk/io/gcp/spanner/SpannerIO.html#read--)
 transform. Configure the read using the methods in the
 [`SpannerIO.Read`](https://beam.apache.org/documentation/sdks/javadoc/current/org/apache/beam/sdk/io/gcp/spanner/SpannerIO.Read.html) class. Applying the transform returns a
-[`PCollection `](https://beam.apache.org/documentation/sdks/javadoc/current/org/apache/beam/sdk/values/PCollection.html), where each element in the collection
+[`PCollection<Struct>`](https://beam.apache.org/documentation/sdks/javadoc/current/org/apache/beam/sdk/values/PCollection.html), where each element in the collection
 represents an individual row returned by the read operation. You can read from
 Spanner with and without a specific SQL query, depending on your
 needed output.
@@ -214,38 +71,14 @@ To read a specific set of data from Spanner, configure the
 transform using the [`SpannerIO.Read.withQuery`](https://beam.apache.org/documentation/sdks/javadoc/current/org/apache/beam/sdk/io/gcp/spanner/SpannerIO.Read.html#withQuery-java.lang.String-) method to
 specify a SQL query. For example:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-// Query for all the columns and rows in the specified Spanner table 
-PCollection records = pipeline . apply ( 
-SpannerIO . read () 
-. withInstanceId ( instanceId ) 
-. withDatabaseId ( databaseId ) 
-. withQuery ( "SELECT * FROM " + options . getTable ())); 
+// Query for all the columns and rows in the specified Spanner table
+PCollection<Struct> records = pipeline.apply(
+    SpannerIO.read()
+        .withInstanceId(instanceId)
+        .withDatabaseId(databaseId)
+        .withQuery("SELECT * FROM " + options.getTable()));
 ```
-
-
 
 ### Read data without specifying a query
 
@@ -254,84 +87,29 @@ name using the [`SpannerIO.Read.withTable`](https://beam.apache.org/releases/jav
 list of columns to read using the [`SpannerIO.Read.withColumns`](https://beam.apache.org/releases/javadoc/current/org/apache/beam/sdk/io/gcp/spanner/SpannerIO.Read.html#withColumns-java.util.List-)
 method. For example:
 
-
-
 ### GoogleSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-// Query for all the columns and rows in the specified Spanner table 
-PCollection records = pipeline . apply ( 
-SpannerIO . read () 
-. withInstanceId ( instanceId ) 
-. withDatabaseId ( databaseId ) 
-. withTable ( "Singers" ) 
-. withColumns ( "singerId" , "firstName" , "lastName" )); 
+// Query for all the columns and rows in the specified Spanner table
+PCollection<Struct> records = pipeline.apply(
+    SpannerIO.read()
+        .withInstanceId(instanceId)
+        .withDatabaseId(databaseId)
+        .withTable("Singers")
+        .withColumns("singerId", "firstName", "lastName"));
 ```
-
-
-
-
 
 ### PostgreSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-// Query for all the columns and rows in the specified Spanner table 
-PCollection records = pipeline . apply ( 
-SpannerIO . read () 
-. withInstanceId ( instanceId ) 
-. withDatabaseId ( databaseId ) 
-. withTable ( "singers" ) 
-. withColumns ( "singer_id" , "first_name" , "last_name" )); 
+// Query for all the columns and rows in the specified Spanner table
+PCollection<Struct> records = pipeline.apply(
+    SpannerIO.read()
+        .withInstanceId(instanceId)
+        .withDatabaseId(databaseId)
+        .withTable("singers")
+        .withColumns("singer_id", "first_name", "last_name"));
 ```
-
-
-
-
-
 
 To limit the rows read, you can specify a set of primary keys to read using the
 [`SpannerIO.Read.withKeySet`](https://beam.apache.org/releases/javadoc/current/org/apache/beam/sdk/io/gcp/spanner/SpannerIO.Read.html#withKeySet-com.google.cloud.spanner.KeySet-) method.
@@ -348,92 +126,37 @@ implicitly stored. For example, to read the `Songs` table using the index
 [`SongsBySongName`](/spanner/docs/secondary-indexes#add-index), you use the
 following code:
 
-
-
 ### GoogleSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-// Read the indexed columns from all rows in the specified index. 
-PCollection records = 
-pipeline . apply ( 
-SpannerIO . read () 
-. withInstanceId ( instanceId ) 
-. withDatabaseId ( databaseId ) 
-. withTable ( "Songs" ) 
-. withIndex ( "SongsBySongName" ) 
-// Can only read columns that are either indexed, STORED in the index or 
-// part of the primary key of the Songs table, 
-. withColumns ( "SingerId" , "AlbumId" , "TrackId" , "SongName" )); 
+// Read the indexed columns from all rows in the specified index.
+PCollection<Struct> records =
+    pipeline.apply(
+        SpannerIO.read()
+            .withInstanceId(instanceId)
+            .withDatabaseId(databaseId)
+            .withTable("Songs")
+            .withIndex("SongsBySongName")
+            // Can only read columns that are either indexed, STORED in the index or
+            // part of the primary key of the Songs table,
+            .withColumns("SingerId", "AlbumId", "TrackId", "SongName"));
 ```
-
-
-
-
 
 ### PostgreSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-// // Read the indexed columns from all rows in the specified index. 
-PCollection records = 
-pipeline . apply ( 
-SpannerIO . read () 
-. withInstanceId ( instanceId ) 
-. withDatabaseId ( databaseId ) 
-. withTable ( "Songs" ) 
-. withIndex ( "SongsBySongName" ) 
-// Can only read columns that are either indexed, STORED in the index or 
-// part of the primary key of the songs table, 
-. withColumns ( "singer_id" , "album_id" , "track_id" , "song_name" )); 
+// // Read the indexed columns from all rows in the specified index.
+PCollection<Struct> records =
+    pipeline.apply(
+        SpannerIO.read()
+            .withInstanceId(instanceId)
+            .withDatabaseId(databaseId)
+            .withTable("Songs")
+            .withIndex("SongsBySongName")
+            // Can only read columns that are either indexed, STORED in the index or
+            // part of the primary key of the songs table,
+            .withColumns("singer_id", "album_id", "track_id", "song_name"));
 ```
-
-
-
-
-
 
 ### Control the staleness of transaction data
 
@@ -447,233 +170,120 @@ control the [staleness](/spanner/docs/timestamp-bounds#timestamp_bound_types) of
 If you want to read data from multiple tables at the same point in time to
 ensure data consistency, perform all of the reads in a single transaction. To do
 this, apply a [`createTransaction`](https://beam.apache.org/documentation/sdks/javadoc/current/org/apache/beam/sdk/io/gcp/spanner/SpannerIO.CreateTransaction.html) transform, creating
-a `PCollectionView ` object which then creates a transaction. The
+a `PCollectionView<Transaction>` object which then creates a transaction. The
 resulting view can be passed to a read operation using
 [`SpannerIO.Read.withTransaction`](https://beam.apache.org/documentation/sdks/javadoc/current/org/apache/beam/sdk/io/gcp/spanner/SpannerIO.Read.html#withTransaction-org.apache.beam.sdk.values.PCollectionView-).
 
-
-
 ### GoogleSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-SpannerConfig spannerConfig = 
-SpannerConfig . create (). withInstanceId ( instanceId ). withDatabaseId ( databaseId ); 
-PCollectionView tx = 
-pipeline . apply ( 
-SpannerIO . createTransaction () 
-. withSpannerConfig ( spannerConfig ) 
-. withTimestampBound ( TimestampBound . strong ())); 
-PCollection singers = 
-pipeline . apply ( 
-SpannerIO . read () 
-. withSpannerConfig ( spannerConfig ) 
-. withQuery ( "SELECT SingerID, FirstName, LastName FROM Singers" ) 
-. withTransaction ( tx )); 
-PCollection albums = 
-pipeline . apply ( 
-SpannerIO . read () 
-. withSpannerConfig ( spannerConfig ) 
-. withQuery ( "SELECT SingerId, AlbumId, AlbumTitle FROM Albums" ) 
-. withTransaction ( tx )); 
+SpannerConfig spannerConfig =
+    SpannerConfig.create().withInstanceId(instanceId).withDatabaseId(databaseId);
+PCollectionView<Transaction> tx =
+    pipeline.apply(
+        SpannerIO.createTransaction()
+            .withSpannerConfig(spannerConfig)
+            .withTimestampBound(TimestampBound.strong()));
+PCollection<Struct> singers =
+    pipeline.apply(
+        SpannerIO.read()
+            .withSpannerConfig(spannerConfig)
+            .withQuery("SELECT SingerID, FirstName, LastName FROM Singers")
+            .withTransaction(tx));
+PCollection<Struct> albums =
+    pipeline.apply(
+        SpannerIO.read()
+            .withSpannerConfig(spannerConfig)
+            .withQuery("SELECT SingerId, AlbumId, AlbumTitle FROM Albums")
+            .withTransaction(tx));
 ```
-
-
-
-
 
 ### PostgreSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-SpannerConfig spannerConfig = 
-SpannerConfig . create (). withInstanceId ( instanceId ). withDatabaseId ( databaseId ); 
-PCollectionView tx = 
-pipeline . apply ( 
-SpannerIO . createTransaction () 
-. withSpannerConfig ( spannerConfig ) 
-. withTimestampBound ( TimestampBound . strong ())); 
-PCollection singers = 
-pipeline . apply ( 
-SpannerIO . read () 
-. withSpannerConfig ( spannerConfig ) 
-. withQuery ( "SELECT singer_id, first_name, last_name FROM singers" ) 
-. withTransaction ( tx )); 
-PCollection albums = 
-pipeline . apply ( 
-SpannerIO . read () 
-. withSpannerConfig ( spannerConfig ) 
-. withQuery ( "SELECT singer_id, album_id, album_title FROM albums" ) 
-. withTransaction ( tx )); 
+SpannerConfig spannerConfig =
+    SpannerConfig.create().withInstanceId(instanceId).withDatabaseId(databaseId);
+PCollectionView<Transaction> tx =
+    pipeline.apply(
+        SpannerIO.createTransaction()
+            .withSpannerConfig(spannerConfig)
+            .withTimestampBound(TimestampBound.strong()));
+PCollection<Struct> singers =
+    pipeline.apply(
+        SpannerIO.read()
+            .withSpannerConfig(spannerConfig)
+            .withQuery("SELECT singer_id, first_name, last_name FROM singers")
+            .withTransaction(tx));
+PCollection<Struct> albums =
+    pipeline.apply(
+        SpannerIO.read()
+            .withSpannerConfig(spannerConfig)
+            .withQuery("SELECT singer_id, album_id, album_title FROM albums")
+            .withTransaction(tx));
 ```
-
-
-
-
-
 
 ### Read data from all available tables
 
 You can read data from all available tables in a Spanner database.
 
-
-
 ### GoogleSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-PCollection allRecords = 
-pipeline 
-. apply ( 
-SpannerIO . read () 
-. withSpannerConfig ( spannerConfig ) 
-. withBatching ( false ) 
-. withQuery ( 
-"SELECT t.table_name FROM information_schema.tables AS t WHERE t" 
-+ ".table_catalog = '' AND t.table_schema = ''" )) 
-. apply ( 
-MapElements . into ( TypeDescriptor . of ( ReadOperation . class )) 
-. via ( 
-( SerializableFunction , ReadOperation > ) 
-input - > { 
-String tableName = input . getString ( 0 ); 
-return ReadOperation . create (). withQuery ( "SELECT * FROM " + tableName ); 
-})) 
-. apply ( SpannerIO . readAll (). withSpannerConfig ( spannerConfig )); 
+PCollection<Struct> allRecords =
+    pipeline
+        .apply(
+            SpannerIO.read()
+                .withSpannerConfig(spannerConfig)
+                .withBatching(false)
+                .withQuery(
+                    "SELECT t.table_name FROM information_schema.tables AS t WHERE t"
+                        + ".table_catalog = '' AND t.table_schema = ''"))
+        .apply(
+            MapElements.into(TypeDescriptor.of(ReadOperation.class))
+                .via(
+                    (SerializableFunction<Struct, ReadOperation>)
+                        input -> {
+                          String tableName = input.getString(0);
+                          return ReadOperation.create().withQuery("SELECT * FROM " + tableName);
+                        }))
+        .apply(SpannerIO.readAll().withSpannerConfig(spannerConfig));
 ```
-
-
-
-
 
 ### PostgreSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-PCollection allRecords = 
-pipeline 
-. apply ( 
-SpannerIO . read () 
-. withSpannerConfig ( spannerConfig ) 
-. withBatching ( false ) 
-. withQuery ( 
-Statement . newBuilder ( 
-"SELECT t.table_name FROM information_schema.tables AS t " 
-+ "WHERE t.table_catalog = $1 AND t.table_schema = $2" ) 
-. bind ( "p1" ) 
-. to ( spannerConfig . getDatabaseId (). get ()) 
-. bind ( "p2" ) 
-. to ( "public" ) 
-. build ())) 
-. apply ( 
-MapElements . into ( TypeDescriptor . of ( ReadOperation . class )) 
-. via ( 
-( SerializableFunction , ReadOperation > ) 
-input - > { 
-String tableName = input . getString ( 0 ); 
-return ReadOperation . create () 
-. withQuery ( "SELECT * FROM \"" + tableName + "\"" ); 
-})) 
-. apply ( SpannerIO . readAll (). withSpannerConfig ( spannerConfig )); 
+PCollection<Struct> allRecords =
+    pipeline
+        .apply(
+            SpannerIO.read()
+                .withSpannerConfig(spannerConfig)
+                .withBatching(false)
+                .withQuery(
+                    Statement.newBuilder(
+                            "SELECT t.table_name FROM information_schema.tables AS t "
+                                + "WHERE t.table_catalog = $1 AND t.table_schema = $2")
+                        .bind("p1")
+                        .to(spannerConfig.getDatabaseId().get())
+                        .bind("p2")
+                        .to("public")
+                        .build()))
+        .apply(
+            MapElements.into(TypeDescriptor.of(ReadOperation.class))
+                .via(
+                    (SerializableFunction<Struct, ReadOperation>)
+                        input -> {
+                          String tableName = input.getString(0);
+                          return ReadOperation.create()
+                              .withQuery("SELECT * FROM \"" + tableName + "\"");
+                        }))
+        .apply(SpannerIO.readAll().withSpannerConfig(spannerConfig));
 ```
-
-
-
-
-
 
 ### Troubleshoot unsupported queries
 
 The Dataflow connector only supports Spanner SQL
-queries where the first operator in the query execution plan is a [**Distributed
-Union**](/spanner/docs/query-execution-operators#distributed_union). If you attempt to read data from Spanner using a
-query and you get an exception stating that the query `does not have a
-DistributedUnion at the root`, follow the steps in [Understand how
-Spanner executes queries](/spanner/docs/sql-best-practices#how-execute-queries) to retrieve an execution plan for
+queries where the first operator in the query execution plan is a [**Distributed Union**](/spanner/docs/query-execution-operators#distributed_union). If you attempt to read data from Spanner using a
+query and you get an exception stating that the query `does not have a DistributedUnion at the root`, follow the steps in [Understand how Spanner executes queries](/spanner/docs/sql-best-practices#how-execute-queries) to retrieve an execution plan for
 your query using the Google Cloud Dedicated console.
 
 If your SQL query isn't supported, simplify it to a query that has a distributed
@@ -707,107 +317,52 @@ mutations into batches for efficiency.
 The following example shows how to apply a write transform to a `PCollection` of
 mutations:
 
-
-
 ### GoogleSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-albums 
-// Spanner expects a Mutation object, so create it using the Album's data 
-. apply ( "CreateAlbumMutation" , ParDo . of ( new DoFn , Mutation > () { 
-@ProcessElement 
-public void processElement ( ProcessContext c ) { 
-Album album = c . element (); 
-c . output ( Mutation . newInsertOrUpdateBuilder ( "albums" ) 
-. set ( "singerId" ). to ( album . singerId ) 
-. set ( "albumId" ). to ( album . albumId ) 
-. set ( "albumTitle" ). to ( album . albumTitle ) 
-. build ()); 
-} 
-})) 
-// Write mutations to Spanner 
-. apply ( "WriteAlbums" , SpannerIO . write () 
-. withInstanceId ( instanceId ) 
-. withDatabaseId ( databaseId )); 
+albums
+    // Spanner expects a Mutation object, so create it using the Album's data
+    .apply("CreateAlbumMutation", ParDo.of(new DoFn<Album, Mutation>() {
+      @ProcessElement
+      public void processElement(ProcessContext c) {
+        Album album = c.element();
+        c.output(Mutation.newInsertOrUpdateBuilder("albums")
+            .set("singerId").to(album.singerId)
+            .set("albumId").to(album.albumId)
+            .set("albumTitle").to(album.albumTitle)
+            .build());
+      }
+    }))
+    // Write mutations to Spanner
+    .apply("WriteAlbums", SpannerIO.write()
+        .withInstanceId(instanceId)
+        .withDatabaseId(databaseId));
 ```
-
-
-
-
 
 ### PostgreSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-PCollectionView dialectView = 
-pipeline . apply ( Create . of ( Dialect . POSTGRESQL )). apply ( View . asSingleton ()); 
-albums 
-// Spanner expects a Mutation object, so create it using the Album's data 
-. apply ( "CreateAlbumMutation" , ParDo . of ( new DoFn , Mutation > () { 
-@ProcessElement 
-public void processElement ( ProcessContext c ) { 
-Album album = c . element (); 
-c . output ( Mutation . newInsertOrUpdateBuilder ( "albums" ) 
-. set ( "singerId" ). to ( album . singerId ) 
-. set ( "albumId" ). to ( album . albumId ) 
-. set ( "albumTitle" ). to ( album . albumTitle ) 
-. build ()); 
-} 
-})) 
-// Write mutations to Spanner 
-. apply ( "WriteAlbums" , SpannerIO . write () 
-. withInstanceId ( instanceId ) 
-. withDatabaseId ( databaseId ) 
-. withDialectView ( dialectView )); 
+PCollectionView<Dialect> dialectView =
+    pipeline.apply(Create.of(Dialect.POSTGRESQL)).apply(View.asSingleton());
+albums
+    // Spanner expects a Mutation object, so create it using the Album's data
+    .apply("CreateAlbumMutation", ParDo.of(new DoFn<Album, Mutation>() {
+      @ProcessElement
+      public void processElement(ProcessContext c) {
+        Album album = c.element();
+        c.output(Mutation.newInsertOrUpdateBuilder("albums")
+            .set("singerId").to(album.singerId)
+            .set("albumId").to(album.albumId)
+            .set("albumTitle").to(album.albumTitle)
+            .build());
+      }
+    }))
+    // Write mutations to Spanner
+    .apply("WriteAlbums", SpannerIO.write()
+        .withInstanceId(instanceId)
+        .withDatabaseId(databaseId)
+        .withDialectView(dialectView));
 ```
-
-
-
-
-
 
 If a transform unexpectedly stops before completion, mutations that have already
 been applied aren't rolled back.
@@ -850,151 +405,96 @@ update the `Users` table to block the user's access to your application, and you
 also need to record the incident in the `PendingReviews` table. To make sure
 that both of the tables are updated atomically, use a `MutationGroup`:
 
-
-
 ### GoogleSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-PCollection mutations = 
-suspiciousUserIds . apply ( 
-MapElements . via ( 
-new SimpleFunction <> () { 
+PCollection<MutationGroup> mutations =
+    suspiciousUserIds.apply(
+        MapElements.via(
+            new SimpleFunction<>() {
 
-@Override 
-public MutationGroup apply ( String userId ) { 
-// Immediately block the user. 
-Mutation userMutation = 
-Mutation . newUpdateBuilder ( "Users" ) 
-. set ( "id" ) 
-. to ( userId ) 
-. set ( "state" ) 
-. to ( "BLOCKED" ) 
-. build (); 
-long generatedId = 
-Hashing . sha1 () 
-. newHasher () 
-. putString ( userId , Charsets . UTF_8 ) 
-. putLong ( timestamp . getSeconds ()) 
-. putLong ( timestamp . getNanos ()) 
-. hash () 
-. asLong (); 
+              @Override
+              public MutationGroup apply(String userId) {
+                // Immediately block the user.
+                Mutation userMutation =
+                    Mutation.newUpdateBuilder("Users")
+                        .set("id")
+                        .to(userId)
+                        .set("state")
+                        .to("BLOCKED")
+                        .build();
+                long generatedId =
+                    Hashing.sha1()
+                        .newHasher()
+                        .putString(userId, Charsets.UTF_8)
+                        .putLong(timestamp.getSeconds())
+                        .putLong(timestamp.getNanos())
+                        .hash()
+                        .asLong();
 
-// Add an entry to pending review requests. 
-Mutation pendingReview = 
-Mutation . newInsertOrUpdateBuilder ( "PendingReviews" ) 
-. set ( "id" ) 
-. to ( generatedId ) // Must be deterministically generated. 
-. set ( "userId" ) 
-. to ( userId ) 
-. set ( "action" ) 
-. to ( "REVIEW ACCOUNT" ) 
-. set ( "note" ) 
-. to ( "Suspicious activity detected." ) 
-. build (); 
+                // Add an entry to pending review requests.
+                Mutation pendingReview =
+                    Mutation.newInsertOrUpdateBuilder("PendingReviews")
+                        .set("id")
+                        .to(generatedId) // Must be deterministically generated.
+                        .set("userId")
+                        .to(userId)
+                        .set("action")
+                        .to("REVIEW ACCOUNT")
+                        .set("note")
+                        .to("Suspicious activity detected.")
+                        .build();
 
-return MutationGroup . create ( userMutation , pendingReview ); 
-} 
-})); 
+                return MutationGroup.create(userMutation, pendingReview);
+              }
+            }));
 
-mutations . apply ( SpannerIO . write () 
-. withInstanceId ( instanceId ) 
-. withDatabaseId ( databaseId ) 
-. grouped ()); 
+mutations.apply(SpannerIO.write()
+    .withInstanceId(instanceId)
+    .withDatabaseId(databaseId)
+    .grouped());
 ```
-
-
-
-
 
 ### PostgreSQL
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-PCollectionView dialectView = 
-pipeline . apply ( Create . of ( Dialect . POSTGRESQL )). apply ( View . asSingleton ()); 
-PCollection mutations = suspiciousUserIds 
-. apply ( MapElements . via ( new SimpleFunction , MutationGroup > () { 
+PCollectionView<Dialect> dialectView =
+    pipeline.apply(Create.of(Dialect.POSTGRESQL)).apply(View.asSingleton());
+PCollection<MutationGroup> mutations = suspiciousUserIds
+    .apply(MapElements.via(new SimpleFunction<String, MutationGroup>() {
 
-@Override 
-public MutationGroup apply ( String userId ) { 
-// Immediately block the user. 
-Mutation userMutation = Mutation . newUpdateBuilder ( "Users" ) 
-. set ( "id" ). to ( userId ) 
-. set ( "state" ). to ( "BLOCKED" ) 
-. build (); 
-long generatedId = Hashing . sha1 (). newHasher () 
-. putString ( userId , Charsets . UTF_8 ) 
-. putLong ( timestamp . getSeconds ()) 
-. putLong ( timestamp . getNanos ()) 
-. hash () 
-. asLong (); 
+      @Override
+      public MutationGroup apply(String userId) {
+        // Immediately block the user.
+        Mutation userMutation = Mutation.newUpdateBuilder("Users")
+            .set("id").to(userId)
+            .set("state").to("BLOCKED")
+            .build();
+        long generatedId = Hashing.sha1().newHasher()
+            .putString(userId, Charsets.UTF_8)
+            .putLong(timestamp.getSeconds())
+            .putLong(timestamp.getNanos())
+            .hash()
+            .asLong();
 
-// Add an entry to pending review requests. 
-Mutation pendingReview = Mutation . newInsertOrUpdateBuilder ( "PendingReviews" ) 
-. set ( "id" ). to ( generatedId ) // Must be deterministically generated. 
-. set ( "userId" ). to ( userId ) 
-. set ( "action" ). to ( "REVIEW ACCOUNT" ) 
-. set ( "note" ). to ( "Suspicious activity detected." ) 
-. build (); 
+        // Add an entry to pending review requests.
+        Mutation pendingReview = Mutation.newInsertOrUpdateBuilder("PendingReviews")
+            .set("id").to(generatedId)  // Must be deterministically generated.
+            .set("userId").to(userId)
+            .set("action").to("REVIEW ACCOUNT")
+            .set("note").to("Suspicious activity detected.")
+            .build();
 
-return MutationGroup . create ( userMutation , pendingReview ); 
-} 
-})); 
+        return MutationGroup.create(userMutation, pendingReview);
+      }
+    }));
 
-mutations . apply ( SpannerIO . write () 
-. withInstanceId ( instanceId ) 
-. withDatabaseId ( databaseId ) 
-. withDialectView ( dialectView ) 
-. grouped ()); 
+mutations.apply(SpannerIO.write()
+    .withInstanceId(instanceId)
+    .withDatabaseId(databaseId)
+    .withDialectView(dialectView)
+    .grouped());
 ```
-
-
-
-
-
 
 When creating a mutation group, the first mutation supplied as an argument
 becomes the primary mutation. In this case, the two tables are unrelated, so
@@ -1007,5 +507,4 @@ situation.
 
 - Learn more about [designing an Apache Beam data pipeline](https://beam.apache.org/documentation/pipelines/design-your-pipeline/).
 
-- [Export](/spanner/docs/export) and [import](/spanner/docs/import) Spanner databases in the
-Google Cloud Dedicated console using Dataflow.
+- [Export](/spanner/docs/export) and [import](/spanner/docs/import) Spanner databases in the Google Cloud Dedicated console using Dataflow.

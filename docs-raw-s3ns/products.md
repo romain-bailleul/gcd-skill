@@ -3,66 +3,6 @@
 Source: https://documentation.s3ns.fr/products
 Last updated: 2026-12-07
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-
-
-
-
-
-
-# Products and Services 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 To learn more about running applications with enhanced regulatory requirements,
 see
 [Product and service qualification status in Cloud de Confiance](https://www.s3ns.io/en/offers/premi3ns-trusted-cloud).
@@ -123,27 +63,27 @@ see
 
 - Networking
 
-- [Cloud Armor](/armor/docs)
+  - [Cloud Armor](/armor/docs)
 
-- [Cloud DNS](/dns/docs)
+  - [Cloud DNS](/dns/docs)
 
-- [Cloud Interconnect](/network-connectivity/docs/interconnect)
+  - [Cloud Interconnect](/network-connectivity/docs/interconnect)
 
-- [Cloud Load Balancing](/load-balancing/docs)
+  - [Cloud Load Balancing](/load-balancing/docs)
 
-- [Cloud NAT](/nat/docs)
+  - [Cloud NAT](/nat/docs)
 
-- [Cloud Next Generation Firewall](/firewall/docs)
+  - [Cloud Next Generation Firewall](/firewall/docs)
 
-- [Cloud Router](/network-connectivity/docs/router)
+  - [Cloud Router](/network-connectivity/docs/router)
 
-- [Cloud VPN](/network-connectivity/docs/vpn)
+  - [Cloud VPN](/network-connectivity/docs/vpn)
 
-- [Network Service Tiers](/network-tiers/docs)
+  - [Network Service Tiers](/network-tiers/docs)
 
-- [VPC Service Controls](/vpc-service-controls/docs)
+  - [VPC Service Controls](/vpc-service-controls/docs)
 
-- [Virtual Private Cloud](/vpc/docs)
+  - [Virtual Private Cloud](/vpc/docs)
 
 - [Organization Policy](/organization-policy/overview)
 

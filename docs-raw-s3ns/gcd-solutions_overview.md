@@ -3,86 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/gcd-solutions/overview
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://documentation.s3ns.fr/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Solutions for Cloud de Confiance 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 To help you understand how you can build and run workloads that use the
 sovereign capabilities of Cloud de Confiance, we
 provide reference architecture guides for a selection of common business
@@ -93,13 +13,9 @@ you can deploy and try yourself.
 
 ## Before you begin
 
-- (Recommended) Review the [key differences between
-Cloud de Confiance and
-Google Cloud](/docs/overview/tpc-key-differences).
+- (Recommended) Review the [key differences between Cloud de Confiance and Google Cloud](/docs/overview/tpc-key-differences).
 
-- If a solution has a reference implementation you would like to try, and you
-haven't done so already, [set up the Google Cloud CLI for your
-universe](/docs/get-started-tpc/setup-gcloud).
+- If a solution has a reference implementation you would like to try, and you haven't done so already, [set up the Google Cloud CLI for your universe](/docs/get-started-tpc/setup-gcloud).
 
 ## Available solutions
 
@@ -108,65 +24,27 @@ Cloud de Confiance.
 
 ### Finance
 
-- 
+- [**Tax anomaly detection:**](/docs/gcd-solutions/tax-enforcement) Optimize tax enforcement and ensure data sovereignty with secure, localized AI innovation. Built for regulated industries and the public financial sector, this reference architecture uses BigQuery ML and a retrieval-augmented generation (RAG) pipeline with the open-weight Gemma.
 
-[**Tax anomaly detection:**](/docs/gcd-solutions/tax-enforcement) Optimize tax enforcement
-and ensure data sovereignty with secure, localized AI innovation.
-
-Built for regulated industries and the public financial sector, this
-reference architecture uses BigQuery ML and a retrieval-augmented
-generation (RAG) pipeline with the open-weight Gemma.
-
-- **[Reference
-implementation](https://github.com/GoogleCloudPlatform/google-cloud-dedicated-demos/tree/main/solutions/tax-enforcement).**
+  - **[Reference implementation](https://github.com/GoogleCloudPlatform/google-cloud-dedicated-demos/tree/main/solutions/tax-enforcement).**
 
 ### Healthcare
 
-- 
+- [**Health insurance risk analysis:**](/docs/gcd-solutions/health-insurance) Optimize health insurance risk analysis and claims verification with secure, localized data modeling and automated claim checks. Built for highly regulated sectors, this reference architecture uses BigQuery ML for health risk modeling and a regional open-weight Gemma for claims document verification.
 
-[**Health insurance risk analysis:**](/docs/gcd-solutions/health-insurance) Optimize health
-insurance risk analysis and claims verification with secure, localized data
-modeling and automated claim checks.
-
-Built for highly regulated sectors, this reference architecture uses
-BigQuery ML for health risk modeling and a regional open-weight
-Gemma for claims document verification.
-
-- **[Reference
-implementation](https://github.com/GoogleCloudPlatform/google-cloud-dedicated-demos/tree/main/solutions/health-insurance).**
+  - **[Reference implementation](https://github.com/GoogleCloudPlatform/google-cloud-dedicated-demos/tree/main/solutions/health-insurance).**
 
 ### Multi-universe
 
-- 
+- [**Sovereign standby:**](/docs/gcd-solutions/sovereign-standby) Add digital resilience by replicating data and workloads across Google Cloud and Cloud de Confiance by S3NS environments. Relevant to any regulated industry, this reference architecture demonstrates a "sovereign standby" model. It features an example retail banking application running on Google Cloud with a synchronized, near-real-time mirror on Cloud de Confiance by S3NS.
 
-[**Sovereign standby:**](/docs/gcd-solutions/sovereign-standby) Add
-digital resilience by replicating data
-and workloads across Google Cloud and Cloud de Confiance by S3NS
-environments.
-
-Relevant to any regulated industry, this reference architecture demonstrates
-a "sovereign standby" model. It features an example retail banking
-application running on Google Cloud with a synchronized,
-near-real-time mirror on Cloud de Confiance by S3NS.
-
-- **[Reference
-implementation](https://github.com/GoogleCloudPlatform/google-cloud-dedicated-demos/tree/main/solutions/sovereign-standby)**
+  - **[Reference implementation](https://github.com/GoogleCloudPlatform/google-cloud-dedicated-demos/tree/main/solutions/sovereign-standby)**
 
 ### Observability and monitoring
 
-- 
+- [**Open-source software (OSS)-based monitoring:**](/docs/gcd-solutions/sovereign-monitoring) Use open-source software to comprehensively monitor your Cloud de Confiance environment and maintain data sovereignty. Built for highly regulated sectors, this reference architecture uses open-source software like OpenTelemetry, Grafana, and Fluent Bit to monitor your Compute Engine and Google Kubernetes Engine (GKE) workloads, backed by Cloud Storage.
 
-[**Open-source software (OSS)-based monitoring:**](/docs/gcd-solutions/sovereign-monitoring)
-Use open-source software to comprehensively monitor your
-Cloud de Confiance environment and maintain
-data sovereignty.
-
-Built for highly regulated sectors, this reference architecture uses
-open-source software like OpenTelemetry, Grafana, and Fluent Bit to monitor
-your Compute Engine and Google Kubernetes Engine (GKE) workloads, backed by
-Cloud Storage.
-
-- **[Reference implementation](https://github.com/GoogleCloudPlatform/google-cloud-dedicated-demos/tree/main/solutions/monitoring/)**
+  - **[Reference implementation](https://github.com/GoogleCloudPlatform/google-cloud-dedicated-demos/tree/main/solutions/monitoring/)**
 
 ## Design considerations
 
@@ -188,6 +66,4 @@ in
 Cloud de Confiance.
 
 To learn more about these differences so that you can better architect your own
-sovereign Cloud solutions, see [Key differences between
-Cloud de Confiance and
-Google Cloud](/docs/overview/tpc-key-differences).
+sovereign Cloud solutions, see [Key differences between Cloud de Confiance and Google Cloud](/docs/overview/tpc-key-differences).

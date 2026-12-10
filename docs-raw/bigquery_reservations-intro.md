@@ -3,143 +3,6 @@
 Source: https://berlin.devsitetest.how/bigquery/docs/reservations-intro
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/bigquery/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Data analytics
-
-](https://berlin.devsitetest.how/docs/data)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-BigQuery
-
-](https://berlin.devsitetest.how/bigquery/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/bigquery/docs/introduction)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Introduction to workload management
-
-
-
 BigQuery workload management lets you allocate and manage compute
 resources available for data analysis and processing, and also lets you specify how
 you are charged for those resources.
@@ -152,8 +15,6 @@ when you query or process your data. With *capacity-based* billing, you
 allocate processing capacity for workloads with the option of automatically
 scaling capacity up and down when needed.
 
-
-
 You can switch between on-demand and capacity-based billing models at any time.
 You can also use a [combination of the two models](/bigquery/docs/reservations-workload-management#combine_reservations_with_on-demand_billing).
 
@@ -161,85 +22,19 @@ You can also use a [combination of the two models](/bigquery/docs/reservations-w
 
 Consider the following when choosing a workload management model:
 
-
-
-
-| 
-| 
-**On-demand** | 
-**Capacity-based** | 
-|
-
-
-
-| 
-**Usage model** | 
-Data scanned or processed by your queries | 
-Dedicated slots or autoscaling slots | 
-|
-
-| 
-**Unit of metering** | 
-TiB | 
-slot-hours | 
-|
-
-| 
-**Minimum capacity** | 
-Up to 2,000 slots per project | 
-50 slots per reservation | 
-|
-
-| 
-**Maximum capacity** | 
-Up to 2,000 slots per project | 
-Configurable per reservation up to regional quota | 
-|
-
-| 
-**Cost control** | 
-Optionally configure project-level or user-level quotas (hard cap) | 
-Configure a budget expressed in slots for each reservation | 
-|
-
-| 
-**Configuration** | 
-No configuration required | 
-Create slot reservations and assign to projects | 
-|
-
-| 
-**Editions support** | 
-Fixed feature set | 
-Available in 3 editions | 
-|
-
-| 
-**Capacity discounts** | 
-Pay-as-you-go only | 
-Optional slot commitments for steady-state workloads | 
-|
-
-| 
-**Predictability** | 
-Variable usage and billing | 
-Predictable billing through baselines and commitments | 
-|
-
-| 
-**Centralized purchasing** | 
-Per project billing | 
-Allocate and bill slots centrally rather than for each project | 
-|
-
-| 
-**Flexibility** | 
-Capacity on-demand (minimum 10 MiB per query) | 
-Baseline or autoscaled slots (1-minute minimum by default; opt in to
-BigQuery fluid scaling for no minimum duration) | 
-|
-
-
+| | **On-demand** | **Capacity-based** |
+| --- | --- | --- |
+| **Usage model** | Data scanned or processed by your queries | Dedicated slots or autoscaling slots |
+| **Unit of metering** | TiB | slot-hours |
+| **Minimum capacity** | Up to 2,000 slots per project | 50 slots per reservation |
+| **Maximum capacity** | Up to 2,000 slots per project | Configurable per reservation up to regional quota |
+| **Cost control** | Optionally configure project-level or user-level quotas (hard cap) | Configure a budget expressed in slots for each reservation |
+| **Configuration** | No configuration required | Create slot reservations and assign to projects |
+| **Editions support** | Fixed feature set | Available in 3 editions |
+| **Capacity discounts** | Pay-as-you-go only | Optional slot commitments for steady-state workloads |
+| **Predictability** | Variable usage and billing | Predictable billing through baselines and commitments |
+| **Centralized purchasing** | Per project billing | Allocate and bill slots centrally rather than for each project |
+| **Flexibility** | Capacity on-demand (minimum 10 MiB per query) | Baseline or autoscaled slots (1-minute minimum by default; opt in to BigQuery fluid scaling for no minimum duration) |
 
 ## Jobs
 
@@ -299,8 +94,7 @@ For more information about BI Engine, see [Introduction to BI Engine](/bigquery/
 
 - Learn about [on-demand pricing](https://berlin.devsitetest.how/bigquery/pricing#on_demand_pricing)
 
-- Learn about [capacity-based
-pricing](https://berlin.devsitetest.how/bigquery/pricing#capacity_compute_analysis_pricing)
+- Learn about [capacity-based pricing](https://berlin.devsitetest.how/bigquery/pricing#capacity_compute_analysis_pricing)
 
 - [Estimate and control costs](/bigquery/docs/best-practices-costs)
 

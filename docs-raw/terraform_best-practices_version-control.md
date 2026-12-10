@@ -3,142 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/terraform/best-practices/version-control
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/terraform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://berlin.devsitetest.how/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Terraform on Google Cloud
-
-](https://berlin.devsitetest.how/docs/terraform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/docs/terraform/terraform-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Best practices for version control 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This document provides version control best practices to consider when using
 Terraform for Google Cloud Dedicated.
 
@@ -154,19 +18,15 @@ Terraform with Google Cloud Dedicated in Germany, see
 For all repositories that contain Terraform code, use the following strategy by
 default:
 
-- The `main` branch is the primary development branch and represents the
-latest approved code. The `main` branch is
-[protected](https://docs.gitlab.com/ee/user/project/protected_branches.html).
+- The `main` branch is the primary development branch and represents the latest approved code. The `main` branch is [protected](https://docs.gitlab.com/ee/user/project/protected_branches.html).
 
-- Development happens on feature and bug-fix branches that branch off of the
-`main` branch.
+- Development happens on feature and bug-fix branches that branch off of the `main` branch.
 
-- Name feature branches `feature/$feature_name`.
+  - Name feature branches `feature/$feature_name`.
 
-- Name bug-fix branches `fix/$bugfix_name`.
+  - Name bug-fix branches `fix/$bugfix_name`.
 
-- When a feature or bug fix is complete, merge it back into the `main` branch
-with a pull request.
+- When a feature or bug fix is complete, merge it back into the `main` branch with a pull request.
 
 - To prevent merge conflicts, rebase branches before merging them.
 
@@ -177,8 +37,6 @@ Google Cloud Dedicated, a safe rollout strategy is required. We recommend
 having a separate *branch* for each environment. Thus, changes to the Terraform
 configuration can be promoted by
 [merging changes between the different branches](/docs/terraform/resource-management/managing-infrastructure-as-code).
-
-
 
 ## Allow broad visibility
 
@@ -210,33 +68,11 @@ different approval and management requirements are separated into different
 source control repositories. To illustrate this principle, these are some
 possible repository configurations:
 
-- 
+- **One central repository**: In this model, all Terraform code is centrally managed by a single platform team. This model works best when there is a dedicated infrastructure team responsible for all cloud management and approves any changes requested by other teams.
 
-**One central repository**: In this model, all Terraform code is
-centrally managed by a single platform team. This model works best when
-there is a dedicated infrastructure team responsible for all cloud
-management and approves any changes requested by other teams.
+- **Team repositories:** In this model, each team is responsible for their own Terraform repository where they manage everything related to the infrastructure they own. For example, the security team might have a repository where all security controls are managed, and application teams each have their own Terraform repository to deploy and manage their application. Organizing repositories along team boundaries is the best structure for most enterprise scenarios.
 
-- 
-
-**Team repositories:** In this model, each team is responsible for their
-own Terraform repository where they manage everything related to the
-infrastructure they own. For example, the security team might have a
-repository where all security controls are managed, and application teams
-each have their own Terraform repository to deploy and manage their
-application.
-
-Organizing repositories along team boundaries is the best structure for most
-enterprise scenarios.
-
-- 
-
-**Decoupled repositories**: In this model, each *logical* Terraform
-component is split into its own repository. For example, networking might
-have a dedicated repository, and there might be a separate project factory
-repository for project creation and management. This works best in highly
-decentralized environments where responsibilities frequently shift between
-teams.
+- **Decoupled repositories**: In this model, each *logical* Terraform component is split into its own repository. For example, networking might have a dedicated repository, and there might be a separate project factory repository for project creation and management. This works best in highly decentralized environments where responsibilities frequently shift between teams.
 
 ### Sample repository structure
 
@@ -253,20 +89,14 @@ A *foundational* repository that contains major central
 components, such as folders or org IAM. This repository
 can be managed by the central cloud team.
 
-- In this repository, include a directory for each major
-component (for example, folders, networks, and so on).
+- In this repository, include a directory for each major component (for example, folders, networks, and so on).
 
-- In the component directories, include a separate folder for each
-environment (reflecting the directory structure guidance mentioned earlier).
-
-
+- In the component directories, include a separate folder for each environment (reflecting the directory structure guidance mentioned earlier).
 
 #### Application and team-specific repositories
 
 Deploy *application and team-specific* repositories separately for each
 team to manage their unique application-specific Terraform configuration.
-
-
 
 ## What's next
 

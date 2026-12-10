@@ -3,199 +3,29 @@
 Source: https://documentation.s3ns.fr/access-context-manager/docs/manage-access-levels
 Last updated: 2026-12-08
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/access-context-manager/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Security
-
-](https://documentation.s3ns.fr/docs/security)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Access Context Manager
-
-](https://documentation.s3ns.fr/access-context-manager/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/access-context-manager/docs/create-access-level)
-
-
-
-
-
-
-
-
-
-
-
-
-# Manage access levels 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page describes how to manage existing access levels. You can:
 
-- 
+- [List access levels](#list_access_levels)
 
-[List access levels](#list_access_levels)
+- [List access levels (formatted)](#formatted_access_levels)
 
-- 
+- [Describe an access level](#describe_an_access_level)
 
-[List access levels (formatted)](#formatted_access_levels)
+- [Update an access level](#update_an_access_level)
 
-- 
-
-[Describe an access level](#describe_an_access_level)
-
-- 
-
-[Update an access level](#update_an_access_level)
-
-- 
-
-[Delete an access level](#delete_an_access_level)
+- [Delete an access level](#delete_an_access_level)
 
 ## Before you begin
 
-- 
+- [Set your default access policy](/access-context-manager/docs/manage-access-policy#set-default) for using the Google Cloud CLI. *-or-* [Get the name of your policy.](/access-context-manager/docs/manage-access-policy#get_the_name_of_an_access_policy) The policy name is required for commands using the gcloud CLI and making API calls. If you set a default access policy, you don't need to specify the policy for the gcloud CLI.
 
-[Set your default access policy](/access-context-manager/docs/manage-access-policy#set-default) for using the Google Cloud CLI.
+- Ensure that you have an Identity and Access Management (IAM) role at the organization level that lets you manage access levels. Ask your administrator to grant you one of the following roles, or a custom role with the same permissions:
 
-*-or-*
+  - **To view access levels:** [Access Context Manager Reader](/iam/docs/roles-permissions/accesscontextmanager#accesscontextmanager.policyReader) (`roles/accesscontextmanager.policyReader`)
 
-[Get the name of your policy.](/access-context-manager/docs/manage-access-policy#get_the_name_of_an_access_policy) The policy name is required
-for commands using the gcloud CLI and making API calls. If you
-set a default access policy, you don't need to specify the policy for the
-gcloud CLI.
-
-- 
-
-Ensure that you have an Identity and Access Management (IAM) role at the organization
-level that lets you manage access levels. Ask your administrator to grant
-you one of the following roles, or a custom role with the same permissions:
-
-- 
-
-**To view access levels:** [Access Context Manager Reader](/iam/docs/roles-permissions/accesscontextmanager#accesscontextmanager.policyReader)
-(`roles/accesscontextmanager.policyReader`)
-
-- 
-
-**To view and change access levels:**
-[Access Context Manager Editor](/iam/docs/roles-permissions/accesscontextmanager#accesscontextmanager.policyEditor)
-(`roles/accesscontextmanager.policyEditor`) or
-[Access Context Manager Admin](/iam/docs/roles-permissions/accesscontextmanager#accesscontextmanager.policyAdmin)
-(`roles/accesscontextmanager.policyAdmin`)
+  - **To view and change access levels:** [Access Context Manager Editor](/iam/docs/roles-permissions/accesscontextmanager#accesscontextmanager.policyEditor) (`roles/accesscontextmanager.policyEditor`) or [Access Context Manager Admin](/iam/docs/roles-permissions/accesscontextmanager#accesscontextmanager.policyAdmin) (`roles/accesscontextmanager.policyAdmin`)
 
 ## List access levels
-
-
 
 ### Console
 
@@ -207,48 +37,39 @@ level.
 
 [Open the Access Context Manager page](https://console.cloud.s3nscloud.fr/security/access-level)
 
-
 ### gcloud
 
 To list all access levels, use the [`list`](/sdk/gcloud/reference/access-context-manager/levels/list) command.
 
-
 ```
-gcloud access-context-manager levels list \ 
-[ --policy = POLICY_NAME ] 
+gcloud access-context-manager levels list \
+  [--policy=POLICY_NAME]
 ```
-
 
 Replace the following:
 
-- ` POLICY_NAME `: the name of your organization's access policy.
-This value is required only if you haven't set a
-[default access policy](/access-context-manager/docs/manage-access-policy#set-default).
+- `POLICY_NAME`: the name of your organization's access policy. This value is required only if you haven't set a [default access policy](/access-context-manager/docs/manage-access-policy#set-default).
 
 The output is similar to the following:
 
-
 ```
-NAME TITLE LEVEL_TYPE
-Device_Trust Device_Trust Extended Basic
-Service_Group_A Service_Group_A Basic
+NAME             TITLE                  LEVEL_TYPE
+Device_Trust     Device_Trust Extended  Basic
+Service_Group_A  Service_Group_A        Basic
 ```
-
 
 ### API
 
 To list all the access levels for a policy, call
 [`accessLevels.list`](/access-context-manager/docs/reference/rest/v1/accessPolicies.accessLevels/list).
 
-
 ```
-GET https://accesscontextmanager.googleapis.com/v1/accessPolicies/ POLICY_NAME /accessLevels
+GET https://accesscontextmanager.googleapis.com/v1/accessPolicies/POLICY_NAME/accessLevels
 ```
-
 
 Replace the following:
 
-- ` POLICY_NAME `: the name of your organization's access policy.
+- `POLICY_NAME`: the name of your organization's access policy.
 
 ### Request body
 
@@ -258,68 +79,10 @@ The request body must be empty.
 
 Optionally, include one or more of the following query parameters.
 
-
-
-
-| 
-Parameters | 
-|
-
-
-
-| 
-
-`pageSize`
-| 
-
-
-
-`number`
-
-
-
-
-By default, the list of
-[
-access levels](/access-context-manager/docs/overview#access-levels) returned by `accessLevels.list`
-is paginated. Each page is limited to 100 access levels.
-
-
-
-
-You can use this parameter to modify the number of access levels
-that are returned per page.
-
-
-| 
-|
-
-| 
-
-`pageToken`
-| 
-
-
-
-`string`
-
-
-
-
-If the number of access levels returned by your call exceeded the
-page size, the response body includes a page token.
-
-
-
-
-You can use this parameter in a subsequent call to obtain
-the next page of results.
-
-
-| 
-|
-
-
+| Parameters | |
+| --- | --- |
+| `pageSize` | `number` By default, the list of [access levels](/access-context-manager/docs/overview#access-levels) returned by `accessLevels.list` is paginated. Each page is limited to 100 access levels. You can use this parameter to modify the number of access levels that are returned per page. |
+| `pageToken` | `string` If the number of access levels returned by your call exceeded the page size, the response body includes a page token. You can use this parameter in a subsequent call to obtain the next page of results. |
 
 ### Response body
 
@@ -330,8 +93,6 @@ has a value if the number of access levels returned exceeds the
 [page size](#pageSize). Otherwise, `nextPageToken` is returned as an
 empty string.
 
-
-
 ## List access levels (formatted)
 
 Using the gcloud CLI, you can obtain a list of your access levels in
@@ -339,88 +100,72 @@ YAML or JSON format.
 
 To get a formatted list of access levels, use the [`list`](/sdk/gcloud/reference/access-context-manager/levels/list) command.
 
-
 ```
-gcloud access-context-manager levels list \ 
---format = FORMAT \ 
-[ --policy = POLICY_NAME ] 
+gcloud access-context-manager levels list \
+  --format=FORMAT \
+  [--policy=POLICY_NAME]
 ```
-
 
 Replace the following:
 
-- 
+- `FORMAT`: one of the following values:
 
-` FORMAT `: one of the following values:
+  - `list` (YAML format)
 
-- 
+  - `json` (JSON format)
 
-`list` (YAML format)
-
-- 
-
-`json` (JSON format)
-
-- 
-
-` POLICY_NAME `: the name of your organization's access policy.
-This value is required only if you haven't set a
-[default access policy](/access-context-manager/docs/manage-access-policy#set-default).
+- `POLICY_NAME`: the name of your organization's access policy. This value is required only if you haven't set a [default access policy](/access-context-manager/docs/manage-access-policy#set-default).
 
 The YAML output is similar to the following:
 
 ```
-- basic : { 'conditions' : [{ 'ipSubnetworks' : [ '192.0.2.0/24' ]}]} 
-description : Level for corp access. 
-name : accessPolicies/123456789012/accessLevels/corp_level 
-title : Corp Level 
-- basic : { 'combiningFunction' : 'OR' , 'conditions' : [{ 'ipSubnetworks' : [ '192.0.2.0/24' ]}]} 
-description : Level for net access. 
-name : accessPolicies/123456789012/accessLevels/net_level 
-title : Net Level 
+- basic: {'conditions': [{'ipSubnetworks': ['192.0.2.0/24']}]}
+  description: Level for corp access.
+  name: accessPolicies/123456789012/accessLevels/corp_level
+  title: Corp Level
+- basic: {'combiningFunction': 'OR', 'conditions': [{'ipSubnetworks': ['192.0.2.0/24']}]}
+  description: Level for net access.
+  name: accessPolicies/123456789012/accessLevels/net_level
+  title: Net Level
 ```
-
 
 The JSON output is similar to the following:
 
 ```
-[ 
-{ 
-"basic" : { 
-"conditions" : [ 
-{ 
-"ipSubnetworks" : [ 
-"192.0.2.0/24" 
-] 
-} 
-] 
-}, 
-"description" : "Level for corp access." , 
-"name" : "accessPolicies/123456789012/accessLevels/corp_level" , 
-"title" : "Corp Level" 
-}, 
-{ 
-"basic" : { 
-"combiningFunction" : "OR" , 
-"conditions" : [ 
-{ 
-"ipSubnetworks" : [ 
-"192.0.2.0/24" 
-] 
-} 
-] 
-}, 
-"description" : "Level for net access." , 
-"name" : "accessPolicies/123456789012/accessLevels/net_level" , 
-"title" : "Net Level" 
-} 
-] 
+[
+  {
+    "basic": {
+      "conditions": [
+        {
+          "ipSubnetworks": [
+            "192.0.2.0/24"
+          ]
+        }
+      ]
+    },
+    "description": "Level for corp access.",
+    "name": "accessPolicies/123456789012/accessLevels/corp_level",
+    "title": "Corp Level"
+  },
+  {
+    "basic": {
+      "combiningFunction": "OR",
+      "conditions": [
+        {
+          "ipSubnetworks": [
+            "192.0.2.0/24"
+          ]
+        }
+      ]
+    },
+    "description": "Level for net access.",
+    "name": "accessPolicies/123456789012/accessLevels/net_level",
+    "title": "Net Level"
+  }
+]
 ```
 
-
 ## Describe an access level
-
-
 
 ### Console
 
@@ -428,57 +173,44 @@ Using Cloud de Confiance console, refer to the steps to
 [list access levels](#list_access_levels). When you list your access
 levels, details are provided in the grid that appears.
 
-
 ### gcloud
 
 Listing access levels only provides their name, title, and level type. To
 get detailed information about what a level actually does, use the
 `describe` command.
 
-
 ```
-gcloud access-context-manager levels describe LEVEL_NAME \ 
-[ --policy = POLICY_NAME ] 
+gcloud access-context-manager levels describe LEVEL_NAME \
+    [--policy=POLICY_NAME]
 ```
-
 
 Replace the following:
 
-- 
+- `LEVEL_NAME`: the name of the access level that you want to describe.
 
-` LEVEL_NAME `: the name of the access level that you want to
-describe.
-
-- 
-
-` POLICY_NAME `: the name of your organization's access policy.
-This value is required only if you haven't set a
-[default access policy](/access-context-manager/docs/manage-access-policy#set-default).
+- `POLICY_NAME`: the name of your organization's access policy. This value is required only if you haven't set a [default access policy](/access-context-manager/docs/manage-access-policy#set-default).
 
 The command prints information about the level formatted as YAML. For
 example, if the level restricts access to certain operating system
 versions, the output is similar to the following:
 
-
 ```
-basic : 
-conditions : 
-- devicePolicy : 
-allowedEncryptionStatuses : 
-- ENCRYPTED 
-osConstraints : 
-- minimumVersion : 10.13.6 
-osType : DESKTOP_MAC 
-- minimumVersion : 10.0.18219 
-osType : DESKTOP_WINDOWS 
-- minimumVersion : 68.0.3440 
-osType : DESKTOP_CHROME_OS 
-requireScreenlock : true 
-name : accessPolicies/123456789012/accessLevels/Device_Trust 
-title : Device_Trust Extended 
+basic:
+  conditions:
+  - devicePolicy:
+      allowedEncryptionStatuses:
+      - ENCRYPTED
+      osConstraints:
+      - minimumVersion: 10.13.6
+        osType: DESKTOP_MAC
+      - minimumVersion: 10.0.18219
+        osType: DESKTOP_WINDOWS
+      - minimumVersion: 68.0.3440
+        osType: DESKTOP_CHROME_OS
+      requireScreenlock: true
+name: accessPolicies/123456789012/accessLevels/Device_Trust
+title: Device_Trust Extended
 ```
-
-
 
 ### API
 
@@ -486,22 +218,15 @@ Listing access levels only provides the name, title, and type of the levels.
 To get detailed information about an access level,
 call [`accessLevels.get`](/access-context-manager/docs/reference/rest/v1/accessPolicies.accessLevels/get).
 
-
 ```
-GET https://accesscontextmanager.googleapis.com/v1/accessPolicies/ POLICY_NAME /accessLevels/ LEVEL_NAME 
+GET https://accesscontextmanager.googleapis.com/v1/accessPolicies/POLICY_NAME/accessLevels/LEVEL_NAME
 ```
-
 
 Replace the following:
 
-- 
+- `POLICY_NAME`: the name of your organization's access policy.
 
-` POLICY_NAME `: the name of your organization's access policy.
-
-- 
-
-` LEVEL_NAME `: the name of the access level that you want to
-describe.
+- `LEVEL_NAME`: the name of the access level that you want to describe.
 
 ### Request body
 
@@ -513,50 +238,25 @@ If successful, the response body for the call contains an
 [`AccessLevel`](/access-context-manager/docs/reference/rest/v1/accessPolicies.accessLevels#AccessLevel) resource that includes details about
 what the access level does, the last time the level was updated, and more.
 
-
-
 ## Update an access level
 
 This section describes how to update individual access levels. To update
 all of your organization's access levels in one operation, see
 [Making bulk changes to access levels](/access-context-manager/docs/bulk-operations).
 
-
-
 ### Console
 
 To update an access level:
 
-- 
+- Open the **Access Context Manager** page in the Cloud de Confiance console. [Open the Access Context Manager page](https://console.cloud.s3nscloud.fr/security/access-level)
 
-Open the **Access Context Manager** page in the Cloud de Confiance console.
+- If you are prompted, select your organization.
 
-[Open the Access Context Manager page](https://console.cloud.s3nscloud.fr/security/access-level)
+- In the grid, click the name of the access level that you want to update.
 
-- 
+- In the **Edit Access Level** pane, make changes to the access level. For a complete list of the attributes that you can add or modify, read about [access level attributes](/access-context-manager/docs/access-level-attributes).
 
-If you are prompted, select your organization.
-
-- 
-
-In the grid, click the name of the access level that you want to update.
-
-- 
-
-In the **Edit Access Level** pane, make changes to the access level.
-
-For a complete list of the attributes that you can add or modify,
-read about [access level attributes](/access-context-manager/docs/access-level-attributes).
-
-- 
-
-Click **Save**.
-
-In addition to updating or removing any existing conditions,
-you can add new conditions and add new attributes to existing
-conditions.
-
-
+- Click **Save**. In addition to updating or removing any existing conditions, you can add new conditions and add new attributes to existing conditions.
 
 ### gcloud
 
@@ -564,142 +264,64 @@ Use the [`update`](/sdk/gcloud/reference/access-context-manager/levels/update) c
 
 **Basic access level:**
 
-
 ```
-gcloud access-context-manager levels update LEVEL_NAME \ 
---basic-level-spec = FILE \ 
-[ --policy = POLICY_NAME ] 
+gcloud access-context-manager levels update LEVEL_NAME \
+    --basic-level-spec=FILE \
+    [--policy=POLICY_NAME]
 ```
-
 
 **Custom access level:**
 
-
 ```
-gcloud access-context-manager levels update LEVEL_NAME \ 
---custom-level-spec = FILE \ 
-[ --policy = POLICY_NAME ] 
+gcloud access-context-manager levels update LEVEL_NAME \
+    --custom-level-spec=FILE \
+    [--policy=POLICY_NAME]
 ```
-
 
 Replace the following:
 
-- 
+- `LEVEL_NAME`: the name of the access level that you want to update.
 
-` LEVEL_NAME `: the name of the access level that you want to
-update.
+- `FILE`: the name of a YAML file that defines [the conditions for the access level](/access-context-manager/docs/example-yaml-file) (for basic access levels) or a [CEL expression](/access-context-manager/docs/custom-access-level-spec) that resolves to a single boolean value (for custom access levels). For a complete list of the attributes that you can use in your basic access level conditions, read about [access level attributes](/access-context-manager/docs/access-level-attributes).
 
-- 
+- `POLICY_NAME`: the name of your organization's access policy. This value is required only if you haven't set a [default access policy](/access-context-manager/docs/manage-access-policy#set-default).
 
-` FILE `: the name of a YAML file that defines
-[the conditions for the access level](/access-context-manager/docs/example-yaml-file) (for basic access levels)
-or a [CEL expression](/access-context-manager/docs/custom-access-level-spec) that resolves to a single boolean
-value (for custom access levels).
+- You can include one or more of the following options.
 
-For a complete list of the attributes that you can use in your basic
-access level conditions,
-read about [access level attributes](/access-context-manager/docs/access-level-attributes).
-
-- 
-
-` POLICY_NAME `: the name of your organization's access policy.
-This value is required only if you haven't set a
-[default access policy](/access-context-manager/docs/manage-access-policy#set-default).
-
-- 
-
-You can include one or more of the following options.
-
-
-
-
-| 
-Options | 
-|
-
-
-
-| 
-`combine-function` | 
-
-
-
-This option is only used for *basic access levels*.
-
-
-
-Determines how conditions are combined.
-
-
-
-Valid values: `AND`, `OR`
-
-| 
-|
-
-| 
-`description` | 
-
-
-
-A long-form description of the access level.
-
-| 
-|
-
-| 
-`title` | 
-
-
-
-A short title for the access level. The access level's title
-is displayed in the Cloud de Confiance console.
-
-| 
-|
-
-
+| Options | |
+| --- | --- |
+| `combine-function` | This option is only used for *basic access levels*. Determines how conditions are combined. Valid values: `AND`, `OR` |
+| `description` | A long-form description of the access level. |
+| `title` | A short title for the access level. The access level's title is displayed in the Cloud de Confiance console. |
 
 You can include any of the [gcloud-wide flags](/sdk/gcloud/reference).
 
 ### Example command
 
-
 ```
-gcloud access-context-manager levels update Device_Trust \ 
---basic-level-spec = corpdevspec.yaml \ 
---combine-function = OR \ 
---description = 'Access level that conforms to updated corporate spec.' \ 
---title = 'Device_Trust Extended' \ 
---policy = 123456789012 
+gcloud access-context-manager levels update Device_Trust \
+    --basic-level-spec=corpdevspec.yaml \
+    --combine-function=OR \
+    --description='Access level that conforms to updated corporate spec.' \
+    --title='Device_Trust Extended' \
+    --policy=123456789012
 ```
-
 
 ### API
 
 To update an access level, call [`accessLevels.patch`](/access-context-manager/docs/reference/rest/v1/accessPolicies.accessLevels/patch).
 
-
 ```
-PATCH https://accesscontextmanager.googleapis.com/v1/accessPolicies/ POLICY_NAME /accessLevels/ LEVEL_NAME ?updateMask= FIELDS 
+PATCH https://accesscontextmanager.googleapis.com/v1/accessPolicies/POLICY_NAME/accessLevels/LEVEL_NAME?updateMask=FIELDS
 ```
-
 
 Replace the following:
 
-- 
+- `POLICY_NAME`: the name of your organization's access policy.
 
-` POLICY_NAME `: the name of your organization's access policy.
+- `LEVEL_NAME`: the name of the access level that you want to update.
 
-- 
-
-` LEVEL_NAME `: the name of the access level that you want to
-update.
-
-- 
-
-` FIELDS `: a comma-separated list of
-[fully-qualified field names](/access-context-manager/docs/reference/rest/v1/accessPolicies.accessLevels/patch#query-parameters) that you are updating.
+- `FIELDS`: a comma-separated list of [fully-qualified field names](/access-context-manager/docs/reference/rest/v1/accessPolicies.accessLevels/patch#query-parameters) that you are updating.
 
 ### Request body
 
@@ -712,20 +334,14 @@ If successful, the response body for the call contains an
 [`Operation`](/access-context-manager/docs/reference/rest/Shared.Types/Operation) resource that provides details about the
 patch operation.
 
-
-
 ## Delete an access level
 
 This section describes how to delete Access Context Manager access levels.
 Deleting an access level is a two-step process:
 
-- 
+- [Check access level dependencies](#check-access-level-dependencies).
 
-[Check access level dependencies](#check-access-level-dependencies).
-
-- 
-
-[Delete an individual access level](#delete-an-individual-access-level).
+- [Delete an individual access level](#delete-an-individual-access-level).
 
 ### Check access level dependencies
 
@@ -738,149 +354,83 @@ or IAM conditions.
 To find all access levels that reference the one that you want to delete, do the
 following:
 
-- 
+- Make sure that you have installed `jq`. To verify that `jq` is installed, run `jq --version`. If needed, [install `jq`](https://jqlang.org/download/).
 
-Make sure that you have installed `jq`. To verify that `jq` is installed,
-run `jq --version`. If needed, [install `jq`](https://jqlang.org/download/).
-
-- 
-
-Check for access level dependencies. This command lists
-all access levels, then uses `jq` to filter for access levels that
-reference ` LEVEL_NAME ` in basic or custom level
-definitions.
-
+- Check for access level dependencies. This command lists all access levels, then uses `jq` to filter for access levels that reference `LEVEL_NAME` in basic or custom level definitions.
 
 ```
-echo "Searching for Access Levels referencing: accessPolicies/ POLICY_NAME /accessLevels/ LEVEL_NAME " 
-echo "" 
+echo "Searching for Access Levels referencing: accessPolicies/POLICY_NAME/accessLevels/LEVEL_NAME"
+echo ""
 
-gcloud access-context-manager levels list \ 
---policy = " POLICY_NAME " \ 
---format = json | \ 
-jq -r ' 
-.[] | 
-select( 
-# Check basic levels: Is the target access level present as an element in any requiredAccessLevels array? 
-([(.basic.conditions // [])[] | (.requiredAccessLevels // []) | index("accessPolicies/ POLICY_NAME /accessLevels/ LEVEL_NAME ") != null] | any) 
-or 
-# Check custom levels: Does the expression string contain the target access level? 
-((.custom.expr.expression // "") | (contains("accessPolicies/ POLICY_NAME /accessLevels/ LEVEL_NAME ") or contains("levels. LEVEL_NAME "))) 
-) | 
-" - \(.title) (Name: \(.name))" 
-' 
+gcloud access-context-manager levels list \
+  --policy="POLICY_NAME" \
+  --format=json | \
+jq -r '
+  .[] |
+  select(
+    # Check basic levels: Is the target access level present as an element in any requiredAccessLevels array?
+    ([(.basic.conditions // [])[] | (.requiredAccessLevels // []) | index("accessPolicies/POLICY_NAME/accessLevels/LEVEL_NAME") != null] | any)
+    or
+    # Check custom levels: Does the expression string contain the target access level?
+    ((.custom.expr.expression // "") | (contains("accessPolicies/POLICY_NAME/accessLevels/LEVEL_NAME") or contains("levels.LEVEL_NAME")))
+  ) |
+  "  - \(.title) (Name: \(.name))"
+'
 
-echo "" 
-echo "If any levels are listed, they reference LEVEL_NAME . You must update these referencing levels before you delete LEVEL_NAME ." 
+echo ""
+echo "If any levels are listed, they reference LEVEL_NAME. You must update these referencing levels before you delete LEVEL_NAME."
 ```
-
 
 Replace the following:
 
-- 
+  - `POLICY_NAME`: the name of your organization's access policy. This value is required only if you haven't set a [default access policy](/access-context-manager/docs/manage-access-policy#set-default).
 
-` POLICY_NAME `: the name of your organization's
-access policy. This value is required only if you haven't set a
-[default access policy](/access-context-manager/docs/manage-access-policy#set-default).
+  - `LEVEL_NAME`: the name of the access level that you want to delete—for example, `my_level`.
 
-- 
+In the output, any access levels that reference `accessPolicies/POLICY_NAME/accessLevels/LEVEL_NAME` or `levels.LEVEL_NAME` are listed, along with their `title` and `name`. These access levels include the following:
 
-` LEVEL_NAME `: the name of the access level that you want
-to delete—for example, `my_level`.
+  - Basic levels, where `accessPolicies/POLICY_NAME/accessLevels/LEVEL_NAME` is listed in `requiredAccessLevels`
 
-In the output, any access levels that reference
-`accessPolicies/ POLICY_NAME /accessLevels/ LEVEL_NAME `
-or `levels. LEVEL_NAME ` are listed, along with their
-`title` and `name`. These access levels include the following:
+  - Custom levels, where `accessPolicies/POLICY_NAME/accessLevels/LEVEL_NAME` or `levels.LEVEL_NAME` is listed in the `custom.expr.expression` string.
 
-- 
+- If the command lists any referencing access levels, you must first update those levels to remove the dependency. For instructions, see [Update an access level](#update_an_access_level).
 
-Basic levels, where `accessPolicies/ POLICY_NAME /accessLevels/ LEVEL_NAME `
-is listed in `requiredAccessLevels`
-
-- 
-
-Custom levels, where `accessPolicies/ POLICY_NAME /accessLevels/ LEVEL_NAME `
-or `levels. LEVEL_NAME ` is listed in the
-`custom.expr.expression` string.
-
-- 
-
-If the command lists any referencing access
-levels, you must first update those levels to remove the dependency. For
-instructions, see [Update an access level](#update_an_access_level).
-
-After all references are removed, you can proceed with [deleting the individual
-access level](#delete-an-individual-access-level).
+After all references are removed, you can proceed with [deleting the individual access level](#delete-an-individual-access-level).
 
 ### Delete an individual access level
-
-
 
 ### Console
 
 To delete an access level:
 
-- 
+- Open the **Access Context Manager** page in the Cloud de Confiance console. [Open the Access Context Manager page](https://console.cloud.s3nscloud.fr/security/access-level)
 
-Open the **Access Context Manager** page in the Cloud de Confiance console.
+- If you are prompted, select your organization.
 
-[Open the Access Context Manager page](https://console.cloud.s3nscloud.fr/security/access-level)
+- In the grid, in the row for the access level that you want to delete, click the *more_vert* button.
 
-- 
+- Click **Delete**.
 
-If you are prompted, select your organization.
-
-- 
-
-In the grid, in the row for the access level that you want to delete,
-click the * more_vert * button.
-
-- 
-
-Click **Delete**.
-
-- 
-
-In the dialog that appears, confirm that you want to delete the
-access level.
-
-
+- In the dialog that appears, confirm that you want to delete the access level.
 
 ### gcloud
 
 To delete an access level:
 
-- 
-
-Use the [`delete`](/sdk/gcloud/reference/access-context-manager/levels/delete) command to delete an access level.
-
+- Use the [`delete`](/sdk/gcloud/reference/access-context-manager/levels/delete) command to delete an access level.
 
 ```
-gcloud access-context-manager levels delete LEVEL_NAME \ 
-[ --policy = POLICY_NAME ] 
+gcloud access-context-manager levels delete LEVEL_NAME \
+    [--policy=POLICY_NAME]
 ```
-
 
 Replace the following:
 
-- 
+  - `LEVEL_NAME`: the name of the access level that you want to delete.
 
-` LEVEL_NAME `: the name of the access level that you want
-to delete.
+  - `POLICY_NAME`: the name of your organization's access policy. This value is required only if you haven't set a [default access policy](/access-context-manager/docs/manage-access-policy#set-default).
 
-- 
-
-` POLICY_NAME `: the name of your organization's
-access policy. This value is required only if you haven't set a
-[default access policy](/access-context-manager/docs/manage-access-policy#set-default).
-
-- 
-
-Confirm that you want to delete the access level.
-
-For example:
-
+- Confirm that you want to delete the access level. For example:
 
 ```
 You are about to delete level Device_Trust
@@ -888,38 +438,26 @@ You are about to delete level Device_Trust
 Do you want to continue (Y/n)?
 ```
 
-
 You should see output similar to the following:
-
 
 ```
 Waiting for operation [accessPolicies/123456789012/accessLevels/Device_Trust/delete/1531171874311645] to complete...done.
 Deleted level [Device_Trust].
 ```
 
-
-
-
 ### API
 
 To delete an access level, call [`accessLevels.delete`](/access-context-manager/docs/reference/rest/v1/accessPolicies.accessLevels/delete).
 
-
 ```
-DELETE https://accesscontextmanager.googleapis.com/v1/accessPolicies/ POLICY_NAME /accessLevels/ LEVEL_NAME 
+DELETE https://accesscontextmanager.googleapis.com/v1/accessPolicies/POLICY_NAME/accessLevels/LEVEL_NAME
 ```
-
 
 Replace the following:
 
-- 
+- `POLICY_NAME`: the name of your organization's access policy.
 
-` POLICY_NAME `: the name of your organization's access policy.
-
-- 
-
-` LEVEL_NAME `: the name of the access level that you want to
-delete.
+- `LEVEL_NAME`: the name of the access level that you want to delete.
 
 ### Request body
 

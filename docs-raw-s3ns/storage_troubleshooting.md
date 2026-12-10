@@ -3,160 +3,6 @@
 Source: https://documentation.s3ns.fr/storage/docs/troubleshooting
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/storage/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Storage
-
-](https://documentation.s3ns.fr/docs/storage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Storage
-
-](https://documentation.s3ns.fr/storage/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/storage/docs/discover-object-storage-console)
-
-
-
-
-
-
-
-
-
-
-
-
-# Troubleshooting 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page describes troubleshooting methods for common errors you may encounter
 while using Cloud Storage.
 
@@ -171,65 +17,40 @@ sometimes useful to see details to aid in troubleshooting or when posting
 questions to forums such as [Stack Overflow](https://stackoverflow.com/questions/tagged/google-cloud-storage). Use the
 following instructions to return request and response headers for your tool:
 
-
-
 ### Console
 
 Viewing request and response information depends on the browser you're using
 to access the Cloud de Confiance console. For the Google Chrome browser:
 
-- 
+- Click Chrome's **main menu** button (*more_vert*).
 
-Click Chrome's **main menu** button
-(*more_vert*).
+- Select **More Tools**.
 
-- 
+- Click **Developer Tools**.
 
-Select **More Tools**.
-
-- 
-
-Click **Developer Tools**.
-
-- 
-
-In the pane that appears, click the **Network** tab.
-
-
+- In the pane that appears, click the **Network** tab.
 
 ### Command line
 
 Use global debugging flags in your request. For example:
 
-
 ```
 gcloud storage ls gs://my-bucket/my-object --log-http --verbosity=debug
 ```
 
-
 ### Client libraries
-
 
 ### C++
 
-- 
+- Set the environment variable `CLOUD_STORAGE_ENABLE_TRACING=http` to get the full HTTP traffic.
 
-Set the environment variable `CLOUD_STORAGE_ENABLE_TRACING=http` to
-get the full HTTP traffic.
-
-- 
-
-Set the environment variable CLOUD_STORAGE_ENABLE_CLOG=yes to get
-logging of each RPC.
-
-
+- Set the environment variable CLOUD_STORAGE_ENABLE_CLOG=yes to get logging of each RPC.
 
 ### C#
 
 Add a logger by using the `ApplicationContext.RegisterLogger` method, and set logging
 options on the `HttpClient` message handler. For more information, see
 the [C# client library reference documentation](/dotnet/docs/reference/Google.Cloud.Storage.V1/latest).
-
 
 ### Go
 
@@ -239,13 +60,9 @@ information, see the [Go package net/http](https://golang.org/pkg/net/http/).
 If you want to log the request body as well,
 [use a custom HTTP client](https://pkg.go.dev/google.golang.org/api/option#WithHTTPClient).
 
-
 ### Java
 
-- 
-
-Create a file named "logging.properties" with the following contents:
-
+- Create a file named "logging.properties" with the following contents:
 
 ```
 # Properties file which configures the operation of the JDK logging facility.
@@ -260,25 +77,18 @@ java.util.logging.ConsoleHandler.level = CONFIG
 com.google.api.client.http.level = CONFIG
 ```
 
-
-- 
-
-Use logging.properties with Maven
-
+- Use logging.properties with Maven
 
 ```
-mvn -Djava.util.logging.config.file=path/to/logging.properties insert_command 
+mvn -Djava.util.logging.config.file=path/to/logging.properties insert_command
 ```
-
 
 For more information, see [Pluggable HTTP Transport](https://googleapis.github.io/google-http-java-client/http-transport.html).
-
 
 ### Node.js
 
 Set the environment variable `NODE_DEBUG=https` before calling the Node
 script.
-
 
 ### PHP
 
@@ -286,11 +96,9 @@ Provide your own HTTP handler to the client using
 [`httpHandler`](/php/docs/reference/cloud-storage/latest/StorageClient) and set up middleware to log the request
 and response.
 
-
 ### Python
 
 Use the [logging module](https://docs.python.org/3/library/logging.html). For example:
-
 
 ```
 import logging
@@ -300,20 +108,15 @@ logging.basicConfig(level=logging.DEBUG)
 http.client.HTTPConnection.debuglevel=5
 ```
 
-
 ### Ruby
 
 At the top of your `.rb file` after `require "google/cloud/storage"`,
 add the following:
 
-
 ```
 ruby
 Google::Apis.logger.level = Logger::DEBUG
 ```
-
-
-
 
 ## Adding custom headers
 
@@ -321,57 +124,47 @@ Adding custom headers to requests is a common tool for debugging purposes, such
 as for enabling debug headers or for tracing a request. The following example
 shows how to set request headers for different Cloud Storage tools:
 
-
-
 ### Command line
 
 Use the `--additional-headers` flag, which is available for most
 commands. For example:
 
-
 ```
-gcloud storage objects describe gs://my-bucket/my-object --additional-headers= HEADER_NAME = HEADER_VALUE 
+gcloud storage objects describe gs://my-bucket/my-object --additional-headers=HEADER_NAME=HEADER_VALUE
 ```
 
-
-Where ` HEADER_NAME ` and
-` HEADER_VALUE ` define the header you are adding
+Where `HEADER_NAME` and
+`HEADER_VALUE` define the header you are adding
 to the request.
 
-
-
 ### Client libraries
-
 
 ### C++
 
 ```
-namespace gcs = google :: cloud :: storage ; 
-gcs :: Client client = ...; 
-client . AnyFunction (... args ..., gcs :: CustomHeader ( "header-name" , "value" )); 
+namespace gcs = google::cloud::storage;
+gcs::Client client = ...;
+client.AnyFunction(... args ..., gcs::CustomHeader("header-name", "value"));
 ```
-
 
 ### C#
 
 The following sample adds a custom header to every request made by the
 client library.
 
-
 ```
-using [ Google.Cloud.Storage.V1 ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Storage.V1/latest/Google.Cloud.Storage.V1.html) ; 
+using Google.Cloud.Storage.V1;
 
-var client = [ StorageClient ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Storage.V1/latest/Google.Cloud.Storage.V1.StorageClient.html) . [ Create ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Storage.V1/latest/Google.Cloud.Storage.V1.StorageClient.html#Google_Cloud_Storage_V1_StorageClient_Create) (); 
-client . Service . HttpClient . DefaultRequestHeaders . Add ( "custom-header" , "custom-value" ); 
+var client = StorageClient.Create();
+client.Service.HttpClient.DefaultRequestHeaders.Add("custom-header", "custom-value");
 
-var buckets = client . ListBuckets ( "my-project-id" ); 
-foreach ( var bucket in buckets ) 
+var buckets = client.ListBuckets("my-project-id");
+foreach (var bucket in buckets)
 
-{ 
-Console . WriteLine ( bucket . Name ); 
-} 
+{
+  Console.WriteLine(bucket.Name);
+}
 ```
-
 
 ### Go
 
@@ -379,88 +172,84 @@ You can add custom headers to any API call made by the Storage package
 by using [callctx.SetHeaders](https://pkg.go.dev/github.com/googleapis/gax-go/v2/callctx#SetHeaders) on the context which is passed to the
 method.
 
-
 ```
-package main 
+package main
 
-import ( 
-"context" 
+import (
+  "context"
 
-"cloud.google.com/go/storage" 
-"github.com/googleapis/gax-go/v2/callctx" 
-) 
+  "cloud.google.com/go/storage"
+  "github.com/googleapis/gax-go/v2/callctx"
+)
 
-func main () { 
-ctx := context . Background () 
+func main() {
+  ctx := context.Background()
 
-client , err := storage . NewClient ( ctx ) 
-if err != nil { 
-// Handle error. 
-} 
-ctx = callctx . SetHeaders ( ctx , "X-Custom-Header" , "value" ) 
+  client, err := storage.NewClient(ctx)
+  if err != nil {
+    // Handle error.
+  }
+  ctx = callctx.SetHeaders(ctx, "X-Custom-Header", "value")
 
-// Use client as usual with the context and the additional headers will be sent. 
-_ , err = client . [ Bucket ](https://documentation.s3ns.fr/go/docs/reference/cloud.google.com/go/storage/latest/index.html#cloud_google_com_go_storage_Client_Bucket) ( "my-bucket" ). Attrs ( ctx ) 
-if err != nil { 
-// Handle error. 
-} 
-} 
+  // Use client as usual with the context and the additional headers will be sent.
+  _, err = client.Bucket("my-bucket").Attrs(ctx)
+  if err != nil {
+    // Handle error.
+  }
+}
 ```
-
 
 ### Java
 
 ```
-import com.google.api.gax.rpc.[FixedHeaderProvider](https://documentation.s3ns.fr/java/docs/reference/gax/latest/com.google.api.gax.rpc.FixedHeaderProvider.html) ; 
-import com.google.api.gax.rpc.[HeaderProvider](https://documentation.s3ns.fr/java/docs/reference/gax/latest/com.google.api.gax.rpc.HeaderProvider.html) ; 
-import com.google.cloud.[WriteChannel](https://documentation.s3ns.fr/java/docs/reference/google-cloud-core/latest/com.google.cloud.WriteChannel.html) ; 
-import com.google.cloud.storage.[BlobInfo](https://documentation.s3ns.fr/java/docs/reference/google-cloud-storage/latest/com.google.cloud.storage.BlobInfo.html) ; 
-import com.google.cloud.storage.[Storage](https://documentation.s3ns.fr/java/docs/reference/google-cloud-storage/latest/com.google.cloud.storage.Storage.html) ; 
-import com.google.cloud.storage.[StorageOptions](https://documentation.s3ns.fr/java/docs/reference/google-cloud-storage/latest/com.google.cloud.storage.StorageOptions.html) ; 
+import com.google.api.gax.rpc.FixedHeaderProvider;
+import com.google.api.gax.rpc.HeaderProvider;
+import com.google.cloud.WriteChannel;
+import com.google.cloud.storage.BlobInfo;
+import com.google.cloud.storage.Storage;
+import com.google.cloud.storage.StorageOptions;
 
-import java.io.IOException ; 
-import java.nio.ByteBuffer ; 
-import static java.nio.charset.StandardCharsets.UTF_8 ; 
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import static java.nio.charset.StandardCharsets.UTF_8;
 
-public class Example { 
+public class Example {
 
-public void main ( [ String ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigtable/latest/com.google.cloud.bigtable.common.Type.String.html) args [] ) throws IOException { 
-[ HeaderProvider ](https://documentation.s3ns.fr/java/docs/reference/gax/latest/com.google.api.gax.rpc.HeaderProvider.html) headerProvider = 
-[ FixedHeaderProvider ](https://documentation.s3ns.fr/java/docs/reference/gax/latest/com.google.api.gax.rpc.FixedHeaderProvider.html) . create ( "custom-header" , "custom-value" ); 
-[ Storage ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-storage/latest/com.google.cloud.storage.Storage.html) storage = [ StorageOptions ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-storage/latest/com.google.cloud.storage.StorageOptions.html) . getDefaultInstance () 
-. toBuilder () 
-. setHeaderProvider ( headerProvider ) 
-. build (). getService (); 
-[ String ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigtable/latest/com.google.cloud.bigtable.common.Type.String.html) bucketName = "example-bucket" ; 
-[ String ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigtable/latest/com.google.cloud.bigtable.common.Type.String.html) blobName = "test-custom-header" ; 
+  public void main(String args[]) throws IOException {
+    HeaderProvider headerProvider =
+            FixedHeaderProvider.create("custom-header", "custom-value");
+    Storage storage = StorageOptions.getDefaultInstance()
+            .toBuilder()
+            .setHeaderProvider(headerProvider)
+            .build().getService();
+    String bucketName = "example-bucket";
+    String blobName = "test-custom-header";
 
-// Use client with custom header 
-[ BlobInfo ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-storage/latest/com.google.cloud.storage.BlobInfo.html) blob = [ BlobInfo ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-storage/latest/com.google.cloud.storage.BlobInfo.html) . newBuilder ( bucketName , blobName ). build (); 
-byte [] stringBytes ; 
-try ( [ WriteChannel ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-core/latest/com.google.cloud.WriteChannel.html) writer = storage . [ writer ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-storage/latest/com.google.cloud.storage.Storage.html#com_google_cloud_storage_Storage_writer_com_google_cloud_storage_BlobInfo_com_google_cloud_storage_Storage_BlobWriteOption____) ( blob )) { 
-stringBytes = "hello world" . getBytes ( UTF_8 ); 
-writer . write ( ByteBuffer . wrap ( stringBytes )); 
-} 
-} 
-} 
+    // Use client with custom header
+    BlobInfo blob = BlobInfo.newBuilder(bucketName, blobName).build();
+    byte[] stringBytes;
+    try (WriteChannel writer = storage.writer(blob)) {
+      stringBytes = "hello world".getBytes(UTF_8);
+      writer.write(ByteBuffer.wrap(stringBytes));
+    }
+  }
+}
 ```
-
 
 ### Node.js
 
 ```
-const storage = new Storage (); 
+const storage = new Storage();
 
-storage . interceptors . push ({ 
-request : requestConfig = > { 
-Object . assign ( requestConfig . headers , { 
-'X-Custom-Header' : 'value' , 
-}); 
-return requestConfig ; 
-}, 
-}); 
+storage.interceptors.push({
+  request: requestConfig => {
+    Object.assign(requestConfig.headers, {
+      'X-Custom-Header': 'value',
+      });
+    return requestConfig;
+  },
+});
 ```
-
 
 ### PHP
 
@@ -468,124 +257,92 @@ All method calls which trigger http requests accept an optional
 `$restOptions` argument as the last argument. You can provide custom
 headers on a per-request basis, or on a per-client basis.
 
-
 ```
-use Google\Cloud\Storage\StorageClient; 
+use Google\Cloud\Storage\StorageClient;
 
-$client = new StorageClient([ 
-'restOptions' => [ 
-'headers' => [ 
-'x-foo' => 'bat' 
-] 
-] 
-]); 
+$client = new StorageClient([
+   'restOptions' => [
+       'headers' => [
+           'x-foo' => 'bat'
+       ]
+   ]
+]);
 
-$bucket = $client->bucket('my-bucket'); 
+$bucket = $client->bucket('my-bucket');
 
-$bucket->info([ 
-'restOptions' => [ 
-'headers' => [ 
-'x-foo' => 'bar' 
-] 
-] 
-]); 
+$bucket->info([
+   'restOptions' => [
+       'headers' => [
+           'x-foo' => 'bar'
+       ]
+   ]
+]);
 ```
-
 
 ### Python
 
 ```
-from google.cloud import [ storage ](https://documentation.s3ns.fr/python/docs/reference/storage/latest)
+from google.cloud import storage
 
-client = [ storage ](https://documentation.s3ns.fr/python/docs/reference/storage/latest) . [ Client ](https://documentation.s3ns.fr/python/docs/reference/storage/latest/google.cloud.storage.client.Client.html) ( 
-extra_headers = { 
-"x-custom-header" : "value" 
-} 
-) 
+client = storage.Client(
+    extra_headers={
+        "x-custom-header": "value"
+    }
+)
 ```
-
 
 ### Ruby
 
 ```
-require "google/cloud/storage" 
+require "google/cloud/storage"
 
-storage = Google :: Cloud :: [ Storage ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-storage/latest/Google-Cloud-Storage.html) . [ new ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-storage/latest/Google-Cloud-Storage.html)
+storage = Google::Cloud::Storage.new
 
-storage . [ add_custom_headers ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-storage/latest/Google-Cloud-Storage-Project.html) { 'X-Custom-Header' = > 'value' } 
+storage.add_custom_headers { 'X-Custom-Header'=> 'value' }
 ```
-
 
 ### Rust
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-use google_cloud_gax :: options :: RequestOptionsBuilder ; 
-use google_cloud_storage :: client :: Storage ; 
-use google_cloud_storage :: client :: StorageControl ; 
-use http :: header ::{ HeaderName , HeaderValue }; 
+use google_cloud_gax::options::RequestOptionsBuilder;
+use google_cloud_storage::client::Storage;
+use google_cloud_storage::client::StorageControl;
+use http::header::{HeaderName, HeaderValue};
 
-pub async fn sample ( bucket_id : & str ) - > anyhow :: Result () > { 
-const NAME : & str = "hello-world.txt" ; 
+pub async fn sample(bucket_id: &str) -> anyhow::Result<()> {
+    const NAME: &str = "hello-world.txt";
 
-// Set a client-level custom header on the Storage data plane client. 
-let client = Storage :: builder () 
-. with_custom_header ( 
-HeaderName :: from_static ( "x-custom-header" ), 
-HeaderValue :: from_static ( "custom-value" ), 
-) 
-. build () 
-. await ? ; 
+    // Set a client-level custom header on the Storage data plane client.
+    let client = Storage::builder()
+        .with_custom_header(
+            HeaderName::from_static("x-custom-header"),
+            HeaderValue::from_static("custom-value"),
+        )
+        .build()
+        .await?;
 
-let reader = client 
-. read_object ( format! ( "projects/_/buckets/{bucket_id}" ), NAME ) 
-. send () 
-. await ? ; 
-println! ( "Object highlights: {:?}" , reader . object ()); 
+    let reader = client
+        .read_object(format!("projects/_/buckets/{bucket_id}"), NAME)
+        .send()
+        .await?;
+    println!("Object highlights: {:?}", reader.object());
 
-// Set a request-level custom header on a StorageControl RPC request. 
-let control = StorageControl :: builder (). build (). await ? ; 
-let bucket = control 
-. get_bucket () 
-. set_name ( format! ( "projects/_/buckets/{bucket_id}" )) 
-. with_custom_header ( 
-HeaderName :: from_static ( "x-custom-header" ), 
-HeaderValue :: from_static ( "custom-value" ), 
-) 
-. send () 
-. await ? ; 
-println! ( "Bucket {bucket_id} metadata is {bucket:?}" ); 
+    // Set a request-level custom header on a StorageControl RPC request.
+    let control = StorageControl::builder().build().await?;
+    let bucket = control
+        .get_bucket()
+        .set_name(format!("projects/_/buckets/{bucket_id}"))
+        .with_custom_header(
+            HeaderName::from_static("x-custom-header"),
+            HeaderValue::from_static("custom-value"),
+        )
+        .send()
+        .await?;
+    println!("Bucket {bucket_id} metadata is {bucket:?}");
 
-Ok (()) 
-} 
+    Ok(())
+}
 ```
-
-
-
-
-
-
 
 ## Accessing buckets with a CORS configuration
 
@@ -593,92 +350,39 @@ If you have set a CORS configuration on your bucket and notice that incoming
 requests from client browsers are failing, try the following troubleshooting
 steps:
 
-- 
+- [Review the CORS configuration](/storage/docs/using-cors#viewing-cors-bucket) on the target bucket. If there are multiple CORS configuration entries, make sure that the request values you use for troubleshooting map to values in a single CORS configuration entry.
 
-[Review the CORS configuration](/storage/docs/using-cors#viewing-cors-bucket) on the target bucket. If there are
-multiple CORS configuration entries, make sure that the request values
-you use for troubleshooting map to values in a single CORS configuration
-entry.
+- When testing issuing a CORS request, check that you are not making a request to the `storage.cloud.google.com` endpoint, which doesn't allow CORS requests. For more information about supported endpoints for CORS, see [Cloud Storage CORS support](/storage/docs/cross-origin#server-side-support).
 
-- 
+- Review a request and response using the tool of your choice. In a Chrome browser, you can use the standard developer tools to see this information:
 
-When testing issuing a CORS request, check that you are not making a request
-to the `storage.cloud.google.com` endpoint, which doesn't allow CORS requests.
-For more information about supported endpoints for CORS, see
-[Cloud Storage CORS support](/storage/docs/cross-origin#server-side-support).
+  - Click the Chrome menu (*more_vert*) on the browser toolbar.
 
-- 
+  - Select **More Tools** > **Developer Tools**.
 
-Review a request and response using the tool of your choice. In a Chrome
-browser, you can use the standard developer tools to see this information:
+  - Click the **Network** tab.
 
-- Click the Chrome menu
-(*more_vert*) on the
-browser toolbar.
+  - From your application or command line, send the request.
 
-- Select **More Tools** > **Developer Tools**.
+  - In the pane displaying the network activity, locate the request.
 
-- Click the **Network** tab.
+  - In the **Name** column, click the name corresponding to the request.
 
-- From your application or command line, send the request.
+  - Click the **Headers** tab to see the response headers, or the **Response** tab to see the content of the response.
 
-- In the pane displaying the network activity, locate the request.
+If you don't see a request and response, it's possible that your browser has cached an earlier failed preflight request attempt. Clearing your browser's cache should also clear the preflight cache. If it doesn't, set the `MaxAgeSec` value in your CORS configuration to a lower value than the default value of `3600` (60 minutes), wait for however long the old `MaxAgeSec` was, then try the request again. This performs a new preflight request, which fetches the new CORS configuration and purges the cache entries. Once you have debugged your problem, raise `MaxAgeSec` back to a higher value to reduce the preflight traffic to your bucket.
 
-- In the **Name** column, click the name corresponding to the request.
+- Ensure that the request has an `Origin` header and that the header value matches at least one of the `Origins` values in the bucket's CORS configuration. Note that the scheme, host, and port of the values must match exactly. Some examples of acceptable matches are the following:
 
-- Click the **Headers** tab to see the response headers, or the
-**Response** tab to see the content of the response.
+  - `http://origin.example.com` matches `http://origin.example.com:80` (because 80 is the default HTTP port) but doesn't match `https://origin.example.com`, `http://origin.example.com:8080`, `http://origin.example.com:5151`, or `http://sub.origin.example.com`.
 
-If you don't see a request and response, it's possible that your
-browser has cached an earlier failed preflight request attempt. Clearing
-your browser's cache should also clear the preflight cache. If it doesn't,
-set the `MaxAgeSec` value in your CORS configuration to a lower value than
-the default value of `3600` (60 minutes), wait for however long
-the old `MaxAgeSec` was, then try the request again. This performs a new
-preflight request, which fetches the new CORS configuration and purges the
-cache entries. Once you have debugged your problem, raise `MaxAgeSec` back
-to a higher value to reduce the preflight traffic to your bucket.
+  - `https://example.com:443` matches `https://example.com` but not `http://example.com` or `http://example.com:443`.
 
-- 
+  - `http://localhost:8080` only matches exactly `http://localhost:8080` and doesn't match `http://localhost:5555` or `http://localhost.example.com:8080`.
 
-Ensure that the request has an `Origin` header and that the header value
-matches at least one of the `Origins` values in the bucket's CORS
-configuration. Note that the scheme, host, and port of the values must
-match exactly. Some examples of acceptable matches are the following:
+- For simple requests, ensure that the HTTP method of the request matches at least one of the `Methods` values in the bucket's CORS configuration. For preflight requests, ensure that the method specified in `Access-Control-Request-Method` matches at least one of the `Methods` values.
 
-- 
-
-`http://origin.example.com` matches `http://origin.example.com:80`
-(because 80 is the default HTTP port) but doesn't match
-`https://origin.example.com`, `http://origin.example.com:8080`,
-`http://origin.example.com:5151`, or `http://sub.origin.example.com`.
-
-- 
-
-`https://example.com:443` matches `https://example.com` but not
-`http://example.com` or `http://example.com:443`.
-
-- 
-
-`http://localhost:8080` only matches exactly `http://localhost:8080` and
-doesn't match `http://localhost:5555` or
-`http://localhost.example.com:8080`.
-
-- 
-
-For simple requests, ensure that the HTTP method of the request matches at
-least one of the `Methods` values in the bucket's CORS configuration. For
-preflight requests, ensure that the method specified in
-`Access-Control-Request-Method` matches at least one of the `Methods` values.
-
-- 
-
-For preflight requests, check if it includes one or more
-`Access-Control-Request-Header` headers. If so, ensure that each
-`Access-Control-Request-Header` value matches a `ResponseHeader` value in
-the bucket's CORS configuration. All headers named in the
-`Access-Control-Request-Header` must be in the CORS configuration for the
-preflight request to succeed and include CORS headers in the response.
+- For preflight requests, check if it includes one or more `Access-Control-Request-Header` headers. If so, ensure that each `Access-Control-Request-Header` value matches a `ResponseHeader` value in the bucket's CORS configuration. All headers named in the `Access-Control-Request-Header` must be in the CORS configuration for the preflight request to succeed and include CORS headers in the response.
 
 ## Error codes
 
@@ -722,83 +426,33 @@ the associated project. For steps for enabling billing, see
 
 **Issue**: I should have permission to access a certain bucket or object, but
 when I attempt to do so, I get a `403 - Forbidden` error with a message that is
-similar to: `example@email.com doesn't have storage.objects.get access to the
-Google Cloud Storage object`.
+similar to: `example@email.com doesn't have storage.objects.get access to the Google Cloud Storage object`.
 
 **Solution**: You are missing an IAM permission for the bucket
 or object that is required to complete the request. If you expect to be able to
 make the request but can't, perform the following checks:
 
-- 
+- Is the grantee referenced in the error message the one you expected? If the error message refers to an unexpected email address or to "Anonymous caller", then your request is not using the credentials you intended. This could be because the tool you are using to make the request was set up with the credentials from another alias or entity, or it could be because the request is being made on your behalf by a [service account](/storage/docs/projects#service-accounts).
 
-Is the grantee referenced in the error message the one you expected? If the
-error message refers to an unexpected email address or to "Anonymous
-caller", then your request is not using the credentials you intended. This
-could be because the tool you are using to make the request was set up with
-the credentials from another alias or entity, or it could be because the
-request is being made on your behalf by a [service account](/storage/docs/projects#service-accounts).
+- Is the permission referenced in the error message one thought you needed? If the permission is unexpected, it's likely because the tool you're using requires additional access in order to complete your request. For example, in order to bulk delete objects in a bucket, `gcloud` must first construct a list of objects in the bucket to delete. This portion of the bulk delete action requires the `storage.objects.list` permission, which might be surprising, given that the goal is object deletion, which normally requires only the `storage.objects.delete` permission. If this is the cause of your error message, make sure you're granted [IAM roles](/storage/docs/access-control/iam-roles#standard-roles) that have the additional necessary permissions.
 
-- 
+- Are you granted the IAM role on the intended resource or parent resource? For example, if you're granted the `Storage Object Viewer` role for a project and you're trying to download an object, make sure the object is in a bucket that's in the project; you might inadvertently have the `Storage Object Viewer` permission for a different project.
 
-Is the permission referenced in the error message one thought you needed? If
-the permission is unexpected, it's likely because the tool you're using
-requires additional access in order to complete your request. For example,
-in order to bulk delete objects in a bucket, `gcloud` must first construct
-a list of objects in the bucket to delete. This portion of the bulk delete
-action requires the `storage.objects.list` permission, which might be
-surprising, given that the goal is object deletion, which normally requires
-only the `storage.objects.delete` permission. If this is the cause of your
-error message, make sure you're granted [IAM roles](/storage/docs/access-control/iam-roles#standard-roles) that
-have the additional necessary permissions.
+- Is your permission to access a certain bucket or object given through a [convenience value](/storage/docs/access-control/iam#convenience-values)? The removal of access granted to a convenience value can cause previously enabled principals to lose access to resources. For example, say jane@example.com has the Owner (`roles/owner`) basic role for a project named `my-example-project`, and the project's IAM policy grants the Storage Object Creator (`roles/storage.objectCreator`) role to the convenience value `projectOwner:my-example-project`. Consequently, jane@example.com has the permissions associated with the Storage Object Creator role for buckets within `my-example-project`. If this grant gets removed, jane@example.com loses the permissions associated with the Storage Object Creator role. In such a scenario, you can regain access to the bucket or object by granting yourself the necessary bucket-level or object-level permissions required to perform the actions you need.
 
-- 
-
-Are you granted the IAM role on the intended resource or
-parent resource? For example, if you're granted the `Storage Object Viewer`
-role for a project and you're trying to download an object, make sure the
-object is in a bucket that's in the project; you might inadvertently have
-the `Storage Object Viewer` permission for a different project.
-
-- 
-
-Is your permission to access a certain bucket or object given through a
-[convenience value](/storage/docs/access-control/iam#convenience-values)? The removal of access granted to a convenience
-value can cause previously enabled principals to lose access to resources.
-
-For example, say jane@example.com has the Owner (`roles/owner`)
-basic role for a project named `my-example-project`, and the project's
-IAM policy grants the Storage Object Creator
-(`roles/storage.objectCreator`) role to the convenience value
-`projectOwner:my-example-project`. Consequently, jane@example.com has the
-permissions associated with the Storage Object Creator role for buckets
-within `my-example-project`. If this grant gets removed, jane@example.com
-loses the permissions associated with the Storage Object Creator role.
-
-In such a scenario, you can regain access to the bucket or object by granting
-yourself the necessary bucket-level or object-level permissions required to
-perform the actions you need.
-
-- 
-
-Is there an [IAM Deny policy](/iam/docs/deny-overview) that prevents you from using
-certain permissions? You can contact your organization administrator to
-find out whether an IAM Deny policy has been put in place.
+- Is there an [IAM Deny policy](/iam/docs/deny-overview) that prevents you from using certain permissions? You can contact your organization administrator to find out whether an IAM Deny policy has been put in place.
 
 ### 403: Permission Denied
 
 **Issue**: Permission denied error when you configure or manage the
 [Storage Intelligence](/storage/docs/storage-intelligence/troubleshooting) configuration for a resource.
 
-**Solution**: If you receive a permission denied error with a message similar to `permission
-storage.intelligenceConfigs.update` when you [configure and manage
-Storage Intelligence](/storage/docs/storage-intelligence/troubleshooting) for a resource, see the permission section for the
+**Solution**: If you receive a permission denied error with a message similar to `permission storage.intelligenceConfigs.update` when you [configure and manage Storage Intelligence](/storage/docs/storage-intelligence/troubleshooting) for a resource, see the permission section for the
 operation you want to perform. To resolve this issue,
 grant the appropriate permissions. You can grant permissions in *any* of the following
 ways:
 
-- Grant IAM permissions at the same
-[Cloud de Confiance by S3NS resource hierarchy](/resource-manager/docs/cloud-platform-resource-hierarchy) resource that you are enabling
-Storage Intelligence on.
+- Grant IAM permissions at the same [Cloud de Confiance by S3NS resource hierarchy](/resource-manager/docs/cloud-platform-resource-hierarchy) resource that you are enabling Storage Intelligence on.
 
 - Ensure that a resource higher in the Cloud de Confiance by S3NS resource hierarchy passes the permissions to the child resource.
 
@@ -809,7 +463,6 @@ Storage Intelligence on.
 ```
 409 Conflict. Sorry, that name is not available. Please try a different one.
 ```
-
 
 **Solution**: The bucket name you tried to use (e.g. `gs://cats` or `gs://dogs`)
 is already taken. Cloud Storage has a global namespace so you may not
@@ -839,18 +492,9 @@ Cloud Storage allows for a given resource. See the
 [Cloud Storage quotas](/storage/quotas) for a discussion of limits in
 Cloud Storage.
 
-- 
+- If your workload consists of 1000's of requests per second to a bucket, see [Request rate and access distribution guidelines](/storage/docs/request-rate) for a discussion of best practices, including ramping up your workload gradually and avoiding sequential filenames.
 
-If your workload consists of 1000's of requests per second to a bucket, see
-[Request rate and access distribution guidelines](/storage/docs/request-rate) for a discussion of best
-practices, including ramping up your workload gradually and avoiding
-sequential filenames.
-
-- 
-
-If your workload is potentially using 50 Gbps or more of network egress to
-specific locations, [check your bandwidth usage](/storage/docs/bandwidth-usage#bandwidth-monitoring) to ensure you're not
-encountering a bandwidth quota.
+- If your workload is potentially using 50 Gbps or more of network egress to specific locations, [check your bandwidth usage](/storage/docs/bandwidth-usage#bandwidth-monitoring) to ensure you're not encountering a bandwidth quota.
 
 ## Object context errors
 
@@ -947,31 +591,18 @@ failed.
 **Solution**: Use the Cloud de Confiance console's notifications to see detailed
 information about the failed operation:
 
-- 
+- Click the **Notifications** button (*notifications*) in the Cloud de Confiance console header. A drop-down displays the most recent operations performed by the Cloud de Confiance console.
 
-Click the **Notifications** button
-(*notifications*)
-in the Cloud de Confiance console header.
+- Click the item you want to find out more about. A page opens up and displays detailed information about the operation.
 
-A drop-down displays the most recent operations performed by the
-Cloud de Confiance console.
-
-- 
-
-Click the item you want to find out more about.
-
-A page opens up and displays detailed information about the operation.
-
-- 
-
-Click each row to expand the detailed error information.
+- Click each row to expand the detailed error information.
 
 **Issue**: When using the Cloud de Confiance console, I don't see a particular column
 displayed.
 
 **Solution**: To see a particular column displayed in the Cloud de Confiance console,
 click the **Column display options** icon
-( view_column ) and select the column you want
+(view_column) and select the column you want
 displayed.
 
 ## Simulated folders and managed folders
@@ -990,26 +621,11 @@ no longer appears in the Cloud de Confiance console.
 **Solution**: To [create managed folders](/storage/docs/creating-managing-managed-folders), make sure the following
 requirements are met:
 
-- 
+- You have an IAM role that contains the `storage.managedfolders.create` permission, such as the Storage Object Admin (`roles/storage.objectAdmin`) role. For instructions on granting roles, see [Use IAM permissions](/storage/docs/access-control/using-iam-permissions).
 
-You have an IAM role that contains the
-`storage.managedfolders.create` permission, such as the Storage Object Admin
-(`roles/storage.objectAdmin`) role. For instructions on granting roles, see
-[Use IAM permissions](/storage/docs/access-control/using-iam-permissions).
+- Uniform bucket-level access is [enabled on the bucket](/storage/docs/using-uniform-bucket-level-access) in which you want to create managed folders.
 
-- 
-
-Uniform bucket-level access is [enabled on the bucket](/storage/docs/using-uniform-bucket-level-access) in which you want to
-create managed folders.
-
-- 
-
-There are no IAM Conditions on the bucket or the project that
-use the bucket resource type (`storage.googleapis.com/Bucket`) or
-the object resource type (`storage.googleapis.com/Object`). If any
-bucket within a project has an IAM Condition that uses either
-of these resource types, managed folders can't be created in any of the
-buckets within that project, even if the condition is later removed.
+- There are no IAM Conditions on the bucket or the project that use the bucket resource type (`storage.googleapis.com/Bucket`) or the object resource type (`storage.googleapis.com/Object`). If any bucket within a project has an IAM Condition that uses either of these resource types, managed folders can't be created in any of the buckets within that project, even if the condition is later removed.
 
 **Issue**: I can't disable uniform bucket-level access because there are managed
 folders in my bucket.
@@ -1028,8 +644,7 @@ making your data public. For example, the Domain Restricted Sharing constraint
 (`constraints/iam.allowedPolicyMemberDomains`) restricts resource sharing based
 on the organization's domain. For organization policy failures, contact your
 administrator to grant you the project or bucket-level permissions to allow
-resource sharing by [editing the organization policy for the organization,
-folder, or project resource](/resource-manager/docs/organization-policy/creating-managing-policies#boolean_constraints). If you continue to see this error after
+resource sharing by [editing the organization policy for the organization, folder, or project resource](/resource-manager/docs/organization-policy/creating-managing-policies#boolean_constraints). If you continue to see this error after
 overriding the organization policy, then you might need to wait a few minutes
 for the change to take effect.
 
@@ -1059,27 +674,13 @@ incidents affecting Cloud de Confiance by S3NS services such as Cloud Storage.
 **Solution**: Consider the following common causes of upload and download
 latency:
 
-- 
+- CPU or memory constraints: The affected environment's operating system should have tooling to measure local resource consumption such as CPU usage and memory usage.
 
-CPU or memory constraints: The affected environment's operating system should
-have tooling to measure local resource consumption such as CPU usage and
-memory usage.
+- Disk IO constraints: The performance impact might be caused by local disk IO.
 
-- 
+- Geographical distance: Performance can be impacted by the physical separation of your Cloud Storage bucket and affected environment, particularly in cross-continental cases. Testing with a bucket located in the same region as your affected environment can identify the extent to which geographic separation is contributing to your latency.
 
-Disk IO constraints: The performance impact might be caused by local disk IO.
-
-- 
-
-Geographical distance: Performance can be impacted by the physical separation
-of your Cloud Storage bucket and affected environment, particularly
-in cross-continental cases. Testing with a bucket located in the same region
-as your affected environment can identify the extent to which geographic
-separation is contributing to your latency.
-
-- If applicable, the affected environment's DNS resolver should use the
-[EDNS(0) protocol](https://datatracker.ietf.org/doc/html/rfc6891) so that requests from the environment
-are routed through an appropriate Google Front End.
+  - If applicable, the affected environment's DNS resolver should use the [EDNS(0) protocol](https://datatracker.ietf.org/doc/html/rfc6891) so that requests from the environment are routed through an appropriate Google Front End.
 
 ### CLI or client library latency
 
@@ -1132,43 +733,17 @@ the `Authorization` header, your requests are rejected and you receive a
 
 **Solution**: Check for the following common causes:
 
-- 
+- **The configuration changed recently, or the bucket is large**: Lifecycle actions are asynchronous and can take hours or days to occur. For expected delays and an alternative for time-sensitive bulk deletions, see [Object lifecycle behavior and configuration delays](/storage/docs/lifecycle#behavior).
 
-**The configuration changed recently, or the bucket is large**: Lifecycle
-actions are asynchronous and can take hours or days to occur. For expected
-delays and an alternative for time-sensitive bulk deletions, see
-[Object lifecycle behavior and configuration delays](/storage/docs/lifecycle#behavior).
+- **A `matchesPrefix` or `matchesSuffix` value contains `*` or `?`**: These conditions don't support wildcards. For valid values, see [`matchesPrefix` and `matchesSuffix`](/storage/docs/lifecycle#matchesprefix-suffix).
 
-- 
+- **Objects don't meet every condition in the rule**: To learn how Cloud Storage evaluates conditions within and across rules, see [Lifecycle configuration](/storage/docs/lifecycle#configuration).
 
-**A `matchesPrefix` or `matchesSuffix` value contains `*` or `?`**: These
-conditions don't support wildcards. For valid values, see
-[`matchesPrefix` and `matchesSuffix`](/storage/docs/lifecycle#matchesprefix-suffix).
+- **The rule uses a noncurrent-version condition**: The `daysSinceNoncurrentTime`, `noncurrentTimeBefore`, and `numNewerVersions` conditions don't match live objects. To choose a condition that matches live objects, see [Lifecycle conditions](/storage/docs/lifecycle#conditions).
 
-- 
+- **Deleted objects are still visible or still incur charges**: If soft delete is enabled, objects that a lifecycle rule deletes are soft-deleted first. For details, see [`Delete` action](/storage/docs/lifecycle#delete).
 
-**Objects don't meet every condition in the rule**: To learn how
-Cloud Storage evaluates conditions within and across rules, see
-[Lifecycle configuration](/storage/docs/lifecycle#configuration).
-
-- 
-
-**The rule uses a noncurrent-version condition**: The
-`daysSinceNoncurrentTime`, `noncurrentTimeBefore`, and `numNewerVersions`
-conditions don't match live objects. To choose a condition that matches live
-objects, see [Lifecycle conditions](/storage/docs/lifecycle#conditions).
-
-- 
-
-**Deleted objects are still visible or still incur charges**: If
-soft delete is enabled, objects that a lifecycle rule deletes are
-soft-deleted first. For details, see [`Delete` action](/storage/docs/lifecycle#delete).
-
-- 
-
-**Objects have a hold or are under a retention policy**: For information
-about how holds and retention policies affect lifecycle deletion, see
-[`Delete` action](/storage/docs/lifecycle#delete).
+- **Objects have a hold or are under a retention policy**: For information about how holds and retention policies affect lifecycle deletion, see [`Delete` action](/storage/docs/lifecycle#delete).
 
 To confirm whether Object Lifecycle Management is acting on your objects, see
 [Options for tracking Lifecycle actions](/storage/docs/lifecycle#tracking).

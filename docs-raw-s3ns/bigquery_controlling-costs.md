@@ -3,143 +3,6 @@
 Source: https://documentation.s3ns.fr/bigquery/docs/controlling-costs
 Last updated: 2026-12-08
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/bigquery/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Data analytics
-
-](https://documentation.s3ns.fr/docs/data)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-BigQuery
-
-](https://documentation.s3ns.fr/bigquery/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/bigquery/docs/introduction)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Estimate and control costs
-
-
-
 This page describes best practices for estimating and controlling costs in BigQuery.
 
 The primary costs in BigQuery are compute, used for query processing,
@@ -168,11 +31,9 @@ used to process the query. To use this model, you configure
 
 Reservations have the following features:
 
-- They are allocated in pools of slots, and they let you manage capacity and
-isolate workloads in ways that make sense for your organization.
+- They are allocated in pools of slots, and they let you manage capacity and isolate workloads in ways that make sense for your organization.
 
-- They must reside in one administration project and are subject to
-[quotas and limits](/bigquery/quotas#reservations).
+- They must reside in one administration project and are subject to [quotas and limits](/bigquery/quotas#reservations).
 
 The capacity pricing model offers several [*editions*](/bigquery/docs/editions-intro),
 which all offer a pay-as-you-go option that's charged in slot hours.
@@ -183,11 +44,9 @@ You can also set [autoscaling reservations](/bigquery/docs/slots#slot-autoscalin
 using the pay-as-you-go option. For more
 information, see the following:
 
-- To compare pricing models, see
-[Choosing a model](/bigquery/docs/reservations-intro#choosing_a_model).
+- To compare pricing models, see [Choosing a model](/bigquery/docs/reservations-intro#choosing_a_model).
 
-- For pricing details, see [On-demand compute pricing](https://documentation.s3ns.fr/bigquery/pricing#on_demand_pricing)
-and [Capacity compute pricing](https://documentation.s3ns.fr/bigquery/pricing#capacity_compute_analysis_pricing).
+- For pricing details, see [On-demand compute pricing](https://documentation.s3ns.fr/bigquery/pricing#on_demand_pricing) and [Capacity compute pricing](https://documentation.s3ns.fr/bigquery/pricing#capacity_compute_analysis_pricing).
 
 ### Restrict costs for each model
 
@@ -210,8 +69,7 @@ information, see [Workload management using reservations](/bigquery/docs/reserva
 ### Attribute capacity costs to consumption projects
 
 If your organization uses BigQuery editions capacity-based
-pricing and separates workloads across multiple query projects (`consumption
-projects`), consider enabling [compute cost attribution](/bigquery/docs/reservations-monitoring#reservation_cost_attribution)
+pricing and separates workloads across multiple query projects (`consumption projects`), consider enabling [compute cost attribution](/bigquery/docs/reservations-monitoring#reservation_cost_attribution)
 in your administration project.
 
 Attributing capacity charges directly to the projects where queries execute lets
@@ -250,9 +108,7 @@ number of bytes read. To estimate costs before running a query:
 
 - [Use the query validator](#use-query-validator) in the Cloud de Confiance console.
 
-- [Perform a dry run](#perform-dry-run) for queries, unless the target table is
-masked with row-level security, in which case dry runs always return 0 bytes
-to prevent side-channel attacks.
+- [Perform a dry run](#perform-dry-run) for queries, unless the target table is masked with row-level security, in which case dry runs always return 0 bytes to prevent side-channel attacks.
 
 #### Use the query validator
 
@@ -260,72 +116,45 @@ When you enter a query in the Cloud de Confiance console, the query validator
 verifies the query syntax and provides an estimate of the number of bytes read.
 You can use this estimate to calculate query cost in the pricing calculator.
 
-- 
+- If your query is not valid, then the query validator displays an error message. For example: `Not found: Table myProject:myDataset.myTable was not found in location US`
 
-If your query is not valid, then the query validator displays an error
-message. For example:
-
-`Not found: Table myProject:myDataset.myTable was not found in location US`
-
-- 
-
-If your query is valid, then the query validator provides an estimate of the
-number of bytes required to process the query. For example:
-
-`This query will process 623.1 KiB when run.`
+- If your query is valid, then the query validator provides an estimate of the number of bytes required to process the query. For example: `This query will process 623.1 KiB when run.`
 
 #### Perform a dry run
 
 To perform a dry run, do the following:
 
-
-
 ### Console
 
-- 
+- Go to the BigQuery page. [Go to BigQuery](https://console.cloud.s3nscloud.fr/bigquery)
 
-Go to the BigQuery page.
-
-[Go to BigQuery](https://console.cloud.s3nscloud.fr/bigquery) 
-
-- 
-
-Enter your query in the query editor.
-
-If the query is valid, then a check mark automatically appears along with the amount of data that the query will process. If the query is invalid, then an exclamation point appears along with an error message.
-
-
+- Enter your query in the query editor. If the query is valid, then a check mark automatically appears along with the amount of data that the query will process. If the query is invalid, then an exclamation point appears along with an error message.
 
 ### bq
 
 Enter a query like the following using the `--dry_run` flag.
 
+```
+bq query \
+--use_legacy_sql=false \
+--dry_run \
+'SELECT
+   COUNTRY,
+   AIRPORT,
+   IATA
+ FROM
+   `project_id`.dataset.airports
+ LIMIT
+   1000'
 
 ```
-bq query \ 
---use_legacy_sql = false \ 
---dry_run \ 
-'SELECT 
-COUNTRY, 
-AIRPORT, 
-IATA 
-FROM 
-` project_id `. dataset .airports 
-LIMIT 
-1000' 
-
-```
-
 
 For a valid query, the command produces the following response:
-
 
 ```
 Query successfully validated. Assuming the tables are not modified,
 running this query will process 10918 bytes of data.
 ```
-
-
 
 ### API
 
@@ -334,561 +163,212 @@ To perform a dry run by using the API, submit a query job with
 [JobConfiguration](/bigquery/docs/reference/rest/v2/Job#jobconfiguration)
 type.
 
-
 ### Go
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Before trying this sample, follow the Go setup instructions in the
-[BigQuery quickstart using
-client libraries](/bigquery/docs/quickstarts/quickstart-client-libraries).
-
-
+[BigQuery quickstart using client libraries](/bigquery/docs/quickstarts/quickstart-client-libraries).
 
 For more information, see the
-[BigQuery Go API
-reference documentation](https://godoc.org/cloud.google.com/go/bigquery).
-
-
-
-
+[BigQuery Go API reference documentation](https://godoc.org/cloud.google.com/go/bigquery).
 
 To authenticate to BigQuery, set up Application Default Credentials.
 For more information, see
 
 [Set up authentication for client libraries](/bigquery/docs/authentication#client-libs).
 
-
-
-
-
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-import ( 
-"context" 
-"fmt" 
-"io" 
+import (
+	"context"
+	"fmt"
+	"io"
 
-"cloud.google.com/go/bigquery" 
-) 
+	"cloud.google.com/go/bigquery"
+)
 
-// queryDryRun demonstrates issuing a dry run query to validate query structure and 
-// provide an estimate of the bytes scanned. 
-func queryDryRun ( w io . Writer , projectID string ) error { 
-// projectID := "my-project-id" 
-ctx := context . Background () 
-client , err := bigquery . NewClient ( ctx , projectID ) 
-if err != nil { 
-return fmt . Errorf ( "bigquery.NewClient: %v" , err ) 
-} 
-defer client . Close () 
+// queryDryRun demonstrates issuing a dry run query to validate query structure and
+// provide an estimate of the bytes scanned.
+func queryDryRun(w io.Writer, projectID string) error {
+	// projectID := "my-project-id"
+	ctx := context.Background()
+	client, err := bigquery.NewClient(ctx, projectID)
+	if err != nil {
+		return fmt.Errorf("bigquery.NewClient: %v", err)
+	}
+	defer client.Close()
 
-q := client . Query ( ` 
-SELECT 
-name, 
-COUNT(*) as name_count 
-FROM ` + "`bigquery-public-data.usa_names.usa_1910_2013`" + ` 
-WHERE state = 'WA' 
-GROUP BY name` ) 
-q . DryRun = true 
-// Location must match that of the dataset(s) referenced in the query. 
-q . [ Location ](https://documentation.s3ns.fr/go/docs/reference/cloud.google.com/go/bigquery/latest/index.html#cloud_google_com_go_bigquery_Job_Location) = "US" 
+	q := client.Query(`
+	SELECT
+		name,
+		COUNT(*) as name_count
+	FROM ` + "`bigquery-public-data.usa_names.usa_1910_2013`" + `
+	WHERE state = 'WA'
+	GROUP BY name`)
+	q.DryRun = true
+	// Location must match that of the dataset(s) referenced in the query.
+	q.Location = "US"
 
-job , err := q . Run ( ctx ) 
-if err != nil { 
-return err 
-} 
-// Dry run is not asynchronous, so get the latest status and statistics. 
-status := job . [ LastStatus ](https://documentation.s3ns.fr/go/docs/reference/cloud.google.com/go/bigquery/latest/index.html#cloud_google_com_go_bigquery_Job_LastStatus) () 
-if err := status . [ Err ](https://documentation.s3ns.fr/go/docs/reference/cloud.google.com/go/bigquery/latest/index.html#cloud_google_com_go_bigquery_JobStatus_Err) (); err != nil { 
-return err 
-} 
-fmt . Fprintf ( w , "This query will process %d bytes\n" , status . [ Statistics ](https://documentation.s3ns.fr/go/docs/reference/cloud.google.com/go/bigquery/latest/index.html#cloud_google_com_go_bigquery_Statistics) . TotalBytesProcessed ) 
-return nil 
-} 
+	job, err := q.Run(ctx)
+	if err != nil {
+		return err
+	}
+	// Dry run is not asynchronous, so get the latest status and statistics.
+	status := job.LastStatus()
+	if err := status.Err(); err != nil {
+		return err
+	}
+	fmt.Fprintf(w, "This query will process %d bytes\n", status.Statistics.TotalBytesProcessed)
+	return nil
+}
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ### Java
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Before trying this sample, follow the Java setup instructions in the
-[BigQuery quickstart using
-client libraries](/bigquery/docs/quickstarts/quickstart-client-libraries).
-
-
+[BigQuery quickstart using client libraries](/bigquery/docs/quickstarts/quickstart-client-libraries).
 
 For more information, see the
-[BigQuery Java API
-reference documentation](/java/docs/reference/google-cloud-bigquery/latest/overview).
-
-
-
-
+[BigQuery Java API reference documentation](/java/docs/reference/google-cloud-bigquery/latest/overview).
 
 To authenticate to BigQuery, set up Application Default Credentials.
 For more information, see
 
 [Set up authentication for client libraries](/bigquery/docs/authentication#client-libs).
 
-
-
-
-
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-import com.google.cloud.bigquery.[BigQuery](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.BigQuery.html) ; 
-import com.google.cloud.bigquery.[BigQueryException](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.BigQueryException.html) ; 
-import com.google.cloud.bigquery.[BigQueryOptions](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.BigQueryOptions.html) ; 
-import com.google.cloud.bigquery.[Job](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.Job.html) ; 
-import com.google.cloud.bigquery.[JobInfo](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.JobInfo.html) ; 
-import com.google.cloud.bigquery.[JobStatistics](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.JobStatistics.html) ; 
-import com.google.cloud.bigquery.[QueryJobConfiguration](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.QueryJobConfiguration.html) ; 
+import com.google.cloud.bigquery.BigQuery;
+import com.google.cloud.bigquery.BigQueryException;
+import com.google.cloud.bigquery.BigQueryOptions;
+import com.google.cloud.bigquery.Job;
+import com.google.cloud.bigquery.JobInfo;
+import com.google.cloud.bigquery.JobStatistics;
+import com.google.cloud.bigquery.QueryJobConfiguration;
 
-// Sample to run dry query on the table 
-public class QueryDryRun { 
+// Sample to run dry query on the table
+public class QueryDryRun {
 
-public static void runQueryDryRun () { 
-String query = 
-"SELECT name, COUNT(*) as name_count " 
-+ "FROM `bigquery-public-data.usa_names.usa_1910_2013` " 
-+ "WHERE state = 'WA' " 
-+ "GROUP BY name" ; 
-queryDryRun ( query ); 
-} 
+  public static void runQueryDryRun() {
+    String query =
+        "SELECT name, COUNT(*) as name_count "
+            + "FROM `bigquery-public-data.usa_names.usa_1910_2013` "
+            + "WHERE state = 'WA' "
+            + "GROUP BY name";
+    queryDryRun(query);
+  }
 
-public static void queryDryRun ( String query ) { 
-try { 
-// Initialize client that will be used to send requests. This client only needs to be created 
-// once, and can be reused for multiple requests. 
-[ BigQuery ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.BigQuery.html) bigquery = [ BigQueryOptions ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.BigQueryOptions.html) . getDefaultInstance (). getService (); 
+  public static void queryDryRun(String query) {
+    try {
+      // Initialize client that will be used to send requests. This client only needs to be created
+      // once, and can be reused for multiple requests.
+      BigQuery bigquery = BigQueryOptions.getDefaultInstance().getService();
 
-[ QueryJobConfiguration ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.QueryJobConfiguration.html) queryConfig = 
-[ QueryJobConfiguration ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.QueryJobConfiguration.html) . newBuilder ( query ). [ setDryRun ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.QueryJobConfiguration.Builder.html#com_google_cloud_bigquery_QueryJobConfiguration_Builder_setDryRun_java_lang_Boolean_) ( true ). setUseQueryCache ( false ). build (); 
+      QueryJobConfiguration queryConfig =
+          QueryJobConfiguration.newBuilder(query).setDryRun(true).setUseQueryCache(false).build();
 
-[ Job ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.Job.html) job = bigquery . [ create ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.BigQuery.html#com_google_cloud_bigquery_BigQuery_create_com_google_cloud_bigquery_DatasetInfo_com_google_cloud_bigquery_BigQuery_DatasetOption____) ( JobInfo . of ( queryConfig )); 
-[ JobStatistics ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.JobStatistics.html) . [ QueryStatistics ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.JobStatistics.QueryStatistics.html) statistics = job . getStatistics (); 
+      Job job = bigquery.create(JobInfo.of(queryConfig));
+      JobStatistics.QueryStatistics statistics = job.getStatistics();
 
-System . out . println ( 
-"Query dry run performed successfully." + statistics . getTotalBytesProcessed ()); 
-} catch ( [ BigQueryException ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigquery/latest/com.google.cloud.bigquery.BigQueryException.html) e ) { 
-System . out . println ( "Query not performed \n" + e . toString ()); 
-} 
-} 
-} 
+      System.out.println(
+          "Query dry run performed successfully." + statistics.getTotalBytesProcessed());
+    } catch (BigQueryException e) {
+      System.out.println("Query not performed \n" + e.toString());
+    }
+  }
+}
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ### Node.js
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Before trying this sample, follow the Node.js setup instructions in the
-[BigQuery quickstart using
-client libraries](/bigquery/docs/quickstarts/quickstart-client-libraries).
-
-
+[BigQuery quickstart using client libraries](/bigquery/docs/quickstarts/quickstart-client-libraries).
 
 For more information, see the
-[BigQuery Node.js API
-reference documentation](https://googleapis.dev/nodejs/bigquery/latest/index.html).
-
-
-
-
+[BigQuery Node.js API reference documentation](https://googleapis.dev/nodejs/bigquery/latest/index.html).
 
 To authenticate to BigQuery, set up Application Default Credentials.
 For more information, see
 
 [Set up authentication for client libraries](/bigquery/docs/authentication#client-libs).
 
-
-
-
-
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-// Import the Google Cloud client library 
-const { BigQuery } = require ( '[@google-cloud/bigquery](https://documentation.s3ns.fr/nodejs/docs/reference/bigquery/latest/overview.html)' ); 
-const bigquery = new [ BigQuery ](https://documentation.s3ns.fr/nodejs/docs/reference/bigquery/latest/bigquery/bigquery.html) (); 
+// Import the Google Cloud client library
+const {BigQuery} = require('@google-cloud/bigquery');
+const bigquery = new BigQuery();
 
-async function queryDryRun () { 
-// Runs a dry query of the U.S. given names dataset for the state of Texas. 
+async function queryDryRun() {
+  // Runs a dry query of the U.S. given names dataset for the state of Texas.
 
-const query = `SELECT name 
-FROM \`bigquery-public-data.usa_names.usa_1910_2013\` 
-WHERE state = 'TX' 
-LIMIT 100` ; 
+  const query = `SELECT name
+    FROM \`bigquery-public-data.usa_names.usa_1910_2013\`
+    WHERE state = 'TX'
+    LIMIT 100`;
 
-// For all options, see https://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query 
-const options = { 
-query : query , 
-// Location must match that of the dataset(s) referenced in the query. 
-location : 'US' , 
-dryRun : true , 
-}; 
+  // For all options, see https://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query
+  const options = {
+    query: query,
+    // Location must match that of the dataset(s) referenced in the query.
+    location: 'US',
+    dryRun: true,
+  };
 
-// Run the query as a job 
-const [ job ] = await bigquery . createQueryJob ( options ); 
+  // Run the query as a job
+  const [job] = await bigquery.createQueryJob(options);
 
-// Print the status and statistics 
-console . log ( 'Status:' ); 
-console . log ( [ job ](https://documentation.s3ns.fr/nodejs/docs/reference/bigquery/latest/bigquery/bigquery.html) . metadata . status ); 
-console . log ( '\nJob Statistics:' ); 
-console . log ( [ job ](https://documentation.s3ns.fr/nodejs/docs/reference/bigquery/latest/bigquery/bigquery.html) . metadata . statistics ); 
-} 
+  // Print the status and statistics
+  console.log('Status:');
+  console.log(job.metadata.status);
+  console.log('\nJob Statistics:');
+  console.log(job.metadata.statistics);
+}
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ### PHP
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Before trying this sample, follow the PHP setup instructions in the
-[BigQuery quickstart using
-client libraries](/bigquery/docs/quickstarts/quickstart-client-libraries).
-
-
+[BigQuery quickstart using client libraries](/bigquery/docs/quickstarts/quickstart-client-libraries).
 
 For more information, see the
-[BigQuery PHP API
-reference documentation](/php/docs/reference/cloud-bigquery/latest/BigQueryClient).
-
-
-
-
+[BigQuery PHP API reference documentation](/php/docs/reference/cloud-bigquery/latest/BigQueryClient).
 
 To authenticate to BigQuery, set up Application Default Credentials.
 For more information, see
 
 [Set up authentication for client libraries](/bigquery/docs/authentication#client-libs).
 
-
-
-
-
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-use Google\Cloud\BigQuery\BigQueryClient; 
+use Google\Cloud\BigQuery\BigQueryClient;
 
-/** Uncomment and populate these variables in your code */ 
-// $projectId = 'The Google project ID'; 
-// $query = 'SELECT id, view_count FROM `bigquery-public-data.stackoverflow.posts_questions`'; 
+/** Uncomment and populate these variables in your code */
+// $projectId = 'The Google project ID';
+// $query = 'SELECT id, view_count FROM `bigquery-public-data.stackoverflow.posts_questions`';
 
-// Construct a BigQuery client object. 
-$bigQuery = new BigQueryClient([ 
-'projectId' => $projectId, 
-]); 
+// Construct a BigQuery client object.
+$bigQuery = new BigQueryClient([
+    'projectId' => $projectId,
+]);
 
-// Set job configs 
-$jobConfig = $bigQuery->query($query); 
-$jobConfig->useQueryCache(false); 
-$jobConfig->dryRun(true); 
+// Set job configs
+$jobConfig = $bigQuery->query($query);
+$jobConfig->useQueryCache(false);
+$jobConfig->dryRun(true);
 
-// Extract query results 
-$queryJob = $bigQuery->startJob($jobConfig); 
-$info = $queryJob->info(); 
+// Extract query results
+$queryJob = $bigQuery->startJob($jobConfig);
+$info = $queryJob->info();
 
-printf('This query will process %s bytes' . PHP_EOL, $info['statistics']['totalBytesProcessed']); 
+printf('This query will process %s bytes' . PHP_EOL, $info['statistics']['totalBytesProcessed']);
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ### Python
 
@@ -900,130 +380,42 @@ always returns a completed
 [QueryJob](/python/docs/reference/bigquery/latest/google.cloud.bigquery.job.QueryJob#google_cloud_bigquery_job_QueryJob)
 when provided a dry run query configuration.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Before trying this sample, follow the Python setup instructions in the
-[BigQuery quickstart using
-client libraries](/bigquery/docs/quickstarts/quickstart-client-libraries).
-
-
+[BigQuery quickstart using client libraries](/bigquery/docs/quickstarts/quickstart-client-libraries).
 
 For more information, see the
-[BigQuery Python API
-reference documentation](/python/docs/reference/bigquery/latest).
-
-
-
-
+[BigQuery Python API reference documentation](/python/docs/reference/bigquery/latest).
 
 To authenticate to BigQuery, set up Application Default Credentials.
 For more information, see
 
 [Set up authentication for client libraries](/bigquery/docs/authentication#client-libs).
 
-
-
-
-
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-from google.cloud import [ bigquery ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest)
+from google.cloud import bigquery
 
-# Construct a BigQuery client object. 
-client = [ bigquery ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest) . [ Client ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest/google.cloud.bigquery.client.Client.html) () 
+# Construct a BigQuery client object.
+client = bigquery.Client()
 
-job_config = [ bigquery ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest) . [ QueryJobConfig ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest/google.cloud.bigquery.job.QueryJobConfig.html) ( dry_run = True , use_query_cache = False ) 
+job_config = bigquery.QueryJobConfig(dry_run=True, use_query_cache=False)
 
-# Start the query, passing in the extra configuration. 
-query_job = client . [ query ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest/google.cloud.bigquery.client.Client.html) ( 
-( 
-"SELECT name, COUNT(*) as name_count " 
-"FROM `bigquery-public-data.usa_names.usa_1910_2013` " 
-"WHERE state = 'WA' " 
-"GROUP BY name" 
-), 
-job_config = job_config , 
-) # Make an API request. 
+# Start the query, passing in the extra configuration.
+query_job = client.query(
+    (
+        "SELECT name, COUNT(*) as name_count "
+        "FROM `bigquery-public-data.usa_names.usa_1910_2013` "
+        "WHERE state = 'WA' "
+        "GROUP BY name"
+    ),
+    job_config=job_config,
+)  # Make an API request.
 
-# A dry run query completes immediately. 
-print ( "This query will process {} bytes." . [ format ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest/google.cloud.bigquery.job.Compression.html#google_cloud_bigquery_job_Compression_format) ( [ query_job ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest/google.cloud.bigquery.dbapi.Cursor.html#google_cloud_bigquery_dbapi_Cursor_query_job) . total_bytes_processed )) 
+# A dry run query completes immediately.
+print("This query will process {} bytes.".format(query_job.total_bytes_processed))
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ### Estimate query costs
 
@@ -1047,16 +439,11 @@ than the amount of data scanned by a specific query.
 Estimating individual query costs before execution is difficult due to dynamic
 runtime factors, including the following:
 
-- **Dynamic slot allocation**: the number of slots allocated to a query
-depends on query complexity, runtime optimization, and resource
-availability.
+- **Dynamic slot allocation**: the number of slots allocated to a query depends on query complexity, runtime optimization, and resource availability.
 
-- **Concurrency**: multiple queries dynamically share the slots available in
-the reservation.
+- **Concurrency**: multiple queries dynamically share the slots available in the reservation.
 
-- **Autoscaling behavior**: if [slots autoscaling](/bigquery/docs/slots#slot-autoscaling)
-is enabled, the reservation scales up and down based on aggregate workload
-demand rather than single query execution.
+- **Autoscaling behavior**: if [slots autoscaling](/bigquery/docs/slots#slot-autoscaling) is enabled, the reservation scales up and down based on aggregate workload demand rather than single query execution.
 
 After query execution, you can view the actual compute resources consumed by the
 query in slot-milliseconds (`total_slot_ms`) by inspecting the query execution
@@ -1098,17 +485,13 @@ options to view data at no charge and without affecting quotas.
 
 BigQuery supports the following data preview options:
 
-- In the Cloud de Confiance console, on the table details page, click the
-**Preview** tab to sample the data.
+- In the Cloud de Confiance console, on the table details page, click the **Preview** tab to sample the data.
 
-- In the bq command-line tool, use the [`bq head`](/bigquery/docs/managing-table-data#browse-table)
-command and specify the number of rows to preview.
+- In the bq command-line tool, use the [`bq head`](/bigquery/docs/managing-table-data#browse-table) command and specify the number of rows to preview.
 
-- In the API, use [`tabledata.list`](/bigquery/docs/reference/rest/v2/tabledata/list)
-to retrieve table data from a specified set of rows.
+- In the API, use [`tabledata.list`](/bigquery/docs/reference/rest/v2/tabledata/list) to retrieve table data from a specified set of rows.
 
-- Avoid using `LIMIT` in non-clustered tables. For non-clustered tables, a
-`LIMIT` clause won't reduce compute costs.
+- Avoid using `LIMIT` in non-clustered tables. For non-clustered tables, a `LIMIT` clause won't reduce compute costs.
 
 ### Restrict the number of bytes billed per query
 
@@ -1130,45 +513,35 @@ wouldn't exceed the maximum bytes billed setting.
 If a query fails because of the maximum bytes billed setting, an error similar
 to following is returned:
 
-`Error: Query exceeded limit for bytes billed: 1000000. 10485760 or higher
-required.`
+`Error: Query exceeded limit for bytes billed: 1000000. 10485760 or higher required.`
 
 To set the maximum bytes billed:
 
-
-
 ### Console
 
-- In the **Query editor**, click **Edit** > **Query settings**
-> **Advanced options**.
+- In the **Query editor**, click **Edit** > **Query settings** > **Advanced options**.
 
 - In the **Maximum bytes billed** field, enter an integer.
 
 - Click **Save**.
 
-
-
 ### bq
 
 Use the `bq query` command with the `--maximum_bytes_billed` flag.
 
-
 ```
-bq query --maximum_bytes_billed = 1000000 \ 
---use_legacy_sql = false \ 
-'SELECT 
-word 
-FROM 
-`bigquery-public-data`.samples.shakespeare' 
+  bq query --maximum_bytes_billed=1000000 \
+  --use_legacy_sql=false \
+  'SELECT
+     word
+   FROM
+     `bigquery-public-data`.samples.shakespeare'
 ```
-
 
 ### API
 
 Set the `maximumBytesBilled` property in [`JobConfigurationQuery`](/bigquery/docs/reference/rest/v2/Job#jobconfigurationquery) or
 [`QueryRequest`](/bigquery/docs/reference/rest/v2/jobs/query#queryrequest).
-
-
 
 ### Avoid using `LIMIT` in non-clustered tables
 
@@ -1219,8 +592,6 @@ to create an overall monthly cost estimate for BigQuery
 based on projected usage. You can then compare this estimate to your actual
 costs to identify areas for optimization.
 
-
-
 ### On-demand
 
 To estimate costs in the [Cloud de Confiance by S3NS pricing calculator](https://documentation.s3ns.fr/products/calculator)
@@ -1236,16 +607,13 @@ when using the on-demand pricing model, follow these steps:
 
 - Choose the location where your queries will run.
 
-- For **Amount of data queried**, enter the estimated bytes read from your dry run or
-the query validator.
+- For **Amount of data queried**, enter the estimated bytes read from your dry run or the query validator.
 
-- Enter your estimations of storage usage for **Active storage**, **Long-term storage**, **Streaming inserts**, and **Streaming reads**.
-You only need to estimate either physical storage or logical storage, depending on the [dataset storage billing model](/bigquery/docs/datasets-intro#dataset_storage_billing_models).
+- Enter your estimations of storage usage for **Active storage**, **Long-term storage**, **Streaming inserts**, and **Streaming reads**. You only need to estimate either physical storage or logical storage, depending on the [dataset storage billing model](/bigquery/docs/datasets-intro#dataset_storage_billing_models).
 
 - The estimate appears in the **Cost details** panel. For more information about the estimated cost, click **Open detailed view**. You can also download and share the cost estimate.
 
 For more information, see [On-demand pricing](https://documentation.s3ns.fr/bigquery/pricing#on_demand_pricing).
-
 
 ### Editions
 
@@ -1268,14 +636,11 @@ when using the capacity-based pricing model with [BigQuery editions](/bigquery/d
 
 - Choose the location where the data is stored.
 
-- Enter your estimations of storage usage for **Active storage**, **Long-term storage**, **Streaming inserts**, and **Streaming reads**.
-You only need to estimate either physical storage or logical storage, depending on the [dataset storage billing model](/bigquery/docs/datasets-intro#dataset_storage_billing_models).
+- Enter your estimations of storage usage for **Active storage**, **Long-term storage**, **Streaming inserts**, and **Streaming reads**. You only need to estimate either physical storage or logical storage, depending on the [dataset storage billing model](/bigquery/docs/datasets-intro#dataset_storage_billing_models).
 
 - The estimate appears in the **Cost details** panel. For more information about the estimated cost, click **Open detailed view**. You can also download and share the cost estimate.
 
 For more information, see [Capacity-based pricing](https://documentation.s3ns.fr/bigquery/pricing#capacity_compute_analysis_pricing).
-
-
 
 ### Use reservations and commitments
 
@@ -1344,25 +709,15 @@ modifications to data, metadata, or partitioning, can cause these resources to
 move back to active BigQuery storage. The following are examples
 of actions that might result in this move:
 
-- 
+- Insert, update, truncate, merge, or delete statements that change table data
 
-Insert, update, truncate, merge, or delete statements that change table data
+- Loading, streaming, or appending data to the table
 
-- 
+- `ALTER` statements that change the table schema
 
-Loading, streaming, or appending data to the table
+- Adding or modifying table properties like description, labels, or expiration
 
-- 
-
-`ALTER` statements that change the table schema
-
-- 
-
-Adding or modifying table properties like description, labels, or expiration
-
-- 
-
-Modifying table metadata
+- Modifying table metadata
 
 ### Configure the storage billing model
 
@@ -1430,44 +785,27 @@ before [exporting data out of BigQuery](/bigquery/docs/exporting-data).
 
 Follow these steps to troubleshoot unexpected BigQuery charges or cost discrepancies:
 
-- 
+- To understand where the charges for BigQuery are coming from when looking at the Cloud Billing report, the first recommendation is grouping charges by SKU so that it is easier to observe the usage and charges for the corresponding BigQuery services.
 
-To understand where the charges for BigQuery are coming from when looking at the Cloud Billing report, the first recommendation is grouping charges by SKU so that it is easier to observe the usage and charges for the corresponding BigQuery services.
+- After that, study the pricing for the corresponding SKUs in the `Pricing` page in the Cloud Billing UI to understand which feature it is, for example, BigQuery Storage Read API, long-term storage, on-demand pricing, Standard edition.
 
-- 
+- After identifying the corresponding SKUs, use the `INFORMATION_SCHEMA` views to identify the specific resources associated with these charges, for example:
 
-After that, study the pricing for the corresponding SKUs in the `Pricing` page in the Cloud Billing UI to understand which feature it is, for example, BigQuery Storage Read API, long-term storage, on-demand pricing, Standard edition.
+  - If you are charged for on-demand analysis, look into the [`INFORMATION_SCHEMA.JOBS` view examples](/bigquery/docs/information-schema-jobs#examples) to determine jobs driving costs and users who launched them.
 
-- 
+  - If you are charged for reservation or commitment SKUs, look into the corresponding [`INFORMATION_SCHEMA.RESERVATIONS`](/bigquery/docs/information-schema-reservations) and [`INFORMATION_SCHEMA.CAPACITY_COMMITMENTS`](/bigquery/docs/information-schema-capacity-commitments#example) views to identify the reservations and commitments that are being charged.
 
-After identifying the corresponding SKUs, use the `INFORMATION_SCHEMA` views to identify the specific resources associated with these charges, for example:
-
-- If you are charged for on-demand analysis, look into the [`INFORMATION_SCHEMA.JOBS` view examples](/bigquery/docs/information-schema-jobs#examples) to determine jobs driving costs and users who launched them.
-
-- If you are charged for reservation or commitment SKUs, look into the corresponding [`INFORMATION_SCHEMA.RESERVATIONS`](/bigquery/docs/information-schema-reservations) and [`INFORMATION_SCHEMA.CAPACITY_COMMITMENTS`](/bigquery/docs/information-schema-capacity-commitments#example) views to identify the reservations and commitments that are being charged.
-
-- If the charges come from storage SKUs, look at the [`INFORMATION_SCHEMA.TABLE_STORAGE` view examples](/bigquery/docs/information-schema-table-storage#example_2) to understand which datasets and tables are driving more costs.
+  - If the charges come from storage SKUs, look at the [`INFORMATION_SCHEMA.TABLE_STORAGE` view examples](/bigquery/docs/information-schema-table-storage#example_2) to understand which datasets and tables are driving more costs.
 
 Important troubleshooting considerations:
 
-- 
+- Take into account that a *Daily* time period in the Cloud Billing report starts at midnight US and Canadian Pacific Time (UTC-8), and observes daylight saving time shifts in the United States—adjust your calculations and data aggregations to match the same timeframes.
 
-Take into account that a *Daily* time period in the Cloud Billing report starts at midnight US and Canadian Pacific Time (UTC-8), and observes daylight saving time shifts in the United States—adjust your calculations and data aggregations to match the same timeframes.
+- When you compare the Cloud Billing UI to the [Cloud Billing data export](/billing/docs/how-to/export-data-bigquery), to BigQuery, make sure that you aggregate based on `usage_start_time` and `usage_end_time`, not the `export_time`.
 
-- 
+- Filter by project if there are multiple projects attached to the billing account and you want to review charges coming from a specific project.
 
-When you compare the Cloud Billing UI to the
-[Cloud Billing data export](/billing/docs/how-to/export-data-bigquery),
-to BigQuery, make sure that you aggregate based on
-`usage_start_time` and `usage_end_time`, not the `export_time`.
-
-- 
-
-Filter by project if there are multiple projects attached to the billing account and you want to review charges coming from a specific project.
-
-- 
-
-Make sure to select the correct region when performing investigations.
+- Make sure to select the correct region when performing investigations.
 
 ### Unexpected charges related to queries, reservations and commitments
 
@@ -1494,36 +832,30 @@ There can be multiple reasons for the actual billing to be less than the calcula
 
 - `SCRIPT` type jobs were not excluded from the calculation, which could lead to some values being counted twice.
 
-- Different types of savings applied to your Cloud Billing account, such as negotiated discounts, promotional credits and others. 
+- Different types of savings applied to your Cloud Billing account, such as negotiated discounts, promotional credits and others.
 
 #### Billing is larger than the bytes processed calculated through INFORMATION_SCHEMA.JOBS for project running on-demand queries
 
 If the billing amount is larger than the value you calculated by querying the `INFORMATION_SCHEMA.JOBS` view, there might be certain conditions that caused this:
 
-- 
+- Queries over row-level security tables
 
-Queries over row-level security tables
+  - Queries over tables with row-level security don't produce a value for `total_bytes_billed` in the `INFORMATION_SCHEMA.JOBS` view, therefore, the billing calculated using `total_bytes_billed` from `INFORMATION_SCHEMA.JOBS` view will be less than the billed value. See the [Row Level Security best practices](/bigquery/docs/best-practices-row-level-security#limit-side-channel-attacks) page for more details about why this information is not visible.
 
-- Queries over tables with row-level security don't produce a value for `total_bytes_billed` in the `INFORMATION_SCHEMA.JOBS` view, therefore, the billing calculated using `total_bytes_billed` from `INFORMATION_SCHEMA.JOBS` view will be less than the billed value. See the [Row Level Security best practices](/bigquery/docs/best-practices-row-level-security#limit-side-channel-attacks) page for more details about why this information is not visible.
+- Performing ML operations in BigQuery
 
-- 
+  - BigQuery ML pricing for on-demand queries depends on the type of model being created. Some of these model operations are charged at a higher rate than non-ML queries. Therefore, if you just add up all of the `total_billed_bytes` for the project and use the standard on-demand pricing per-TB rate, this won't be a correct pricing aggregation—you need to account for the pricing difference per-TB.
 
-Performing ML operations in BigQuery
+- Incorrect pricing amounts
 
-- BigQuery ML pricing for on-demand queries depends on the type of model being created. Some of these model operations are charged at a higher rate than non-ML queries. Therefore, if you just add up all of the `total_billed_bytes` for the project and use the standard on-demand pricing per-TB rate, this won't be a correct pricing aggregation—you need to account for the pricing difference per-TB.
-
-- 
-
-Incorrect pricing amounts
-
-- Confirm that the correct per-TB pricing values are used in the calculations - make sure to choose the correct region as prices are location-dependent. See the [Pricing documentation](https://documentation.s3ns.fr/bigquery/pricing?e=48754805#bigquery-pricing).
+  - Confirm that the correct per-TB pricing values are used in the calculations - make sure to choose the correct region as prices are location-dependent. See the [Pricing documentation](https://documentation.s3ns.fr/bigquery/pricing?e=48754805#bigquery-pricing).
 
 The general advice is following the recommended way of calculating the on-demand job usage for billing in our [public documentation](/bigquery/docs/information-schema-jobs#compare_on-demand_job_usage_to_billing_data).
 
 #### Billed for BigQuery Reservation API usage even though the API is disabled and not reservations or commitments used
 
 Inspect the SKU to better understand what services are charged. If the SKU billed is `BigQuery Governance SKU`—these are charges coming from Knowledge Catalog.
-Some Knowledge Catalog functionalities trigger job execution using BigQuery. These charges are now processed under the corresponding BigQuery Reservation API SKU. 
+Some Knowledge Catalog functionalities trigger job execution using BigQuery. These charges are now processed under the corresponding BigQuery Reservation API SKU.
 
 #### Project is assigned to a reservation, but still seeing BigQuery Analysis on-demand costs
 
@@ -1588,10 +920,8 @@ metadata, or partitions. For more details, see
 
 - Learn how to [optimize storage](/bigquery/docs/best-practices-storage).
 
-- 
+- To learn about billing, alerts, and visualizing data, see the following topics:
 
-To learn about billing, alerts, and visualizing data, see the following topics:
+  - [Create, edit, or delete budgets and budget alerts](/billing/docs/how-to/budgets)
 
-- [Create, edit, or delete budgets and budget alerts](/billing/docs/how-to/budgets)
-
-- [Export Cloud Billing data to BigQuery](/billing/docs/how-to/export-data-bigquery)
+  - [Export Cloud Billing data to BigQuery](/billing/docs/how-to/export-data-bigquery)

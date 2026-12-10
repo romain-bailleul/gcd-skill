@@ -3,161 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/authentication/set-up-adc-attached-service-account
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/authentication/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://berlin.devsitetest.how/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud SDK
-
-](https://berlin.devsitetest.how/sdk/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Authentication
-
-](https://berlin.devsitetest.how/docs/authentication)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/sdk/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Set up ADC for a resource with an attached service account 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Some Google Cloud Dedicated services—such as Compute Engine, App Engine, and
 Cloud Run functions—support attaching a
 [user-managed service account](/iam/docs/service-account-types#user-created) to some types of resources.
@@ -176,128 +21,49 @@ For information about which resources you can attach a service account to, and
 help with attaching the service account to the resource, see the
 [IAM documentation on attaching a service account](/iam/docs/attach-service-accounts#attaching-new-resource).
 
-
-
-
-
-
-
-
-
-
-
 Set up authentication:
 
+- Ensure that you have the Create Service Accounts IAM role (`roles/iam.serviceAccountCreator`) and the Project IAM Admin role (`roles/resourcemanager.projectIamAdmin`). [Learn how to grant roles](/iam/docs/granting-changing-revoking-access).
 
-
-
-- 
-Ensure that you have the Create Service Accounts IAM role
-(`roles/iam.serviceAccountCreator`) and the Project IAM Admin role
-(`roles/resourcemanager.projectIamAdmin`). [Learn how to grant roles](/iam/docs/granting-changing-revoking-access).
-
-
-- 
-
-
-Create the service account:
-
-
+- Create the service account:
 
 ```
-gcloud iam service-accounts create SERVICE_ACCOUNT_NAME 
+gcloud iam service-accounts create SERVICE_ACCOUNT_NAME
 ```
 
+Replace `SERVICE_ACCOUNT_NAME` with a name for the service account.
 
-
-Replace ` SERVICE_ACCOUNT_NAME ` with a name for the service account.
-
-
-
-
-
-- 
-
-
-
-To provide access to your project and your resources, grant a role to the service account:
-
-
+- To provide access to your project and your resources, grant a role to the service account:
 
 ```
-gcloud projects add-iam-policy-binding PROJECT_ID --member = "serviceAccount: SERVICE_ACCOUNT_NAME @ PROJECT_ID .eu0.iam.gserviceaccount.com" --role = ROLE 
+gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.eu0.iam.gserviceaccount.com" --role=ROLE
 ```
-
-
 
 Replace the following:
 
+  - `SERVICE_ACCOUNT_NAME`: the name of the service account
 
+  - `PROJECT_ID`: the project ID where you created the service account
 
+  - `ROLE`: the role to grant
 
+- To grant another role to the service account, run the command as you did in the previous step.
 
-- ` SERVICE_ACCOUNT_NAME `: the name of the service account
-
-- ` PROJECT_ID `: the project ID where you created the service account
-
-- ` ROLE `: the role to grant
-
-
-
-
-
-
-
-
-
-
-- 
-To grant another role to the service account, run the command as you did in the previous step.
-
-
-
-
-- 
-
-
-Grant the required role to the principal that
-will attach the service account to other resources.
-
-
-
+- Grant the required role to the principal that will attach the service account to other resources.
 
 ```
-gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT_NAME @ PROJECT_ID .eu0.iam.gserviceaccount.com --member = "principal://iam.googleapis.com/locations/global/workforcePools/ POOL_ID /subject/ SUBJECT_ID " --role = roles/iam.serviceAccountUser
+gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT_NAME@PROJECT_ID.eu0.iam.gserviceaccount.com --member="principal://iam.googleapis.com/locations/global/workforcePools/POOL_ID/subject/SUBJECT_ID" --role=roles/iam.serviceAccountUser
 ```
-
-
 
 Replace the following:
 
+  - `SERVICE_ACCOUNT_NAME`: the name of the service account.
 
+  - `PROJECT_ID`: the project ID where you created the service account.
 
+  - `POOL_ID`: a workforce identity pool ID.
 
-
-- ` SERVICE_ACCOUNT_NAME `: the name of the service account.
-
-- ` PROJECT_ID `: the project ID where you created the service account.
-
-- ` POOL_ID `: a workforce identity pool ID.
-
-- 
-` SUBJECT_ID `: a subject ID; typically the identifier for a user
-in a workforce identity pool. For details,
-see [
-Represent workforce pool users in IAM policies](/iam/docs/workforce-identity-federation#representing-workforce-users).
-
-
-
-
-
-
-
-
-
+  - `SUBJECT_ID`: a subject ID; typically the identifier for a user in a workforce identity pool. For details, see [Represent workforce pool users in IAM policies](/iam/docs/workforce-identity-federation#representing-workforce-users).
 
 ## What's next
 

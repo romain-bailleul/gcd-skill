@@ -3,143 +3,6 @@
 Source: https://documentation.s3ns.fr/bigtable/docs/reference/service-apis-overview
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/bigtable/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Databases
-
-](https://documentation.s3ns.fr/docs/databases)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Bigtable
-
-](https://documentation.s3ns.fr/bigtable/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Reference
-
-](https://documentation.s3ns.fr/bigtable/docs/apis)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Service APIs overview
-
-
-
 Bigtable provides REST/HTTP and [gRPC](https://grpc.io) interfaces.
 
 **We strongly recommend that you use our
@@ -163,20 +26,15 @@ resources to generate a client library:
 
 - [Cloud Bigtable Data API service definition](https://github.com/googleapis/googleapis/blob/master/google/bigtable/v2/bigtable.proto)
 
-- [Cloud Bigtable Instance Admin API service
-definition](https://github.com/googleapis/googleapis/blob/master/google/bigtable/admin/v2/bigtable_instance_admin.proto)
+- [Cloud Bigtable Instance Admin API service definition](https://github.com/googleapis/googleapis/blob/master/google/bigtable/admin/v2/bigtable_instance_admin.proto)
 
-- [Cloud Bigtable Table Admin API service
-definition](https://github.com/googleapis/googleapis/blob/master/google/bigtable/admin/v2/bigtable_table_admin.proto)
+- [Cloud Bigtable Table Admin API service definition](https://github.com/googleapis/googleapis/blob/master/google/bigtable/admin/v2/bigtable_table_admin.proto)
 
-- [gRPC documentation](https://grpc.io/docs/): Everything you need to generate and use your
-own gRPC client code
+- [gRPC documentation](https://grpc.io/docs/): Everything you need to generate and use your own gRPC client code
 
-- [RPC Data API reference](/bigtable/docs/reference/data/rpc): Language-independent overview of the
-RPC surface of Cloud Bigtable API (the Data API)
+- [RPC Data API reference](/bigtable/docs/reference/data/rpc): Language-independent overview of the RPC surface of Cloud Bigtable API (the Data API)
 
-- [RPC Admin API reference](/bigtable/docs/reference/admin/rpc): Language-independent overview of the
-RPC surface of the Cloud Bigtable Admin API
+- [RPC Admin API reference](/bigtable/docs/reference/admin/rpc): Language-independent overview of the RPC surface of the Cloud Bigtable Admin API
 
 ## REST/HTTP API
 
@@ -190,12 +48,9 @@ Bigtable. To create your own clients, use the following resources:
 
 - [Guidelines for working with Google HTTP APIs](/apis/docs/http)
 
-- [API Discovery Service](https://developers.google.com/discovery/v1/getting_started): Exposes machine-readable metadata about
-the REST/HTTP API surface to help you create client libraries, tools, and
-plugins
+- [API Discovery Service](https://developers.google.com/discovery/v1/getting_started): Exposes machine-readable metadata about the REST/HTTP API surface to help you create client libraries, tools, and plugins
 
-- [Client samples](https://developers.google.com/discovery/libraries): Built with REST/HTTP APIs and the Google API
-Discovery Service.
+- [Client samples](https://developers.google.com/discovery/libraries): Built with REST/HTTP APIs and the Google API Discovery Service.
 
 ## What's next
 
@@ -203,7 +58,6 @@ Discovery Service.
 
 - Complete a [quickstart for creating a gRPC client library](https://grpc.io/docs/quickstart/).
 
-- Read reference documentation for the Cloud Bigtable [RPC Data
-API](/bigtable/docs/reference/data/rpc) and [RPC Admin API](/bigtable/docs/reference/admin/rpc).
+- Read reference documentation for the Cloud Bigtable [RPC Data API](/bigtable/docs/reference/data/rpc) and [RPC Admin API](/bigtable/docs/reference/admin/rpc).
 
 - Read reference documentation for the [REST Admin API](/bigtable/docs/reference/admin/rest).

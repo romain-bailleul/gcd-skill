@@ -3,180 +3,13 @@
 Source: https://documentation.s3ns.fr/docs/authentication/get-id-token
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/authentication/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://documentation.s3ns.fr/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud SDK
-
-](https://documentation.s3ns.fr/sdk/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Authentication
-
-](https://documentation.s3ns.fr/docs/authentication)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/sdk/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Get an ID token 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page describes some ways to acquire a Google-signed OpenID Connect (OIDC)
 ID token.
 
 You need a Google-signed ID token for the following authentication
 use cases:
 
-
-
-- 
-[
-Accessing a Cloud Run service](/run/docs/authenticating/service-to-service)
-
-
-
-
-
-
-
+- [Accessing a Cloud Run service](/run/docs/authenticating/service-to-service)
 
 For information about ID token contents and lifetimes, see
 [ID tokens](/docs/authentication/token-types#identity-tokens).
@@ -194,26 +27,13 @@ When you get the ID token, you can include it in an
 There are various ways to get an ID token. This page describes the following
 methods:
 
+- [Get an ID token from the metadata server](#metadata-server)
 
-- 
-[Get an ID token from the metadata server](#metadata-server)
+- [Use a connecting service to generate an ID token](#connecting-service)
 
+- [Generate an ID token by impersonating a service account](#impersonation)
 
-- 
-[Use a connecting service to generate an
-ID token](#connecting-service)
-
-
-- 
-[Generate an ID token by impersonating a service
-account](#impersonation)
-
-
-
-- 
-[Generate a generic ID token for development with
-Cloud Run and Cloud Run functions](#generic-dev)
-
+- [Generate a generic ID token for development with Cloud Run and Cloud Run functions](#generic-dev)
 
 If you need an ID token to be accepted by an application not hosted on
 Cloud de Confiance, you can probably use these methods. However, you should
@@ -230,407 +50,244 @@ cannot get an ID token based on user credentials from the metadata server.
 You can get an ID token from the metadata server when your code is running
 on the following Cloud de Confiance services:
 
+- [Compute Engine](/compute/docs/instances/verifying-instance-identity#request_signature)
 
-- 
-[
-Compute Engine](/compute/docs/instances/verifying-instance-identity#request_signature)
+- [Cloud Run](/run/docs/container-contract#metadata-server)
 
+- [Google Kubernetes Engine](/kubernetes-engine/docs/concepts/workload-identity#instance_metadata)
 
-
-- 
-[Cloud Run](/run/docs/container-contract#metadata-server)
-
-
-
-- 
-[
-Google Kubernetes Engine](/kubernetes-engine/docs/concepts/workload-identity#instance_metadata)
-
-
-
-- 
-[
-Cloud Build](/build/docs/securing-builds/authorize-service-to-service-access)
-
+- [Cloud Build](/build/docs/securing-builds/authorize-service-to-service-access)
 
 To retrieve an ID token from the metadata server, you query the identity
 endpoint for the service account, as shown in this example.
 
-
-
 ### curl
 
-Replace ` AUDIENCE ` with the URI for the target service,
+Replace `AUDIENCE` with the URI for the target service,
 for example `http://www.example.com`.
-
 
 ```
 curl -H "Metadata-Flavor: Google" \
-'http://metadata/computeMetadata/v1/instance/service-accounts/default/identity?audience= AUDIENCE '
+  'http://metadata/computeMetadata/v1/instance/service-accounts/default/identity?audience=AUDIENCE'
 ```
-
 
 ### PowerShell
 
-Replace ` AUDIENCE ` with the URI for the target service,
+Replace `AUDIENCE` with the URI for the target service,
 for example `http://www.example.com`.
-
 
 ```
 $value = (Invoke-RestMethod `
--Headers @{'Metadata-Flavor' = 'Google'} `
--Uri "http://metadata/computeMetadata/v1/instance/service-accounts/default/identity?audience= AUDIENCE ")
+  -Headers @{'Metadata-Flavor' = 'Google'} `
+  -Uri "http://metadata/computeMetadata/v1/instance/service-accounts/default/identity?audience=AUDIENCE")
 $value
 ```
-
 
 ### Java
 
 To run this code sample, you must first complete the following steps:
 
-- 
-Install the [
-Auth Client Library for Java](https://github.com/googleapis/google-auth-library-java)
+- Install the [Auth Client Library for Java](https://github.com/googleapis/google-auth-library-java)
 
-- 
-Set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable to
-`s3nsapis.fr`.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable to `s3nsapis.fr`.
 
 ```
-import com.google.auth.oauth2.[GoogleCredentials](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.GoogleCredentials.html) ; 
-import com.google.auth.oauth2.[IdTokenCredentials](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenCredentials.html) ; 
-import com.google.auth.oauth2.[IdTokenProvider](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenProvider.html) ; 
-import com.google.auth.oauth2.[IdTokenProvider](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenProvider.html).[Option](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenProvider.Option.html) ; 
-import java.io.IOException ; 
-import java.security.GeneralSecurityException ; 
-import java.util.Arrays ; 
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.IdTokenCredentials;
+import com.google.auth.oauth2.IdTokenProvider;
+import com.google.auth.oauth2.IdTokenProvider.Option;
+import java.io.IOException;
+import java.security.GeneralSecurityException;
+import java.util.Arrays;
 
-public class IdTokenFromMetadataServer { 
+public class IdTokenFromMetadataServer {
 
-public static void main ( String [] args ) throws IOException , GeneralSecurityException { 
-// TODO(Developer): Replace the below variables before running the code. 
+  public static void main(String[] args) throws IOException, GeneralSecurityException {
+    // TODO(Developer): Replace the below variables before running the code.
 
-// The url or target audience to obtain the ID token for. 
-String url = "https://example.com" ; 
+    // The url or target audience to obtain the ID token for.
+    String url = "https://example.com";
 
-getIdTokenFromMetadataServer ( url ); 
-} 
+    getIdTokenFromMetadataServer(url);
+  }
 
-// Use the Google Cloud metadata server to create an identity token and add it to the 
-// HTTP request as part of an Authorization header. 
-public static void getIdTokenFromMetadataServer ( String url ) throws IOException { 
-// Construct the GoogleCredentials object which obtains the default configuration from your 
-// working environment. 
-[ GoogleCredentials ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.GoogleCredentials.html) googleCredentials = [ GoogleCredentials ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.GoogleCredentials.html) . [ getApplicationDefault ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.GoogleCredentials.html#com_google_auth_oauth2_GoogleCredentials_getApplicationDefault__) (); 
+  // Use the Google Cloud metadata server to create an identity token and add it to the
+  // HTTP request as part of an Authorization header.
+  public static void getIdTokenFromMetadataServer(String url) throws IOException {
+    // Construct the GoogleCredentials object which obtains the default configuration from your
+    // working environment.
+    GoogleCredentials googleCredentials = GoogleCredentials.getApplicationDefault();
 
-[ IdTokenCredentials ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenCredentials.html) idTokenCredentials = 
-[ IdTokenCredentials ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenCredentials.html) . newBuilder () 
-. [ setIdTokenProvider ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenCredentials.Builder.html#com_google_auth_oauth2_IdTokenCredentials_Builder_setIdTokenProvider_com_google_auth_oauth2_IdTokenProvider_) (( [ IdTokenProvider ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenProvider.html) ) googleCredentials ) 
-. [ setTargetAudience ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenCredentials.Builder.html#com_google_auth_oauth2_IdTokenCredentials_Builder_setTargetAudience__org_jspecify_annotations_Nullable_java_lang_String_) ( url ) 
-// Setting the ID token options. 
-. [ setOptions ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenCredentials.Builder.html#com_google_auth_oauth2_IdTokenCredentials_Builder_setOptions__org_jspecify_annotations_Nullable_java_util_List_com_google_auth_oauth2_IdTokenProvider_Option__) ( Arrays . asList ( [ Option ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenProvider.Option.html) . FORMAT_FULL , [ Option ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenProvider.Option.html) . LICENSES_TRUE )) 
-. build (); 
+    IdTokenCredentials idTokenCredentials =
+        IdTokenCredentials.newBuilder()
+            .setIdTokenProvider((IdTokenProvider) googleCredentials)
+            .setTargetAudience(url)
+            // Setting the ID token options.
+            .setOptions(Arrays.asList(Option.FORMAT_FULL, Option.LICENSES_TRUE))
+            .build();
 
-// Get the ID token. 
-// Once you've obtained the ID token, you can use it to make an authenticated call to the 
-// target audience. 
-String idToken = idTokenCredentials . [ refreshAccessToken ](https://documentation.s3ns.fr/java/docs/reference/google-auth-library/latest/com.google.auth.oauth2.IdTokenCredentials.html#com_google_auth_oauth2_IdTokenCredentials_refreshAccessToken__) (). getTokenValue (); 
-System . out . println ( "Generated ID token." ); 
-} 
-} 
+    // Get the ID token.
+    // Once you've obtained the ID token, you can use it to make an authenticated call to the
+    // target audience.
+    String idToken = idTokenCredentials.refreshAccessToken().getTokenValue();
+    System.out.println("Generated ID token.");
+  }
+}
 ```
-
-
-
-
 
 ### Go
 
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-import ( 
-"context" 
-"fmt" 
-"io" 
+import (
+	"context"
+	"fmt"
+	"io"
 
-"golang.org/x/oauth2/google" 
-"google.golang.org/api/idtoken" 
-"google.golang.org/api/option" 
-) 
+	"golang.org/x/oauth2/google"
+	"google.golang.org/api/idtoken"
+	"google.golang.org/api/option"
+)
 
-// getIdTokenFromMetadataServer uses the Google Cloud metadata server environment 
-// to create an identity token and add it to the HTTP request as part of an Authorization header. 
-func getIdTokenFromMetadataServer ( w io . Writer , url string ) error { 
-// url := "http://www.example.com" 
+// getIdTokenFromMetadataServer uses the Google Cloud metadata server environment
+// to create an identity token and add it to the HTTP request as part of an Authorization header.
+func getIdTokenFromMetadataServer(w io.Writer, url string) error {
+	// url := "http://www.example.com"
 
-ctx := context . Background () 
+	ctx := context.Background()
 
-// Construct the GoogleCredentials object which obtains the default configuration from your 
-// working environment. 
-credentials , err := google . FindDefaultCredentials ( ctx ) 
-if err != nil { 
-return fmt . Errorf ( "failed to generate default credentials: %w" , err ) 
-} 
+	// Construct the GoogleCredentials object which obtains the default configuration from your
+	// working environment.
+	credentials, err := google.FindDefaultCredentials(ctx)
+	if err != nil {
+		return fmt.Errorf("failed to generate default credentials: %w", err)
+	}
 
-ts , err := idtoken . NewTokenSource ( ctx , url , option . WithCredentials ( credentials )) 
-if err != nil { 
-return fmt . Errorf ( "failed to create NewTokenSource: %w" , err ) 
-} 
+	ts, err := idtoken.NewTokenSource(ctx, url, option.WithCredentials(credentials))
+	if err != nil {
+		return fmt.Errorf("failed to create NewTokenSource: %w", err)
+	}
 
-// Get the ID token. 
-// Once you've obtained the ID token, you can use it to make an authenticated call 
-// to the target audience. 
-_ , err = ts . Token () 
-if err != nil { 
-return fmt . Errorf ( "failed to receive token: %w" , err ) 
-} 
-fmt . Fprintf ( w , "Generated ID token.\n" ) 
+	// Get the ID token.
+	// Once you've obtained the ID token, you can use it to make an authenticated call
+	// to the target audience.
+	_, err = ts.Token()
+	if err != nil {
+		return fmt.Errorf("failed to receive token: %w", err)
+	}
+	fmt.Fprintf(w, "Generated ID token.\n")
 
-return nil 
-} 
+	return nil
+}
 ```
-
-
-
-
 
 ### Node.js
 
 To run this code sample, you must first complete the following steps:
 
-- 
-Install the [
-Google Auth Library for Node.js](https://github.com/googleapis/google-auth-library-nodejs).
+- Install the [Google Auth Library for Node.js](https://github.com/googleapis/google-auth-library-nodejs).
 
-- 
-Set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable to
-`s3nsapis.fr`.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable to `s3nsapis.fr`.
 
 ```
-/** 
-* TODO(developer): 
-* 1. Uncomment and replace these variables before running the sample. 
-*/ 
-// const targetAudience = 'http://www.example.com'; 
+/**
+ * TODO(developer):
+ *  1. Uncomment and replace these variables before running the sample.
+ */
+// const targetAudience = 'http://www.example.com';
 
-const { GoogleAuth } = require ( '[google-auth-library](https://documentation.s3ns.fr/nodejs/docs/reference/google-auth-library/latest/overview.html)' ); 
+const {GoogleAuth} = require('google-auth-library');
 
-async function getIdTokenFromMetadataServer () { 
-const googleAuth = new [ GoogleAuth ](https://documentation.s3ns.fr/nodejs/docs/reference/google-auth-library/latest/google-auth-library/googleauth.html) (); 
+async function getIdTokenFromMetadataServer() {
+  const googleAuth = new GoogleAuth();
 
-const client = await googleAuth . [ getIdTokenClient ](https://documentation.s3ns.fr/nodejs/docs/reference/google-auth-library/latest/google-auth-library/googleauth.html) ( targetAudience ); 
+  const client = await googleAuth.getIdTokenClient(targetAudience);
 
-// Get the ID token. 
-// Once you've obtained the ID token, you can use it to make an authenticated call 
-// to the target audience. 
-await client . [ idTokenProvider ](https://documentation.s3ns.fr/nodejs/docs/reference/google-auth-library/latest/google-auth-library/idtokenclient.html) . fetchIdToken ( targetAudience ); 
-console . log ( 'Generated ID token.' ); 
-} 
+  // Get the ID token.
+  // Once you've obtained the ID token, you can use it to make an authenticated call
+  // to the target audience.
+  await client.idTokenProvider.fetchIdToken(targetAudience);
+  console.log('Generated ID token.');
+}
 
-getIdTokenFromMetadataServer (); 
+getIdTokenFromMetadataServer();
 ```
-
-
-
-
 
 ### Python
 
 To run this code sample, you must first complete the following steps:
 
-- 
-Install the [
-Google Auth Python Library](https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth).
+- Install the [Google Auth Python Library](https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth).
 
-- 
-Set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable to
-`s3nsapis.fr`.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable to `s3nsapis.fr`.
 
 ```
-import [ google ](https://documentation.s3ns.fr/python/docs/reference/pubsub/latest)
-from google.auth import compute_engine 
-import google.auth.transport.requests 
-import google.oauth2.credentials 
+import google
+from google.auth import compute_engine
+import google.auth.transport.requests
+import google.oauth2.credentials
 
-def idtoken_from_metadata_server ( url : str ) - > None : 
-""" 
-Use the Google Cloud metadata server in the Cloud Run (or AppEngine or Kubernetes etc.,) 
-environment to create an identity token and add it to the HTTP request as part of an 
-Authorization header. 
+def idtoken_from_metadata_server(url: str) -> None:
+    """
+    Use the Google Cloud metadata server in the Cloud Run (or AppEngine or Kubernetes etc.,)
+    environment to create an identity token and add it to the HTTP request as part of an
+    Authorization header.
 
-Args: 
-url: The url or target audience to obtain the ID token for. 
-Examples: http://www.example.com 
-""" 
+    Args:
+        url: The url or target audience to obtain the ID token for.
+            Examples: http://www.example.com
+    """
 
-request = [ google ](https://documentation.s3ns.fr/python/docs/reference/pubsub/latest) . auth . transport . [ requests ](https://documentation.s3ns.fr/python/docs/reference/google-resumable-media/latest/google.resumable_media.requests.html) . [ Request ](https://documentation.s3ns.fr/python/docs/reference/policytroubleshooter-iam/latest/google.cloud.policytroubleshooter_iam_v3.types.ConditionContext.Request.html) () 
-# Set the target audience. 
-# Setting "use_metadata_identity_endpoint" to "True" will make the request use the default application 
-# credentials. Optionally, you can also specify a specific service account to use by mentioning 
-# the service_account_email. 
-credentials = compute_engine . IDTokenCredentials ( 
-request = request , target_audience = url , use_metadata_identity_endpoint = True 
-) 
+    request = google.auth.transport.requests.Request()
+    # Set the target audience.
+    # Setting "use_metadata_identity_endpoint" to "True" will make the request use the default application
+    # credentials. Optionally, you can also specify a specific service account to use by mentioning
+    # the service_account_email.
+    credentials = compute_engine.IDTokenCredentials(
+        request=request, target_audience=url, use_metadata_identity_endpoint=True
+    )
 
-# Get the ID token. 
-# Once you've obtained the ID token, use it to make an authenticated call 
-# to the target audience. 
-credentials . refresh ( request ) 
-# print(credentials.token) 
-print ( "Generated ID token." ) 
+    # Get the ID token.
+    # Once you've obtained the ID token, use it to make an authenticated call
+    # to the target audience.
+    credentials.refresh(request)
+    # print(credentials.token)
+    print("Generated ID token.")
 ```
-
-
-
-
 
 ### Ruby
 
 To run this code sample, you must first complete the following steps:
 
-- 
-Install the [
-Google Auth Library for Ruby](https://github.com/googleapis/google-auth-library-ruby).
+- Install the [Google Auth Library for Ruby](https://github.com/googleapis/google-auth-library-ruby).
 
-- 
-Set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable to
-`s3nsapis.fr`.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable to `s3nsapis.fr`.
 
 ```
-require "googleauth" 
+require "googleauth"
 
-## 
-# Uses the Google Cloud metadata server environment to create an identity token 
-# and add it to the HTTP request as part of an Authorization header. 
-# 
-# @param url [String] The url or target audience to obtain the ID token for 
-# (e.g. "http://www.example.com") 
-# 
-def auth_cloud_idtoken_metadata_server url : 
-# Create the GCECredentials client. 
-id_client = Google :: Auth :: [ GCECredentials ](https://documentation.s3ns.fr/ruby/docs/reference/googleauth/latest/Google-Auth-GCECredentials.html) . new target_audience : url 
+##
+# Uses the Google Cloud metadata server environment to create an identity token
+# and add it to the HTTP request as part of an Authorization header.
+#
+# @param url [String] The url or target audience to obtain the ID token for
+#   (e.g. "http://www.example.com")
+#
+def auth_cloud_idtoken_metadata_server url:
+  # Create the GCECredentials client.
+  id_client = Google::Auth::GCECredentials.new target_audience: url
 
-# Get the ID token. 
-# Once you've obtained the ID token, you can use it to make an authenticated call 
-# to the target audience. 
-id_client . [ fetch_access_token ](https://documentation.s3ns.fr/ruby/docs/reference/googleauth/latest/Google-Auth-GCECredentials.html)
-puts "Generated ID token." 
+  # Get the ID token.
+  # Once you've obtained the ID token, you can use it to make an authenticated call
+  # to the target audience.
+  id_client.fetch_access_token
+  puts "Generated ID token."
 
-id_client . refresh! 
-end 
+  id_client.refresh!
+end
 ```
-
-
-
-
-
 
 ### Use a connecting service to generate an ID token
 
@@ -640,18 +297,12 @@ includes calling the service. The following services can automatically include
 an ID token, with the appropriate value for the `aud` claim, when they initiate
 a call to a service that requires an ID token:
 
-
-
-Pub/Sub 
+Pub/Sub
 
 Pub/Sub enables asynchronous communication between services.
 You can configure Pub/Sub to include an ID token with a
 message. For more information, see
-[
-Authentication for push subscription](/pubsub/docs/push#authentication).
-
-
-
+[Authentication for push subscription](/pubsub/docs/push#authentication).
 
 ### Generate an ID token by impersonating a service account
 
@@ -677,77 +328,30 @@ following general process.
 For step-by-step instructions, see
 [Create an ID token](/iam/docs/create-short-lived-credentials-direct#sa-credentials-oidc).
 
-- 
+- Identify or [create a service account](/iam/docs/service-accounts-create#creating) to be the privilege-bearing service account.
+- Identify the required roles to invoke the target service. Grant these roles to the service account on the target service:
 
-Identify or [create a service account](/iam/docs/service-accounts-create#creating) to be the privilege-bearing
-service account.
+  - For [Cloud Run services](/run/docs/authenticating/service-to-service#set-up-sa), grant the Cloud Run Invoker role (`roles/run.invoker`).
 
+  - For other target services, see the product documentation for the service.
 
-- 
+- Identify the principal that will perform the impersonation, and set up [Application Default Credentials (ADC)](/docs/authentication/provide-credentials-adc) to use the credentials for this principal. For development environments, the principal is usually the user account you provided to ADC by using the gcloud CLI. However, if you're running on a resource with a service account attached, the attached service account is the principal.
 
+- Grant the principal the Service Account OpenID Connect Identity Token Creator role (`roles/iam.serviceAccountOpenIdTokenCreator`).
 
-Identify the required roles to invoke the target service. Grant these
-roles to the service account on the target service:
+- Use the [IAM Credentials API](/iam/docs/reference/credentials/rest) to generate the ID token for the authorized service account. Replace the following:
 
+  - AUDIENCE: The URI for the target service—for example, `http://www.example.com`.
 
-
-
-
-
-- 
-For [
-Cloud Run services](/run/docs/authenticating/service-to-service#set-up-sa),
-grant the Cloud Run Invoker role (`roles/run.invoker`).
-
-
-
-
-- 
-For other target services, see the product documentation for the
-service.
-
-
-
-
-
-- 
-
-Identify the principal that will perform the impersonation, and set up
-[Application Default Credentials (ADC)](/docs/authentication/provide-credentials-adc) to use the credentials for
-this principal.
-
-For development environments, the principal is usually the user account you
-provided to ADC by using the gcloud CLI. However, if you're
-running on a resource with a service account attached, the attached service
-account is the principal.
-
-- 
-
-Grant the principal the Service Account OpenID Connect Identity
-Token Creator role (`roles/iam.serviceAccountOpenIdTokenCreator`).
-
-- 
-
-Use the [IAM Credentials API](/iam/docs/reference/credentials/rest) to generate
-the ID token for the authorized service account.
-
-Replace the following:
-
-- AUDIENCE : The URI for the target service—for example,
-`http://www.example.com`.
-
-- SERVICE_ACCOUNT_EMAIL : The email address of the
-privilege-bearing service account.
-
+  - SERVICE_ACCOUNT_EMAIL: The email address of the privilege-bearing service account.
 
 ```
-curl -X POST \ 
--H "Authorization: Bearer $( gcloud auth print-access-token ) " \ 
--H "Content-Type: application/json" \ 
--d '{"audience": " AUDIENCE ", "includeEmail": "true"}' \ 
-https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/ SERVICE_ACCOUNT_EMAIL :generateIdToken
+curl -X POST \
+-H "Authorization: Bearer $(gcloud auth print-access-token)" \
+-H "Content-Type: application/json" \
+-d '{"audience": "AUDIENCE", "includeEmail": "true"}' \
+https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/SERVICE_ACCOUNT_EMAIL:generateIdToken
 ```
-
 
 ### Generate a generic ID token for development with Cloud Run and Cloud Run functions
 
@@ -756,22 +360,16 @@ credentials that can be used with any Cloud Run service or
 Cloud Run function that the caller has the required IAM permissions to
 invoke. This token will not work for any other application.
 
-- 
-
-To generate a generic ID token, you use the
-[`gcloud auth print-identity-token` command](/sdk/gcloud/reference/auth/print-identity-token):
-
+- To generate a generic ID token, you use the [`gcloud auth print-identity-token` command](/sdk/gcloud/reference/auth/print-identity-token):
 
 ```
 gcloud auth print-identity-token
 ```
 
-
 ## What's next
 
 - Understand [ID tokens](/docs/authentication/token-types#identity-tokens).
 
-- Use shell commands to
-[query the Compute Engine metadata server](/compute/docs/metadata/querying-metadata).
+- Use shell commands to [query the Compute Engine metadata server](/compute/docs/metadata/querying-metadata).
 
 - Learn more about [authentication methods](/docs/authentication).

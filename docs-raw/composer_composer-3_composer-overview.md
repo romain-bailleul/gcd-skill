@@ -3,148 +3,6 @@
 Source: https://berlin.devsitetest.how/composer/docs/composer-3/composer-overview
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/composer/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Data analytics
-
-](https://berlin.devsitetest.how/docs/data)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Managed Service for Apache Airflow
-
-](https://berlin.devsitetest.how/composer/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Gen 3 Guides
-
-](https://berlin.devsitetest.how/composer/docs/composer-3/composer-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Managed Airflow overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page provides a brief introduction to Airflow and DAGs, and describes the
 features and capabilities of Managed Airflow.
 
@@ -180,12 +38,7 @@ In data analytics, a *workflow* represents a series of tasks for ingesting,
 transforming, analyzing, or utilizing data. In Airflow, workflows are created
 using DAGs, or "Directed Acyclic Graphs".
 
-
-
-
 **Figure 1.** Relationship between DAGs and tasks
-
-
 
 A *DAG* is a collection of tasks that you want to schedule and run, organized
 in a way that reflects their relationships and dependencies. DAGs are created
@@ -224,37 +77,13 @@ Managed Airflow provisions Google Cloud Dedicated services that run
 your workflows and all Airflow components. The main components of an
 environment are:
 
-- 
+- *GKE cluster*: Airflow components such as Airflow schedulers, triggerers, and workers run as GKE workloads in a single cluster created for your environment, and are responsible for processing and executing DAGs. The cluster also hosts [other Managed Airflow components](/composer/docs/composer-3/environment-architecture) like Composer Agent and Airflow Monitoring, which help manage the Managed Airflow environment, gather logs to store in Cloud Logging, and gather metrics to upload to Cloud Monitoring.
 
-*GKE cluster*: Airflow components such as Airflow
-schedulers, triggerers, and workers run as GKE workloads
-in a single cluster created for your environment, and are responsible for
-processing and executing DAGs.
+- *Airflow web server*: The web server runs the Apache Airflow UI.
 
-The cluster also hosts
-[other Managed Airflow components](/composer/docs/composer-3/environment-architecture) like Composer Agent
-and Airflow Monitoring, which help manage the Managed Airflow
-environment, gather logs to store in Cloud Logging, and gather
-metrics to upload to Cloud Monitoring.
+- *Airflow database*: The database holds the Apache Airflow metadata.
 
-- 
-
-*Airflow web server*: The web server runs the Apache Airflow UI.
-
-- 
-
-*Airflow database*: The database holds the Apache Airflow metadata.
-
-- 
-
-*Cloud Storage bucket*: Managed Airflow associates
-a Cloud Storage bucket with your environment.
-This bucket, also called *environment's bucket*, stores the
-[DAGs](/composer/docs/composer-3/manage-dags), [logs](/composer/docs/composer-3/view-logs), custom
-[plugins](/composer/docs/composer-3/install-plugins),
-and data for the environment. For more information about the environment's
-bucket see
-[Data stored in Cloud Storage](/composer/docs/composer-3/cloud-storage).
+- *Cloud Storage bucket*: Managed Airflow associates a Cloud Storage bucket with your environment. This bucket, also called *environment's bucket*, stores the [DAGs](/composer/docs/composer-3/manage-dags), [logs](/composer/docs/composer-3/view-logs), custom [plugins](/composer/docs/composer-3/install-plugins), and data for the environment. For more information about the environment's bucket see [Data stored in Cloud Storage](/composer/docs/composer-3/cloud-storage).
 
 For an in-depth look at the components of an environment, see
 [Environment architecture](/composer/docs/composer-3/environment-architecture).
@@ -277,61 +106,25 @@ Google Cloud CLI and [Airflow CLI commands](/composer/docs/composer-3/access-air
 When using Managed Airflow, you can manage and use Airflow features
 such as:
 
-- 
+- [Airflow DAGs](/composer/docs/composer-3/manage-dags): You can add, update, remove, or trigger Airflow DAGs in Google Cloud Dedicated console or using the native Airflow UI.
 
-[Airflow DAGs](/composer/docs/composer-3/manage-dags): You can add, update, remove, or trigger
-Airflow DAGs in Google Cloud Dedicated console or using the native Airflow UI.
+- [Airflow configuration options](/composer/docs/composer-3/override-airflow-configurations): You can change Airflow configuration options from default values used by Managed Airflow to custom values. In Managed Airflow, some of the configuration options are [blocked](/composer/docs/airflow-configurations), and you cannot change their values.
 
-- 
+- [Airflow connections](/composer/docs/composer-3/manage-airflow-connections).
 
-[Airflow configuration options](/composer/docs/composer-3/override-airflow-configurations): You can change Airflow
-configuration options from default values used by
-Managed Airflow to custom values. In
-Managed Airflow, some of the configuration options are
-[blocked](/composer/docs/airflow-configurations), and you cannot change their values.
+- [Airflow UI](/composer/docs/composer-3/access-airflow-web-interface).
 
-- 
+- [Airflow CLI](/composer/docs/composer-3/access-airflow-cli).
 
-[Airflow connections](/composer/docs/composer-3/manage-airflow-connections).
+- [Custom plugins](/composer/docs/composer-3/install-plugins): You can install [custom Airflow plugins](https://airflow.apache.org/docs/apache-airflow/stable/plugins.html), such as custom, in-house Apache Airflow operators, hooks, sensors, or interfaces, into your Managed Airflow environment.
 
-- 
+- [Python dependencies](/composer/docs/composer-3/install-python-dependencies): You can install Python dependencies from the [Python Package Index](https://pypi.org) in your environment or from a private package repository, including Artifact Registry repositories. If the dependencies are not in the package index, you can also use plugins.
 
-[Airflow UI](/composer/docs/composer-3/access-airflow-web-interface).
+- Logging and monitoring for DAGs, Airflow components, and Managed Airflow environments:
 
-- 
+  - You can view Airflow logs that are associated with single DAG tasks in the [Airflow web interface](/composer/docs/composer-3/access-airflow-web-interface) and the `logs` folder in the [environment's bucket](/composer/docs/composer-3/cloud-storage).
 
-[Airflow CLI](/composer/docs/composer-3/access-airflow-cli).
-
-- 
-
-[Custom plugins](/composer/docs/composer-3/install-plugins): You can install
-[custom Airflow plugins](https://airflow.apache.org/docs/apache-airflow/stable/plugins.html), such as
-custom, in-house Apache Airflow operators, hooks,
-sensors, or interfaces, into your Managed Airflow environment.
-
-- 
-
-[Python dependencies](/composer/docs/composer-3/install-python-dependencies): You can install Python
-dependencies from the [Python Package Index](https://pypi.org) 
-in your environment or from a private package repository, including
-Artifact Registry repositories. If the
-dependencies are not in the package index, you can also use plugins.
-
-- 
-
-Logging and monitoring for DAGs, Airflow components, and
-Managed Airflow environments:
-
-- 
-
-You can view Airflow logs that are associated with single DAG tasks
-in the [Airflow web interface](/composer/docs/composer-3/access-airflow-web-interface)
-and the `logs` folder in the [environment's bucket](/composer/docs/composer-3/cloud-storage).
-
-- 
-
-[Cloud Monitoring logs and environment metrics](/composer/docs/composer-3/monitor-environments)
-for Managed Airflow environments.
+  - [Cloud Monitoring logs and environment metrics](/composer/docs/composer-3/monitor-environments) for Managed Airflow environments.
 
 ## Access control in Managed Airflow
 
@@ -378,9 +171,7 @@ Other Managed Airflow features include:
 
 - [Environment snapshots](/composer/docs/composer-3/save-load-snapshots)
 
-- [Agentic capabilities](/composer/docs/composer-3/agentic-capabilities-overview), including workflow failure
-investigations and read-only pre-upgrade DAG compatibility checks with
-Managed Airflow Agent.
+- [Agentic capabilities](/composer/docs/composer-3/agentic-capabilities-overview), including workflow failure investigations and read-only pre-upgrade DAG compatibility checks with Managed Airflow Agent.
 
 - [Encryption with customer-managed encryption keys (CMEK)](/composer/docs/composer-3/configure-cmek-encryption)
 
@@ -392,7 +183,7 @@ Managed Airflow environments are based on
 [Managed Airflow images](/composer/docs/composer-versions#images). When you create an
 environment, you can select an image with a specific Airflow version:
 
-- Managed Airflow (Gen 3) supports Airflow 2 and Airflow 3.
+- Managed Airflow (Gen 3) supports Airflow 2 and Airflow 3.
 
 You have control over the Apache Airflow version of your environment. You can
 decide to [upgrade your environment](/composer/docs/composer-3/upgrade-environments) to a later version of
@@ -436,14 +227,7 @@ It is not possible to replace it with a user-provided container registry.
 
 When you create an environment, you specify a region for it:
 
-- Highly resilient (Highly Available)
-Managed Airflow environments
-have a multi-zonal Airflow database and a multi-zonal Airflow execution
-layer. A highly resilient environment runs across at least two zones of the
-selected region. Managed Airflow automatically distributes the
-components of your environment between zones. The Cloud SQL
-component that stores the Airflow database has a primary instance and a
-standby instance distributed between zones in the selected region.
+- [Highly resilient](/composer/docs/composer-3/set-up-highly-resilient-environments) (Highly Available) Managed Airflow environments have a multi-zonal Airflow database and a multi-zonal Airflow execution layer. A highly resilient environment runs across at least two zones of the selected region. Managed Airflow automatically distributes the components of your environment between zones. The Cloud SQL component that stores the Airflow database has a primary instance and a standby instance distributed between zones in the selected region.
 
 ## What's next
 

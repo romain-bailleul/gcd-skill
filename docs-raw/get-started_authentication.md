@@ -3,104 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/get-started/authentication
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/get-started/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://berlin.devsitetest.how/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Authentication basics 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Before you can interact with Google Cloud Dedicated in Germany APIs and services, you need to prove
 that you are who you say you are. This process of proving your identity is known
 as authentication.
@@ -130,81 +32,13 @@ different development environments.
 The primary principal types and the credentials they require to authenticate
 include the following:
 
+- **Service accounts**: These are accounts specific to Google Cloud Dedicated in Germany that workloads can use to access services or resources. You typically don't authenticate as a service account directly. Instead, you attach a service account to a resource such as a Compute Engine VM, or use [service account impersonation](/docs/authentication/use-service-account-impersonation).
 
+- **Federated principals**: These are identities that reference user or service accounts in an external identity provider. There are two types of federated principals supported by Google Cloud Dedicated in Germany, which have similar names:
 
+  - **[Workforce Identity Federation**](/iam/docs/workforce-identity-federation): Lets human users sign in to Google Cloud Dedicated in Germany with identities managed by an external identity provider. If your organization already has single sign-on (SSO) set up, you might use this type of identity to authenticate to Google Cloud Dedicated in Germany. Your identity provider must support [OpenID Connect (OIDC)](https://openid.net/connect/) or [SAML 2.0](http://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html) to use Workforce Identity Federation.
 
-
-
-
-
-
-
-- 
-
-
-**Service accounts**: These are accounts specific to Google Cloud Dedicated in Germany that workloads
-can use to access services or resources. You typically don't authenticate as a service account
-directly. Instead, you attach a service account to a resource such as a Compute Engine
-VM, or use [service account impersonation](/docs/authentication/use-service-account-impersonation).
-
-
-
-
-- 
-
-
-**Federated principals**: These are identities that reference user or service accounts in
-an external identity provider. There are two types of federated principals supported by
-Google Cloud Dedicated in Germany, which have similar names:
-
-
-
-
-
-- 
-
-
-**[ Workforce Identity Federation**](/iam/docs/workforce-identity-federation) : Lets human users sign in to Google Cloud Dedicated in Germany with identities managed by
-an external identity provider. If your organization already has single sign-on (SSO) set
-up, you might use this type of identity to authenticate to Google Cloud Dedicated in Germany.
-
-
-
-
-Your identity provider must support
-[OpenID Connect (OIDC)](https://openid.net/connect/) or
-[
-SAML 2.0](http://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html) to use Workforce Identity Federation.
-
-
-
-
-- 
-
-
-**[Workload Identity Federation](/iam/docs/workload-identity-federation)**: Lets workloads running outside of Google Cloud Dedicated in Germany operate on
-Google Cloud Dedicated in Germany resources.
-
-
-
-
-You can use Workload Identity Federation with workloads that authenticate using
-[
-X.509 client certificates](/iam/docs/workload-identity-federation-with-x509-certificates); that run on
-[
-Amazon Web Services (AWS) or Azure](/iam/docs/workload-identity-federation-with-other-clouds); on-premises
-[
-Active Directory](/iam/docs/workload-identity-federation-with-active-directory); deployment services, such as
-[
-GitHub and GitLab](/iam/docs/workload-identity-federation-with-deployment-pipelines); and with any identity provider that supports
-[
-OpenID Connect (OIDC) or Security Assertion Markup Language (SAML) V2.0](/iam/docs/workload-identity-federation-with-other-providers).
-
-
-
-
-
-
+  - **[Workload Identity Federation](/iam/docs/workload-identity-federation)**: Lets workloads running outside of Google Cloud Dedicated in Germany operate on Google Cloud Dedicated in Germany resources. You can use Workload Identity Federation with workloads that authenticate using [X.509 client certificates](/iam/docs/workload-identity-federation-with-x509-certificates); that run on [Amazon Web Services (AWS) or Azure](/iam/docs/workload-identity-federation-with-other-clouds); on-premises [Active Directory](/iam/docs/workload-identity-federation-with-active-directory); deployment services, such as [GitHub and GitLab](/iam/docs/workload-identity-federation-with-deployment-pipelines); and with any identity provider that supports [OpenID Connect (OIDC) or Security Assertion Markup Language (SAML) V2.0](/iam/docs/workload-identity-federation-with-other-providers).
 
 To learn more about these and other supported principal types in Google Cloud Dedicated in Germany,
 see [Principal types](/iam/docs/principals-overview#principal-types).
@@ -214,41 +48,20 @@ see [Principal types](/iam/docs/principals-overview#principal-types).
 When setting up authentication for your Google Cloud Dedicated in Germany organization, you might
 need to integrate existing systems and workflows into Google Cloud Dedicated in Germany:
 
-- 
+- If you have an existing identity provider that you want to use, you need to set up [Workforce Identity Federation](/iam/docs/workforce-identity-federation).
 
-If you have an existing identity provider that you want to use, you need to
-set up
-[Workforce Identity Federation](/iam/docs/workforce-identity-federation).
-
-- 
-
-If you have workloads running outside of Google Cloud Dedicated in Germany that need access to
-Google Cloud Dedicated in Germany resources, you need to set up
-[Workload Identity Federation](/iam/docs/workload-identity-federation).
+- If you have workloads running outside of Google Cloud Dedicated in Germany that need access to Google Cloud Dedicated in Germany resources, you need to set up [Workload Identity Federation](/iam/docs/workload-identity-federation).
 
 We recommend that you also do the following to help secure your Google Cloud Dedicated in Germany
 environment:
 
-- 
+- Make sure [multi-factor authentication is enabled](/docs/authentication/mfa-requirement) for your users.
 
-Make sure
-[multi-factor authentication is enabled](/docs/authentication/mfa-requirement)
-for your users.
+- Check if you need to change [reauthentication settings](/docs/authentication/reauthentication).
 
-- 
+- Create policies for [managing API keys](/docs/authentication/api-keys-best-practices).
 
-Check if you need to change
-[reauthentication settings](/docs/authentication/reauthentication).
-
-- 
-
-Create policies for
-[managing API keys](/docs/authentication/api-keys-best-practices).
-
-- 
-
-Create policies for
-[managing service account keys](/iam/docs/best-practices-for-managing-service-account-keys).
+- Create policies for [managing service account keys](/iam/docs/best-practices-for-managing-service-account-keys).
 
 ## Authenticate humans and workloads
 
@@ -261,21 +74,16 @@ When performing manual, interactive work such as incidental administrative
 tasks, setting up resources, changing configurations, experimenting, and
 browsing logs, you use your user account's credentials to authenticate.
 
-
-
 ### Console
 
 For interactive work in the Google Cloud Dedicated console, you authenticate by
 signing in to the web interface with your user credentials.
-
-
 
 [Go to the Google Cloud Dedicated console](https://console.cloud.berlin-build0.goog/)
 
 The same credentials for your Google Cloud Dedicated console session are used for
 [Cloud Shell](/shell/docs/how-cloud-shell-works), where you can access
 the gcloud CLI.
-
 
 ### gcloud
 
@@ -284,11 +92,9 @@ After you
 you can use your user credentials to authenticate to Google Cloud Dedicated in Germany by
 running the following command in your terminal:
 
-
 ```
 gcloud auth login
 ```
-
 
 After you authenticate, subsequent `gcloud` commands use the signed-in
 principal to make their requests.
@@ -296,8 +102,6 @@ principal to make their requests.
 For authenticating with Workforce Identity Federation credentials,
 Workload Identity Federation credentials, or service account keys, see
 [Authentication for the gcloud CLI](/sdk/docs/authenticate).
-
-
 
 ### Authenticate workloads
 
@@ -320,26 +124,15 @@ to authenticate instead.
 
 You can't use ADC to authenticate in the following scenarios:
 
-- 
+- When authenticating the gcloud CLI.
 
-When authenticating the gcloud CLI.
-
-- 
-
-When using an [API key](/docs/authentication/api-keys-use). API keys can only
-be used with specific APIs.
+- When using an [API key](/docs/authentication/api-keys-use). API keys can only be used with specific APIs.
 
 To learn how to set up ADC for specific environments, see
 [Set up Application Default Credentials](/docs/authentication/provide-credentials-adc).
 
 ## What's next
 
-- 
+- Learn more about the different [authentication methods for Google Cloud Dedicated in Germany](/docs/authentication).
 
-Learn more about the different
-[authentication methods for Google Cloud Dedicated in Germany](/docs/authentication).
-
-- 
-
-To understand how you control what a principal can access in Google Cloud Dedicated in Germany, see
-[Authorization and access control](/docs/get-started/authorization-access-control).
+- To understand how you control what a principal can access in Google Cloud Dedicated in Germany, see [Authorization and access control](/docs/get-started/authorization-access-control).

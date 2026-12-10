@@ -3,90 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/get-started-tpc/setup-gcloud
 Last updated: 2026-12-08
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://documentation.s3ns.fr/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Set up the Google Cloud CLI for Cloud de Confiance 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This guide provides instructions for setting up the Google Cloud CLI
 (gcloud CLI) for use with
 Cloud de Confiance. The gcloud CLI
@@ -101,16 +17,13 @@ gcloud CLI, see the [Google Cloud CLI documentation](/sdk/gcloud).
 If you're already familiar with setting up and using the CLI with
 Google Cloud, note the following:
 
-- There is some additional initial setup required to use the
-gcloud CLI with Cloud de Confiance,
-as described in this guide.
+- There is some additional initial setup required to use the gcloud CLI with Cloud de Confiance, as described in this guide.
 
 - Cloud Shell is not available in Cloud de Confiance. The gcloud CLI must be installed on your local machine.
 
 - Initializing the gcloud CLI in one step with `gcloud init` is not available.
 
-- If a feature or product is unavailable in Cloud de Confiance,
-the corresponding gcloud CLI commands and parameters are also unavailable.
+- If a feature or product is unavailable in Cloud de Confiance, the corresponding gcloud CLI commands and parameters are also unavailable.
 
 ## Before you begin
 
@@ -126,121 +39,50 @@ should provide you with this information.
 
 Install the gcloud CLI, following the instructions for your OS.
 
-
-
-
-
-
-- Confirm that you have a supported version of Python. The Google Cloud CLI requires
-Python 3.10 to 3.15. The x86_64 and Arm Linux packages include
-a bundled Python interpreter that will be preferred by default. For
-information on how to choose and configure your Python interpreter, see the 
-[`gcloud topic startup` documentation](/sdk/gcloud/reference/topic/startup).
-
+- Confirm that you have a supported version of Python. The Google Cloud CLI requires Python 3.10 to 3.15. The x86_64 and Arm Linux packages include a bundled Python interpreter that will be preferred by default. For information on how to choose and configure your Python interpreter, see the [`gcloud topic startup` documentation](/sdk/gcloud/reference/topic/startup).
 
 - Download one of the following:
 
-
-
-
-| 
-Platform | 
-Package name | 
-Size | 
-SHA256 Checksum | 
-|
-
-
-
-| 
-Linux 64-bit 
-
-(x86_64) 
-| 
-[google-cloud-cli-linux-x86_64.tar.gz](https://storage.s3nsapis.fr/cloud-sdk-release/google-cloud-cli-linux-x86_64.tar.gz) | 
-95.8 MB | 
-f753f7f907002d1af745f53751e016b96f240e756bb27d939274e018d58d0b2d | 
-|
-
-| 
-Linux 64-bit 
-
-(Arm) 
-| 
-[google-cloud-cli-linux-arm.tar.gz](https://storage.s3nsapis.fr/cloud-sdk-release/google-cloud-cli-linux-arm.tar.gz) | 
-91.8 MB | 
-5d4921995f09a83eddd3bb96ac3d5d074d22d204fb7d5a3c6992c1e9163a2af4 | 
-|
-
-| 
-Linux 32-bit 
-
-(x86) 
-| 
-[google-cloud-cli-linux-x86.tar.gz](https://storage.s3nsapis.fr/cloud-sdk-release/google-cloud-cli-linux-x86.tar.gz) | 
-55.4 MB | 
-511a9774349500501791769172787905e9401eda4420dec50ea2c47e8e5606e0 | 
-|
-
-
-
+| Platform | Package name | Size | SHA256 Checksum |
+| --- | --- | --- | --- |
+| Linux 64-bit (x86_64) | [google-cloud-cli-linux-x86_64.tar.gz](https://storage.s3nsapis.fr/cloud-sdk-release/google-cloud-cli-linux-x86_64.tar.gz) | 95.8 MB | f753f7f907002d1af745f53751e016b96f240e756bb27d939274e018d58d0b2d |
+| Linux 64-bit (Arm) | [google-cloud-cli-linux-arm.tar.gz](https://storage.s3nsapis.fr/cloud-sdk-release/google-cloud-cli-linux-arm.tar.gz) | 91.8 MB | 5d4921995f09a83eddd3bb96ac3d5d074d22d204fb7d5a3c6992c1e9163a2af4 |
+| Linux 32-bit (x86) | [google-cloud-cli-linux-x86.tar.gz](https://storage.s3nsapis.fr/cloud-sdk-release/google-cloud-cli-linux-x86.tar.gz) | 55.4 MB | 511a9774349500501791769172787905e9401eda4420dec50ea2c47e8e5606e0 |
 
 To download the Linux archive file, run the following command:
 
-
-
 ```
-curl -O https://storage.s3nsapis.fr/cloud-sdk-release/ google-cloud-cli-linux-x86_64.tar.gz 
+curl -O https://storage.s3nsapis.fr/cloud-sdk-release/google-cloud-cli-linux-x86_64.tar.gz
 ```
 
-
-
-Refer to the table above and replace google-cloud-cli-linux-x86_64.tar.gz with the
-`*.tar.gz` package name that applies to your configuration.
-
-
-
+Refer to the table above and replace google-cloud-cli-linux-x86_64.tar.gz with the `*.tar.gz` package name that applies to your configuration.
 
 - To extract the contents of the file to your file system, run the following command:
 
 ```
-tar -xf google-cloud-cli-linux-x86_64.tar.gz 
+tar -xf google-cloud-cli-linux-x86_64.tar.gz
 ```
 
-To replace an existing installation, delete the existing
-`google-cloud-sdk` directory and then extract the archive to the
-same location.
+To replace an existing installation, delete the existing `google-cloud-sdk` directory and then extract the archive to the same location.
 
-
-- Run the installation script from the root of the folder you
-extracted:
+- Run the installation script from the root of the folder you extracted:
 
 ```
 ./google-cloud-sdk/install.sh
 ```
 
-The script prompts you to perform the following setup actions. To accept,
-answer `Y` when prompted.
+The script prompts you to perform the following setup actions. To accept, answer `Y` when prompted.
 
+  - Add the gcloud CLI to your `PATH`.
 
+  - Enable command completion.
 
-- Add the gcloud CLI to your `PATH`.
+  - Opt in to send [anonymous usage statistics](/sdk/docs/usage-statistics) to help improve the gcloud CLI.
 
-- Enable command completion.
-
-- Opt in to send [anonymous usage statistics](/sdk/docs/usage-statistics)
-to help improve the gcloud CLI.
-
-
-
-You can also perform the installation non-interactively by providing flags.
-To view available flags, run:
+You can also perform the installation non-interactively by providing flags. To view available flags, run:
 
 ```
 ./google-cloud-sdk/install.sh --help
 ```
 
-
-
-- Optional: If you updated your `PATH` in the previous step, open a new
-terminal so that the changes take effect.
+- Optional: If you updated your `PATH` in the previous step, open a new terminal so that the changes take effect.

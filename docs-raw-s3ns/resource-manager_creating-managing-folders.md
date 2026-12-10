@@ -3,149 +3,12 @@
 Source: https://documentation.s3ns.fr/resource-manager/docs/creating-managing-folders
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/resource-manager/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Security
-
-](https://documentation.s3ns.fr/docs/security)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Resource Manager
-
-](https://documentation.s3ns.fr/resource-manager/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/resource-manager/docs/resource-manager-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Create folders 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud de Confiance by S3NS folders let you group and organize projects in a
 resource hierarchy. You can use folders to delegate administrative duties,
 enforce environment-specific organization policies, and streamline cost
 management across departments.
 
-As nodes in the [Cloud de Confiance resource
-hierarchy](/resource-manager/docs/cloud-platform-resource-hierarchy), folders
+As nodes in the [Cloud de Confiance resource hierarchy](/resource-manager/docs/cloud-platform-resource-hierarchy), folders
 can contain projects, other folders, or a combination of both under an
 organization resource. They also let you group resources that share common
 Identity and Access Management (IAM) roles, deny policies, or organization policies.
@@ -165,8 +28,6 @@ access controls. Projects such as "Test project", "Development project", and
 provides a high degree of flexibility in assigning allow, deny, or
 organization policies at the right level of granularity.
 
-
-
 You can use folder-level allow and deny policies to control access to the
 resources the folder contains. For example, if a user is granted the
 **Compute Instance Admin** role on a folder, that user has the
@@ -181,28 +42,11 @@ acquiring an organization resource, see
 
 If you're exploring how to best use folders, we recommend that you:
 
-- Review [Access Control for Folders Using IAM](/resource-manager/docs/access-control-folders).
-The topic describes how you can control who has what access to folders and
-the resources they contain.
+- Review [Access Control for Folders Using IAM](/resource-manager/docs/access-control-folders). The topic describes how you can control who has what access to folders and the resources they contain.
 
-- Understand how to set [folder permissions](#folder-permissions).
-Folders support a number of different IAM roles.
-If you want to broadly set up permissions so users can see the structure of
-their projects, grant the entire domain the **Organization Viewer** and
-**Folder Viewer** roles at the organization resource level. To restrict
-visibility to branches of your folder hierarchy, grant the **Folder Viewer**
-role on the folder or folders you want users to see.
+- Understand how to set [folder permissions](#folder-permissions). Folders support a number of different IAM roles. If you want to broadly set up permissions so users can see the structure of their projects, grant the entire domain the **Organization Viewer** and **Folder Viewer** roles at the organization resource level. To restrict visibility to branches of your folder hierarchy, grant the **Folder Viewer** role on the folder or folders you want users to see.
 
-- [Create folders](#creating-folders). As you plan how to organize your Cloud
-resources, we recommend that you start with a single folder as a sandbox
-where you can experiment with which hierarchy makes the most sense for your
-organization resource. Think of folders in terms of isolation boundaries between
-resources and attach points for access and configuration policies. You may
-choose to create folders to contain resources that belong to different
-departments and assign Admin roles on folders to delegate administrator
-privilege. Folders can also be used to group resources that belong to
-applications or different environments, such as development, production,
-test. Use nested folders to model these different scenarios.
+- [Create folders](#creating-folders). As you plan how to organize your Cloud resources, we recommend that you start with a single folder as a sandbox where you can experiment with which hierarchy makes the most sense for your organization resource. Think of folders in terms of isolation boundaries between resources and attach points for access and configuration policies. You may choose to create folders to contain resources that belong to different departments and assign Admin roles on folders to delegate administrator privilege. Folders can also be used to group resources that belong to applications or different environments, such as development, production, test. Use nested folders to model these different scenarios.
 
 A common situation is to create folders that in turn contain additional folders
 or projects, as shown in the resource hierarchy earlier. This structure is referred to as a
@@ -211,9 +55,7 @@ following:
 
 - You can nest folders up to 10 (**ten**) levels deep.
 
-- A parent folder cannot contain more than 300 folders. This refers to direct
-child folders only. Those child folders can, in turn, contain additional
-folders or projects.
+- A parent folder cannot contain more than 300 folders. This refers to direct child folders only. Those child folders can, in turn, contain additional folders or projects.
 
 - Folder display names must be unique within the same level of the hierarchy.
 
@@ -236,52 +78,38 @@ can grant it to other accounts.
 
 To set up folder permissions, follow these steps:
 
-
-
 ### Console
 
-- In the Cloud de Confiance console, open the **Manage resources** page.
-
-[
-Go to Manage resources](https://console.cloud.s3nscloud.fr/cloud-resource-manager)
+- In the Cloud de Confiance console, open the **Manage resources** page. [Go to Manage resources](https://console.cloud.s3nscloud.fr/cloud-resource-manager)
 
 - If the info panel isn't open, click **Show info panel**.
 
-- In the **Resources** table, expand the Organization that contains the
-folder.
+- In the **Resources** table, expand the Organization that contains the folder.
 
-- From the list of resources under the Organization, select the folder
-that you want to manage.
+- From the list of resources under the Organization, select the folder that you want to manage.
 
 - In the info panel, click **Add principal**.
 
-- In the **Add principals** field, enter the email address that you want
-to grant permissions to.
+- In the **Add principals** field, enter the email address that you want to grant permissions to.
 
-- In the **Select a role** menu, select the **Resource Manager** category,
-then select the role that you want to grant, such as **Folder Admin**.
+- In the **Select a role** menu, select the **Resource Manager** category, then select the role that you want to grant, such as **Folder Admin**.
 
 - Click **Save** to grant the new role.
-
-
 
 ### gcloud
 
 To grant the Folder Admin role to a principal using Google Cloud CLI,
 run the following command:
 
-
 ```
-gcloud organizations add-iam-policy-binding ORGANIZATION_ID \
---member=user: USER_ID \
---role=roles/resourcemanager.folderAdmin
+    gcloud organizations add-iam-policy-binding ORGANIZATION_ID \
+    --member=user:USER_ID \
+    --role=roles/resourcemanager.folderAdmin
 ```
-
 
 ### REST
 
 The request JSON:
-
 
 ```
 request_json= '{ policy: { version: "1", bindings: [ { role: "roles/folderAdmin",
@@ -290,22 +118,17 @@ members: [ "user:admin@myorganization.com", ] } , { role: "roles/folderMover",
 members: [ "user:admin@myorganization.com", ] } , ] } }'
 ```
 
-
 The curl request:
-
 
 ```
 curl -X POST -H "Content-Type: application/json" \
 -H "Authorization: Bearer ${bearer_token}" \
 -d "$request_json" \
-https://cloudresourcemanager.googleapis.com/v3/ ORGANIZATION_NAME :setIamPolicy
+https://cloudresourcemanager.googleapis.com/v3/ORGANIZATION_NAME:setIamPolicy
 ```
 
-
-Replace ` ORGANIZATION_NAME ` with the name of the organization whose allow policy is being
+Replace `ORGANIZATION_NAME` with the name of the organization whose allow policy is being
 set, for example `organizations/123`.
-
-
 
 ## Create folders
 
@@ -326,45 +149,23 @@ the following requirements:
 
 To create a folder, follow these steps:
 
-
-
 ### Console
 
 To create folders, do the following:
 
-- 
+- Go to the **Manage resources** page in the Cloud de Confiance console: [Open the Manage resources page](https://console.cloud.s3nscloud.fr/cloud-resource-manager)
 
-Go to the **Manage resources** page in the Cloud de Confiance console:
+- Click **Create folder**, and select one of the following options:
 
-[Open the Manage resources
-page](https://console.cloud.s3nscloud.fr/cloud-resource-manager)
+  - **Standard Google Cloud folder**: A standard [folder resource](/resource-manager/docs/cloud-platform-resource-hierarchy#folders).
 
-- 
+  - **Compliant folder**: An [Assured Workloads folder](/assured-workloads/docs/key-concepts#folders), which provides additional regulatory, regional, or sovereign controls for Cloud de Confiance by S3NS resources. Selecting this option will take you to Assured Workloads to [create a folder](/assured-workloads/docs/create-folder).
 
-Click **Create folder**, and select one of the following options:
+- In the **Folder name** box, enter your new folder's name.
 
-- **Standard Google Cloud folder**: A standard
-[folder resource](/resource-manager/docs/cloud-platform-resource-hierarchy#folders).
+- Under **Parent resource**, click **Browse**, then select the organization resource or folder under which you want to create your new folder.
 
-- **Compliant folder**: An
-[Assured Workloads folder](/assured-workloads/docs/key-concepts#folders),
-which provides additional regulatory, regional, or sovereign controls
-for Cloud de Confiance by S3NS resources. Selecting this option will take you to
-Assured Workloads to
-[create a folder](/assured-workloads/docs/create-folder).
-
-- 
-
-In the **Folder name** box, enter your new folder's name.
-
-- 
-
-Under **Parent resource**, click **Browse**, then select the organization
-resource or folder under which you want to create your new folder.
-
-- Click **Create**.
-
-
+  - Click **Create**.
 
 ### gcloud
 
@@ -374,37 +175,27 @@ Google Cloud CLI.
 To create a folder under the organization resource using the `gcloud`
 command-line tool, run the following command.
 
-
 ```
 gcloud resource-manager folders create \
---display-name= DISPLAY_NAME \
---organization= ORGANIZATION_ID 
+   --display-name=DISPLAY_NAME \
+   --organization=ORGANIZATION_ID
 ```
-
 
 To create a folder whose parent is another folder:
 
-
 ```
 gcloud resource-manager folders create \
---display-name= DISPLAY_NAME \
---folder= FOLDER_ID 
+   --display-name=DISPLAY_NAME \
+   --folder=FOLDER_ID
 ```
-
 
 Replace the following:
 
-- DISPLAY_NAME : the folder's display name. No two folders with the
-same parent can share a display name. The display name must start and
-end with a letter or digit, may contain letters, digits, spaces, hyphens
-and underscores, and can be no longer than 30 characters.
+- DISPLAY_NAME: the folder's display name. No two folders with the same parent can share a display name. The display name must start and end with a letter or digit, may contain letters, digits, spaces, hyphens and underscores, and can be no longer than 30 characters.
 
-- ORGANIZATION_ID : the ID of the parent organization resource if the
-parent is an organization resource.
+- ORGANIZATION_ID: the ID of the parent organization resource if the parent is an organization resource.
 
-- FOLDER_ID : the ID of the parent folder, if the parent is a folder.
-
-
+- FOLDER_ID: the ID of the parent folder, if the parent is a folder.
 
 ### API
 
@@ -413,176 +204,142 @@ created with an API request.
 
 The request JSON:
 
-
 ```
-reques t _jso n = ' { 
-display_ na me : DISPLAY_NAME , 
-pare nt : ORGANIZATION_NAME 
-} ' 
+request_json= '{
+  display_name: DISPLAY_NAME,
+  parent: ORGANIZATION_NAME
+}'
 ```
-
 
 The Create Folder curl request:
 
-
 ```
-curl -X POST -H "Content-Type: application/json" \ 
--H "Authorization: Bearer ${bearer_token}" \ 
--d "$request_json" \ 
-https://cloudresourcemanager.googleapis.com/v3/folders 
+curl -X POST -H "Content-Type: application/json" \
+-H "Authorization: Bearer ${bearer_token}" \
+-d "$request_json" \
+https://cloudresourcemanager.googleapis.com/v3/folders
 ```
-
 
 Where:
 
-- DISPLAY_NAME : the new folder's display name, for example
-"My Awesome Folder."
+- DISPLAY_NAME: the new folder's display name, for example "My Awesome Folder."
 
-- ORGANIZATION_NAME : the name of the organization resource under which
-you're creating the folder, for example `organizations/123`.
+- ORGANIZATION_NAME: the name of the organization resource under which you're creating the folder, for example `organizations/123`.
 
 The Create Folder response:
 
 If a call successfully registers an operation, the response body contains
 an instance of Operation.
 
-
 ```
-{ 
-"name" : "operations/fc.123456789" , 
-"metadata" : { 
-"@type" : "type.googleapis.com/google.cloud.resourcemanager.v3.FolderOperation" , 
-"displayName" : " DISPLAY_NAME " , 
-"operationType" : "CREATE" 
-} 
-} 
+{
+  "name": "operations/fc.123456789",
+  "metadata": {
+    "@type": "type.googleapis.com/google.cloud.resourcemanager.v3.FolderOperation",
+    "displayName": "DISPLAY_NAME",
+    "operationType": "CREATE"
+  }
+}
 ```
-
 
 The Get Operation curl request:
 
-
 ```
-curl -H "Authorization: Bearer ${bearer_token}" \ 
-https://cloudresourcemanager.googleapis.com/v3/operations/fc.123456789 
+curl -H "Authorization: Bearer ${bearer_token}" \
+https://cloudresourcemanager.googleapis.com/v3/operations/fc.123456789
 ```
-
 
 The Get Operation response:
 
-
 ```
-{ 
-"name" : "operations/fc.123456789" , 
-"metadata" : { 
-"@type" : "type.googleapis.com/google.cloud.resourcemanager.v3.FolderOperation" , 
-"displayName" : " DISPLAY_NAME " , 
-"operationType" : "CREATE" 
-}, 
-"done" : true , 
-"response" : { 
-"@type" : "type.googleapis.com/google.cloud.resourcemanager.v3.Folder" , 
-"name" : "folders/12345" , 
-"parent" : "organizations/123" , 
-"displayName" : " DISPLAY_NAME " , 
-"lifecycleState" : "ACTIVE" , 
-"createTime" : "2017-07-19T23:29:26.018Z" , 
-"updateTime" : "2017-07-19T23:29:26.046Z" 
-} 
-} 
+{
+  "name": "operations/fc.123456789",
+  "metadata": {
+    "@type": "type.googleapis.com/google.cloud.resourcemanager.v3.FolderOperation",
+    "displayName": "DISPLAY_NAME",
+    "operationType": "CREATE"
+  },
+  "done": true,
+  "response": {
+    "@type": "type.googleapis.com/google.cloud.resourcemanager.v3.Folder",
+    "name": "folders/12345",
+    "parent": "organizations/123",
+    "displayName": "DISPLAY_NAME",
+    "lifecycleState": "ACTIVE",
+    "createTime": "2017-07-19T23:29:26.018Z",
+    "updateTime": "2017-07-19T23:29:26.046Z"
+  }
+}
 ```
-
-
 
 ### Add tags during folder creation
-
-
 
 Tags provide a way to create annotations for resources. You can add tags at the time of creating folders. To do this, you
 must grant the **Tag User** role. For more information on the permissions contained
 in this role, see [Create and manage tags](/resource-manager/docs/tags/tags-creating-and-managing#required-permissions-attach).
 You can only add the namespace for the tag key-value pairs in one of the following ways:
 
-
-
 ### gcloud
 
 To add tags during folder creation, run the following command:
 
-
 ```
-gcloud resource-manager folders create \
---display-name= DISPLAY_NAME \
---organization= ORGANIZATION_ID \
---tags= KEY_VALUE_PAIRS 
+  gcloud resource-manager folders create \
+      --display-name=DISPLAY_NAME \
+      --organization=ORGANIZATION_ID\
+      --tags=KEY_VALUE_PAIRS
 ```
-
 
 Replace the following:
 
-- ` DISPLAY_NAME `: the folder's display name.
+- `DISPLAY_NAME`: the folder's display name.
 
-- ` ORGANIZATION_ID `: the unique identifier of the parent organization resource.
+- `ORGANIZATION_ID`: the unique identifier of the parent organization resource.
 
-- ` KEY_VALUE_PAIRS `: a comma-separated list of key-value pairs that you can assign to your
-resource. An example of comma-separated key-value pairs is `123/environment=production, 456/create=testresource`.
-
-
+- `KEY_VALUE_PAIRS`: a comma-separated list of key-value pairs that you can assign to your resource. An example of comma-separated key-value pairs is `123/environment=production, 456/create=testresource`.
 
 ### REST
 
 The following snippet is a JSON request that creates a folder and adds
 tags to it.
 
-
 ```
-POST https://cloudresourcemanager.googleapis.com/v3/folders/
-Authorization: ********** *** 
-Content-Type: application/json
+  POST https://cloudresourcemanager.googleapis.com/v3/folders/
+  Authorization: *************
+  Content-Type: application/json
 
-{
-"display_name": "our-folder-456",
-"parent": "organizations/123",
-"tags": {
-"123/environment": "production",
-"123/costCenter": "marketing"
-}
-}
+  {
+    "display_name": "our-folder-456",
+    "parent": "organizations/123",
+    "tags": {
+      "123/environment": "production",
+      "123/costCenter": "marketing"
+    }
+  }
 ```
-
-
 
 ## Retrieve your folder ID
 
 You can retrieve the ID of a folder using the Cloud de Confiance console or
 Google Cloud CLI.
 
-
-
 ### Console
 
 - In the Cloud de Confiance console, open the **Manage resources** page.
 
-- Locate your folder in the resource list. The folder ID is displayed in
-the **ID** column next to the folder's display name.
-
-
+- Locate your folder in the resource list. The folder ID is displayed in the **ID** column next to the folder's display name.
 
 ### gcloud
 
 To locate your folder ID, run the following command:
 
-
 ```
-gcloud resource-manager folders list --organization = ORGANIZATION_ID 
+gcloud resource-manager folders list --organization=ORGANIZATION_ID
 ```
 
-
-Replace ` ORGANIZATION_ID ` with your organization ID.
+Replace `ORGANIZATION_ID` with your organization ID.
 
 The `gcloud resource-manager folders list` command returns only direct child folders of the specified organization or folder. To search and list all folders across an organization hierarchy recursively, see [Search all folders across an organization hierarchy](/resource-manager/docs/manage-folders#search-folders-hierarchy).
-
-
 
 ## Propagation delay
 
@@ -605,82 +362,51 @@ delete it. For detailed instructions, see
 To configure access to folders, you must have the **Folder IAM Administrator**
 or **Folder Admin** role at the parent level.
 
-
-
 ### Console
 
-- 
+- In the Cloud de Confiance console, open the **Manage Resources** page. [Open the Manage Resources page](https://console.cloud.s3nscloud.fr/cloud-resource-manager)
 
-In the Cloud de Confiance console, open the **Manage Resources** page.
+- Click the **Organization** drop-down list in the upper left and then select your organization resource.
 
+- Select the checkbox next to the project for which you want to change permissions.
 
-[
-Open the Manage Resources page](https://console.cloud.s3nscloud.fr/cloud-resource-manager)
+  - On the right side **Info panel**, under **Permissions**, enter the email addresses of the members you want to add.
 
-- 
+  - In the **Select a role** drop-down list, select the role you want to grant to those members.
 
-Click the **Organization** drop-down list in the upper left and then
-select your organization resource.
-
-- 
-
-Select the checkbox next to the project for which you want to change
-permissions.
-
-- 
-
-On the right side **Info panel**, under **Permissions**, enter the
-email addresses of the members you want to add.
-
-- 
-
-In the **Select a role** drop-down list, select the role you want to
-grant to those members.
-
-- 
-
-Click **Add**. A notification appears to confirm the addition or update
-of the members' new role.
-
-
+  - Click **Add**. A notification appears to confirm the addition or update of the members' new role.
 
 ### gcloud
 
 You can configure access to folders programmatically using the
 Google Cloud CLI or the REST API.
 
-
 ```
-gcloud resource-manager folders \ 
-add-iam-policy-binding FOLDER_ID \ 
---member = user:email1@example.com \ 
---role = roles/resourcemanager.folderEditor
-```
-
-```
-gcloud resource-manager folders \ 
-add-iam-policy-binding FOLDER_ID \ 
---member = user:email1@example.com \ 
---role = roles/resourcemanager.folderViewer
+gcloud resource-manager folders \
+    add-iam-policy-binding FOLDER_ID \
+    --member=user:email1@example.com \
+    --role=roles/resourcemanager.folderEditor
 ```
 
+```
+gcloud resource-manager folders \
+    add-iam-policy-binding FOLDER_ID \
+    --member=user:email1@example.com \
+    --role=roles/resourcemanager.folderViewer
+```
 
 Alternatively:
 
-
 ```
-gcloud resource-manager folders \ 
-set-iam-policy FOLDER_ID POLICY_FILE 
+gcloud resource-manager folders \
+    set-iam-policy FOLDER_ID POLICY_FILE
 ```
-
 
 Replace the following:
 
-- FOLDER_ID : the ID of the new folder
+- FOLDER_ID: the ID of the new folder
 
-- POLICY_FILE : the path to a policy file for the folder
-
-
+- POLICY_FILE: the path to a policy file for the folder
 
 ### API
 
@@ -688,40 +414,34 @@ The `setIamPolicy` method sets the access control policy on a folder,
 replacing any existing policy. The `resource` field should be the folder's
 resource name, for example, `folders/1234`.
 
-
 ```
-reques t _jso n = ' { 
-policy : { 
-versio n : "1" , 
-bi n di n gs : [ 
-{ 
-role : "roles/resourcemanager.folderEditor" , 
-members : [ 
-"user:email1@example.com" , 
-"user:email2@example.com" , 
-] 
-} 
-] 
-} 
-} ' 
+ request_json= '{
+   policy: {
+     version: "1",
+     bindings: [
+       {
+         role: "roles/resourcemanager.folderEditor",
+         members: [
+           "user:email1@example.com",
+           "user:email2@example.com",
+         ]
+       }
+     ]
+   }
+ }'
 ```
-
 
 The curl request:
 
-
 ```
-curl -X POST -H "Content-Type: application/json" \ 
--H "Authorization: Bearer ${bearer_token}" \ 
--d "$request_json" \ 
-https://cloudresourcemanager.googleapis.com/v3/ FOLDER_ID :setIamPolicy 
+   curl -X POST -H "Content-Type: application/json" \
+   -H "Authorization: Bearer ${bearer_token}" \
+   -d "$request_json" \
+   https://cloudresourcemanager.googleapis.com/v3/FOLDER_ID:setIamPolicy
 ```
-
 
 Replace FOLDER_ID with the name of the folder whose IAM policy is being set,
 for example folders/123.
-
-
 
 ### Handle long-running operations
 
@@ -736,23 +456,16 @@ only.
 
 To use the flag, follow these steps:
 
-- 
-
-Start an asynchronous task. Refer to following sample command:
-
+- Start an asynchronous task. Refer to following sample command:
 
 ```
 gcloud resource-manager folders create \
---display-name="Test Async Folder" \
---organization=2518 \
---async
+    --display-name="Test Async Folder" \
+    --organization=2518 \
+    --async
 ```
 
-
-The output provides an operation name (e.g., fc.8572) and shows `done: false`.
-
-Sample response:
-
+The output provides an operation name (e.g., fc.8572) and shows `done: false`. Sample response:
 
 ```
 name: operations/fc.8572
@@ -763,32 +476,23 @@ destination_parent: organizations/2518
 done: false
 ```
 
-
-- 
-
-Check operation status. To verify if the task has finished, use the `operations describe`
-command with the ID provided in the previous step.
-
+- Check operation status. To verify if the task has finished, use the `operations describe` command with the ID provided in the previous step.
 
 ```
 gcloud beta resource-manager operations describe fc.8572
 ```
 
-
-Once `done` is true, the response block will contain the full details of the
-newly created resource.
-
+Once `done` is true, the response block will contain the full details of the newly created resource.
 
 ```
 name: operations/fc.8572
 done: true
 response:
-name: folders/6428
-display_name: Awe-Inspiring Async Folder
-lifecycle_state: ACTIVE
-create_time: '2024-03-20T10:00:00Z'
+  name: folders/6428
+  display_name: Awe-Inspiring Async Folder
+  lifecycle_state: ACTIVE
+  create_time: '2024-03-20T10:00:00Z'
 ```
-
 
 ## What's next
 

@@ -3,143 +3,6 @@
 Source: https://documentation.s3ns.fr/bigquery/docs/dataframes-quickstart
 Last updated: 2026-10-13
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/bigquery/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Data analytics
-
-](https://documentation.s3ns.fr/docs/data)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-BigQuery
-
-](https://documentation.s3ns.fr/bigquery/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/bigquery/docs/introduction)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Try BigQuery DataFrames
-
-
-
 BigQuery DataFrames brings scalable Python analytics and machine
 learning (ML) to BigQuery. Computations execute in
 BigQuery with server-side processing, which lets you analyze and
@@ -151,126 +14,29 @@ Use this quickstart to perform the following analysis and ML tasks by using the
 [BigQuery DataFrames API](https://dataframes.bigquery.dev/reference/index.html)
 in a [BigQuery notebook](/bigquery/docs/programmatic-analysis):
 
-- Create a DataFrame over the `bigquery-public-data.ml_datasets.penguins`
-public dataset.
+- Create a DataFrame over the `bigquery-public-data.ml_datasets.penguins` public dataset.
 
 - Calculate the average body mass of a penguin.
 
 - Clean and prepare a subset of the penguin data for training.
 
-- Train a
-[linear regression model](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.ml.create_model.html)
-by using `bigframes.bigquery.ml.create_model`.
+- Train a [linear regression model](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.ml.create_model.html) by using `bigframes.bigquery.ml.create_model`.
 
-- [Evaluate](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.ml.evaluate.html)
-the model by using `bigframes.bigquery.ml.evaluate`.
+- [Evaluate](https://dataframes.bigquery.dev/reference/api/bigframes.bigquery.ml.evaluate.html) the model by using `bigframes.bigquery.ml.evaluate`.
 
 ## Before you begin
 
+- In the Cloud de Confiance console, on the project selector page, select or create a Cloud de Confiance project. **Roles required to select or create a project**
 
+  - **Select a project**: Selecting a project doesn't require a specific IAM role—you can select any project that you've been granted a role on.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-In the Cloud de Confiance console, on the project selector page,
-select or create a Cloud de Confiance project.
-
-
-
-
-
-**Roles required to select or create a project**
-
-
-
-
-- 
-**Select a project**: Selecting a project doesn't require a specific
-IAM role—you can select any project that you've been
-granted a role on.
-
-
-- 
-**Create a project**: To create a project, you need the Project Creator role
-(`roles/resourcemanager.projectCreator`), which contains the
-`resourcemanager.projects.create` permission. [Learn how to grant
-roles](/iam/docs/granting-changing-revoking-access).
-
-
-
-
-
-
-
-
-
-
-
+  - **Create a project**: To create a project, you need the Project Creator role (`roles/resourcemanager.projectCreator`), which contains the `resourcemanager.projects.create` permission. [Learn how to grant roles](/iam/docs/granting-changing-revoking-access).
 
 [Go to project selector](https://console.cloud.s3nscloud.fr/projectselector2/home/dashboard)
 
+- [Verify that billing is enabled for your Cloud de Confiance project](/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-[Verify that billing is enabled for your Cloud de Confiance project](/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project).
-
-
-
-
-
-
-- 
-
-Verify that the BigQuery API is enabled.
-
-
-
-[
-Enable the API](https://console.cloud.s3nscloud.fr/apis/enableflow?apiid=bigquery)
-
-
-
-If you created a new project, the BigQuery API is automatically
-enabled.
+- Verify that the BigQuery API is enabled. [Enable the API](https://console.cloud.s3nscloud.fr/apis/enableflow?apiid=bigquery) If you created a new project, the BigQuery API is automatically enabled.
 
 ### Required permissions
 
@@ -293,110 +59,80 @@ Try BigQuery DataFrames by following these steps:
 
 - Create a new code cell in the notebook.
 
-- 
-
-Add the following code to the code cell:
-
+- Add the following code to the code cell:
 
 ```
-import bigframes.pandas as bpd 
+import bigframes.pandas as bpd
 
-# Set BigQuery DataFrames options 
-# Note: The project option is not required in all environments. 
-# On BigQuery Studio, the project ID is automatically detected. 
-bpd . options . bigquery . project = your_gcp_project_id 
+# Set BigQuery DataFrames options
+# Note: The project option is not required in all environments.
+# On BigQuery Studio, the project ID is automatically detected.
+bpd.options.bigquery.project = your_gcp_project_id
 
-# Use "partial" ordering mode to generate more efficient queries, but the 
-# order of the rows in DataFrames may not be deterministic if you have not 
-# explictly sorted it. Some operations that depend on the order, such as 
-# head() will not function until you explictly order the DataFrame. Set the 
-# ordering mode to "strict" (default) for more pandas compatibility. 
-bpd . options . bigquery . ordering_mode = "partial" 
+# Use "partial" ordering mode to generate more efficient queries, but the
+# order of the rows in DataFrames may not be deterministic if you have not
+# explictly sorted it. Some operations that depend on the order, such as
+# head() will not function until you explictly order the DataFrame. Set the
+# ordering mode to "strict" (default) for more pandas compatibility.
+bpd.options.bigquery.ordering_mode = "partial"
 
-# Create a DataFrame from a BigQuery table 
-query_or_table = "bigquery-public-data.ml_datasets.penguins" 
-df = bpd . read_gbq ( query_or_table ) 
+# Create a DataFrame from a BigQuery table
+query_or_table = "bigquery-public-data.ml_datasets.penguins"
+df = bpd.read_gbq(query_or_table)
 
-# Efficiently preview the results using the .peek() method. 
-df . peek () 
+# Efficiently preview the results using the .peek() method.
+df.peek()
 ```
 
+- Modify the `bpd.options.bigquery.project = your_gcp_project_id` line to specify your Cloud de Confiance project ID. For example, `bpd.options.bigquery.project = "myProjectID"`.
 
-- 
+- Run the code cell. The code returns a `DataFrame` object with data about penguins.
 
-Modify the `bpd.options.bigquery.project = your_gcp_project_id` line to
-specify your Cloud de Confiance project ID. For example,
-`bpd.options.bigquery.project = "myProjectID"`.
-
-- 
-
-Run the code cell.
-
-The code returns a `DataFrame` object with data about penguins.
-
-- 
-
-Create a new code cell in the notebook and add the following code:
-
+- Create a new code cell in the notebook and add the following code:
 
 ```
-# Use the DataFrame just as you would a pandas DataFrame, but calculations 
-# happen in the BigQuery query engine instead of the local system. 
-average_body_mass = df [ "body_mass_g" ] . mean () 
-print ( f "average_body_mass: { average_body_mass } " ) 
+# Use the DataFrame just as you would a pandas DataFrame, but calculations
+# happen in the BigQuery query engine instead of the local system.
+average_body_mass = df["body_mass_g"].mean()
+print(f"average_body_mass: {average_body_mass}")
 ```
 
+- Run the code cell. The code calculates the average body mass of the penguins and prints it to the Cloud de Confiance console.
 
-- 
-
-Run the code cell.
-
-The code calculates the average body mass of the penguins and prints it to the
-Cloud de Confiance console.
-
-- 
-
-Create a new code cell in the notebook and add the following code:
-
+- Create a new code cell in the notebook and add the following code:
 
 ```
-import bigframes.bigquery as bbq 
-from google.cloud import [ bigquery ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest)
+import bigframes.bigquery as bbq
+from google.cloud import bigquery
 
-# Ensure a dataset exists to store the model 
-client = [ bigquery ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest) . [ Client ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest/google.cloud.bigquery.client.Client.html) ( project = bpd . [ options ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest/google.cloud.bigquery.external_config.ExternalConfig.html#google_cloud_bigquery_external_config_ExternalConfig_options) . [ bigquery ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest) . project ) 
-client . [ create_dataset ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest/google.cloud.bigquery.client.Client.html#google_cloud_bigquery_client_Client_create_dataset) ( "bq_quickstart" , exists_ok = True ) 
+# Ensure a dataset exists to store the model
+client = bigquery.Client(project=bpd.options.bigquery.project)
+client.create_dataset("bq_quickstart", exists_ok=True)
 
-# Filter down to the Adelie Penguin species 
-adelie_data = df [ df . species == "Adelie Penguin (Pygoscelis adeliae)" ] 
+# Filter down to the Adelie Penguin species
+adelie_data = df[df.species == "Adelie Penguin (Pygoscelis adeliae)"]
 
-# Drop the columns that are not needed 
-adelie_data = adelie_data . drop ( columns = [ "species" ]) 
+# Drop the columns that are not needed
+adelie_data = adelie_data.drop(columns=["species"])
 
-# Drop rows with nulls to get the training data 
-training_data = adelie_data . dropna () 
+# Drop rows with nulls to get the training data
+training_data = adelie_data.dropna()
 
-# Train a linear regression model 
-model_name = f " { bpd . [ options ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest/google.cloud.bigquery.external_config.ExternalConfig.html#google_cloud_bigquery_external_config_ExternalConfig_options) . [ bigquery ](https://documentation.s3ns.fr/python/docs/reference/bigquery/latest) . project } .bq_quickstart.penguin_weight" 
-model_metadata = bbq . ml . create_model ( 
-model_name , 
-replace = True , 
-options = { "model_type" : "LINEAR_REG" }, 
-training_data = training_data . rename ( columns = { "body_mass_g" : "label" }), 
-) 
+# Train a linear regression model
+model_name = f"{bpd.options.bigquery.project}.bq_quickstart.penguin_weight"
+model_metadata = bbq.ml.create_model(
+    model_name,
+    replace=True,
+    options={"model_type": "LINEAR_REG"},
+    training_data=training_data.rename(columns={"body_mass_g": "label"}),
+)
 
-# Evaluate the model 
-evaluation = bbq . ml . evaluate ( model_name ) 
-print ( evaluation ) 
+# Evaluate the model
+evaluation = bbq.ml.evaluate(model_name)
+print(evaluation)
 ```
 
-
-- 
-
-Run the code cell.
-
-The code trains the linear regression model directly in
-BigQuery and returns the model's evaluation metrics.
+- Run the code cell. The code trains the linear regression model directly in BigQuery and returns the model's evaluation metrics.
 
 ## Clean up
 
@@ -405,39 +141,16 @@ created for the tutorial.
 
 To delete the project:
 
+- In the Cloud de Confiance console, go to the **Manage resources** page. [Go to Manage resources](https://console.cloud.s3nscloud.fr/iam-admin/projects)
 
+- In the project list, select the project that you want to delete, and then click **Delete**.
 
-
-
-
-- 
-In the Cloud de Confiance console, go to the **Manage resources** page.
-
-
-[Go to Manage resources](https://console.cloud.s3nscloud.fr/iam-admin/projects)
-
-
-
-
-- 
-In the project list, select the project that you
-want to delete, and then click **Delete**.
-
-
-- 
-In the dialog, type the project ID, and then click
-**Shut down** to delete the project.
-
-
-
+- In the dialog, type the project ID, and then click **Shut down** to delete the project.
 
 ## What's next
 
-- Continue learning about
-[BigQuery DataFrames](/bigquery/docs/bigquery-dataframes-introduction).
+- Continue learning about [BigQuery DataFrames](/bigquery/docs/bigquery-dataframes-introduction).
 
-- Learn how to
-[visualize graphs using BigQuery DataFrames](/bigquery/docs/dataframes-visualizations).
+- Learn how to [visualize graphs using BigQuery DataFrames](/bigquery/docs/dataframes-visualizations).
 
-- Learn how to
-[use a BigQuery DataFrames notebook](https://github.com/googleapis/python-bigquery-dataframes/tree/main/notebooks/getting_started/getting_started_bq_dataframes.ipynb).
+- Learn how to [use a BigQuery DataFrames notebook](https://github.com/googleapis/python-bigquery-dataframes/tree/main/notebooks/getting_started/getting_started_bq_dataframes.ipynb).

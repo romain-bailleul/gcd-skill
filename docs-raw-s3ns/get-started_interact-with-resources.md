@@ -3,102 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/get-started/interact-with-resources
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/get-started/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://documentation.s3ns.fr/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Ways to interact with Cloud de Confiance by S3NS 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud de Confiance by S3NS provides a wide range of interfaces and tools to help you be more
 productive. Whether you prefer a point-and-click graphical interface, a
 cloud-hosted development environment, or an AI-assisted command-line,
@@ -118,17 +22,13 @@ a graphical user interface, use the web-based
 [Cloud de Confiance console](https://console.cloud.s3nscloud.fr/). It serves as your primary
 hub for:
 
-- **Resource creation and orchestration**: Deploy, scale, and monitor cloud
-infrastructure.
+- **Resource creation and orchestration**: Deploy, scale, and monitor cloud infrastructure.
 
-- **Administration and governance**: Manage Identity and Access Management (IAM) (IAM)
-policies, configure billing accounts, and audit system activity.
+- **Administration and governance**: Manage Identity and Access Management (IAM) (IAM) policies, configure billing accounts, and audit system activity.
 
-- **Data management and visualization**: Store, query, and process data across
-databases and analytics services.
+- **Data management and visualization**: Store, query, and process data across databases and analytics services.
 
-- **Integrated assistance**: Use AI-assisted features to ask questions about
-your architecture or troubleshoot errors as they appear.
+- **Integrated assistance**: Use AI-assisted features to ask questions about your architecture or troubleshoot errors as they appear.
 
 To ensure proper console functionality, see
 [Allow access to Cloud de Confiance by S3NS domains](/docs/get-started/required-domains).
@@ -193,15 +93,9 @@ libraries, and utilities that enable modern software engineering practices.
 The [Google Cloud SDK](/sdk/docs/overview) provides programmatic access to
 Cloud de Confiance through command-line tools and client libraries:
 
-- **Cloud Client Libraries**: Use language-idiomatic libraries (such as Python, Go,
-and Java) to call Cloud de Confiance APIs directly within your application
-code. For centralized client library installation and setup instructions, see
-[Cloud Client Libraries](/apis/docs/cloud-client-libraries).
+- **Cloud Client Libraries**: Use language-idiomatic libraries (such as Python, Go, and Java) to call Cloud de Confiance APIs directly within your application code. For centralized client library installation and setup instructions, see [Cloud Client Libraries](/apis/docs/cloud-client-libraries).
 
-- **Google Cloud CLI**: Use the primary command-line tool to manage and
-configure Cloud de Confiance resources, create scripts, and automate CI/CD
-pipelines. For centralized installation and setup instructions, see
-[Install the Google Cloud CLI](/sdk/docs/install-sdk).
+- **Google Cloud CLI**: Use the primary command-line tool to manage and configure Cloud de Confiance resources, create scripts, and automate CI/CD pipelines. For centralized installation and setup instructions, see [Install the Google Cloud CLI](/sdk/docs/install-sdk).
 
 ### AI-powered command-line tools
 
@@ -219,19 +113,11 @@ sources or tools. Connect your AI applications (such as Antigravity
 IDE, VS Code, or Cursor) to remote MCP servers to gather more context, ground
 responses in product data, or perform specific tasks:
 
-- **Developer Knowledge MCP server**: Provide your AI tools with direct access to the
-latest Cloud de Confiance documentation and best practices. For more
-information, see
-[Connect to the Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp).
+- **Developer Knowledge MCP server**: Provide your AI tools with direct access to the latest Cloud de Confiance documentation and best practices. For more information, see [Connect to the Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp).
 
-- **Cloud de Confiance remote MCP servers**: Enable large language models (LLMs)
-to use Google and Cloud de Confiance services in your AI applications through
-remote MCP servers and product-specific tools. For an overview of MCP
-architecture and capabilities, see [Cloud de Confiance MCP servers overview](/mcp/overview).
+- **Cloud de Confiance remote MCP servers**: Enable large language models (LLMs) to use Google and Cloud de Confiance services in your AI applications through remote MCP servers and product-specific tools. For an overview of MCP architecture and capabilities, see [Cloud de Confiance MCP servers overview](/mcp/overview).
 
-- **Agent Registry**: Discover, reuse, and govern autonomous AI agents
-and MCP tools across your organization using
-[Agent Registry](/agent-registry/overview) as a centralized catalog.
+- **Agent Registry**: Discover, reuse, and govern autonomous AI agents and MCP tools across your organization using [Agent Registry](/agent-registry/overview) as a centralized catalog.
 
 #### Discover remote MCP servers and Agent Skills
 
@@ -240,23 +126,11 @@ These remote servers run on Google infrastructure and provide HTTP endpoints for
 your AI applications. To discover whether remote MCP servers and agent skills
 exist for a given product, use the following methods:
 
-- **Review supported products**: To check if a Cloud de Confiance product offers
-a remote MCP server, toolsets, or reference documentation, see the centralized
-[Supported products](/mcp/supported-products) table. This page provides the
-direct MCP server endpoints, MCP reference documentation, and user guides for
-each supported service.
+- **Review supported products**: To check if a Cloud de Confiance product offers a remote MCP server, toolsets, or reference documentation, see the centralized [Supported products](/mcp/supported-products) table. This page provides the direct MCP server endpoints, MCP reference documentation, and user guides for each supported service.
 
-- **Discover capabilities programmatically**: Once a remote MCP server is
-configured for your project or registered in
-[Agent Registry](/agent-registry/overview), AI applications can
-programmatically discover the server's capabilities—such as available tools,
-prompts, and data resources—using standard MCP discovery methods (for example,
-`tools/list`, `prompts/list`, and `resources/list`) or by querying the
-Agent Registry API.
+- **Discover capabilities programmatically**: Once a remote MCP server is configured for your project or registered in [Agent Registry](/agent-registry/overview), AI applications can programmatically discover the server's capabilities—such as available tools, prompts, and data resources—using standard MCP discovery methods (for example, `tools/list`, `prompts/list`, and `resources/list`) or by querying the Agent Registry API.
 
-- **Explore the [Google Agent Skills](https://github.com/google/skills)
-repository on GitHub**: This repository contains Agent Skills for
-S3NS products and technologies, including Cloud de Confiance.
+- **Explore the [Google Agent Skills](https://github.com/google/skills) repository on GitHub**: This repository contains Agent Skills for S3NS products and technologies, including Cloud de Confiance.
 
 ### Infrastructure as code (IaC) tools
 
@@ -282,21 +156,13 @@ scientists. Gemini for Cloud de Confiance is embedded in many
 Cloud de Confiance products and provides an integrated assistance experience
 using the context of your specific project:
 
-- **In the Cloud de Confiance console**: Use the integrated Gemini Cloud Assist
-sidebar to ask natural language questions about your environment (for example,
-"Why is my GKE cluster showing a high error rate?") or to
-generate complex BigQuery SQL from a prompt.
+- **In the Cloud de Confiance console**: Use the integrated Gemini Cloud Assist sidebar to ask natural language questions about your environment (for example, "Why is my GKE cluster showing a high error rate?") or to generate complex BigQuery SQL from a prompt.
 
-- **In the Cloud de Confiance mobile app**: Use voice and chat interfaces to
-monitor incidents and get AI-driven troubleshooting summaries while away from
-your desk.
+- **In the Cloud de Confiance mobile app**: Use voice and chat interfaces to monitor incidents and get AI-driven troubleshooting summaries while away from your desk.
 
-- **In development environments**: Use **Gemini Code Assist** in your
-IDE to write, refactor, and document application code.
+- **In development environments**: Use **Gemini Code Assist** in your IDE to write, refactor, and document application code.
 
-- **For infrastructure lifecycle management**: Use
-**Gemini Cloud Assist** to design, deploy, and optimize your cloud
-resources.
+- **For infrastructure lifecycle management**: Use **Gemini Cloud Assist** to design, deploy, and optimize your cloud resources.
 
 To explore more of what Gemini for Cloud de Confiance offers, see
 [Gemini for Cloud de Confiance overview](/gemini/docs/overview).

@@ -3,141 +3,6 @@
 Source: https://documentation.s3ns.fr/spanner/docs/query-tuning
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/spanner/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Databases
-
-](https://documentation.s3ns.fr/docs/databases)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Spanner
-
-](https://documentation.s3ns.fr/spanner/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/spanner/docs/create-query-database-console)
-
-
-
-
-
-
-
-
-
-
-
-
-# Tune query performance 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page describes techniques for tuning Spanner query
 performance. Before you begin tuning your queries, review the following pages,
 which explain foundational concepts and tools used in query tuning:
@@ -153,88 +18,84 @@ which explain foundational concepts and tools used in query tuning:
 The queries and execution plans on this page are based on the following database
 schema:
 
-
 ```
-CREATE TABLE Singers ( 
-SingerId INT64 NOT NULL , 
-FirstName STRING ( 1024 ), 
-LastName STRING ( 1024 ), 
-SingerInfo BYTES ( MAX ), 
-BirthDate DATE 
-) PRIMARY KEY ( SingerId ); 
+CREATE TABLE Singers (
+  SingerId   INT64 NOT NULL,
+  FirstName  STRING(1024),
+  LastName   STRING(1024),
+  SingerInfo BYTES(MAX),
+  BirthDate  DATE
+) PRIMARY KEY(SingerId);
 
-CREATE INDEX SingersByFirstLastName ON Singers ( FirstName , LastName ); 
+CREATE INDEX SingersByFirstLastName ON Singers(FirstName, LastName);
 
-CREATE TABLE Albums ( 
-SingerId INT64 NOT NULL , 
-AlbumId INT64 NOT NULL , 
-AlbumTitle STRING ( MAX ), 
-MarketingBudget INT64 
-) PRIMARY KEY ( SingerId , AlbumId ), 
-INTERLEAVE IN PARENT Singers ON DELETE CASCADE ; 
+CREATE TABLE Albums (
+  SingerId        INT64 NOT NULL,
+  AlbumId         INT64 NOT NULL,
+  AlbumTitle      STRING(MAX),
+  MarketingBudget INT64
+) PRIMARY KEY(SingerId, AlbumId),
+  INTERLEAVE IN PARENT Singers ON DELETE CASCADE;
 
-CREATE INDEX AlbumsByAlbumTitle ON Albums ( AlbumTitle ); 
+CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle);
 
-CREATE INDEX AlbumsByAlbumTitle2 ON Albums ( AlbumTitle ) STORING ( MarketingBudget ); 
+CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget);
 
-CREATE TABLE Songs ( 
-SingerId INT64 NOT NULL , 
-AlbumId INT64 NOT NULL , 
-TrackId INT64 NOT NULL , 
-SongName STRING ( MAX ), 
-Duration INT64 , 
-SongGenre STRING ( 25 ) 
-) PRIMARY KEY ( SingerId , AlbumId , TrackId ), 
-INTERLEAVE IN PARENT Albums ON DELETE CASCADE ; 
+CREATE TABLE Songs (
+  SingerId  INT64 NOT NULL,
+  AlbumId   INT64 NOT NULL,
+  TrackId   INT64 NOT NULL,
+  SongName  STRING(MAX),
+  Duration  INT64,
+  SongGenre STRING(25)
+) PRIMARY KEY(SingerId, AlbumId, TrackId),
+  INTERLEAVE IN PARENT Albums ON DELETE CASCADE;
 
-CREATE INDEX SongsBySingerAlbumSongNameDesc ON Songs ( SingerId , AlbumId , SongName DESC ), INTERLEAVE IN Albums ; 
+CREATE INDEX SongsBySingerAlbumSongNameDesc ON Songs(SingerId, AlbumId, SongName DESC), INTERLEAVE IN Albums;
 
-CREATE INDEX SongsBySongName ON Songs ( SongName ); 
+CREATE INDEX SongsBySongName ON Songs(SongName);
 
-CREATE TABLE Concerts ( 
-VenueId INT64 NOT NULL , 
-SingerId INT64 NOT NULL , 
-ConcertDate DATE NOT NULL , 
-BeginTime TIMESTAMP , 
-EndTime TIMESTAMP , 
-TicketPrices ARRAY 
-) PRIMARY KEY ( VenueId , SingerId , ConcertDate ); 
+CREATE TABLE Concerts (
+  VenueId      INT64 NOT NULL,
+  SingerId     INT64 NOT NULL,
+  ConcertDate  DATE NOT NULL,
+  BeginTime    TIMESTAMP,
+  EndTime      TIMESTAMP,
+  TicketPrices ARRAY<INT64>
+) PRIMARY KEY(VenueId, SingerId, ConcertDate);
 ```
-
 
 You can use the following Data Manipulation Language (DML) statements to add
 data to these tables:
 
-
 ```
-INSERT INTO Singers ( SingerId , FirstName , LastName , BirthDate ) 
-VALUES ( 1 , "Marc" , "Richards" , "1970-09-03" ), 
-( 2 , "Catalina" , "Smith" , "1990-08-17" ), 
-( 3 , "Alice" , "Trentor" , "1991-10-02" ), 
-( 4 , "Lea" , "Martin" , "1991-11-09" ), 
-( 5 , "David" , "Lomond" , "1977-01-29" ); 
+INSERT INTO Singers (SingerId, FirstName, LastName, BirthDate)
+VALUES (1, "Marc", "Richards", "1970-09-03"),
+       (2, "Catalina", "Smith", "1990-08-17"),
+       (3, "Alice", "Trentor", "1991-10-02"),
+       (4, "Lea", "Martin", "1991-11-09"),
+       (5, "David", "Lomond", "1977-01-29");
 
-INSERT INTO Albums ( SingerId , AlbumId , AlbumTitle ) 
-VALUES ( 1 , 1 , "Total Junk" ), 
-( 1 , 2 , "Go, Go, Go" ), 
-( 2 , 1 , "Green" ), 
-( 2 , 2 , "Forever Hold Your Peace" ), 
-( 2 , 3 , "Terrified" ), 
-( 3 , 1 , "Nothing To Do With Me" ), 
-( 4 , 1 , "Play" ); 
+INSERT INTO Albums (SingerId, AlbumId, AlbumTitle)
+VALUES (1, 1, "Total Junk"),
+       (1, 2, "Go, Go, Go"),
+       (2, 1, "Green"),
+       (2, 2, "Forever Hold Your Peace"),
+       (2, 3, "Terrified"),
+       (3, 1, "Nothing To Do With Me"),
+       (4, 1, "Play");
 
-INSERT INTO Songs ( SingerId , AlbumId , TrackId , SongName , Duration , SongGenre ) 
-VALUES ( 2 , 1 , 1 , "Let's Get Back Together" , 182 , "COUNTRY" ), 
-( 2 , 1 , 2 , "Starting Again" , 156 , "ROCK" ), 
-( 2 , 1 , 3 , "I Knew You Were Magic" , 294 , "BLUES" ), 
-( 2 , 1 , 4 , "42" , 185 , "CLASSICAL" ), 
-( 2 , 1 , 5 , "Blue" , 238 , "BLUES" ), 
-( 2 , 1 , 6 , "Nothing Is The Same" , 303 , "BLUES" ), 
-( 2 , 1 , 7 , "The Second Time" , 255 , "ROCK" ), 
-( 2 , 3 , 1 , "Fight Story" , 194 , "ROCK" ), 
-( 3 , 1 , 1 , "Not About The Guitar" , 278 , "BLUES" ); 
+INSERT INTO Songs (SingerId, AlbumId, TrackId, SongName, Duration, SongGenre)
+VALUES (2, 1, 1, "Let's Get Back Together", 182, "COUNTRY"),
+       (2, 1, 2, "Starting Again", 156, "ROCK"),
+       (2, 1, 3, "I Knew You Were Magic", 294, "BLUES"),
+       (2, 1, 4, "42", 185, "CLASSICAL"),
+       (2, 1, 5, "Blue", 238, "BLUES"),
+       (2, 1, 6, "Nothing Is The Same", 303, "BLUES"),
+       (2, 1, 7, "The Second Time", 255, "ROCK"),
+       (2, 3, 1, "Fight Story", 194, "ROCK"),
+       (3, 1, 1, "Not About The Guitar", 278, "BLUES");
 ```
-
 
 ## Benchmark recommendations
 
@@ -264,21 +125,17 @@ operators, see [Distributed union](/spanner/docs/query-operators-distributed#dis
 [Distributed apply](/spanner/docs/query-operators-distributed#distributed-apply).
 
 For example, in the following distributed union plan, the `Distributed union`
-card reports a total latency of 8.46 ms, while its child `Stream aggregate`
-operator reports 3.51 ms and `Table scan` reports 1 ms. Because the
+card reports a total latency of 8.46 ms, while its child `Stream aggregate`
+operator reports 3.51 ms and `Table scan` reports 1 ms. Because the
 `Distributed union` latency is cumulative, the `Distributed union` operator
-itself adds only about 5 ms of latency, rather than 8 ms:
+itself adds only about 5 ms of latency, rather than 8 ms:
 
-
-
-In the next example, the `Distributed union` card reports 13.69 ms of
-latency, while its child operators (`Stream aggregate` at <1 ms,
-`Cross apply` at 1.14 ms, `Table scan` on `Albums` at <1 ms,
-`Filter scan` at 1 ms, and `Table scan` on `Singers` at 10.85 ms)
-account for approximately 13 ms. As a result, the `Distributed union`
-operator itself adds less than 1 ms of latency, rather than 13 ms:
-
-
+In the next example, the `Distributed union` card reports 13.69 ms of
+latency, while its child operators (`Stream aggregate` at <1 ms,
+`Cross apply` at 1.14 ms, `Table scan` on `Albums` at <1 ms,
+`Filter scan` at 1 ms, and `Table scan` on `Singers` at 10.85 ms)
+account for approximately 13 ms. As a result, the `Distributed union`
+operator itself adds less than 1 ms of latency, rather than 13 ms:
 
 You can also view the cumulative latency values in the operator summary
 panel.
@@ -291,47 +148,41 @@ scanning the full base table. The examples in this section extend the `Albums`
 table from the preceding example schema by adding a `ReleaseDate` column and an
 `AlbumsByReleaseDate` secondary index:
 
-
 ```
-CREATE TABLE Albums ( 
-SingerId INT64 NOT NULL , 
-AlbumId INT64 NOT NULL , 
-AlbumTitle STRING ( MAX ), 
-ReleaseDate DATE , 
-MarketingBudget INT64 
-) PRIMARY KEY ( SingerId , AlbumId ), 
-INTERLEAVE IN PARENT Singers ON DELETE CASCADE ; 
+CREATE TABLE Albums (
+  SingerId        INT64 NOT NULL,
+  AlbumId         INT64 NOT NULL,
+  AlbumTitle      STRING(MAX),
+  ReleaseDate     DATE,
+  MarketingBudget INT64
+) PRIMARY KEY(SingerId, AlbumId),
+  INTERLEAVE IN PARENT Singers ON DELETE CASCADE;
 
-CREATE INDEX AlbumsByAlbumTitle ON Albums ( AlbumTitle ); 
+CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle);
 
-CREATE INDEX AlbumsByReleaseDate ON Albums ( ReleaseDate ); 
+CREATE INDEX AlbumsByReleaseDate ON Albums(ReleaseDate);
 ```
-
 
 Consider the following query, which uses an `OR` condition to filter on
 predicates from two separate secondary indexes (`AlbumsByAlbumTitle` and
 `AlbumsByReleaseDate`):
 
-
 ```
-SELECT a . AlbumId , a . AlbumTitle , a . ReleaseDate 
-FROM Albums AS a 
-WHERE a . AlbumTitle = 'Play' OR a . ReleaseDate = '2023-09-07' ; 
+SELECT a.AlbumId, a.AlbumTitle, a.ReleaseDate
+FROM Albums AS a
+WHERE a.AlbumTitle = 'Play' OR a.ReleaseDate = '2023-09-07';
 ```
-
 
 When a query has an `OR` condition on predicates from two separate indexes,
 Spanner might use cost-based optimization to read both indexes
 and combine the results (an index union). You can also force this optimization
 by adding the `INDEX_STRATEGY=FORCE_INDEX_UNION` table hint to the query:
 
-
 ```
-SELECT a . AlbumId , a . AlbumTitle , a . ReleaseDate 
-FROM Albums @ { INDEX_STRATEGY = FORCE_INDEX_UNION } AS a 
-WHERE a . AlbumTitle = 'Play' OR a . ReleaseDate = '2023-09-07' ; 
+SELECT a.AlbumId, a.AlbumTitle, a.ReleaseDate
+FROM Albums@{INDEX_STRATEGY=FORCE_INDEX_UNION} AS a
+WHERE a.AlbumTitle = 'Play' OR a.ReleaseDate = '2023-09-07';
 ```
-
 
 For more information about table hints, see [Table hints](/spanner/docs/reference/standard-sql/query-syntax#table_hints).
 
@@ -339,18 +190,14 @@ The following execution plan diagram shows how Spanner evaluates
 this `OR` condition (disjunction) by scanning each branch separately and
 combining the results using the `Union all` and `Hash aggregate` operators:
 
-
-
 Next, consider a query that uses an `AND` condition to filter on both indexed
 columns:
 
-
 ```
-SELECT a . AlbumId , a . ReleaseDate , a . AlbumTitle 
-FROM Albums AS a 
-WHERE a . AlbumTitle = 'Aardvark' AND a . ReleaseDate = '2023-09-07' ; 
+SELECT a.AlbumId, a.ReleaseDate, a.AlbumTitle
+FROM Albums AS a
+WHERE a.AlbumTitle = 'Aardvark' AND a.ReleaseDate = '2023-09-07';
 ```
-
 
 With an `AND` condition, Spanner picks a single index by default
 and then joins back to the base table, if needed, to evaluate the remaining
@@ -366,39 +213,33 @@ solution is to add the extra column in the `AND` condition to the `STORING`
 clause of the secondary index so Spanner can evaluate both
 conditions directly from the index without reading the base table:
 
-
 ```
-CREATE INDEX AlbumsByAlbumTitleStoringReleaseDate 
-ON Albums ( AlbumTitle ) 
-STORING ( ReleaseDate ); 
+CREATE INDEX AlbumsByAlbumTitleStoringReleaseDate
+  ON Albums(AlbumTitle)
+  STORING (ReleaseDate);
 ```
-
 
 If modifying the index isn't viable, an alternative is to rewrite the query to
 perform an intersection of both indexes using `INTERSECT DISTINCT`, and then
 join the matching primary keys back to the `Albums` base table:
 
-
 ```
-SELECT union_a . AlbumId , a . ReleaseDate , a . AlbumTitle FROM 
-( SELECT a1 . SingerId , a1 . AlbumId 
-FROM Albums @ { force_index = AlbumsByReleaseDate } AS a1 
-WHERE a1 . ReleaseDate = '2023-09-07' 
-INTERSECT DISTINCT 
-SELECT a2 . SingerId , a2 . AlbumId 
-FROM Albums @ { force_index = AlbumsByAlbumTitle } AS a2 
-WHERE a2 . AlbumTitle = 'Aardvark' ) AS union_a 
-JOIN Albums AS a 
-ON a . SingerId = union_a . SingerId AND a . AlbumId = union_a . AlbumId ; 
+SELECT union_a.AlbumId, a.ReleaseDate, a.AlbumTitle FROM
+  (SELECT a1.SingerId, a1.AlbumId
+  FROM Albums @{force_index=AlbumsByReleaseDate} AS a1
+  WHERE a1.ReleaseDate = '2023-09-07'
+  INTERSECT DISTINCT
+  SELECT a2.SingerId, a2.AlbumId
+  FROM Albums @{force_index=AlbumsByAlbumTitle} AS a2
+  WHERE a2.AlbumTitle = 'Aardvark') AS union_a
+JOIN Albums AS a
+  ON a.SingerId = union_a.SingerId AND a.AlbumId = union_a.AlbumId;
 ```
-
 
 The following execution plan diagram shows the rewritten query. Notice how the
 plan uses two `Index scan` operators (`on AlbumsByAlbumTitle` and
 `on AlbumsByReleaseDate`) to find the intersecting keys before performing the
 `Table scan` on the `Albums` base table:
-
-
 
 If filtering across multiple columns is a frequent pattern in your workload,
 consider using multi-column full-text search instead of secondary indexes. For
@@ -415,52 +256,43 @@ Spanner to use a different join order or join method. This
 changes the execution plan, but doesn't change the returned results. For
 example:
 
-
-
 ### GoogleSQL
 
 Force join order:
 
 ```
-SELECT * 
-FROM Singers AS s JOIN @{ FORCE_JOIN_ORDER = TRUE } Albums AS a 
-ON s . SingerId = a . SingerId 
-WHERE s . LastName LIKE '%x%' AND a . AlbumTitle LIKE '%love%' ; 
+SELECT *
+FROM Singers AS s JOIN@{FORCE_JOIN_ORDER=TRUE} Albums AS a
+ON s.SingerId = a.SingerId
+WHERE s.LastName LIKE '%x%' AND a.AlbumTitle LIKE '%love%';
 ```
-
 
 Change join method:
 
 ```
-SELECT * 
-FROM Singers AS s JOIN @{ JOIN_METHOD = HASH_JOIN } Albums AS a 
-ON s . SingerId = a . SingerId ; 
+SELECT *
+FROM Singers AS s JOIN@{JOIN_METHOD=HASH_JOIN} Albums AS a
+ON s.SingerId = a.SingerId;
 ```
-
-
 
 ### PostgreSQL
 
 Force join order:
 
 ```
-SELECT * 
-FROM Singers AS s JOIN /*@ FORCE_JOIN_ORDER=TRUE */ Albums AS a 
-ON s . SingerId = a . SingerId 
-WHERE s . LastName LIKE '%x%' AND a . AlbumTitle LIKE '%love%' ; 
+SELECT *
+FROM Singers AS s JOIN/*@ FORCE_JOIN_ORDER=TRUE */ Albums AS a
+ON s.SingerId = a.SingerId
+WHERE s.LastName LIKE '%x%' AND a.AlbumTitle LIKE '%love%';
 ```
-
 
 Change join method:
 
 ```
-SELECT * 
-FROM Singers AS s JOIN /*@ JOIN_METHOD=HASH_JOIN */ Albums AS a 
-ON s . SingerId = a . SingerId ; 
+SELECT *
+FROM Singers AS s JOIN/*@ JOIN_METHOD=HASH_JOIN */ Albums AS a
+ON s.SingerId = a.SingerId;
 ```
-
-
-
 
 The following sections provide background that can help you determine which join
 orders and join methods can help improve query performance.
@@ -471,31 +303,20 @@ Spanner supports several join methods, and your choice of join
 method directly affects how Spanner scans the underlying tables
 or indexes:
 
-- **Apply join** (known in some systems as a lookup join or nested loop join):
-executes its right-hand ("map") side once for each row from the left-hand
-("input") side. Because each right-hand lookup uses values from the current
-left-hand row, the *join columns from the left can be used as a seek key on
-the right*. A *distributed apply join* works similarly to a local apply
-join, but batches rows together for more efficient communication across
-splits in a distributed join.
+- **Apply join** (known in some systems as a lookup join or nested loop join): executes its right-hand ("map") side once for each row from the left-hand ("input") side. Because each right-hand lookup uses values from the current left-hand row, the *join columns from the left can be used as a seek key on the right*. A *distributed apply join* works similarly to a local apply join, but batches rows together for more efficient communication across splits in a distributed join.
 
-- **Hash join**: reads rows from one input to build an in-memory hash table on
-the join keys, and then scans the other input to probe the hash table for
-matches.
+- **Hash join**: reads rows from one input to build an in-memory hash table on the join keys, and then scans the other input to probe the hash table for matches.
 
-- **Merge join**: reads both inputs in sorted order on the join keys and
-merges matching rows in a single pass.
+- **Merge join**: reads both inputs in sorted order on the join keys and merges matching rows in a single pass.
 
 For example, consider the following query that joins `Singers` and `Albums`:
 
-
 ```
-SELECT s . * , a . AlbumTitle 
-FROM Singers AS s 
-JOIN Albums AS a ON s . SingerId = a . SingerId 
-WHERE s . SingerId = 2 AND a . AlbumId = 1 ; 
+SELECT s.*, a.AlbumTitle
+FROM Singers AS s
+JOIN Albums AS a ON s.SingerId = a.SingerId
+WHERE s.SingerId = 2 AND a.AlbumId = 1;
 ```
-
 
 With an apply join, `s.SingerId = a.SingerId` acts as a seek condition on the
 right side of the join, so the query only has to read one row from the `Albums`
@@ -563,24 +384,20 @@ full sort. For example, the following query groups the `Concerts` table by
 `ConcertDate` and returns the `BeginTime` of the concert with the latest
 `EndTime` for each date:
 
-
 ```
-SELECT ConcertDate , ANY_VALUE ( BeginTime HAVING MAX ( EndTime )) 
-FROM Concerts 
-GROUP BY ConcertDate ; 
+SELECT ConcertDate, ANY_VALUE(BeginTime HAVING MAX(EndTime))
+FROM Concerts
+GROUP BY ConcertDate;
 ```
-
 
 ### Check row existence
 
 To check whether a table has any rows, or rows that match a specific condition,
 use `LIMIT` rather than `COUNT`. For example:
 
-
 ```
-SELECT 1 FROM Albums LIMIT 1 ; 
+SELECT 1 FROM Albums LIMIT 1;
 ```
-
 
 ## Increase parallelism
 
@@ -595,28 +412,23 @@ For queries with limits or large scans, you can set the
 `USE_ADDITIONAL_PARALLELISM=TRUE` statement hint to instruct
 Spanner to optimize primarily for latency:
 
-
-
 ### GoogleSQL
 
 ```
-@{ USE_ADDITIONAL_PARALLELISM = TRUE } 
-SELECT * 
-FROM Singers 
-LIMIT 10 ; 
+@{USE_ADDITIONAL_PARALLELISM=TRUE}
+SELECT *
+FROM Singers
+LIMIT 10;
 ```
-
 
 ### PostgreSQL
 
 ```
-/*@ USE_ADDITIONAL_PARALLELISM=TRUE */ 
-SELECT * 
-FROM Singers 
-LIMIT 10 ; 
+/*@ USE_ADDITIONAL_PARALLELISM=TRUE */
+SELECT *
+FROM Singers
+LIMIT 10;
 ```
-
-
 
 This hint might saturate the CPU on a given split. If the query is
 long running, send it with a lower [request priority](/spanner/docs/cpu-utilization#task-priority) (such as
@@ -651,32 +463,26 @@ before applying the `LIMIT`.
 To avoid a full sort, specify the columns in your `CREATE INDEX` statement in
 the following order:
 
-- First, any columns that have an equality (`=`) or `IN` condition in the
-query
+- First, any columns that have an equality (`=`) or `IN` condition in the query
 
-- Then, the same columns as the query's `ORDER BY` clause, in the same order,
-and with the same sort direction (`ASC` or `DESC`)
+- Then, the same columns as the query's `ORDER BY` clause, in the same order, and with the same sort direction (`ASC` or `DESC`)
 
 For example, suppose you have a `Users` table (not shown in the preceding
 example schema) and want to optimize the following query:
 
-
 ```
-SELECT * FROM Users 
-WHERE Name = 'Alex' 
-ORDER BY LastLogin DESC 
-LIMIT 10 ; 
+SELECT * FROM Users
+WHERE Name='Alex'
+ORDER BY LastLogin DESC
+LIMIT 10;
 ```
-
 
 Create an index on `(Name, LastLogin DESC)` so Spanner can read
 the top 10 rows directly in index order without sorting:
 
-
 ```
-CREATE INDEX UsersByNameLastLogin ON Users ( Name , LastLogin DESC ); 
+CREATE INDEX UsersByNameLastLogin ON Users(Name, LastLogin DESC);
 ```
-
 
 ### Order by key suffix
 
@@ -688,30 +494,26 @@ For example, consider the following query that uses the `(Name, LastLogin DESC)`
 index from the preceding full sort example, which isn't part of the example
 schema:
 
-
 ```
-SELECT * 
-FROM Users 
-WHERE Name IN ( 'Alex' , 'Amal' ) 
-ORDER BY LastLogin DESC 
-LIMIT 10 ; 
+SELECT *
+FROM Users
+WHERE Name IN ('Alex','Amal')
+ORDER BY LastLogin DESC
+LIMIT 10;
 ```
-
 
 Because `Name` matches multiple values, the matching rows aren't stored in a
 single globally sorted range by `LastLogin DESC`. You can restructure the query
 using `UNNEST` and a join so Spanner retrieves the top rows for
 each `Name` value separately and then combines them:
 
-
 ```
-SELECT * 
-FROM UNNEST ([ 'Alex' , 'Amal' ]) AS Name 
-JOIN Users AS u ON u . Name = Name 
-ORDER BY LastLogin DESC 
-LIMIT 10 ; 
+SELECT *
+FROM UNNEST(['Alex','Amal']) AS Name
+JOIN Users AS u ON u.Name = Name
+ORDER BY LastLogin DESC
+LIMIT 10;
 ```
-
 
 This rewrite results in more efficient scans by reading the minimum number of
 rows from each bound prefix key (`'Alex'` and `'Amal'`), followed by a small
@@ -721,44 +523,37 @@ A common special case of this pattern is a shard prefix, where a `ShardId`
 column is added as the leading key column to distribute writes across splits.
 For example, the following query scans across 32 shards (`0` through `31`):
 
-
 ```
-SELECT * 
-FROM Users 
-WHERE ShardId BETWEEN 0 AND 31 
-ORDER BY LastLogin DESC 
-LIMIT 10 ; 
+SELECT *
+FROM Users
+WHERE ShardId BETWEEN 0 AND 31
+ORDER BY LastLogin DESC
+LIMIT 10;
 ```
-
 
 To optimize this query, explicitly enumerate the shard IDs (`0` through `31`)
 and join them against the `Users` table using `GENERATE_ARRAY` in
 GoogleSQL or `generate_series` in PostgreSQL:
 
-
-
 ### GoogleSQL
 
 ```
-SELECT * 
-FROM GENERATE_ARRAY ( 0 , 31 ) AS id 
-JOIN Users AS u ON u . ShardId = id 
-ORDER BY LastLogin DESC 
-LIMIT 10 ; 
+SELECT *
+FROM GENERATE_ARRAY(0, 31) AS id
+JOIN Users AS u ON u.ShardId = id
+ORDER BY LastLogin DESC
+LIMIT 10;
 ```
-
 
 ### PostgreSQL
 
 ```
-SELECT * 
-FROM generate_series ( 0 , 31 ) AS id 
-JOIN Users AS u ON u . ShardId = id 
-ORDER BY LastLogin DESC 
-LIMIT 10 ; 
+SELECT *
+FROM generate_series(0, 31) AS id
+JOIN Users AS u ON u.ShardId = id
+ORDER BY LastLogin DESC
+LIMIT 10;
 ```
-
-
 
 For more information about these array and series generation functions, see
 [`GENERATE_ARRAY`](/spanner/docs/reference/standard-sql/array_functions#generate_array) for GoogleSQL and
@@ -803,32 +598,24 @@ columnar engine. For more information, see
 For queries on narrower sets of rows, if a table has both large columns and
 smaller columns that are frequently queried, consider the following options:
 
-- Separate the larger columns into a non-default locality group (which stores
-specified columns separately on disk from the rest of the table) or a
-separate child table so scans of the smaller columns don't read the large
-column data. For more information, see
-[Create and manage locality groups](/spanner/docs/create-manage-locality-groups).
+- Separate the larger columns into a non-default locality group (which stores specified columns separately on disk from the rest of the table) or a separate child table so scans of the smaller columns don't read the large column data. For more information, see [Create and manage locality groups](/spanner/docs/create-manage-locality-groups).
 
-- For additional read-time optimization, duplicate the smaller columns into a
-secondary index with the same primary key as the base table, using the
-`STORING` clause to include the smaller columns.
+- For additional read-time optimization, duplicate the smaller columns into a secondary index with the same primary key as the base table, using the `STORING` clause to include the smaller columns.
 
 For example, suppose a `Documents` table (not part of the preceding example
 schema) stores a small `Metadata` string alongside a large `Content` JSON
 object. You can create a secondary index that stores only `Metadata` so queries
 that don't need `Content` can scan the smaller index instead of the base table:
 
-
 ```
-CREATE TABLE Documents ( 
-Id INT64 , 
-Metadata STRING ( MAX ), 
-Content JSON 
-) PRIMARY KEY ( Id ); 
+CREATE TABLE Documents (
+  Id INT64,
+  Metadata STRING(MAX),
+  Content JSON
+) PRIMARY KEY (Id);
 
-CREATE INDEX DocumentMetadata ON Documents ( Id ) STORING ( Metadata ); 
+CREATE INDEX DocumentMetadata ON Documents(Id) STORING (Metadata);
 ```
-
 
 ### Large interleaved data
 
@@ -843,29 +630,27 @@ For example, consider the following schema (not part of the preceding example
 schema), in which both `Transaction` and `AuthorizedPerson` are interleaved in
 `Account`:
 
-
 ```
-CREATE TABLE Account ( 
-AccountId INT64 , 
--- Additional columns omitted 
-) PRIMARY KEY ( AccountId ); 
+CREATE TABLE Account (
+  AccountId INT64,
+  -- Additional columns omitted
+) PRIMARY KEY (AccountId);
 
-CREATE TABLE Transaction ( 
-AccountId INT64 , 
-TransactionId STRING ( MAX ), 
--- Additional columns omitted 
-) PRIMARY KEY ( AccountId , TransactionId ), 
-INTERLEAVE IN PARENT Account ; 
+CREATE TABLE Transaction (
+  AccountId INT64,
+  TransactionId STRING(MAX),
+  -- Additional columns omitted
+) PRIMARY KEY (AccountId, TransactionId),
+INTERLEAVE IN PARENT Account;
 
-CREATE TABLE AuthorizedPerson ( 
-AccountId INT64 , 
-SignerId INT64 , 
-Name STRING ( MAX ), 
--- Additional columns omitted 
-) PRIMARY KEY ( AccountId , SignerId ), 
-INTERLEAVE IN PARENT Account ; 
+CREATE TABLE AuthorizedPerson (
+  AccountId INT64,
+  SignerId INT64,
+  Name STRING(MAX),
+  -- Additional columns omitted
+) PRIMARY KEY (AccountId, SignerId),
+INTERLEAVE IN PARENT Account;
 ```
-
 
 If every `Account` row has thousands of `Transaction` rows and only a few
 `AuthorizedPerson` rows, a range scan on `Account` or `AuthorizedPerson` has a
@@ -879,13 +664,11 @@ To optimize range scans on the sparser table (`Account` or `AuthorizedPerson`),
 create a non-interleaved secondary index that duplicates the columns needed by
 your query, similar to the approach for large rows:
 
-
 ```
-CREATE INDEX AuthorizedPersonByAccount 
-ON AuthorizedPerson ( AccountId , SignerId ) 
-STORING ( Name ); 
+CREATE INDEX AuthorizedPersonByAccount
+  ON AuthorizedPerson(AccountId, SignerId)
+  STORING (Name);
 ```
-
 
 ## Use batch-oriented execution
 
@@ -928,17 +711,13 @@ types perform better with row-oriented scan processing:
 
 - **Point lookup queries**: queries that fetch only one row.
 
-- **Small scan queries**: table scans that scan only a few rows, unless they
-have large seek counts.
+- **Small scan queries**: table scans that scan only a few rows, unless they have large seek counts.
 
-- **Queries with a `LIMIT` clause**: queries that stop scanning after
-returning a fixed number of rows.
+- **Queries with a `LIMIT` clause**: queries that stop scanning after returning a fixed number of rows.
 
-- **Queries that read high-churn data**: queries in which more than
-approximately 10% of the data read is frequently updated.
+- **Queries that read high-churn data**: queries in which more than approximately 10% of the data read is frequently updated.
 
-- **Queries with rows containing large values**: queries on rows that contain
-values larger than 32,000 bytes (pre-compression) in a single column.
+- **Queries with rows containing large values**: queries on rows that contain values larger than 32,000 bytes (pre-compression) in a single column.
 
 #### Check the scan method used by a query
 
@@ -946,61 +725,23 @@ To check whether your query uses batch-oriented processing, row-oriented
 processing, or automatically switches between the two scan methods, follow
 these steps:
 
-- 
+- In the Cloud de Confiance console, go to the Spanner **Instances** page. [Go to the Instances page](https://console.cloud.s3nscloud.fr/spanner/instances)
 
-In the Cloud de Confiance console, go to the Spanner **Instances**
-page.
+- Click the name of the instance with the query that you want to investigate.
 
-[Go to the Instances page](https://console.cloud.s3nscloud.fr/spanner/instances)
+- In the **Databases** table, click the database with the query that you want to investigate.
 
-- 
+- In the Spanner navigation menu, click **Spanner Studio**.
 
-Click the name of the instance with the query that you want to investigate.
+- Click add **New SQL editor tab** or add **New tab**.
 
-- 
+- In the query editor, enter your query.
 
-In the **Databases** table, click the database with the query that you
-want to investigate.
+- Click **Run**. Spanner runs the query and shows the results.
 
-- 
+- In the query editor pane, click the **Explanation** tab. Spanner shows the query execution plan visualizer. Each card on the graph represents an iterator. For more information about execution plans, see [Query execution plans](/spanner/docs/query-execution-plans).
 
-In the Spanner navigation menu, click **Spanner Studio**.
-
-- 
-
-Click add **New SQL editor tab** or
-add **New tab**.
-
-- 
-
-In the query editor, enter your query.
-
-- 
-
-Click **Run**.
-
-Spanner runs the query and shows the results.
-
-- 
-
-In the query editor pane, click the **Explanation** tab.
-
-Spanner shows the query execution plan visualizer. Each card
-on the graph represents an iterator. For more information about execution
-plans, see [Query execution plans](/spanner/docs/query-execution-plans).
-
-- 
-
-Click the **Table scan** iterator card to open an information panel.
-
-The information panel shows contextual information about the selected scan,
-including the scan method (**Method**).
-**Automatic** indicates that Spanner determines the scanning
-method. Other possible values include **Batch** for batch-oriented
-processing and **Row** for row-oriented processing, as shown in the
-following image:
-
-
+- Click the **Table scan** iterator card to open an information panel. The information panel shows contextual information about the selected scan, including the scan method (**Method**). **Automatic** indicates that Spanner determines the scanning method. Other possible values include **Batch** for batch-oriented processing and **Row** for row-oriented processing, as shown in the following image:
 
 #### Enforce the scan method used by a query
 
@@ -1016,50 +757,40 @@ You can enforce batch-oriented scanning at the table level and statement level.
 To enforce the batch-oriented scan method at the table level, use a table hint
 in your query:
 
-
-
 ### GoogleSQL
 
 ```
-SELECT * 
-FROM ( Singers @{ SCAN_METHOD = BATCH } AS s 
-JOIN Albums AS a ON s . SingerId = a . SingerId ); 
+SELECT *
+FROM (Singers@{SCAN_METHOD=BATCH} AS s
+  JOIN Albums AS a ON s.SingerId = a.SingerId);
 ```
-
 
 ### PostgreSQL
 
 ```
-SELECT * 
-FROM ( Singers /*@ scan_method=batch */ AS s 
-JOIN Albums AS a ON s . SingerId = a . SingerId ); 
+SELECT *
+FROM (Singers/*@ scan_method=batch */ AS s
+  JOIN Albums AS a ON s.SingerId = a.SingerId);
 ```
-
-
 
 To enforce the batch-oriented scan method at the statement level, use a
 statement hint in your query:
 
-
-
 ### GoogleSQL
 
 ```
-@{ SCAN_METHOD = BATCH } 
-SELECT * 
-FROM Singers ; 
+@{SCAN_METHOD=BATCH}
+SELECT *
+FROM Singers;
 ```
-
 
 ### PostgreSQL
 
 ```
-/*@ scan_method=batch */ 
-SELECT * 
-FROM Singers ; 
+/*@ scan_method=batch */
+SELECT *
+FROM Singers;
 ```
-
-
 
 When you use a statement-level hint, it applies to the entire query. Setting the
 hint at the table level is preferable and provides more granular control.
@@ -1073,50 +804,40 @@ method for troubleshooting purposes, such as diagnosing latency.
 To disable the automatic scan method selection and enforce row processing at the
 table level, use a table hint in your query:
 
-
-
 ### GoogleSQL
 
 ```
-SELECT * 
-FROM ( Singers @{ SCAN_METHOD = ROW } AS s 
-JOIN Albums AS a ON s . SingerId = a . SingerId ); 
+SELECT *
+FROM (Singers@{SCAN_METHOD=ROW} AS s
+  JOIN Albums AS a ON s.SingerId = a.SingerId);
 ```
-
 
 ### PostgreSQL
 
 ```
-SELECT * 
-FROM ( Singers /*@ scan_method=row */ AS s 
-JOIN Albums AS a ON s . SingerId = a . SingerId ); 
+SELECT *
+FROM (Singers/*@ scan_method=row */ AS s
+  JOIN Albums AS a ON s.SingerId = a.SingerId);
 ```
-
-
 
 To disable the automatic scan method and enforce row processing at the statement
 level, use a statement hint in your query:
 
-
-
 ### GoogleSQL
 
 ```
-@{ SCAN_METHOD = ROW } 
-SELECT * 
-FROM Singers ; 
+@{SCAN_METHOD=ROW}
+SELECT *
+FROM Singers;
 ```
-
 
 ### PostgreSQL
 
 ```
-/*@ scan_method=row */ 
-SELECT * 
-FROM Singers ; 
+/*@ scan_method=row */
+SELECT *
+FROM Singers;
 ```
-
-
 
 ### Execution method
 
@@ -1156,26 +877,21 @@ the query optimizer decides which method to use for each individual operator.
 To enforce the batch-oriented execution method at the statement level, use a
 statement hint in your query:
 
-
-
 ### GoogleSQL
 
 ```
-@{ EXECUTION_METHOD = BATCH } 
-SELECT * 
-FROM Singers ; 
+@{EXECUTION_METHOD=BATCH}
+SELECT *
+FROM Singers;
 ```
-
 
 ### PostgreSQL
 
 ```
-/*@ EXECUTION_METHOD=BATCH */ 
-SELECT * 
-FROM Singers ; 
+/*@ EXECUTION_METHOD=BATCH */
+SELECT *
+FROM Singers;
 ```
-
-
 
 Although Google doesn't recommend disabling the automatic execution method set
 by Spanner, you can disable it and use the row-oriented
@@ -1184,26 +900,21 @@ execution method for troubleshooting purposes, such as diagnosing latency.
 To disable the automatic execution method and enforce the row-oriented execution
 method at the statement level, use a statement hint in your query:
 
-
-
 ### GoogleSQL
 
 ```
-@{ EXECUTION_METHOD = ROW } 
-SELECT * 
-FROM Singers ; 
+@{EXECUTION_METHOD=ROW}
+SELECT *
+FROM Singers;
 ```
-
 
 ### PostgreSQL
 
 ```
-/*@ EXECUTION_METHOD=ROW */ 
-SELECT * 
-FROM Singers ; 
+/*@ EXECUTION_METHOD=ROW */
+SELECT *
+FROM Singers;
 ```
-
-
 
 #### Check which execution method is enabled
 

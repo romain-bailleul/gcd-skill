@@ -3,127 +3,6 @@
 Source: https://berlin.devsitetest.how/secret-manager/docs/overview
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Security
-
-](https://berlin.devsitetest.how/docs/security)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Secret Manager
-
-](https://berlin.devsitetest.how/secret-manager/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/secret-manager/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Secret Manager overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Secret Manager is a secrets and credential management service
 that lets you store and manage sensitive data such as API keys, usernames, passwords,
 certificates, and more.
@@ -145,111 +24,21 @@ identified by a unique ID or timestamp.
 
 Using Secret Manager, you can do the following:
 
+- **Manage rollback, recovery, and auditing using versions**: Versions help you manage gradual rollouts and emergency rollback, If a secret is accidentally changed or compromised, you can revert to a previous, known-good version. This minimizes potential downtime and security breaches. Versioning maintains a historical record of changes made to a secret, including who made the changes and when. It helps you audit secret data and track any unauthorized access attempts. You can pin secret versions to specific workloads and add [aliases](/secret-manager/docs/assign-alias-to-secret-version) for easier access to secret data. You can also [disable](/secret-manager/docs/disable-secret-version) or [destroy](/secret-manager/docs/destroy-secret-version) secret versions that you don't require.
 
-- 
+- **Encrypt your secret data in transit and at rest**: All secrets are encrypted by default, both in transit using TLS and at rest with AES-256-bit encryption keys. For those requiring more granular control, you can encrypt your secret data with [Customer-Managed Encryption Keys (CMEK)](/secret-manager/docs/cmek). Using CMEK, you can generate new encryption keys or import existing ones to meet your specific requirements.
 
+- **Manage access to secrets using fine-grained Identity and Access Management (IAM) roles and conditions**: With [IAM roles and permissions](/secret-manager/docs/access-control), you can [provide granular access](/secret-manager/docs/manage-access-to-secrets) to specific Secret Manager resources. You can segregate responsibilities for accessing, managing, auditing, and rotating secrets.
 
+- **Ensure high availability and disaster recovery with secret replication**: You can [replicate your secrets](/secret-manager/docs/choosing-replication) across multiple regions to ensure high availability and disaster recovery for your applications regardless of their geographic location. You can choose between the following replication policies:
 
-**Manage rollback, recovery, and auditing using versions**: Versions help you
-manage gradual rollouts and emergency rollback, If a secret is accidentally changed
-or compromised, you can revert to a previous, known-good version. This minimizes
-potential downtime and security breaches. Versioning maintains a historical record
-of changes made to a secret, including who made the changes and when. It helps you
-audit secret data and track any unauthorized access attempts. You can pin secret
-versions to specific workloads and add
-[aliases](/secret-manager/docs/assign-alias-to-secret-version) for
-easier access to secret data. You can also
-[disable](/secret-manager/docs/disable-secret-version) or
-[destroy](/secret-manager/docs/destroy-secret-version) secret
-versions that you don't require.
+  - [Automatic replication](/secret-manager/docs/choosing-replication#automatic): Google Cloud Dedicated in Germany decides the regions considering availability and latency. You are only charged for one location.
 
+  - [User managed replication](/secret-manager/docs/choosing-replication#user-managed): You can select a custom set of regions depending on your requirements. You are charged per location.
 
+- **Rotate secrets automatically to meet your security and compliance requirements**: [Rotating your secrets](/secret-manager/docs/rotation-recommendations) protects against unauthorized access and data breaches. Regularly changing your secrets reduces the risk of stale or forgotten secrets and ensures compliance with many regulatory frameworks that require periodic rotation of sensitive credentials.
 
-
-- 
-
-
-
-**Encrypt your secret data in transit and at rest**: All secrets are
-encrypted by default, both in transit using TLS and at rest with AES-256-bit encryption
-keys. For those requiring more granular control, you can encrypt your secret data
-with [Customer-Managed
-Encryption Keys (CMEK)](/secret-manager/docs/cmek). Using CMEK, you can generate new encryption keys or import existing ones
-to meet your specific requirements.
-
-
-
-
-- 
-
-
-
-**Manage access to secrets using fine-grained Identity and Access Management (IAM) roles and conditions**:
-With [IAM roles and permissions](/secret-manager/docs/access-control),
-you can [provide granular access](/secret-manager/docs/manage-access-to-secrets)
-to specific Secret Manager resources. You can segregate responsibilities for accessing,
-managing, auditing, and rotating secrets.
-
-
-
-
-
-- 
-
-
-**Ensure high availability and disaster recovery with secret replication**: You
-can [replicate your secrets](/secret-manager/docs/choosing-replication)
-across multiple regions to ensure high availability and disaster recovery for your applications
-regardless of their geographic location. You can choose between the following replication policies:
-
-
-
-- 
-
-
-[Automatic replication](/secret-manager/docs/choosing-replication#automatic): Google Cloud Dedicated in Germany decides
-the regions considering availability and latency. You are only charged for one location.
-
-
-
-- 
-
-
-[User managed replication](/secret-manager/docs/choosing-replication#user-managed): You can
-select a custom set of regions depending on your requirements. You are charged per location.
-
-
-
-
-
-
-
-- 
-
-
-
-**Rotate secrets automatically to meet your security and compliance requirements**:
-[Rotating your secrets](/secret-manager/docs/rotation-recommendations)
-protects against unauthorized access and data breaches. Regularly changing your secrets reduces the risk
-of stale or forgotten secrets and ensures compliance with many regulatory frameworks
-that require periodic rotation of sensitive credentials.
-
-
-
-
-- 
-
-
-**Enforce data residency using regional secrets**:
-[Data residency](/architecture/framework/security/meet-regulatory-compliance-and-privacy-needs#control_data_residency)
-requires that certain types of data, often belonging to specific individuals or
-organizations, be stored within a defined geographic location. You can create
-[regional secrets](/secret-manager/docs/create-regional-secrets)
-and store your sensitive data within a specific location to comply with data sovereignty laws
-and regulations.
-
-
-
+- **Enforce data residency using regional secrets**: [Data residency](/architecture/framework/security/meet-regulatory-compliance-and-privacy-needs#control_data_residency) requires that certain types of data, often belonging to specific individuals or organizations, be stored within a defined geographic location. You can create [regional secrets](/secret-manager/docs/create-regional-secrets) and store your sensitive data within a specific location to comply with data sovereignty laws and regulations.
 
 ## Difference between secrets management and key management
 
@@ -264,45 +53,12 @@ You can use the following table to understand the key differences between Secret
 and a key management system, such as
 [Cloud Key Management Service(Cloud KMS)](/kms/docs).
 
-
-
-| 
-Feature | 
-Secret Manager | 
-Cloud KMS | 
-|
-
-| 
-Primary function | 
-Store, manage, and access secrets as binary blobs or text strings. | 
-Manage cryptographic keys and use them to encrypt or decrypt data. | 
-|
-
-| 
-Data stored | 
-Actual secret values. With the appropriate permissions, you can view the
-contents of the secret. | 
-Cryptographic keys. You can't view, extract, or export the actual
-cryptographic secrets (the bits and bytes) that are used for encryption and
-decryption operations. | 
-|
-
-| 
-Encryption | 
-Encrypts secrets at rest and in transit using
-Google Cloud-powered keys or customer-managed keys. | 
-Provides encryption and decryption capabilities for other services. | 
-|
-
-| 
-Typical use cases | 
-Store configuration information such as database passwords, API keys, or
-TLS certificates needed by an application at runtime. | 
-Handle large encryption workloads, such as encrypting rows in a database or
-encrypting binary data such as images and files. You can also use Cloud KMS
-to perform other cryptographic operations such as signing and verification. | 
-|
-
+| Feature | Secret Manager | Cloud KMS |
+| --- | --- | --- |
+| Primary function | Store, manage, and access secrets as binary blobs or text strings. | Manage cryptographic keys and use them to encrypt or decrypt data. |
+| Data stored | Actual secret values. With the appropriate permissions, you can view the contents of the secret. | Cryptographic keys. You can't view, extract, or export the actual cryptographic secrets (the bits and bytes) that are used for encryption and decryption operations. |
+| Encryption | Encrypts secrets at rest and in transit using Google Cloud-powered keys or customer-managed keys. | Provides encryption and decryption capabilities for other services. |
+| Typical use cases | Store configuration information such as database passwords, API keys, or TLS certificates needed by an application at runtime. | Handle large encryption workloads, such as encrypting rows in a database or encrypting binary data such as images and files. You can also use Cloud KMS to perform other cryptographic operations such as signing and verification. |
 
 ## Encryption of secrets
 
@@ -327,11 +83,9 @@ for details on how to configure and use customer-managed encryption keys.
 
 ## What's next
 
-- Learn about [Secret Manager differences in Google Cloud Dedicated
-versus Google Cloud](/secret-manager/docs/tpc-differences).
+- Learn about [Secret Manager differences in Google Cloud Dedicated versus Google Cloud](/secret-manager/docs/tpc-differences).
 
-- Learn how to
-[create a secret](/secret-manager/docs/creating-and-accessing-secrets).
+- Learn how to [create a secret](/secret-manager/docs/creating-and-accessing-secrets).
 
 - Learn how to [add a secret version](/secret-manager/docs/add-secret-version).
 

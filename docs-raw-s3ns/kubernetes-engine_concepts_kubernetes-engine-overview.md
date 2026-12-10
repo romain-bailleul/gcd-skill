@@ -3,164 +3,6 @@
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/kubernetes-engine-overview
 Last updated: 2026-12-04
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Application hosting
-
-](https://documentation.s3ns.fr/docs/application-hosting)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Kubernetes Engine (GKE)
-
-](https://documentation.s3ns.fr/kubernetes-engine/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/kubernetes-engine-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# GKE overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-[
-
-Autopilot
-
-
-](/kubernetes-engine/docs/concepts/autopilot-overview)
-
-
-
-
-
-
-
-
-
-[
-
-Standard
-
-
-](/kubernetes-engine/docs/concepts/choose-cluster-mode)
-
-
-
-
-
-
-
-
 This page provides an overview of Google Kubernetes Engine (GKE). GKE
 is a managed implementation of the [Kubernetes](https://kubernetes.io) open
 source container orchestration platform. Kubernetes was developed by Google,
@@ -174,16 +16,11 @@ Cloud de Confiance by S3NS's infrastructure.
 
 You can start exploring GKE in minutes.
 
-- 
+- [Get started in Cloud de Confiance console](https://console.cloud.s3nscloud.fr/kubernetes/overview/get-started)
 
-[Get started in Cloud de Confiance console](https://console.cloud.s3nscloud.fr/kubernetes/overview/get-started)
+- Try the [quickstart](/kubernetes-engine/docs/quickstarts/create-cluster) to create a cluster and deploy a sample workload.
 
-- Try the [quickstart](/kubernetes-engine/docs/quickstarts/create-cluster) to
-create a cluster and deploy a sample workload.
-
-- Read the
-[Autopilot overview](/kubernetes-engine/docs/concepts/autopilot-overview),
-which has guidance and resources for planning and operating your platform.
+- Read the [Autopilot overview](/kubernetes-engine/docs/concepts/autopilot-overview), which has guidance and resources for planning and operating your platform.
 
 ## When to use GKE
 
@@ -198,118 +35,16 @@ control plane and nodes, for you.
 The following table describes some of the benefits of using GKE
 as your managed Kubernetes platform:
 
-
-
-
-| 
-GKE benefits | 
-|
-
-| 
-Platform management | 
-
-
-
-
-- Fully-managed nodes in GKE
-[Autopilot mode](/kubernetes-engine/docs/concepts/autopilot-overview)
-with built-in hardening and best practice configurations automatically
-applied.
-
-- Managed upgrade experience with
-[release channels](/kubernetes-engine/docs/concepts/release-channels)
-to improve security, reliability, and compliance.
-
-- Flexible
-[maintenance windows and exclusions](/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions)
-that let you configure upgrade type and scope
-to meet business needs and architecture constraints.
-
-
-
-- Automatic scaling of nodes based on the number of Pods in the
-cluster with Autopilot mode.
-
-
-- [Node auto-repair](/kubernetes-engine/docs/concepts/node-auto-repair)
-to maintain node health and availability.
-
-
-
-
-
-| 
-|
-
-| 
-Improved security posture | 
-
-
-
-
-- Hardened node operating system for apps: [Container-Optimized OS](/container-optimized-os/docs/concepts/security).
-
-- [Built-in security measures](/kubernetes-engine/docs/concepts/autopilot-security).
-
-- [Automatic upgrades](/kubernetes-engine/docs/concepts/release-channels)
-to new GKE versions.
-
-
-
-
-| 
-|
-
-| 
-Cost optimization | 
-
-
-
-
-- 
-
-In Autopilot mode, pay only for the compute resources
-your running Pods request.
-
-
-
-
-
-- Minimized operational overhead in Autopilot mode because
-Cloud de Confiance manages both the
-nodes and the control plane.
-
-
-| 
-|
-
-| 
-Reliability and availability | 
-
-
-
-
-
-
-- Highly-available control plane and worker nodes in
-[Autopilot mode](/kubernetes-engine/docs/concepts/autopilot-overview).
-
-
-- [Proactive monitoring and recommendations](/kubernetes-engine/docs/deprecations)
-to mitigate potential workload disruptions caused by upcoming
-deprecations.
-
-
-
-| 
-|
-
-
+| GKE benefits | |
+| --- | --- |
+| Platform management | - Fully-managed nodes in GKE [Autopilot mode](/kubernetes-engine/docs/concepts/autopilot-overview) with built-in hardening and best practice configurations automatically applied. - Managed upgrade experience with [release channels](/kubernetes-engine/docs/concepts/release-channels) to improve security, reliability, and compliance. - Flexible [maintenance windows and exclusions](/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions) that let you configure upgrade type and scope to meet business needs and architecture constraints. - Automatic scaling of nodes based on the number of Pods in the cluster with Autopilot mode. - [Node auto-repair](/kubernetes-engine/docs/concepts/node-auto-repair) to maintain node health and availability. |
+| Improved security posture | - Hardened node operating system for apps: [Container-Optimized OS](/container-optimized-os/docs/concepts/security). - [Built-in security measures](/kubernetes-engine/docs/concepts/autopilot-security). - [Automatic upgrades](/kubernetes-engine/docs/concepts/release-channels) to new GKE versions. |
+| Cost optimization | - In Autopilot mode, pay only for the compute resources your running Pods request. - Minimized operational overhead in Autopilot mode because Cloud de Confiance manages both the nodes and the control plane. |
+| Reliability and availability | - Highly-available control plane and worker nodes in [Autopilot mode](/kubernetes-engine/docs/concepts/autopilot-overview). - [Proactive monitoring and recommendations](/kubernetes-engine/docs/deprecations) to mitigate potential workload disruptions caused by upcoming deprecations. |
 
 ## How GKE works
 
-A GKE environment consists of *nodes*, which are [Compute Engine
-virtual machines (VMs)](/compute), that are grouped together to form a *cluster*. You
+A GKE environment consists of *nodes*, which are [Compute Engine virtual machines (VMs)](/compute), that are grouped together to form a *cluster*. You
 package your apps (also called *workloads*) into containers. You deploy sets
 of containers as *Pods* to your nodes. You use the Kubernetes API to interact
 with your workloads, including administering, scaling, and monitoring.
@@ -333,7 +68,6 @@ GKE automatically upgrades the control plane and worker nodes of clusters to new
 
 For more information, see [About GKE cluster upgrades](/kubernetes-engine/upgrades).
 
-
 **Best practice**:
 
 To try less stable Kubernetes features in the *alpha* and *beta*
@@ -342,8 +76,6 @@ stages or to test upcoming Kubernetes minor versions, use
 You can also selectively [use Kubernetes beta APIs with GKE clusters](/kubernetes-engine/docs/how-to/use-beta-apis).
 Before you enable beta APIs in production clusters, review the
 [implications](/kubernetes-engine/docs/how-to/use-beta-apis#considerations-for-beta-apis).
-
-
 
 ### Modes of operation
 

@@ -3,91 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/overview/tpc-overview
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://documentation.s3ns.fr/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Cloud de Confiance by S3NS overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud de Confiance by S3NS is a cloud platform based in France
 that provides the benefits of Google's cloud technology and services, while
 offering strong data and operational sovereignty guarantees. Cloud de Confiance
@@ -127,21 +42,16 @@ unavailable feature or product.
 
 Other differences include:
 
-- Only identities from external identity providers are supported for
-authentication and authorization
+- Only identities from external identity providers are supported for authentication and authorization
 
-- Domain names are different from their Google Cloud
-counterparts. For example, the service endpoint domain name for the
-Compute Engine service is `compute.s3nsapis.fr` rather than `compute.googleapis.com`.
+- Domain names are different from their Google Cloud counterparts. For example, the service endpoint domain name for the Compute Engine service is `compute.s3nsapis.fr` rather than `compute.googleapis.com`.
 
-- Some Google Cloud tools and workflows are unavailable, or
-work slightly differently.
+- Some Google Cloud tools and workflows are unavailable, or work slightly differently.
 
 - Older Compute Engine machine types are unavailable.
 
 You can learn more about the differences between Cloud de Confiance
-and Google Cloud in [Key differences from
-Google Cloud](/docs/overview/tpc-key-differences). If you are
+and Google Cloud in [Key differences from Google Cloud](/docs/overview/tpc-key-differences). If you are
 already familiar with Google Cloud we recommend reviewing this
 information carefully before designing or implementing applications.
 
@@ -196,27 +106,13 @@ to build.
 
 There are multiple ways to interact with resources and services in Cloud de Confiance, including the following:
 
-- The [Cloud de Confiance console](https://console.cloud.s3nscloud.fr/) provides a web-based, graphical user
-interface that you can use to manage your Cloud de Confiance
-projects and resources.
+- The [Cloud de Confiance console](https://console.cloud.s3nscloud.fr/) provides a web-based, graphical user interface that you can use to manage your Cloud de Confiance projects and resources.
 
-- The [Google Cloud CLI](/sdk/gcloud) lets you manage development workflow and
-Cloud de Confiance resources directly from the
-command line. For example, you can create a Compute Engine virtual machine
-(VM) instance by running the `gcloud compute instances create` command in
-your shell environment.
+- The [Google Cloud CLI](/sdk/gcloud) lets you manage development workflow and Cloud de Confiance resources directly from the command line. For example, you can create a Compute Engine virtual machine (VM) instance by running the `gcloud compute instances create` command in your shell environment.
 
-- Our provided [client libraries](/apis/docs/client-libraries-explained) help
-you to interact with services programmatically in a variety of popular
-languages. Cloud Client Libraries provide an optimized developer experience by
-using each supported language's natural conventions and styles. They also
-reduce the boilerplate code you have to write because they're designed to
-enable you to work with service metaphors in mind, rather than
-implementation details or service API concepts.
+- Our provided [client libraries](/apis/docs/client-libraries-explained) help you to interact with services programmatically in a variety of popular languages. Cloud Client Libraries provide an optimized developer experience by using each supported language's natural conventions and styles. They also reduce the boilerplate code you have to write because they're designed to enable you to work with service metaphors in mind, rather than implementation details or service API concepts.
 
-- You can use an "infrastructure as code" (IaC) approach by using
-[Terraform](/docs/terraform) and the Google Cloud Terraform
-provider.
+- You can use an "infrastructure as code" (IaC) approach by using [Terraform](/docs/terraform) and the Google Cloud Terraform provider.
 
 You can learn more in [Interacting with Cloud de Confiance](/docs/get-started/interact-with-resources).
 
@@ -236,12 +132,9 @@ Each Cloud de Confiance project has the following:
 
 - A project name, which you provide.
 
-- A unique project ID, which you can provide or Cloud de Confiance
-can provide for you. All Cloud de Confiance
-project IDs are automatically prefixed with `s3ns:`.
+- A unique project ID, which you can provide or Cloud de Confiance can provide for you. All Cloud de Confiance project IDs are automatically prefixed with `s3ns:`.
 
-- A project number, which Cloud de Confiance
-provides.
+- A project number, which Cloud de Confiance provides.
 
 So, for example, the same project might have:
 
@@ -256,11 +149,9 @@ identifiers in commands and API calls. For example, you might specify that you
 want to use the project as your default for the Google Cloud CLI with the
 following command:
 
-
 ```
 gcloud config set project s3ns:ponycopter
 ```
-
 
 You can create multiple projects and use them to separate your work in whatever
 way makes sense for you. For example, you might have one project that can be
@@ -274,14 +165,11 @@ separate projects. Some resource names must be unique within Cloud de Confiance.
 Each project is associated with one billing account. Multiple projects can have
 their resource usage billed to the same account.
 
-For more information, see [Creating and managing
-projects](/resource-manager/docs/creating-managing-projects).
+For more information, see [Creating and managing projects](/resource-manager/docs/creating-managing-projects).
 
 ## What's next
 
-- Learn more about the differences between Cloud de Confiance
-and Google Cloud in [Key differences from
-Google Cloud](/docs/overview/tpc-key-differences).
+- Learn more about the differences between Cloud de Confiance and Google Cloud in [Key differences from Google Cloud](/docs/overview/tpc-key-differences).
 
 - Explore our available [products and services](https://documentation.s3ns.fr/products).
 

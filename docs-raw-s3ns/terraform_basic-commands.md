@@ -3,299 +3,95 @@
 Source: https://documentation.s3ns.fr/docs/terraform/basic-commands
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/terraform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://documentation.s3ns.fr/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Terraform on Google Cloud
-
-](https://documentation.s3ns.fr/docs/terraform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/docs/terraform/terraform-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Basic Terraform commands 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 To apply your Terraform configuration in a Cloud de Confiance project, complete the steps in the
 following sections.
 
 ## Prepare Cloud Shell
 
-
 - Launch [Cloud Shell](https://shell.cloud.google.com/).
 
-- 
-
-
-Set the default Cloud de Confiance project
-where you want to apply your Terraform configurations.
-
-
-
-
-You only need to run this command once per project, and you can run it in any directory.
-
+- Set the default Cloud de Confiance project where you want to apply your Terraform configurations. You only need to run this command once per project, and you can run it in any directory.
 
 ```
-export GOOGLE_CLOUD_PROJECT= PROJECT_ID 
+export GOOGLE_CLOUD_PROJECT=PROJECT_ID
 ```
 
-
-
-Environment variables are overridden if you set explicit values in the Terraform
-configuration file.
-
-
+Environment variables are overridden if you set explicit values in the Terraform configuration file.
 
 ## Prepare the directory
 
 Each Terraform configuration file must have its own directory (also
 called a *root module*).
 
-
-- 
-In [Cloud Shell](https://shell.cloud.google.com/), create a directory and a new
-file within that directory. The filename must have the
-`.tf` extension—for example `main.tf`. In this
-tutorial, the file is referred to as `main.tf`.
+- In [Cloud Shell](https://shell.cloud.google.com/), create a directory and a new file within that directory. The filename must have the `.tf` extension—for example `main.tf`. In this tutorial, the file is referred to as `main.tf`.
 
 ```
 mkdir DIRECTORY && cd DIRECTORY && touch main.tf
 ```
 
-
-
-- 
-
-
-If you are following a tutorial, you can copy the sample code in each section or step.
-
-
-
-Copy the sample code into the newly created `main.tf`.
-
-
-
-Optionally, copy the code from GitHub. This is recommended
-when the Terraform snippet is part of an end-to-end solution.
-
-
-
+- If you are following a tutorial, you can copy the sample code in each section or step. Copy the sample code into the newly created `main.tf`. Optionally, copy the code from GitHub. This is recommended when the Terraform snippet is part of an end-to-end solution.
 
 - Review and modify the sample parameters to apply to your environment.
 
 - Save your changes.
 
-- 
-Initialize Terraform. You only need to do this once per directory.
+- Initialize Terraform. You only need to do this once per directory.
 
 ```
 terraform init
 ```
 
-
-
-Optionally, to use the latest Google provider version, include the `-upgrade`
-option:
-
-
+Optionally, to use the latest Google provider version, include the `-upgrade` option:
 
 ```
 terraform init -upgrade
 ```
 
-
-
 ## Apply the changes
 
-
-- 
-Review the configuration and verify that the resources that Terraform is going to create or
-update match your expectations:
+- Review the configuration and verify that the resources that Terraform is going to create or update match your expectations:
 
 ```
 terraform plan
 ```
 
-
-
 Make corrections to the configuration as necessary.
 
-
-
-- 
-Apply the Terraform configuration by running the following command and entering `yes`
-at the prompt:
+- Apply the Terraform configuration by running the following command and entering `yes` at the prompt:
 
 ```
 terraform apply
 ```
 
-
-
 Wait until Terraform displays the "Apply complete!" message.
 
-
-
-- [Open your Cloud de Confiance project](https://console.cloud.s3nscloud.fr/) to view
-the results. In the Cloud de Confiance console, navigate to your resources in the UI to make sure
-that Terraform has created or updated them.
-
+- [Open your Cloud de Confiance project](https://console.cloud.s3nscloud.fr/) to view the results. In the Cloud de Confiance console, navigate to your resources in the UI to make sure that Terraform has created or updated them.
 
 ## Reformat
 
 To reformat your Terraform configuration in the standard style, enter the
 following command:
 
-
 ```
 terraform fmt
 ```
-
 
 ## Validate
 
 To check whether your configuration is valid, enter the following command:
 
-
 ```
 terraform validate
 ```
-
 
 ## Delete changes
 
 Remove resources previously applied with your Terraform configuration by running the following
 command and entering `yes` at the prompt:
 
-
 ```
 terraform destroy
 ```
-
 
 ## Specify the project ID
 

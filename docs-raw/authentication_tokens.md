@@ -3,162 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/authentication/tokens
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/authentication/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://berlin.devsitetest.how/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud SDK
-
-](https://berlin.devsitetest.how/sdk/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Authentication
-
-](https://berlin.devsitetest.how/docs/authentication)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/sdk/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Tokens overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This document and the [Token types](/docs/authentication/token-types) document
 cover the multiple tokens used by Google Cloud Dedicated in Germany for authentication and
 authorization. They're intended for people who want to learn how token-based
@@ -184,68 +28,42 @@ the form of a token, which is included in each API request.
 
 A user authentication token encodes the following information:
 
-- 
+- The identity of the user.
 
-The identity of the user.
+- The identity of the client.
 
-- 
-
-The identity of the client.
-
-- 
-
-Assurance that the client is allowed to act on behalf of the user.
+- Assurance that the client is allowed to act on behalf of the user.
 
 Authenticating the user and authorizing the client involves the following
 parties:
 
-- 
+- A user.
 
-A user.
+- A client that acts on behalf of the user.
 
-- 
+- An authorization server, which Google APIs rely on to authenticate the client.
 
-A client that acts on behalf of the user.
-
-- 
-
-An authorization server, which Google APIs rely on to authenticate the client.
-
-- 
-
-A Google Cloud Dedicated in Germany API that the client interacts with.
+- A Google Cloud Dedicated in Germany API that the client interacts with.
 
 Clients can't issue tokens themselves. Instead, they must work with an
 authorization server to do the following:
 
-- 
+- Authenticate the user.
 
-Authenticate the user.
+- Authenticate the client.
 
-- 
+- Authorize the client to act on the user's behalf.
 
-Authenticate the client.
-
-- 
-
-Authorize the client to act on the user's behalf.
-
-- 
-
-Issue a token to the client.
-
-
+- Issue a token to the client.
 
 A user who authenticates using
 [workforce identity federation](/iam/docs/workforce-identity-federation) and an
 external identity provider is a *workforce identity pool* principal. The
 principal has a principal identifier similar to the following:
 
-
 ```
-principal://iam.googleapis.com/locations/global/workforcePools/ POOL_ID /subject/raha@altostrat.com
+principal://iam.googleapis.com/locations/global/workforcePools/POOL_ID/subject/raha@altostrat.com
 ```
-
 
 ## Workload authentication
 
@@ -261,34 +79,20 @@ client.
 
 Workload authentication and authorization involves the following parties:
 
-- 
+- A workload, acting as both a client and a user, and on its own behalf.
 
-A workload, acting as both a client and a user, and on its own behalf.
+- An authorization server, which Google APIs rely on to authenticate the client.
 
-- 
-
-An authorization server, which Google APIs rely on to authenticate the client.
-
-- 
-
-A Google Cloud Dedicated in Germany API that the client interacts with.
+- A Google Cloud Dedicated in Germany API that the client interacts with.
 
 To access Google Cloud Dedicated in Germany APIs, clients must work with an authorization server to
 do the following:
 
-- 
+- Authenticate the client.
 
-Authenticate the client.
+- Authorize the client.
 
-- 
-
-Authorize the client.
-
-- 
-
-Issue a token to the client.
-
-
+- Issue a token to the client.
 
 An authenticated workload is also referred to as a principal, but workloads use
 different principal identifiers than users.
@@ -297,22 +101,18 @@ A workload that authenticates using a service account is a
 [*service account* principal](/architecture/identity/overview-google-authentication#service_account).
 The principal has a principal identifier similar to the following:
 
-
 ```
 serviceAccount:my-service-account@my-project.eu0.iam.gserviceaccount.com
 ```
-
 
 A workload that authenticates using
 [workload identity federation](/iam/docs/workload-identity-federation) is a
 *workload identity pool* principal. The principal has a principal identifier
 similar to the following:
 
-
 ```
-principal://iam.googleapis.com/projects/ PROJECT_NAME /locations/global/workloadIdentityPools/ POOL_ID /subject/ SUBJECT_ATTRIBUTE_VALUE 
+principal://iam.googleapis.com/projects/PROJECT_NAME/locations/global/workloadIdentityPools/POOL_ID/subject/SUBJECT_ATTRIBUTE_VALUE
 ```
-
 
 ## What's next
 

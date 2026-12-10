@@ -3,86 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/overview/tpc-billing
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://berlin.devsitetest.how/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Google Cloud Dedicated billing and pricing 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Pricing and billing information for Google Cloud Dedicated in Germany will be provided after this preview.
 
 ## What is Cloud Billing?
@@ -91,9 +11,7 @@ Cloud Billing is a collection of tools that help you track and
 understand your Google Cloud Dedicated in Germany spending, pay your
 bill, and optimize your costs. Because
 Google Cloud Dedicated is a local, isolated cloud
-based on Google Cloud, [not all Cloud Billing features
-that are available in Google Cloud can be used in
-Google Cloud Dedicated](/billing/docs/tpc-differences).
+based on Google Cloud, [not all Cloud Billing features that are available in Google Cloud can be used in Google Cloud Dedicated](/billing/docs/tpc-differences).
 
 A Cloud Billing account defines who pays for a given set of
 Google Cloud Dedicated resources. To use

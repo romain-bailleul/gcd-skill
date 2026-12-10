@@ -3,86 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/get-started-tpc/suggested-tutorials
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://berlin.devsitetest.how/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Suggested tutorials 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 The following are some suggestions for first quickstarts (basic tutorials) and
 tutorials to follow when getting started with
 Google Cloud Dedicated in Germany. Or go exploring!
@@ -92,45 +12,31 @@ Google Cloud Dedicated in Germany. Or go exploring!
 Note the following important differences from Google Cloud when
 following tutorials:
 
-- Cloud Build is not yet available in
-Google Cloud Dedicated in Germany.
+- Cloud Build is not yet available in Google Cloud Dedicated in Germany.
 
-- BigQuery public datasets are not available in
-Google Cloud Dedicated in Germany.
+- BigQuery public datasets are not available in Google Cloud Dedicated in Germany.
 
-- Cloud Shell is not yet available in
-Google Cloud Dedicated in Germany. Instead, set up your development
-environment locally or on a Google Cloud Dedicated in Germany VM
-with the following software:
+- Cloud Shell is not yet available in Google Cloud Dedicated in Germany. Instead, set up your development environment locally or on a Google Cloud Dedicated in Germany VM with the following software:
 
-- [Install Go](https://go.dev/doc/install)
+  - [Install Go](https://go.dev/doc/install)
 
-- [Install Docker](https://www.docker.com/get-started/)
+  - [Install Docker](https://www.docker.com/get-started/)
 
-- Install and set up the gcloud CLI following the instructions
-in [Set up the Google Cloud CLI](/docs/get-started-tpc/setup-gcloud)
+  - Install and set up the gcloud CLI following the instructions in [Set up the Google Cloud CLI](/docs/get-started-tpc/setup-gcloud)
 
-- 
-
-Default networks are not automatically created in new projects by design.
-Use these commands for manual setup before following the tutorials if you
-have not already followed our [minimal
-setup](/docs/get-started-tpc/set-up-organization/minimal-setup):
-
+- Default networks are not automatically created in new projects by design. Use these commands for manual setup before following the tutorials if you have not already followed our [minimal setup](/docs/get-started-tpc/set-up-organization/minimal-setup):
 
 ```
 gcloud compute networks create default
-gcloud compute firewall-rules create default-allow-internal --allow = tcp:1-65535,udp:1-65535,icmp --source-ranges 10 .128.0.0/9
-gcloud compute firewall-rules create default-allow-ssh --allow = tcp:22
-gcloud compute firewall-rules create default-allow-rdp --allow = tcp:3389
-gcloud compute firewall-rules create default-allow-icmp --allow = icmp
+gcloud compute firewall-rules create default-allow-internal --allow=tcp:1-65535,udp:1-65535,icmp --source-ranges 10.128.0.0/9
+gcloud compute firewall-rules create default-allow-ssh --allow=tcp:22
+gcloud compute firewall-rules create default-allow-rdp --allow=tcp:3389
+gcloud compute firewall-rules create default-allow-icmp --allow=icmp
 ```
-
 
 Particularly if you choose to explore beyond this recommended list of tutorials,
 be aware that additional differences from Google Cloud may apply
-to them. If in doubt, consult the [differences
-page](/docs/overview/gcd-documentation#differences) for the relevant service.
+to them. If in doubt, consult the [differences page](/docs/overview/gcd-documentation#differences) for the relevant service.
 
 ## Simplest quickstart (Compute Engine)
 

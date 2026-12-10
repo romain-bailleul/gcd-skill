@@ -3,103 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/get-started/authorization-access-control
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/get-started/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://documentation.s3ns.fr/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Authorization and access control 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Identity and Access Management (IAM) is a tool that lets you control who can do what in
 your Cloud de Confiance by S3NS environment.
 
@@ -124,17 +27,11 @@ permissions, you can use that role to access Cloud de Confiance resources.
 Generally, the workflow to perform an action on any resource in your
 Cloud de Confiance environment looks like this:
 
-- You want to perform an action on a resource—for example, upload an
-object to a Cloud Storage bucket—but you don't have the appropriate
-permissions. Without the permissions, you can't perform the action.
+- You want to perform an action on a resource—for example, upload an object to a Cloud Storage bucket—but you don't have the appropriate permissions. Without the permissions, you can't perform the action.
 
-- You can request the permissions you need from your IAM
-administrator through your preferred request management system or directly
-from the permission error message in the Cloud de Confiance console.
+- You can request the permissions you need from your IAM administrator through your preferred request management system or directly from the permission error message in the Cloud de Confiance console.
 
-- Your IAM administrator grants a role that contains the
-appropriate permissions to your user account. You can now
-perform the action.
+- Your IAM administrator grants a role that contains the appropriate permissions to your user account. You can now perform the action.
 
 ## Using IAM as an administrator
 
@@ -152,17 +49,9 @@ policy for the resource with the principal and the roles that you want to grant.
 
 Administrators can grant roles to principals on the following types of resources:
 
-- **Projects, folders, and organizations**: These resources are the container
-resources used to structure your [resource
-hierarchy](/iam/docs/resource-hierarchy-access-control). Roles that you grant
-on these container resources apply to all of the service-specific resources
-they contain.
+- **Projects, folders, and organizations**: These resources are the container resources used to structure your [resource hierarchy](/iam/docs/resource-hierarchy-access-control). Roles that you grant on these container resources apply to all of the service-specific resources they contain.
 
-- **Service-specific resources**: These resources are the features or components
-offered by a service. For example, Compute Engine has resources like
-instances, disks, and subnetworks. Granting roles on a service-specific
-resource provides more granular access control than granting roles on a
-container resource, because it limits a user's access to just that resource.
+- **Service-specific resources**: These resources are the features or components offered by a service. For example, Compute Engine has resources like instances, disks, and subnetworks. Granting roles on a service-specific resource provides more granular access control than granting roles on a container resource, because it limits a user's access to just that resource.
 
 ## Advanced access control with IAM
 
@@ -184,22 +73,12 @@ a user's access to resources.
 The following are some examples of other services that can affect a user's
 access:
 
-- [Access Context Manager](/access-context-manager/docs/overview):
-Access Context Manager lets you define fine-grained, attribute-based access
-control for projects and resources in Cloud de Confiance.
+- [Access Context Manager](/access-context-manager/docs/overview): Access Context Manager lets you define fine-grained, attribute-based access control for projects and resources in Cloud de Confiance.
 
-- [Organization Policy Service](/resource-manager/docs/organization-policy/overview):
-Organization Policy lets you configure constraints across your resource
-hierarchy to give you centralized and programmatic control over your
-organization's cloud resources.
+- [Organization Policy Service](/resource-manager/docs/organization-policy/overview): Organization Policy lets you configure constraints across your resource hierarchy to give you centralized and programmatic control over your organization's cloud resources.
 
-- [VPC Service Controls](/vpc-service-controls/docs/overview):
-VPC Service Controls lets you define perimeters that help protect the
-Cloud de Confiance resources and data of Cloud de Confiance services that
-you explicitly specify.
+- [VPC Service Controls](/vpc-service-controls/docs/overview): VPC Service Controls lets you define perimeters that help protect the Cloud de Confiance resources and data of Cloud de Confiance services that you explicitly specify.
 
 ## What's next
 
-- For a more in-depth description of the IAM system and
-how it works, see the [IAM
-overview page](/iam/docs/overview) in the IAM documentation.
+- For a more in-depth description of the IAM system and how it works, see the [IAM overview page](/iam/docs/overview) in the IAM documentation.

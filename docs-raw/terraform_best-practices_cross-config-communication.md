@@ -3,142 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/terraform/best-practices/cross-config-communication
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/terraform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://berlin.devsitetest.how/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Terraform on Google Cloud
-
-](https://berlin.devsitetest.how/docs/terraform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/docs/terraform/terraform-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Best practices for cross-configuration communication 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page provides guidelines and recommendations for
 cross-configuration communication when using Terraform for Google Cloud Dedicated.
 
@@ -154,9 +18,9 @@ single repository).
 
 The recommended way to share information between different Terraform
 configurations is by using remote state to reference other root modules.
-[Cloud Storage](https://www.terraform.io/docs/backends/types/gcs.html) 
+[Cloud Storage](https://www.terraform.io/docs/backends/types/gcs.html)
 or
-[Terraform Enterprise](https://www.terraform.io/docs/backends/types/terraform-enterprise.html) 
+[Terraform Enterprise](https://www.terraform.io/docs/backends/types/terraform-enterprise.html)
 are the preferred state backends.
 
 For querying resources that are not managed by Terraform, use data sources from

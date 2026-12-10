@@ -3,162 +3,6 @@
 Source: https://documentation.s3ns.fr/iam/docs/workforce-identity-federation
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/iam/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Security
-
-](https://documentation.s3ns.fr/docs/security)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-IAM
-
-](https://documentation.s3ns.fr/iam/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Identity and Access Management (IAM)
-
-](https://documentation.s3ns.fr/iam/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/iam/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Workforce Identity Federation 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 With Workforce Identity Federation, users in your external IdP
 can use single sign-on (SSO) to access Cloud de Confiance by S3NS resources.
 
@@ -207,8 +51,7 @@ determine the scope of access to Cloud de Confiance resources.
 
 ### Supported protocols
 
-You can use Workforce Identity Federation with any IdP that supports [OpenID
-Connect (OIDC)](https://openid.net/connect/) or [SAML 2.0](http://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html),
+You can use Workforce Identity Federation with any IdP that supports [OpenID Connect (OIDC)](https://openid.net/connect/) or [SAML 2.0](http://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html),
 such as Microsoft Entra ID, Active Directory Federation Services
 (AD FS), Okta, and others.
 
@@ -232,8 +75,7 @@ Pools let you do the following:
 
 - Define policies on a group of users that require similar access permissions.
 
-- Specify IdP-specific configuration information, including [attribute mapping](#attribute-mappings)
-and [attribute conditions](#attribute-conditions).
+- Specify IdP-specific configuration information, including [attribute mapping](#attribute-mappings) and [attribute conditions](#attribute-conditions).
 
 - Enable the Google Cloud CLI and API access for third-party identities.
 
@@ -245,11 +87,9 @@ see [Example: Multiple workforce identity pools](#example-multiple-workforce-poo
 Pools are configured at the [Cloud de Confiance organization level](/resource-manager/docs/cloud-platform-resource-hierarchy#organizations), which
 motivates the following considerations:
 
-- When you first set up Workforce Identity Federation for your
-organization, provide a unique ID for the pool. The pool ID must be globally unique across all workforce identity pools in Cloud de Confiance, and should clearly describe the identities it contains.
+- When you first set up Workforce Identity Federation for your organization, provide a unique ID for the pool. The pool ID must be globally unique across all workforce identity pools in Cloud de Confiance, and should clearly describe the identities it contains.
 
-- If you have the appropriate IAM permissions to view the pool,
-it can be referenced by its ID across all projects and folders within the organization.
+- If you have the appropriate IAM permissions to view the pool, it can be referenced by its ID across all projects and folders within the organization.
 
 ### Workforce identity pool providers
 
@@ -264,7 +104,7 @@ short-lived Cloud de Confiance access token in exchange.
 ### OIDC flow types
 
 For OIDC providers, Workforce Identity Federation supports both
-[authorization code flow](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth) 
+[authorization code flow](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth)
 and [implicit flow](https://openid.net/specs/openid-connect-core-1_0.html#ImplicitFlowAuth).
 Authorization code flow is considered to be the most secure, because
 tokens are returned from the IdP in a separate, secure backend transaction,
@@ -309,126 +149,47 @@ limit, the sign-in attempt will fail.
 
 The attributes are as follows:
 
-- 
+- `google.subject` (Required): a unique identifier for the authenticating user. It is *often the subject assertion of the JWT*, because Cloud Audit Logs logs record the contents of this field as the principal. You can use this field to configure IAM for authorization decisions. We recommend that you don't use a mutable value because if you change the value in your IdP's user directory, the user loses access. The maximum length is 127 bytes.
 
-`google.subject` (Required): a unique identifier for the authenticating
-user. It is *often the subject assertion of the JWT*, because
-Cloud Audit Logs logs record the contents of this field as the principal.
-You can use this field to configure IAM for authorization
-decisions. We recommend that you don't use a mutable value because if you
-change the value in your IdP's user directory, the user loses access.
+- `google.groups` (Optional): the collection of groups that the authenticating user is a member of. You can configure a logic expression using a subset of CEL that produces *an array of strings*. You can also use this field to configure IAM for authorization decisions. Limitations for `google.groups` are as follows:
 
-The maximum length is 127 bytes.
+  - We recommend that you limit the group name to 40 characters.
 
-- 
+  - If a single user belongs to more than 400 groups, that user's sign-in attempt will fail. To mitigate this, you must define a smaller set of groups in the assertion, and map only those groups that are used to federate the user to Cloud de Confiance.
 
-`google.groups` (Optional): the collection of groups that the authenticating
-user is a member of. You can configure a logic expression using a subset
-of CEL that produces *an array of strings*. You can also use this field
-to configure IAM for authorization decisions. Limitations
-for `google.groups` are as follows:
+  - If you use this attribute to grant access in IAM, every member in the mapped groups is granted access. Therefore, we recommend that you ensure that only authorized users in your organization can modify the membership of the mapped groups.
 
-- 
+- `google.display_name` (Optional): attribute that is *used to set the name* of the signed-in user in the Cloud de Confiance console. This attribute can't be used in IAM allow policies nor in the attribute condition. The maximum length is 100 bytes.
 
-We recommend that you limit the group name to 40 characters.
+- `google.profile_photo` (Optional): a URL of the user's thumbnail photo. We recommend the photo to be 400x400 pixels. When this attribute is set, the image is visible as the user's profile picture in the Cloud de Confiance console. If this value isn't set, or it can't be fetched, a generic user icon is displayed instead. This attribute can't be used in either IAM allow policies or in the attribute condition.
 
-- 
+- `google.posix_username` (Optional): a unique POSIX-compliant username string used for the following:
 
-If a single user belongs to more than 400 groups, that
-user's sign-in attempt will fail. To mitigate this, you must define a
-smaller set of groups in the assertion, and map only those groups that are
-used to federate the user to Cloud de Confiance.
+  - [SSH-in-browser](/compute/docs/ssh-in-browser).
 
-- 
+This attribute can't be used in IAM allow policies or in the attribute condition. The maximum length is 32 characters.
 
-If you use this attribute to grant access in IAM, every
-member in the mapped groups is granted access. Therefore, we recommend
-that you ensure that only authorized users in your organization can
-modify the membership of the mapped groups.
-
-- 
-
-`google.display_name` (Optional): attribute that is *used to set
-the name* of the signed-in user in the Cloud de Confiance console. This attribute
-can't be used in IAM allow policies nor in the attribute
-condition.
-
-The maximum length is 100 bytes.
-
-- 
-
-`google.profile_photo` (Optional): a URL of the user's thumbnail photo.
-We recommend the photo to be 400x400 pixels. When this attribute is set, the
-image is visible as the user's profile picture in the Cloud de Confiance console.
-If this value isn't set, or it can't be fetched, a generic user icon is
-displayed instead. This attribute can't be used in either IAM
-allow policies or in the attribute condition.
-
-- 
-
-`google.posix_username` (Optional): a unique POSIX-compliant username string
-used for the following:
-
-- 
-
-[SSH-in-browser](/compute/docs/ssh-in-browser).
-
-This attribute can't be used in IAM allow policies or in the
-attribute condition. The maximum length is 32 characters.
-
-- 
-
-`attribute. KEY ` (Optional): an external IdP-defined
-attribute that is present in a user's IdP token. You can use the custom
-attribute to define your authorization strategy in an IAM
-allow policy.
-
-For example, in your IdP, you can choose to define an attribute such as the
-user's cost center as `costcenter = "1234"`, and then refer to the
-principal in the following way:
-
+- `attribute.KEY` (Optional): an external IdP-defined attribute that is present in a user's IdP token. You can use the custom attribute to define your authorization strategy in an IAM allow policy. For example, in your IdP, you can choose to define an attribute such as the user's cost center as `costcenter = "1234"`, and then refer to the principal in the following way:
 
 ```
-principalSet://iam.googleapis.com/projects/ PROJECT_NUMBER /locations/global/workforcePools/ WORKFORCE_POOL_ID /attribute.costcenter/1234
+principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workforcePools/WORKFORCE_POOL_ID/attribute.costcenter/1234
 ```
 
-
-After you grant access on Cloud de Confiance resources to this principal
-identifier, all identities that are configured in the IdP to have the
-`costcenter` attribute set to `1234` have access to the resources.
-
-You can configure a maximum of 50 custom attribute mapping rules. The
-maximum size of each such rule is 2048 characters.
-
-Although we don't have restrictions on the attributes you can map here, we
-strongly recommend that you choose attributes whose values are stable. For
-example, an attribute like `attribute.job_description` might change for many
-reasons (such as improving its readability). As an alternative, consider using
-`attribute.role`. Changes to the latter indicate a change of assigned
-responsibility and align with changes in the access granted to the user.
+After you grant access on Cloud de Confiance resources to this principal identifier, all identities that are configured in the IdP to have the `costcenter` attribute set to `1234` have access to the resources. You can configure a maximum of 50 custom attribute mapping rules. The maximum size of each such rule is 2048 characters. Although we don't have restrictions on the attributes you can map here, we strongly recommend that you choose attributes whose values are stable. For example, an attribute like `attribute.job_description` might change for many reasons (such as improving its readability). As an alternative, consider using `attribute.role`. Changes to the latter indicate a change of assigned responsibility and align with changes in the access granted to the user.
 
 You can transform attribute values using [standard CEL functions](https://github.com/google/cel-spec/blob/master/doc/langdef.md). You can also use the following custom functions:
 
-- 
-
-The [`split` function](https://pkg.go.dev/github.com/google/cel-go/ext#readme-split)
-splits a string on the provided separator value. For example, to extract the attribute `username` from an email address attribute by splitting its value at the `@` and using the first string, use the following attribute mapping:
+- The [`split` function](https://pkg.go.dev/github.com/google/cel-go/ext#readme-split) splits a string on the provided separator value. For example, to extract the attribute `username` from an email address attribute by splitting its value at the `@` and using the first string, use the following attribute mapping:
 
 ```
 attribute.username=assertion.email.split("@")[0]
 ```
 
-
-- 
-
-The [`join` function](https://pkg.go.dev/github.com/google/cel-go/ext#readme-join)
-joins a list of strings on the provided separator value. For example, to populate the custom attribute `department` by concatenating a list of strings
-with `.` as a separator, use the following attribute mapping:
+- The [`join` function](https://pkg.go.dev/github.com/google/cel-go/ext#readme-join) joins a list of strings on the provided separator value. For example, to populate the custom attribute `department` by concatenating a list of strings with `.` as a separator, use the following attribute mapping:
 
 ```
 attribute.department=assertion.department.join(".")
 ```
-
 
 #### Attribute conditions
 
@@ -437,17 +198,9 @@ on the identity attributes that Cloud de Confiance accepts.
 
 The benefits of using attribute conditions include the following:
 
-- You can use attribute conditions to allow only a subset of external
-identities to authenticate to your Cloud de Confiance project. For example,
-you might want to allow only those identities that are in a specific
-team to sign in, especially if you are using a public IdP.
-For another example, you might want to allow your accounting team to sign
-in, but not your engineering team.
+- You can use attribute conditions to allow only a subset of external identities to authenticate to your Cloud de Confiance project. For example, you might want to allow only those identities that are in a specific team to sign in, especially if you are using a public IdP. For another example, you might want to allow your accounting team to sign in, but not your engineering team.
 
-- Attribute conditions let you prevent credentials intended for use with
-another platform from being used with Cloud de Confiance, and vice-versa.
-This helps avoid the [confused deputy problem](https://wikipedia.org/wiki/Confused_deputy_problem).
-
+- Attribute conditions let you prevent credentials intended for use with another platform from being used with Cloud de Confiance, and vice-versa. This helps avoid the [confused deputy problem](https://wikipedia.org/wiki/Confused_deputy_problem).
 
 #### Attribute conditions for multi-tenant IdPs
 
@@ -497,54 +250,17 @@ For more information, see
 [SCIM provisioning for Workforce Identity Federation](/iam/docs/workforce-identity-federation-scim)
 and [Configure your identity provider for Gemini Enterprise](/gemini/enterprise/docs/configure-identity-provider).
 
-
-
-
-
 ## Workforce principal identifiers for allow policies
 
 The following table shows the principal identifiers that you can use to grant roles
 to individual users and groups of users.
 
-
-
-
-| 
-Identities | 
-Identifier format | 
-|
-
-
-
-| 
-Single identity in a workforce identity pool | 
-
-`principal://iam.googleapis.com/locations/global/workforcePools/ POOL_ID /subject/ SUBJECT_ATTRIBUTE_VALUE `
-| 
-|
-
-| 
-All workforce identities in a group | 
-
-`principalSet://iam.googleapis.com/locations/global/workforcePools/ POOL_ID /group/ GROUP_ID `
-| 
-|
-
-| 
-All workforce identities with a specific attribute value | 
-
-`principalSet://iam.googleapis.com/locations/global/workforcePools/ POOL_ID /attribute. ATTRIBUTE_NAME / ATTRIBUTE_VALUE `
-| 
-|
-
-| 
-All identities in a workforce identity pool | 
-
-`principalSet://iam.googleapis.com/locations/global/workforcePools/ POOL_ID /*`
-| 
-|
-
-
+| Identities | Identifier format |
+| --- | --- |
+| Single identity in a workforce identity pool | `principal://iam.googleapis.com/locations/global/workforcePools/POOL_ID/subject/SUBJECT_ATTRIBUTE_VALUE` |
+| All workforce identities in a group | `principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/group/GROUP_ID` |
+| All workforce identities with a specific attribute value | `principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/attribute.ATTRIBUTE_NAME/ATTRIBUTE_VALUE` |
+| All identities in a workforce identity pool | `principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/*` |
 
 For a complete list of principal identifiers, see
 [Principal identifiers](/iam/docs/principal-identifiers).
@@ -608,41 +324,26 @@ workforce.
 To do this, Enterprise Example Organization's Admin performs the following
 tasks:
 
-- 
+- Create an identity such as `partner-organization-admin@example.com` for the Partner Example Organization administrator in Enterprise Example Organization's IdP, which is already configured in the pool called `enterprise-example-organization-employees`.
 
-Create an identity such as `partner-organization-admin@example.com` for the
-Partner Example Organization administrator in Enterprise Example
-Organization's IdP, which is already configured in the pool called
-`enterprise-example-organization-employees`.
+- Create a new workforce pool called `example-organization-partner`.
 
-- 
-
-Create a new workforce pool called `example-organization-partner`.
-
-- 
-
-Create the following allow policy for the `example-organization-partner`
-pool:
-
+- Create the following allow policy for the `example-organization-partner` pool:
 
 ```
-{ 
-"bindings" : [ 
-{ 
-"role" : "roles/iam.workforcePoolEditor" , 
-"members" : [ 
-"principalSet://iam.googleapis.com/locations/global/workforcePools/enterprise-example-organization-employees/subject/partner-organization-admin@example.com" 
-] 
-} 
-] 
-} 
+{
+  "bindings": [
+    {
+      "role": "roles/iam.workforcePoolEditor",
+      "members": [
+        "principalSet://iam.googleapis.com/locations/global/workforcePools/enterprise-example-organization-employees/subject/partner-organization-admin@example.com"
+      ]
+    }
+  ]
+}
 ```
 
-
-- 
-
-Grant roles for the `example-organization-partner` pool on the resources they
-need access to in Enterprise Example Organization's organization.
+- Grant roles for the `example-organization-partner` pool on the resources they need access to in Enterprise Example Organization's organization.
 
 Partner Example Organization's administrator can now configure the
 `example-organization-partner` pool to connect with their IdP. They can then
@@ -687,19 +388,17 @@ resources directly to perimeters. The following egress rules allow requests orig
 the perimeter to reach the Workforce STS APIs that interact with
 organization-level Workforce pools:
 
-
 ```
-- egressTo : 
-operations : 
-- serviceName : 'sts.googleapis.com' 
-methodSelectors : 
-- method : '*' 
-resources : 
-- '*' 
-egressFrom : 
-identityType : ANY_IDENTITY 
+- egressTo:
+    operations:
+      - serviceName: 'sts.googleapis.com'
+        methodSelectors:
+          - method: '*'
+    resources:
+      - '*'
+  egressFrom:
+    identityType: ANY_IDENTITY
 ```
-
 
 ### Workforce Identity Federation and Essential Contacts
 
@@ -721,12 +420,11 @@ removes the banner.
 
 - Review [Best practices for using Workforce Identity Federation](/iam/docs/best-practices-workforce-identity-federation).
 
-- To learn how to set up Workforce Identity Federation, see [Configuring Workforce Identity Federation](/iam/docs/configuring-workforce-identity-federation).
-For IdP-specific instructions, see the following:
+- To learn how to set up Workforce Identity Federation, see [Configuring Workforce Identity Federation](/iam/docs/configuring-workforce-identity-federation). For IdP-specific instructions, see the following:
 
-- [Configure Workforce Identity Federation with Microsoft Entra ID and sign in users](/iam/docs/workforce-sign-in-microsoft-entra-id)
+  - [Configure Workforce Identity Federation with Microsoft Entra ID and sign in users](/iam/docs/workforce-sign-in-microsoft-entra-id)
 
-- [Configure Workforce Identity Federation with Okta and sign in users](/iam/docs/workforce-sign-in-okta)
+  - [Configure Workforce Identity Federation with Okta and sign in users](/iam/docs/workforce-sign-in-okta)
 
 - [Obtain short-lived tokens for Workforce Identity Federation](/iam/docs/workforce-obtaining-short-lived-credentials)
 

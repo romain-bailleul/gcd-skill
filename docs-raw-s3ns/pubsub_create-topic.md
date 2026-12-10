@@ -3,161 +3,6 @@
 Source: https://documentation.s3ns.fr/pubsub/docs/create-topic
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/pubsub/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Data analytics
-
-](https://documentation.s3ns.fr/docs/data)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Pub/Sub
-
-](https://documentation.s3ns.fr/pubsub/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/pubsub/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Create a topic 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Within Pub/Sub, a topic is a named resource that represents
 a feed of messages. You must create a topic before you can publish or subscribe
 to it. Pub/Sub supports two kinds of topics: a standard topic and
@@ -172,87 +17,11 @@ the client library, or the Pub/Sub API.
 
 ## Before you begin
 
-- 
+- Learn about [the Pub/Sub service and its terminology](/pubsub/docs/pubsub-basics).
 
-Learn about [the Pub/Sub service and its terminology](/pubsub/docs/pubsub-basics).
-
-- 
-
-Learn about the [publish process](/pubsub/docs/publish-message-overview).
+- Learn about the [publish process](/pubsub/docs/publish-message-overview).
 
 ### Required roles and permissions
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 To get the permissions that
 you need to create a topic,
@@ -261,69 +30,23 @@ ask your administrator to grant you the
 Pub/Sub Editor(`roles/pubsub.editor`)
 IAM role on your project.
 
-
-
-
-
-
 For more information about granting roles, see [Manage access to projects, folders, and organizations](/iam/docs/granting-changing-revoking-access).
-
-
-
-
-
-
-
 
 This predefined role contains
 
 the permissions required to create a topic. To see the exact permissions that are
 required, expand the **Required permissions** section:
 
-
-
-
-
-
 #### Required permissions
-
-
 
 The following permissions are required to create a topic:
 
-
-
-
-
-- 
-Grant this permission to create a topic on the project:
-`pubsub.topics.create`
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Grant this permission to create a topic on the project: `pubsub.topics.create`
 
 You might also be able to get
 these permissions
 with [custom roles](/iam/docs/creating-custom-roles) or
 other [predefined roles](/iam/docs/roles-overview#predefined).
-
-
-
-
-
-
-
-
 
 You can configure access control at the project level and at the individual
 resource level. You can create a subscription in one project and
@@ -340,7 +63,6 @@ When you create or update a topic, you must specify its properties.
 Adds a default subscription to the Pub/Sub topic.
 You can create another subscription for the topic after the topic is created.
 The default subscription has the following properties:
-
 
 - Subscription ID of `-sub`
 
@@ -361,25 +83,15 @@ from external sources into a topic so that you can use the
 features of Cloud de Confiance. To create an import topic for
 ingestion, see the following:
 
-- 
+- [Create an Amazon Kinesis Data Streams import topic](/pubsub/docs/create-aws-kinesis-import-topic)
 
-[Create an Amazon Kinesis Data Streams import topic](/pubsub/docs/create-aws-kinesis-import-topic)
+- [Create a Cloud Storage import topic](/pubsub/docs/create-cloud-storage-import-topic)
 
-- 
+- [Create an Azure Event Hubs topic](/pubsub/docs/create-azure-event-hub-import-topic)
 
-[Create a Cloud Storage import topic](/pubsub/docs/create-cloud-storage-import-topic)
+- [Create an Amazon MSK topic](/pubsub/docs/create-amazon-msk-import-topic)
 
-- 
-
-[Create an Azure Event Hubs topic](/pubsub/docs/create-azure-event-hub-import-topic)
-
-- 
-
-[Create an Amazon MSK topic](/pubsub/docs/create-amazon-msk-import-topic)
-
-- 
-
-[Create a Confluent Cloud topic](/pubsub/docs/create-confluent-cloud-import-topic)
+- [Create a Confluent Cloud topic](/pubsub/docs/create-confluent-cloud-import-topic)
 
 ### Enable topic message retention
 
@@ -400,14 +112,11 @@ might discard the message regardless of its acknowledgment state.
 To view metrics about retained messages, use the following Cloud Monitoring
 metrics:
 
-- [`topic/num_retained_messages`](/monitoring/api/metrics_gcp_p_z#pubsub/topic/num_retained_messages):
-The number of retained messages
+- [`topic/num_retained_messages`](/monitoring/api/metrics_gcp_p_z#pubsub/topic/num_retained_messages): The number of retained messages
 
-- [`topic/oldest_retained_message_age`](/monitoring/api/metrics_gcp_p_z#pubsub/topic/oldest_retained_message_age):
-The age of the oldest retained message
+- [`topic/oldest_retained_message_age`](/monitoring/api/metrics_gcp_p_z#pubsub/topic/oldest_retained_message_age): The age of the oldest retained message
 
-- [`topic/retained_bytes`](/monitoring/api/metrics_gcp_p_z#pubsub/topic/retained_bytes):
-The total size of the retained messages, in bytes
+- [`topic/retained_bytes`](/monitoring/api/metrics_gcp_p_z#pubsub/topic/retained_bytes): The total size of the retained messages, in bytes
 
 ### Export message data to BigQuery
 
@@ -461,88 +170,33 @@ For more information about creating a key, see [Configure message encryption](/p
 
 Create a topic before you can publish or subscribe to it.
 
-
-
 ### Console
 
 To create a topic, follow these steps:
 
-- 
+- In the Cloud de Confiance console, go to the Pub/Sub **Create topic** page. [Go to Create topic](https://console.cloud.s3nscloud.fr/cloudpubsub/topic/create)
 
-In the Cloud de Confiance console, go to the Pub/Sub **Create topic**
-page.
+- In the **Topic ID** field, enter an ID for your topic. For more information about naming topics, see the [naming guidelines](/pubsub/docs/pubsub-basics#resource_names).
 
-[Go to Create topic](https://console.cloud.s3nscloud.fr/cloudpubsub/topic/create)
+- To create a [default subscription](#add_a_default_subscription) for the topic, select **Add a default subscription**. This option is enabled by default.
 
-- 
+- Optional. To use a schema with the topic, click **Use a schema** and provide the schema. For more information, see [Create and associate a schema when you create a topic](/pubsub/docs/associate-schema-topic#create-schema-when-creating-topic).
 
-In the **Topic ID** field, enter an ID for your topic. For more information
-about naming topics, see the
-[naming guidelines](/pubsub/docs/pubsub-basics#resource_names).
+- For a standard topic, leave **Enable ingestion** unselected.
 
-- 
+- Optional. To retain messages after they are published, select **Enable message retention**. Select the retention period in days, hours, and minutes. For more information, see [Enable message retention](#enable_message_retention).
 
-To create a [default subscription](#add_a_default_subscription) for the
-topic, select **Add a default subscription**. This option is enabled by
-default.
+- Optional. To export published messages to a BigQuery table, select **Export data to BigQuery** and enter the details for the table. For more information, see [Create BigQuery subscriptions](/pubsub/docs/create-bigquery-subscription).
 
-- 
+- Optional. To back up published messages to a Cloud Storage bucket, select **Backup message data to Cloud Storage** and enter the details for the Cloud Storage bucket. For more information, see [Create Cloud Storage subscriptions](/pubsub/docs/create-cloudstorage-subscription).
 
-Optional. To use a schema with the topic, click **Use a schema** and
-provide the schema. For more information, see
-[Create and associate a schema when you create a topic](/pubsub/docs/associate-schema-topic#create-schema-when-creating-topic).
+- Optional. Under **Transforms**, add one or more [Single Message Transforms](/pubsub/docs/smts/smts-overview) (SMTs) to manipulate and filter message data. For more information, see [Create a topic with SMTs](/pubsub/docs/smts/create-topic-smt).
 
-- 
+- Optional. To use a customer-managed encryption key (CMEK) to encrypt messages, select **Cloud KMS key**. By default, Pub/Sub uses Google default encryption, which doesn't require a CMEK. For more information, see [Configure message encryption](/pubsub/docs/encryption).
 
-For a standard topic, leave **Enable ingestion** unselected.
+- Optional. To manage the keys associated with the topic, click add**Manage keys**. For more information, see [Tags overview](/resource-manager/docs/tags/tags-overview).
 
-- 
-
-Optional. To retain messages after they are published, select
-**Enable message retention**. Select the retention period in days, hours,
-and minutes. For more information, see
-[Enable message retention](#enable_message_retention).
-
-- 
-
-Optional. To export published messages to a BigQuery table,
-select **Export data to BigQuery** and enter the details for the table.
-For more information, see
-[Create BigQuery subscriptions](/pubsub/docs/create-bigquery-subscription).
-
-- 
-
-Optional. To back up published messages to a Cloud Storage bucket,
-select **Backup message data to Cloud Storage** and enter the details for
-the Cloud Storage bucket. For more information, see
-[Create Cloud Storage subscriptions](/pubsub/docs/create-cloudstorage-subscription).
-
-- 
-
-Optional. Under **Transforms**, add one or more
-[Single Message Transforms](/pubsub/docs/smts/smts-overview) (SMTs) to
-manipulate and filter message data. For more information, see
-[Create a topic with SMTs](/pubsub/docs/smts/create-topic-smt).
-
-- 
-
-Optional. To use a customer-managed encryption key (CMEK) to encrypt
-messages, select **Cloud KMS key**. By default, Pub/Sub
-uses Google default encryption, which doesn't require a CMEK. For more
-information, see [Configure message encryption](/pubsub/docs/encryption).
-
-- 
-
-Optional. To manage the keys associated with the topic, click
-add **Manage keys**. For more
-information, see
-[Tags overview](/resource-manager/docs/tags/tags-overview).
-
-- 
-
-Click **Create topic**.
-
-
+- Click **Create topic**.
 
 ### gcloud
 
@@ -550,13 +204,9 @@ To create a topic, run the
 [`gcloud pubsub topics create`](/sdk/gcloud/reference/pubsub/topics/create)
 command:
 
-
 ```
-gcloud pubsub topics create TOPIC_ID 
+gcloud pubsub topics create TOPIC_ID
 ```
-
-
-
 
 ### REST
 
@@ -569,12 +219,10 @@ header. To obtain an access token for the current Application Default
 Credentials:
 [`gcloud auth application-default print-access-token`](/sdk/gcloud/reference/auth/application-default/print-access-token).
 
-
 ```
-PUT https://pubsub.googleapis.com/v1/projects/ PROJECT_ID /topics/ TOPIC_ID 
-Authorization: Bearer ACCESS_TOKEN 
+PUT https://pubsub.googleapis.com/v1/projects/PROJECT_ID/topics/TOPIC_ID
+Authorization: Bearer ACCESS_TOKEN
 ```
-
 
 Where:
 
@@ -584,588 +232,300 @@ Where:
 
 Response:
 
-
 ```
-{ 
-"name" : "projects/ PROJECT_ID /topics/ TOPIC_ID " 
-} 
+{
+"name": "projects/PROJECT_ID/topics/TOPIC_ID"
+}
 ```
-
 
 ### C++
-
-
 
 Before trying this sample, follow the C++ setup instructions in
 [Quickstart: Using Client Libraries](/pubsub/docs/create-topic-client-libraries).
 For more information, see the [Pub/Sub C++ API reference documentation](https://googleapis.dev/cpp/google-cloud-pubsub/latest/).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-namespace pubsub = :: google :: cloud :: pubsub ; 
-namespace pubsub_admin = :: google :: cloud :: pubsub_admin ; 
-[]( pubsub_admin :: TopicAdminClient client , std :: string project_id , 
-std :: string topic_id ) { 
-auto topic = client . CreateTopic ( 
-pubsub :: Topic ( std :: move ( project_id ), std :: move ( topic_id )). FullName ()); 
-// Note that kAlreadyExists is a possible error when the library retries. 
-if ( topic . status (). code () == google :: cloud :: StatusCode :: kAlreadyExists ) { 
-std :: cout "The topic already exists \n " ; 
-return ; 
-} 
-if ( ! topic ) throw std :: move ( topic ). status (); 
+namespace pubsub = ::google::cloud::pubsub;
+namespace pubsub_admin = ::google::cloud::pubsub_admin;
+[](pubsub_admin::TopicAdminClient client, std::string project_id,
+   std::string topic_id) {
+  auto topic = client.CreateTopic(
+      pubsub::Topic(std::move(project_id), std::move(topic_id)).FullName());
+  // Note that kAlreadyExists is a possible error when the library retries.
+  if (topic.status().code() == google::cloud::StatusCode::kAlreadyExists) {
+    std::cout << "The topic already exists\n";
+    return;
+  }
+  if (!topic) throw std::move(topic).status();
 
-std :: cout "The topic was successfully created: " topic - > DebugString () 
-" \n " ; 
-} 
+  std::cout << "The topic was successfully created: " << topic->DebugString()
+            << "\n";
+}
 ```
-
-
-
-
 
 ### C#
-
-
 
 Before trying this sample, follow the C# setup instructions in
 [Quickstart: Using Client Libraries](/pubsub/docs/create-topic-client-libraries).
 For more information, see the [Pub/Sub C# API reference documentation](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.PubSub.V1/latest).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-using [ Google.Cloud.PubSub.V1 ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.PubSub.V1/latest/Google.Cloud.PubSub.V1.html) ; 
-using [ Grpc.Core ](https://documentation.s3ns.fr/dotnet/docs/reference/Grpc.Core/latest/Grpc.Core.html) ; 
-using System ; 
+using Google.Cloud.PubSub.V1;
+using Grpc.Core;
+using System;
 
-public class CreateTopicSample 
-{ 
-public Topic CreateTopic ( string projectId , string topicId ) 
-{ 
-[ PublisherServiceApiClient ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.PubSub.V1/latest/Google.Cloud.PubSub.V1.PublisherServiceApiClient.html) publisher = [ PublisherServiceApiClient ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.PubSub.V1/latest/Google.Cloud.PubSub.V1.PublisherServiceApiClient.html) . [ Create ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.PubSub.V1/latest/Google.Cloud.PubSub.V1.PublisherServiceApiClient.html#Google_Cloud_PubSub_V1_PublisherServiceApiClient_Create) (); 
-var topicName = [ TopicName ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.PubSub.V1/latest/Google.Cloud.PubSub.V1.TopicName.html) . [ FromProjectTopic ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.PubSub.V1/latest/Google.Cloud.PubSub.V1.TopicName.html#Google_Cloud_PubSub_V1_TopicName_FromProjectTopic_System_String_System_String_) ( projectId , topicId ); 
-[ Topic ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.PubSub.V1/latest/Google.Cloud.PubSub.V1.Topic.html) topic = null ; 
+public class CreateTopicSample
+{
+    public Topic CreateTopic(string projectId, string topicId)
+    {
+        PublisherServiceApiClient publisher = PublisherServiceApiClient.Create();
+        var topicName = TopicName.FromProjectTopic(projectId, topicId);
+        Topic topic = null;
 
-try 
-{ 
-topic = publisher . [ CreateTopic ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.PubSub.V1/latest/Google.Cloud.PubSub.V1.PublisherServiceApiClient.html#Google_Cloud_PubSub_V1_PublisherServiceApiClient_CreateTopic_Google_Cloud_PubSub_V1_Topic_Google_Api_Gax_Grpc_CallSettings_) ( topicName ); 
-Console . WriteLine ( $"Topic {topic.[Name](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.PubSub.V1/latest/Google.Cloud.PubSub.V1.Topic.html#Google_Cloud_PubSub_V1_Topic_Name)} created." ); 
-} 
-catch ( [ RpcException ](https://documentation.s3ns.fr/dotnet/docs/reference/Grpc.Core/latest/Grpc.Core.RpcException.html) e ) when ( e . [ Status ](https://documentation.s3ns.fr/dotnet/docs/reference/Grpc.Core/latest/Grpc.Core.Status.html) . [ StatusCode ](https://documentation.s3ns.fr/dotnet/docs/reference/Grpc.Core/latest/Grpc.Core.StatusCode.html) == [ StatusCode ](https://documentation.s3ns.fr/dotnet/docs/reference/Grpc.Core/latest/Grpc.Core.StatusCode.html) . [ AlreadyExists ](https://documentation.s3ns.fr/dotnet/docs/reference/Grpc.Core/latest/Grpc.Core.StatusCode.html#Grpc_Core_StatusCode_AlreadyExists) ) 
-{ 
-Console . WriteLine ( $"Topic {topicName} already exists." ); 
-} 
-return topic ; 
-} 
-} 
+        try
+        {
+            topic = publisher.CreateTopic(topicName);
+            Console.WriteLine($"Topic {topic.Name} created.");
+        }
+        catch (RpcException e) when (e.Status.StatusCode == StatusCode.AlreadyExists)
+        {
+            Console.WriteLine($"Topic {topicName} already exists.");
+        }
+        return topic;
+    }
+}
 ```
-
-
-
-
 
 ### Go
 
 The following sample uses the major version of the Go Pub/Sub client library (v2). If you are still using the v1 library, see
 [the migration guide to v2](https://github.com/googleapis/google-cloud-go/blob/main/pubsub/MIGRATING.md).
-To see a list of v1 code samples, see [
-the deprecated code samples](/pubsub/docs/samples?language=golang&text=deprecated).
+To see a list of v1 code samples, see [the deprecated code samples](/pubsub/docs/samples?language=golang&text=deprecated).
 
 Before trying this sample, follow the Go setup instructions in
 [Quickstart: Using Client Libraries](/pubsub/docs/create-topic-client-libraries).
 For more information, see the [Pub/Sub Go API reference documentation](https://pkg.go.dev/cloud.google.com/go/pubsub/v2).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-import ( 
-"context" 
-"fmt" 
-"io" 
+import (
+	"context"
+	"fmt"
+	"io"
 
-"cloud.google.com/go/pubsub/v2" 
-"cloud.google.com/go/pubsub/v2/apiv1/pubsubpb" 
-) 
+	"cloud.google.com/go/pubsub/v2"
+	"cloud.google.com/go/pubsub/v2/apiv1/pubsubpb"
+)
 
-func create ( w io . Writer , projectID , topicID string ) error { 
-// projectID := "my-project-id" 
-// topicID := "my-topic" 
-ctx := context . Background () 
-client , err := pubsub . NewClient ( ctx , projectID ) 
-if err != nil { 
-return fmt . Errorf ( "pubsub.NewClient: %w" , err ) 
-} 
-defer client . Close () 
+func create(w io.Writer, projectID, topicID string) error {
+	// projectID := "my-project-id"
+	// topicID := "my-topic"
+	ctx := context.Background()
+	client, err := pubsub.NewClient(ctx, projectID)
+	if err != nil {
+		return fmt.Errorf("pubsub.NewClient: %w", err)
+	}
+	defer client.Close()
 
-topic := & pubsubpb . Topic { 
-Name : fmt . Sprintf ( "projects/%s/topics/%s" , projectID , topicID ), 
-} 
-t , err := client . TopicAdminClient . CreateTopic ( ctx , topic ) 
-if err != nil { 
-return fmt . Errorf ( "CreateTopic: %w" , err ) 
-} 
-fmt . Fprintf ( w , "Topic created: %v\n" , t ) 
-return nil 
-} 
+	topic := &pubsubpb.Topic{
+		Name: fmt.Sprintf("projects/%s/topics/%s", projectID, topicID),
+	}
+	t, err := client.TopicAdminClient.CreateTopic(ctx, topic)
+	if err != nil {
+		return fmt.Errorf("CreateTopic: %w", err)
+	}
+	fmt.Fprintf(w, "Topic created: %v\n", t)
+	return nil
+}
 ```
-
-
-
-
 
 ### Java
-
-
 
 Before trying this sample, follow the Java setup instructions in
 [Quickstart: Using Client Libraries](/pubsub/docs/create-topic-client-libraries).
 For more information, see the [Pub/Sub Java API reference documentation](https://documentation.s3ns.fr/java/docs/reference/google-cloud-pubsub/latest/overview).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-import com.google.cloud.pubsub.v1.[TopicAdminClient](https://documentation.s3ns.fr/java/docs/reference/google-cloud-pubsub/latest/com.google.cloud.pubsub.v1.TopicAdminClient.html) ; 
-import com.google.pubsub.v1.[Topic](https://documentation.s3ns.fr/java/docs/reference/google-cloud-pubsub/latest/com.google.pubsub.v1.Topic.html) ; 
-import com.google.pubsub.v1.[TopicName](https://documentation.s3ns.fr/java/docs/reference/google-cloud-pubsub/latest/com.google.pubsub.v1.TopicName.html) ; 
-import java.io.IOException ; 
+import com.google.cloud.pubsub.v1.TopicAdminClient;
+import com.google.pubsub.v1.Topic;
+import com.google.pubsub.v1.TopicName;
+import java.io.IOException;
 
-public class CreateTopicExample { 
-public static void main ( String ... args ) throws Exception { 
-// TODO(developer): Replace these variables before running the sample. 
-String projectId = "your-project-id" ; 
-String topicId = "your-topic-id" ; 
+public class CreateTopicExample {
+  public static void main(String... args) throws Exception {
+    // TODO(developer): Replace these variables before running the sample.
+    String projectId = "your-project-id";
+    String topicId = "your-topic-id";
 
-createTopicExample ( projectId , topicId ); 
-} 
+    createTopicExample(projectId, topicId);
+  }
 
-public static void createTopicExample ( String projectId , String topicId ) throws IOException { 
-try ( [ TopicAdminClient ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-pubsub/latest/com.google.cloud.pubsub.v1.TopicAdminClient.html) topicAdminClient = [ TopicAdminClient ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-pubsub/latest/com.google.cloud.pubsub.v1.TopicAdminClient.html) . create ()) { 
-[ TopicName ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-pubsub/latest/com.google.pubsub.v1.TopicName.html) topicName = [ TopicName ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-pubsub/latest/com.google.pubsub.v1.TopicName.html) . of ( projectId , topicId ); 
-[ Topic ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-pubsub/latest/com.google.pubsub.v1.Topic.html) topic = topicAdminClient . createTopic ( topicName ); 
-System . out . println ( "Created topic: " + topic . [ getName ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-pubsub/latest/com.google.pubsub.v1.Topic.html#com_google_pubsub_v1_Topic_getName__) ()); 
-} 
-} 
-} 
+  public static void createTopicExample(String projectId, String topicId) throws IOException {
+    try (TopicAdminClient topicAdminClient = TopicAdminClient.create()) {
+      TopicName topicName = TopicName.of(projectId, topicId);
+      Topic topic = topicAdminClient.createTopic(topicName);
+      System.out.println("Created topic: " + topic.getName());
+    }
+  }
+}
 ```
-
-
-
-
 
 ### Node.js
 
-
-
 Before trying this sample, follow the Node.js setup instructions in
 [Quickstart: Using Client Libraries](/pubsub/docs/create-topic-client-libraries).
 For more information, see the [Pub/Sub Node.js API reference documentation](https://googleapis.dev/nodejs/pubsub/latest).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-/** 
-* TODO ( developer ): Uncomment this variable before running the sample . 
-*/ 
-// const topicNameOrId = 'YOUR_TOPIC_NAME_OR_ID' ; 
+/**
+ * TODO(developer): Uncomment this variable before running the sample.
+ */
+// const topicNameOrId = 'YOUR_TOPIC_NAME_OR_ID';
 
-// Imports the Google Cloud client library 
-const { PubSub } = require ( '@google-cloud/pubsub' ); 
+// Imports the Google Cloud client library
+const {PubSub} = require('@google-cloud/pubsub');
 
-// Creates a client ; cache this for further use 
-const pubSubClient = new PubSub (); 
+// Creates a client; cache this for further use
+const pubSubClient = new PubSub();
 
-async function createTopic ( topicNameOrId ) { 
-// Creates a new topic 
-await pubSubClient . createTopic ( topicNameOrId ); 
-console . log ( ` Topic $ { topicNameOrId } created . ` ); 
-} 
+async function createTopic(topicNameOrId) {
+  // Creates a new topic
+  await pubSubClient.createTopic(topicNameOrId);
+  console.log(`Topic ${topicNameOrId} created.`);
+}
 ```
-
-
-
-
 
 ### Node.ts
 
-
-
 Before trying this sample, follow the Node.js setup instructions in
 [Quickstart: Using Client Libraries](/pubsub/docs/create-topic-client-libraries).
 For more information, see the [Pub/Sub Node.js API reference documentation](https://googleapis.dev/nodejs/pubsub/latest).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-/** 
-* TODO ( developer ): Uncomment this variable before running the sample . 
-*/ 
-// const topicNameOrId = 'YOUR_TOPIC_NAME_OR_ID' ; 
+/**
+ * TODO(developer): Uncomment this variable before running the sample.
+ */
+// const topicNameOrId = 'YOUR_TOPIC_NAME_OR_ID';
 
-// Imports the Google Cloud client library 
-import { PubSub } from '@google-cloud/pubsub' ; 
+// Imports the Google Cloud client library
+import {PubSub} from '@google-cloud/pubsub';
 
-// Creates a client ; cache this for further use 
-const pubSubClient = new PubSub (); 
+// Creates a client; cache this for further use
+const pubSubClient = new PubSub();
 
-async function createTopic ( topicNameOrId : string ) { 
-// Creates a new topic 
-await pubSubClient . createTopic ( topicNameOrId ); 
-console . log ( ` Topic $ { topicNameOrId } created . ` ); 
-} 
+async function createTopic(topicNameOrId: string) {
+  // Creates a new topic
+  await pubSubClient.createTopic(topicNameOrId);
+  console.log(`Topic ${topicNameOrId} created.`);
+}
 ```
-
-
-
-
 
 ### PHP
-
-
 
 Before trying this sample, follow the PHP setup instructions in
 [Quickstart: Using Client Libraries](/pubsub/docs/create-topic-client-libraries).
 For more information, see the [Pub/Sub PHP API reference documentation](https://documentation.s3ns.fr/php/docs/reference/cloud-pubsub/latest).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-use Google\Cloud\PubSub\PubSubClient; 
+use Google\Cloud\PubSub\PubSubClient;
 
-/** 
-* Creates a Pub/Sub topic. 
-* 
-* @param string $projectId The Google project ID. 
-* @param string $topicName The Pub/Sub topic name. 
-*/ 
-function create_topic($projectId, $topicName) 
-{ 
-$pubsub = new PubSubClient([ 
-'projectId' => $projectId, 
-]); 
-$topic = $pubsub->createTopic($topicName); 
+/**
+ * Creates a Pub/Sub topic.
+ *
+ * @param string $projectId  The Google project ID.
+ * @param string $topicName  The Pub/Sub topic name.
+ */
+function create_topic($projectId, $topicName)
+{
+    $pubsub = new PubSubClient([
+        'projectId' => $projectId,
+    ]);
+    $topic = $pubsub->createTopic($topicName);
 
-printf('Topic created: %s' . PHP_EOL, $topic->name()); 
-} 
+    printf('Topic created: %s' . PHP_EOL, $topic->name());
+}
 ```
-
-
-
-
 
 ### Python
-
-
 
 Before trying this sample, follow the Python setup instructions in
 [Quickstart: Using Client Libraries](/pubsub/docs/create-topic-client-libraries).
 For more information, see the [Pub/Sub Python API reference documentation](/python/docs/reference/pubsub/latest).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-import google.api_core.exceptions 
-from google.cloud import pubsub_v1 
+import google.api_core.exceptions
+from google.cloud import pubsub_v1
 
-client = pubsub_v1 . [ PublisherClient ](https://documentation.s3ns.fr/python/docs/reference/pubsublite/latest/google.cloud.pubsublite.cloudpubsub.publisher_client.PublisherClient.html) () 
+client = pubsub_v1.PublisherClient()
 
-def create_topic ( project_id : str , topic_id : str ) - > None : 
-"""Use the create_topic method 
+def create_topic(project_id: str, topic_id: str) -> None:
+    """Use the create_topic method
 
-Args: 
-project_id: The Google Cloud project ID (for example, 'example-project-id') 
-topic_id: ID of the Topic (for example, 'example-topic-id') 
-""" 
-name = client . topic_path ( project_id , topic_id ) 
+    Args:
+        project_id: The Google Cloud project ID (for example, 'example-project-id')
+        topic_id: ID of the Topic (for example, 'example-topic-id')
+    """
+    name = client.topic_path(project_id, topic_id)
 
-try : 
-topic = client . create_topic ( request = { "name" : name }) 
-print ( f "Created topic: { topic . name } " ) 
-except google . api_core . exceptions . AlreadyExists : 
-print ( f "Topic already exists: { name } " ) 
-except google . api_core . exceptions . GoogleAPICallError as error : 
-print ( f "Failed to create topic due to an API error: { error } " ) 
+    try:
+        topic = client.create_topic(request={"name": name})
+        print(f"Created topic: {topic.name}")
+    except google.api_core.exceptions.AlreadyExists:
+        print(f"Topic already exists: {name}")
+    except google.api_core.exceptions.GoogleAPICallError as error:
+        print(f"Failed to create topic due to an API error: {error}")
 ```
-
-
-
-
 
 ### Ruby
 
 The following sample uses Ruby Pub/Sub client library v3. If you are still using the v2 library, see
-[ the migration guide to v3](https://github.com/googleapis/google-cloud-ruby/blob/main/google-cloud-pubsub/MIGRATION_GUIDE.md).
-To see a list of Ruby v2 code samples, see [
-the deprecated code samples](/pubsub/docs/samples?language=ruby&text=deprecated).
+[the migration guide to v3](https://github.com/googleapis/google-cloud-ruby/blob/main/google-cloud-pubsub/MIGRATION_GUIDE.md).
+To see a list of Ruby v2 code samples, see [the deprecated code samples](/pubsub/docs/samples?language=ruby&text=deprecated).
 
 Before trying this sample, follow the Ruby setup instructions in
 [Quickstart: Using Client Libraries](/pubsub/docs/create-topic-client-libraries).
 For more information, see the [Pub/Sub Ruby API reference documentation](https://googleapis.dev/ruby/google-cloud-pubsub/latest/Google/Cloud/PubSub.html).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-# topic_id = "your-topic-id" 
+# topic_id = "your-topic-id"
 
-pubsub = Google :: Cloud :: [ PubSub ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-pubsub-v1/latest/Google-Cloud-PubSub.html) . [ new ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-pubsub/latest/Google-Cloud-PubSub.html)
-topic_admin = pubsub . [ topic_admin ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-pubsub/latest/Google-Cloud-PubSub-Project.html)
+pubsub = Google::Cloud::PubSub.new
+topic_admin = pubsub.topic_admin
 
-topic = topic_admin . create_topic name : pubsub . topic_path ( topic_id ) 
+topic = topic_admin.create_topic name: pubsub.topic_path(topic_id)
 
-puts "Topic #{ topic . name } created." 
+puts "Topic #{topic.name} created."
 ```
-
-
-
-
 
 ### Rust
-
-
 
 Before trying this sample, follow the Rust setup instructions in
 [Quickstart: Using Client Libraries](/pubsub/docs/create-topic-client-libraries).
 For more information, see the [Pub/Sub Rust API reference documentation](https://docs.rs/google-cloud-pubsub).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-use google_cloud_pubsub :: client :: TopicAdmin ; 
+use google_cloud_pubsub::client::TopicAdmin;
 
-pub async fn sample ( client : & TopicAdmin , project_id : & str , topic_id : & str ) - > anyhow :: Result () > { 
-let topic = client 
-. create_topic () 
-. set_name ( format! ( "projects/{project_id}/topics/{topic_id}" )) 
-. send () 
-. await ? ; 
+pub async fn sample(client: &TopicAdmin, project_id: &str, topic_id: &str) -> anyhow::Result<()> {
+    let topic = client
+        .create_topic()
+        .set_name(format!("projects/{project_id}/topics/{topic_id}"))
+        .send()
+        .await?;
 
-println! ( "successfully created topic {topic:?}" ); 
-Ok (()) 
-} 
+    println!("successfully created topic {topic:?}");
+    Ok(())
+}
 ```
-
-
-
-
-
 
 ## What's next
 
-- 
+- Choose the [type of subscription](/pubsub/docs/subscriber) for your topic.
 
-Choose the [type of subscription](/pubsub/docs/subscriber) for your topic.
+- Learn how to [publish a message to a topic](/pubsub/docs/publisher).
 
-- 
+- Troubleshoot a [topic](/pubsub/docs/topic-troubleshooting).
 
-Learn how to [publish a message to a topic](/pubsub/docs/publisher).
-
-- 
-
-Troubleshoot a [topic](/pubsub/docs/topic-troubleshooting).
-
-- 
-
-Create or modify a topic with [gcloud CLI](/sdk/gcloud/reference/pubsub/topics),
-[REST APIs](/pubsub/docs/reference/rest/v1/projects.topics), or [Client libraries](/pubsub/docs/reference/libraries).
+- Create or modify a topic with [gcloud CLI](/sdk/gcloud/reference/pubsub/topics), [REST APIs](/pubsub/docs/reference/rest/v1/projects.topics), or [Client libraries](/pubsub/docs/reference/libraries).
 
 *Apache Kafka® is a registered
 trademark of The Apache Software Foundation or its affiliates in the United

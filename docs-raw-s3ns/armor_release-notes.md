@@ -3,190 +3,21 @@
 Source: https://documentation.s3ns.fr/armor/docs/release-notes
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/armor/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Networking
-
-](https://documentation.s3ns.fr/docs/networking)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud Armor
-
-](https://documentation.s3ns.fr/armor/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Resources
-
-](https://documentation.s3ns.fr/armor/docs/resources)
-
-
-
-
-
-
-
-
-
-
-
-
-# Cloud Armor release notes 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page contains release notes for features and updates to Google Cloud Armor.
 
-
-
-
-
-
-
 You can see the latest product updates for all of Cloud de Confiance by S3NS on the
-[
-Cloud de Confiance](/release-notes) page, browse and filter all release notes in the
+[Cloud de Confiance](/release-notes) page, browse and filter all release notes in the
 [Cloud de Confiance console](https://console.cloud.s3nscloud.fr/release-notes),
 or programmatically access release notes in
 [BigQuery](https://console.cloud.s3nscloud.fr/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table).
 
-
-
-
-
-
-
-
-
-
-
-
-
 To get the latest product updates delivered to you, add the URL of this page to your
-[feed
-reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
+[feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://documentation.s3ns.fr/feeds/armor-release-notes.xml) directly.
-
-
-
-
-
-
-
-
 
 ## October 27, 2026
 
-
-Feature 
-
+Feature
 
 Cloud Armor supports advanced match conditions to include attributes for
 inspecting request body content and parameters. This lets you write
@@ -196,17 +27,12 @@ custom CEL rules to filter traffic based on raw body content, structured data
 rules." This feature is
 [generally available (GA)](https://documentation.s3ns.fr/products#product-launch-stages).
 
-
-
 ## October 19, 2026
 
-
-Security 
-
+Security
 
 Security fixes and enhancements to Cloud Armor preconfigured WAF `v33-stable`
-rulesets. For more information, see [Tuning Google Cloud Armor WAF
-rules](/armor/docs/rule-tuning).
+rulesets. For more information, see [Tuning Google Cloud Armor WAF rules](/armor/docs/rule-tuning).
 
 The following rulesets have been updated:
 
@@ -234,15 +60,10 @@ The following rulesets have been updated:
 
 - `nodejs-v33-stable`
 
-
-
-
-Security 
-
+Security
 
 Security fixes and enhancements to Cloud Armor preconfigured WAF `stable`
-rulesets for v3.0. For more information, see [Tuning Google Cloud Armor WAF
-rules](/armor/docs/rule-tuning).
+rulesets for v3.0. For more information, see [Tuning Google Cloud Armor WAF rules](/armor/docs/rule-tuning).
 
 The following rulesets have been updated:
 
@@ -266,14 +87,9 @@ The following rulesets have been updated:
 
 - `sessionfixation-stable`
 
-
-
-
 ## August 27, 2026
 
-
-Feature 
-
+Feature
 
 Cloud Armor supports advanced match conditions to include attributes for
 inspecting request body content and parameters in [Preview](https://documentation.s3ns.fr/products#product-launch-stages). This lets you write
@@ -282,56 +98,35 @@ custom CEL rules to filter traffic based on raw body content, structured data
 [Attributes](/armor/docs/create-security-policy-rules#attributes) in "Create and view Cloud Armor security policy
 rules."
 
-
-
 ## July 08, 2026
 
+Feature
 
-Feature 
-
-
-Cloud Armor preconfigured rules support [ModSecurity Core Rule Set (CRS)
-4.22](https://github.com/coreruleset/coreruleset/releases/tag/v4.22.0) 
-as a rule source. For more information, see [Tuning Google Cloud Armor WAF
-rules](/armor/docs/rule-tuning). This feature is Generally Available.
-
-
+Cloud Armor preconfigured rules support [ModSecurity Core Rule Set (CRS) 4.22](https://github.com/coreruleset/coreruleset/releases/tag/v4.22.0)
+as a rule source. For more information, see [Tuning Google Cloud Armor WAF rules](/armor/docs/rule-tuning). This feature is Generally Available.
 
 ## April 06, 2026
 
+Feature
 
-Feature 
-
-
-Cloud Armor preconfigured rules support [ModSecurity Core Rule Set (CRS)
-4.22](https://github.com/coreruleset/coreruleset/releases/tag/v4.22.0) 
-as a rule source. For more information, see [Tuning Google Cloud Armor WAF
-rules](/armor/docs/rule-tuning). This feature is available in Preview.
-
-
+Cloud Armor preconfigured rules support [ModSecurity Core Rule Set (CRS) 4.22](https://github.com/coreruleset/coreruleset/releases/tag/v4.22.0)
+as a rule source. For more information, see [Tuning Google Cloud Armor WAF rules](/armor/docs/rule-tuning). This feature is available in Preview.
 
 ## March 31, 2026
 
-
-Feature 
-
+Feature
 
 Cloud Armor supports a visual **match condition builder** that lets you
 create complex expressions in Common Expression Language (CEL) without writing
 raw code. For more information, see
 [Use the match condition builder](/armor/docs/create-security-policy-rules#mcb) in "Create and view Cloud Armor security policy rules."
 
-
-
 ## March 06, 2026
 
-
-Security 
-
+Security
 
 Security fixes and enhancements to Cloud Armor preconfigured WAF `canary`
-rulesets for v3.0. For more information, see [Tuning Google Cloud Armor WAF
-rules](/armor/docs/rule-tuning).
+rulesets for v3.0. For more information, see [Tuning Google Cloud Armor WAF rules](/armor/docs/rule-tuning).
 
 The following rulesets have been updated:
 
@@ -355,32 +150,21 @@ The following rulesets have been updated:
 
 - `sessionfixation-canary`
 
-
-
-
 ## February 18, 2026
 
-
-Change 
-
+Change
 
 Cloud Armor [preconfigured WAF rules](/armor/docs/waf-rules) support for
-inspection up to the first 64 kB (either 8 kB, 16 kB, 32 kB,
-48 kB, or 64 kB) of the [request body
-content](/armor/docs/security-policy-overview#request-body) is Generally
+inspection up to the first 64 kB (either 8 kB, 16 kB, 32 kB,
+48 kB, or 64 kB) of the [request body content](/armor/docs/security-policy-overview#request-body) is Generally
 Available.
-
-
 
 ## February 13, 2026
 
-
-Security 
-
+Security
 
 Security fixes and enhancements to Cloud Armor preconfigured WAF `v33-canary`
-rulesets. For more information, see [Tuning Google Cloud Armor WAF
-rules](/armor/docs/rule-tuning).
+rulesets. For more information, see [Tuning Google Cloud Armor WAF rules](/armor/docs/rule-tuning).
 
 The following rulesets have been updated:
 
@@ -408,43 +192,28 @@ The following rulesets have been updated:
 
 - `nodejs-v33-canary`
 
-
-
-
 ## December 06, 2025
 
-
-Security 
-
+Security
 
 The Cloud Armor `cve-canary` rules include the
-[`google-mrs-v202512-id000002-rce`
-signature](/armor/docs/waf-rules#cves_and_other_vulnerabilities) to help detect
+[`google-mrs-v202512-id000002-rce` signature](/armor/docs/waf-rules#cves_and_other_vulnerabilities) to help detect
 and mitigate [CVE-2025-55182](https://nvd.nist.gov/vuln/detail/CVE-2025-55182).
 For more information, see
 [Cloud Armor preconfigured WAF rules overview](/armor/docs/waf-rules).
-
-
 
 ## December 03, 2025
 
-
-Security 
-
+Security
 
 The Cloud Armor `cve-canary` rules include the
-[`google-mrs-v202512-id000001-rce`
-signature](/armor/docs/waf-rules#cves_and_other_vulnerabilities) to help detect
+[`google-mrs-v202512-id000001-rce` signature](/armor/docs/waf-rules#cves_and_other_vulnerabilities) to help detect
 and mitigate [CVE-2025-55182](https://nvd.nist.gov/vuln/detail/CVE-2025-55182).
 For more information, see
 [Cloud Armor preconfigured WAF rules overview](/armor/docs/waf-rules).
 
-
-
 ## July 08, 2025
 
+Change
 
-Change 
-
-
-Cloud Armor [preconfigured WAF rules](/armor/docs/waf-rules) can now inspect up to the first 64 kB (either 8 kB, 16 kB, 32 kB, 48 kB, or 64 kB) of the [request body content](/armor/docs/security-policy-overview#request-body) in Preview.
+Cloud Armor [preconfigured WAF rules](/armor/docs/waf-rules) can now inspect up to the first 64 kB (either 8 kB, 16 kB, 32 kB, 48 kB, or 64 kB) of the [request body content](/armor/docs/security-policy-overview#request-body) in Preview.

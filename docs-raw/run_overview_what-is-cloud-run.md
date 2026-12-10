@@ -3,142 +3,6 @@
 Source: https://berlin.devsitetest.how/run/docs/overview/what-is-cloud-run
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/run/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Application hosting
-
-](https://berlin.devsitetest.how/docs/application-hosting)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Run
-
-](https://berlin.devsitetest.how/run/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/run/docs/overview/what-is-cloud-run)
-
-
-
-
-
-
-
-
-
-
-
-
-# What is Cloud Run 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud Run is a fully managed application platform for running your code,
 function, or container on top of Google's highly scalable infrastructure.
 
@@ -155,27 +19,10 @@ On Cloud Run, your code can run as a
 The following table provides a high-level look at the options provided by each
 Cloud Run resource type.
 
-
-
-| 
-Resource | 
-Description | 
-|
-
-
-
-
-| 
-Service | 
-Responds to HTTP requests sent to a unique and stable endpoint, using stateless container instances that autoscale based on a variety of key metrics, also responds to events and functions. | 
-|
-
-| 
-Job | 
-Executes parallelizable tasks that are executed manually, or on a schedule, and run to completion. | 
-|
-
-
+| Resource | Description |
+| --- | --- |
+| Service | Responds to HTTP requests sent to a unique and stable endpoint, using stateless container instances that autoscale based on a variety of key metrics, also responds to events and functions. |
+| Job | Executes parallelizable tasks that are executed manually, or on a schedule, and run to completion. |
 
 ## Cloud Run services
 
@@ -186,26 +33,21 @@ on a TCP port and handles incoming HTTP requests.
 The following diagram illustrates how a Cloud Run service runs
 multiple container instances to process web requests and events from a client:
 
-
-
 A standard service includes the following features:
 
-
-Unique HTTPS endpoint for every service 
-Every Cloud Run service [has an HTTPS endpoint](/run/docs/triggering/https-request) on a unique subdomain of the `*.run-berlin-build0.goog` domain – and you can configure custom domains as well. Cloud Run manages TLS for you and supports WebSockets, HTTP/2 (end-to-end), and gRPC (end-to-end). 
-Fast request-based auto scaling 
-Cloud Run [rapidly scales out to handle all incoming requests](/run/docs/about-instance-autoscaling) or to handle increased CPU utilization outside requests if the billing setting is set to [instance-based billing](/run/docs/configuring/billing-settings). A service can rapidly scale out to one thousand instances, or even more if you request a quota increase. If demand decreases, Cloud Run removes idle containers. If you're concerned about costs or overloading downstream systems, you can limit the maximum number of instances. 
-Optional manual scaling 
-By default, Cloud Run automatically scales to more instances to handle more traffic, but you can override this behavior by using [manual scaling](/run/docs/configuring/services/manual-scaling) to control scaling behavior. 
-Built-in traffic management 
-
+Unique HTTPS endpoint for every service
+Every Cloud Run service [has an HTTPS endpoint](/run/docs/triggering/https-request) on a unique subdomain of the `*.run-berlin-build0.goog` domain – and you can configure custom domains as well. Cloud Run manages TLS for you and supports WebSockets, HTTP/2 (end-to-end), and gRPC (end-to-end).
+Fast request-based auto scaling
+Cloud Run [rapidly scales out to handle all incoming requests](/run/docs/about-instance-autoscaling) or to handle increased CPU utilization outside requests if the billing setting is set to [instance-based billing](/run/docs/configuring/billing-settings). A service can rapidly scale out to one thousand instances, or even more if you request a quota increase. If demand decreases, Cloud Run removes idle containers. If you're concerned about costs or overloading downstream systems, you can limit the maximum number of instances.
+Optional manual scaling
+By default, Cloud Run automatically scales to more instances to handle more traffic, but you can override this behavior by using [manual scaling](/run/docs/configuring/services/manual-scaling) to control scaling behavior.
+Built-in traffic management
 
 To reduce the risk of deploying a new revision, Cloud Run supports [performing a gradual rollout](/run/docs/rollouts-rollbacks-traffic-migration), including routing incoming traffic to the latest revision, rolling back to a previous revision, and splitting traffic to multiple revisions at the same time.
 
 For example, you can start with sending 1% of requests to a new revision, and increase that percentage while monitoring telemetry.
 
-Public and private services 
-
+Public and private services
 
 A Cloud Run service can be reachable from the internet, or you can restrict access in these ways:
 
@@ -219,13 +61,9 @@ You can serve cacheable assets from an edge location closer to clients by
 fronting a Cloud Run service with a Content Delivery Network (CDN),
 such as Firebase Hosting and Cloud CDN.
 
-
-
 ### Scale to zero and minimum instances
 
-By default, if billing is set to [instance-based
-billing](/run/docs/configuring/billing-settings), Cloud Run [adds
-and removes instances automatically](/run/docs/about-instance-autoscaling) to
+By default, if billing is set to [instance-based billing](/run/docs/configuring/billing-settings), Cloud Run [adds and removes instances automatically](/run/docs/about-instance-autoscaling) to
 handle all incoming requests or to handle increased CPU utilization outside
 requests.
 
@@ -244,12 +82,9 @@ container becomes ready to handle traffic.
 
 You can modify this default behavior using one of the following methods:
 
-- **Minimum instances**: Configure Cloud Run to keep a
-[minimum amount of instances](/run/docs/configuring/min-instances) active so
-that your service doesn't scale to zero.
+- **Minimum instances**: Configure Cloud Run to keep a [minimum amount of instances](/run/docs/configuring/min-instances) active so that your service doesn't scale to zero.
 
-- **Manual scaling**: [Use manual scaling](/run/docs/configuring/services/manual-scaling)
-to maintain more control over the scaling behavior of your service.
+- **Manual scaling**: [Use manual scaling](/run/docs/configuring/services/manual-scaling) to maintain more control over the scaling behavior of your service.
 
 ### Pay-per-use pricing for services
 
@@ -261,12 +96,10 @@ used. There is a generous free-tier. Refer to
 
 There are two billing settings you can enable:
 
-
-Request-based 
-If an instance is not processing requests, you're not charged. You pay a per-request fee. 
-Instance-based 
-You're charged for the entire lifetime of an instance. There's no per-request fee. 
-
+Request-based
+If an instance is not processing requests, you're not charged. You pay a per-request fee.
+Instance-based
+You're charged for the entire lifetime of an instance. There's no per-request fee.
 
 There is a generous free-tier. Refer to [pricing](https://berlin.devsitetest.how/run/pricing) for more
 information, and refer to [Billing settings](/run/docs/configuring/billing-settings)
@@ -293,12 +126,10 @@ or [mount a network file system (NFS)](/run/docs/tutorials/network-filesystems-f
 Cloud Run services are great for code that handles requests,
 events, or functions. Example use cases include:
 
-
-Websites and web applications 
-Build your web app using your favorite stack, access your SQL database, and render dynamic HTML pages. 
-APIs and microservices 
-You can build a REST API, a GraphQL API, or private microservices communicating over HTTP or gRPC. 
-
+Websites and web applications
+Build your web app using your favorite stack, access your SQL database, and render dynamic HTML pages.
+APIs and microservices
+You can build a REST API, a GraphQL API, or private microservices communicating over HTTP or gRPC.
 
 ## Cloud Run jobs
 
@@ -315,22 +146,18 @@ However, you can also use an array job, starting many identical, independent ins
 
 The following diagram shows how a job with seven tasks takes longer run sequentially than the same job when four instances can process independent tasks in parallel:
 
-
-
 For example, if you are resizing and cropping 1,000 images from Cloud Storage, processing them consecutively is slower than processing them in parallel with many instances, with Cloud Run managing auto scaling.
 
 ### When to use Cloud Run jobs
 
 Cloud Run jobs are well-suited to run code that performs work (a job) and quits when the work is done. Here are a few examples:
 
-
-Script or tool 
-Run a script to perform database migrations or other operational tasks. 
-Array job 
-Perform highly parallelized processing of all files in a Cloud Storage bucket. 
-Scheduled job 
-Create and send invoices at regular intervals, or save the results of a database query as XML and upload the file every few hours. 
-
+Script or tool
+Run a script to perform database migrations or other operational tasks.
+Array job
+Perform highly parallelized processing of all files in a Cloud Storage bucket.
+Scheduled job
+Create and send invoices at regular intervals, or save the results of a database query as XML and upload the file every few hours.
 
 ## What's next
 

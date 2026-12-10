@@ -3,161 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/authentication/set-up-adc-on-premises
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/authentication/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://berlin.devsitetest.how/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud SDK
-
-](https://berlin.devsitetest.how/sdk/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Authentication
-
-](https://berlin.devsitetest.how/docs/authentication)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/sdk/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Set up ADC for on-premises or another cloud provider 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 If you are running your application outside of Google Cloud Dedicated, you need to
 provide credentials that are recognized by Google Cloud Dedicated to
 use Google Cloud Dedicated services.
@@ -181,96 +26,39 @@ your application requires, and create a key for the service account.
 
 To create a service account key and make it available to ADC:
 
+- Create a service account with the roles your application needs, and a key for that service account, by following the instructions in [Creating a service account key](/iam/docs/keys-create-delete#creating).
 
-- 
-Create a service account with the roles your application needs, and a key
-for that service account, by following the instructions in
-[Creating a service account key](/iam/docs/keys-create-delete#creating).
-
-
-- 
-
-
-
-
-
-
-Set the environment variable `GOOGLE_APPLICATION_CREDENTIALS`
-to the path of the JSON file that contains your credentials.
-This variable applies only to your current shell session, so if you open
-a new session, set the variable again.
-
-
-
-
-
-**Example:** Linux or macOS
-
+- Set the environment variable `GOOGLE_APPLICATION_CREDENTIALS` to the path of the JSON file that contains your credentials. This variable applies only to your current shell session, so if you open a new session, set the variable again. **Example:** Linux or macOS
 
 ```
-export GOOGLE_APPLICATION_CREDENTIALS = "` KEY_PATH `" 
+export GOOGLE_APPLICATION_CREDENTIALS="KEY_PATH"
 ```
 
-
-
-Replace ` KEY_PATH ` with the path of the JSON file that contains your credentials.
-
-
-
-For example:
-
+Replace `KEY_PATH` with the path of the JSON file that contains your credentials. For example:
 
 ```
-export GOOGLE_APPLICATION_CREDENTIALS = "/home/user/Downloads/service-account-file.json" 
+export GOOGLE_APPLICATION_CREDENTIALS="/home/user/Downloads/service-account-file.json"
 ```
 
-
-
-
-
-
-**Example:** Windows
-
-
-
-For PowerShell:
-
+**Example:** Windows For PowerShell:
 
 ```
-$env :GOOGLE_APPLICATION_CREDENTIALS = "` KEY_PATH `" 
+$env:GOOGLE_APPLICATION_CREDENTIALS="KEY_PATH"
 ```
 
-
-
-Replace ` KEY_PATH ` with the path of the JSON file that contains your credentials.
-
-
-
-For example:
-
+Replace `KEY_PATH` with the path of the JSON file that contains your credentials. For example:
 
 ```
-$env :GOOGLE_APPLICATION_CREDENTIALS = "C:\Users\username\Downloads\service-account-file.json" 
+$env:GOOGLE_APPLICATION_CREDENTIALS="C:\Users\username\Downloads\service-account-file.json"
 ```
-
-
-
 
 For command prompt:
 
-
 ```
-set GOOGLE_APPLICATION_CREDENTIALS = ` KEY_PATH `
+set GOOGLE_APPLICATION_CREDENTIALS=KEY_PATH
 ```
 
-
-
-Replace ` KEY_PATH ` with the path of the JSON file that contains your credentials.
-
-
-
-
-
+Replace `KEY_PATH` with the path of the JSON file that contains your credentials.
 
 ## What's next
 

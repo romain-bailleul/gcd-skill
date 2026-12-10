@@ -3,137 +3,16 @@
 Source: https://berlin.devsitetest.how/docs/quotas/permissions
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/quotas/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Quotas
-
-](https://berlin.devsitetest.how/docs/quotas)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/docs/quotas/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Quota permissions 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 The predefined
-[Identity and Access Management (IAM)](/iam/docs/overview) 
+[Identity and Access Management (IAM)](/iam/docs/overview)
 role for permissions is named Quota Administrator. This role can be assigned at
 the project, folder, and organization levels.
 
-- If granted at the project level, the user will have permission to perform
-project-level operations.
+- If granted at the project level, the user will have permission to perform project-level operations.
 
-- If granted at the folder level, the user will have permission to perform
-project-level operations for all projects in that folder.
+- If granted at the folder level, the user will have permission to perform project-level operations for all projects in that folder.
 
-- If granted at the organization level, the user will have permission to
-perform organization level operations. Because IAM permissions
-are inherited from the top level, this user will also be granted project and
-folder level permissions.
+- If granted at the organization level, the user will have permission to perform organization level operations. Because IAM permissions are inherited from the top level, this user will also be granted project and folder level permissions.
 
 Users who are part of the Project Owners role can assign the Quota Administrator
 role to other users at the project level. Users in the Organization Owner role
@@ -147,17 +26,15 @@ following IAM permissions:
 
 - `resourcemanager.projects.get`
 
-- `resourcemanager.folders.get` if you want to view quota for an entire
-[Folder.](/resource-manager/docs/cloud-platform-resource-hierarchy#folders) 
+- `resourcemanager.folders.get` if you want to view quota for an entire [Folder.](/resource-manager/docs/cloud-platform-resource-hierarchy#folders)
 
-- `resourcemanager.organizations.get` if you want to view quota for an entire
-[Organization.](/resource-manager/docs/cloud-platform-resource-hierarchy#organizations) 
+- `resourcemanager.organizations.get` if you want to view quota for an entire [Organization.](/resource-manager/docs/cloud-platform-resource-hierarchy#organizations)
 
-- [`monitoring.timeSeries.list`](/iam/docs/roles-permissions/monitoring#monitoring.timeSeries.list) 
+- [`monitoring.timeSeries.list`](/iam/docs/roles-permissions/monitoring#monitoring.timeSeries.list)
 
-- [`serviceusage.services.list`](/iam/docs/roles-permissions/serviceusage#serviceusage.services.list) 
+- [`serviceusage.services.list`](/iam/docs/roles-permissions/serviceusage#serviceusage.services.list)
 
-- [`cloudquotas.quotas.get`](/iam/docs/roles-permissions/cloudquotas#cloudquotas.quotas.get) 
+- [`cloudquotas.quotas.get`](/iam/docs/roles-permissions/cloudquotas#cloudquotas.quotas.get)
 
 To learn which [roles](/iam/docs/roles-overview) include
 these permissions by default, see the
@@ -171,9 +48,9 @@ Cloud Quotas can also be viewed programmatically by using the
 To change your quota at the project level, folder level, or organization level,
 you must have the following IAM permissions:
 
-- [`serviceusage.quotas.update`](/iam/docs/roles-permissions/serviceusage#serviceusage.quotas.update) 
+- [`serviceusage.quotas.update`](/iam/docs/roles-permissions/serviceusage#serviceusage.quotas.update)
 
-- [`cloudquotas.quotas.update`](/iam/docs/roles-permissions/cloudquotas#cloudquotas.quotas.update) 
+- [`cloudquotas.quotas.update`](/iam/docs/roles-permissions/cloudquotas#cloudquotas.quotas.update)
 
 These permissions are included by default for the following
 [roles](/iam/docs/roles-overview): Owner, Editor, Quota
@@ -186,9 +63,9 @@ following [IAM permissions](/iam/docs/roles-permissions):
 
 - `resourcemanager.projects.get`
 
-- [`serviceusage.services.list`](/iam/docs/roles-permissions/serviceusage#serviceusage.services.list) 
+- [`serviceusage.services.list`](/iam/docs/roles-permissions/serviceusage#serviceusage.services.list)
 
-- [`serviceusage.quotas.get`](/iam/docs/roles-permissions/serviceusage#serviceusage.quotas.get) 
+- [`serviceusage.quotas.get`](/iam/docs/roles-permissions/serviceusage#serviceusage.quotas.get)
 
 ## Permissions for creating an alert policy for a quota
 

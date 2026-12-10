@@ -3,162 +3,6 @@
 Source: https://documentation.s3ns.fr/iam/docs/workload-identity-federation
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/iam/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Security
-
-](https://documentation.s3ns.fr/docs/security)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-IAM
-
-](https://documentation.s3ns.fr/iam/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Identity and Access Management (IAM)
-
-](https://documentation.s3ns.fr/iam/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/iam/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Workload Identity Federation 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Workload Identity Federation lets you grant on-premises or multicloud workloads
 access to Cloud de Confiance by S3NS resources by using federated identities instead of
 service account keys.
@@ -166,21 +10,15 @@ service account keys.
 You can configure federation for services and pipelines that do any of the
 following:
 
-- Authenticate with [X.509 client
-certificates](/iam/docs/workload-identity-federation-with-x509-certificates).
+- Authenticate with [X.509 client certificates](/iam/docs/workload-identity-federation-with-x509-certificates).
 
-- Run on [Amazon Web Services (AWS) or
-Azure](/iam/docs/workload-identity-federation-with-other-clouds).
+- Run on [Amazon Web Services (AWS) or Azure](/iam/docs/workload-identity-federation-with-other-clouds).
 
-- Connect to on-premises [Active
-Directory](/iam/docs/workload-identity-federation-with-active-directory).
+- Connect to on-premises [Active Directory](/iam/docs/workload-identity-federation-with-active-directory).
 
-- Build and deploy in pipelines such as [GitHub and
-GitLab](/iam/docs/workload-identity-federation-with-deployment-pipelines).
+- Build and deploy in pipelines such as [GitHub and GitLab](/iam/docs/workload-identity-federation-with-deployment-pipelines).
 
-- Obtain tokens from any external identity provider (IdP) that supports
-[OpenID Connect (OIDC) or Security Assertion Markup Language (SAML)
-2.0](/iam/docs/workload-identity-federation-with-other-providers).
+- Obtain tokens from any external identity provider (IdP) that supports [OpenID Connect (OIDC) or Security Assertion Markup Language (SAML) 2.0](/iam/docs/workload-identity-federation-with-other-providers).
 
 ## Why Workload Identity Federation?
 
@@ -250,156 +88,80 @@ attributes. Some IdPs refer to these attributes as *claims*.
 Google Security Token Service tokens also contain one or more attributes, as listed
 in the following table:
 
-
-
-| 
-Attribute | 
-Description | 
-|
-
-| 
-`google.subject` | 
-
-Required. A unique identifier for the user. This attribute is used in
-IAM `principal://` role bindings and appears in
-Cloud Logging logs.
-The value must be unique and can't exceed 127 characters.
-| 
-|
-
-| 
-`google.groups` | 
-
-Optional. A set of groups that the identity belongs to. This attribute is
-used in IAM `principalSet://` role bindings to
-grant access to all members of a group.
-| 
-|
-
-| 
-`attribute. NAME ` | 
-
-Optional. You can define up to 50 custom attributes and use these
-attributes in IAM `principalSet://` role
-bindings to grant access to all identities with a certain attribute.
-| 
-|
-
+| Attribute | Description |
+| --- | --- |
+| `google.subject` | Required. A unique identifier for the user. This attribute is used in IAM `principal://` role bindings and appears in Cloud Logging logs. The value must be unique and can't exceed 127 characters. |
+| `google.groups` | Optional. A set of groups that the identity belongs to. This attribute is used in IAM `principalSet://` role bindings to grant access to all members of a group. |
+| `attribute.NAME` | Optional. You can define up to 50 custom attributes and use these attributes in IAM `principalSet://` role bindings to grant access to all identities with a certain attribute. |
 
 An attribute mapping defines how to derive the value of the Google
 Security Token Service token attribute from an external token. For each Google
 Security Token Service token attribute, you can define an attribute mapping,
 formatted as follows:
 
-` TARGET_ATTRIBUTE `=` SOURCE_EXPRESSION `
+`TARGET_ATTRIBUTE`=`SOURCE_EXPRESSION`
 
 Replace the following:
 
-- ` TARGET_ATTRIBUTE ` is an attribute of the Google
-Security Token Service token
+- `TARGET_ATTRIBUTE` is an attribute of the Google Security Token Service token
 
-- ` SOURCE_EXPRESSION ` is a
-[Common Expression Language (CEL)](https://github.com/google/cel-spec/blob/master/doc/intro.md#introduction)
-expression that transforms one or more attributes from the tokens issued by
-your external IdP
+- `SOURCE_EXPRESSION` is a [Common Expression Language (CEL)](https://github.com/google/cel-spec/blob/master/doc/intro.md#introduction) expression that transforms one or more attributes from the tokens issued by your external IdP
 
 The following list provides attribute mapping examples:
 
-- 
-
-Assign the assertion attribute `sub` to `google.subject`:
-
+- Assign the assertion attribute `sub` to `google.subject`:
 
 ```
 google.subject=assertion.sub
 ```
 
-
-- 
-
-Concatenate multiple assertion attributes:
-
+- Concatenate multiple assertion attributes:
 
 ```
 google.subject='myprovider::' + assertion.aud + '::' + assertion.sub
 ```
 
-
-- 
-
-Map a GUID-valued assertion attribute `workload_id`
-to a name, and assign the result to a custom attribute named `attribute.my_display_name`:
-
+- Map a GUID-valued assertion attribute `workload_id` to a name, and assign the result to a custom attribute named `attribute.my_display_name`:
 
 ```
 attribute.my_display_name={
-"8bb39bdb-1cc5-4447-b7db-a19e920eb111": "Workload1",
-"55d36609-9bcf-48e0-a366-a3cf19027d2a": "Workload2"
+  "8bb39bdb-1cc5-4447-b7db-a19e920eb111": "Workload1",
+  "55d36609-9bcf-48e0-a366-a3cf19027d2a": "Workload2"
 }[assertion.workload_id]
 ```
 
-
-- 
-
-Use CEL [logical operators and functions](https://github.com/google/cel-spec/blob/master/doc/langdef.md#list-of-standard-definitions)
-to set a custom attribute named `attribute.environment` to either
-`prod` or `test`, depending on the identity's Amazon Resource Name (ARN):
-
+- Use CEL [logical operators and functions](https://github.com/google/cel-spec/blob/master/doc/langdef.md#list-of-standard-definitions) to set a custom attribute named `attribute.environment` to either `prod` or `test`, depending on the identity's Amazon Resource Name (ARN):
 
 ```
 attribute.environment=assertion.arn.contains(":instance-profile/Production") ? "prod" : "test"
 ```
 
-
-- 
-
-Use the [`extract` function](/iam/docs/conditions-attribute-reference#extract)
-to populate a custom attribute `aws_role` with the name of the assumed role or,
-if no role has been assumed, with the identity's ARN.
-
+- Use the [`extract` function](/iam/docs/conditions-attribute-reference#extract) to populate a custom attribute `aws_role` with the name of the assumed role or, if no role has been assumed, with the identity's ARN.
 
 ```
 attribute.aws_role=assertion.arn.contains('assumed-role') ? assertion.arn.extract('{account_arn}assumed-role/') + 'assumed-role/' + assertion.arn.extract('assumed-role/{role_name}/') : assertion.arn
 ```
 
-
-- 
-
-Use the [`split` function](https://pkg.go.dev/github.com/google/cel-go/ext#readme-split)
-to split a string on a specified separator. For example, to extract the
-attribute `username` from an email address attribute by splitting its value
-at the `@` symbol and using the first string, use the following attribute
-mapping:
-
+- Use the [`split` function](https://pkg.go.dev/github.com/google/cel-go/ext#readme-split) to split a string on a specified separator. For example, to extract the attribute `username` from an email address attribute by splitting its value at the `@` symbol and using the first string, use the following attribute mapping:
 
 ```
 attribute.username=assertion.email.split("@")[0]
 ```
 
-
-- 
-
-Use the [`join` function](https://pkg.go.dev/github.com/google/cel-go/ext#readme-join)
-to join a list of strings on a specified separator. For example, to
-populate the custom attribute `department` by concatenating a list of
-strings with `.` as a separator, use the following attribute mapping:
-
+- Use the [`join` function](https://pkg.go.dev/github.com/google/cel-go/ext#readme-join) to join a list of strings on a specified separator. For example, to populate the custom attribute `department` by concatenating a list of strings with `.` as a separator, use the following attribute mapping:
 
 ```
 attribute.department=assertion.department.join(".")
 ```
-
 
 When you use
 [X.509 client certificates](/iam/docs/workload-identity-federation-with-x509-certificates#mappings-and-conditions),
 Workload Identity Federation maps `google.subject` to the client certificate
 subject common name (`assertion.subject.dn.cn`) by default:
 
-
 ```
 google.subject=assertion.subject.dn.cn
 ```
-
 
 You can also map additional attributes from the leaf and intermediate
 certificates.
@@ -408,12 +170,10 @@ For [AWS](/iam/docs/workload-identity-federation-with-other-clouds#mappings-and-
 if you don't specify an attribute mapping, Google applies the following default
 mapping, which covers most common scenarios:
 
-
 ```
 google.subject=assertion.arn
 attribute.aws_role=assertion.arn.contains('assumed-role') ? assertion.arn.extract('{account_arn}assumed-role/') + 'assumed-role/' + assertion.arn.extract('assumed-role/{role_name}/') : assertion.arn
 ```
-
 
 This mapping sets `google.subject` to the caller's ARN and sets
 `attribute.aws_role` to the assumed role ARN (without the session name) if a
@@ -439,18 +199,9 @@ using your workload identity pool.
 
 Attribute conditions are useful in scenarios such as the following:
 
-- 
+- If your workload uses an IdP that's available to the general public, you can restrict access so only the identities you choose have access to your workload identity pool.
 
-If your workload uses an IdP that's available to the general
-public, you can restrict access so only the identities you choose have access
-to your workload identity pool.
-
-- 
-
-If you're using an IdP with multiple cloud platforms, you can
-prevent credentials intended for use with another platform from being used
-with Cloud de Confiance, and vice-versa. This helps avoid the
-[confused deputy problem](https://wikipedia.org/wiki/Confused_deputy_problem).
+- If you're using an IdP with multiple cloud platforms, you can prevent credentials intended for use with another platform from being used with Cloud de Confiance, and vice-versa. This helps avoid the [confused deputy problem](https://wikipedia.org/wiki/Confused_deputy_problem).
 
 The attribute condition for a workload identity pool provider can use the
 `assertion` keyword, which refers to a map that represents the authentication
@@ -462,11 +213,9 @@ attribute that is defined in the provider's [attribute mapping](#mapping).
 The following example only allows requests from identities that have a specific
 AWS role:
 
-
 ```
-attribute.aws_role == " ROLE_MAPPING " 
+attribute.aws_role == "ROLE_MAPPING"
 ```
-
 
 For more details, see the API documentation for the
 [`attributeCondition` field](/iam/docs/reference/rest/v1/projects.locations.workloadIdentityPools.providers#WorkloadIdentityPoolProvider.FIELDS.attribute_condition).
@@ -511,72 +260,14 @@ You grant access to principals or subsets thereof by using [principal types](#pr
 The following table describes how to define principals as individuals and groups
 of identities:
 
-
-
-
-| 
-Identities | 
-
-Identifier format | 
-
-|
-
-
-
-
-
-
-
-
-
-| 
-Single identity | 
-
-
-`principal://iam.googleapis.com/projects/ PROJECT_NUMBER /locations/global/ workloadIdentityPools/ POOL_ID /subject/ SUBJECT_ATTRIBUTE_VALUE `
-| 
-
-|
-
-
-
-
-| 
-All identities in a group | 
-
-
-`principalSet://iam.googleapis.com/projects/ PROJECT_NUMBER /locations/global/ workloadIdentityPools/ POOL_ID /group/ GROUP_ID `
-| 
-
-|
-
-
-
-| 
-
-All identities with a specific *attribute value*
-| 
-
-
-`principalSet://iam.googleapis.com/projects/ PROJECT_NUMBER /locations/global/ workloadIdentityPools/ POOL_ID /attribute. ATTRIBUTE_NAME / ATTRIBUTE_VALUE `
-| 
-
-|
-
-
+| Identities | Identifier format |
+| --- | --- |
+| Single identity | `principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/subject/SUBJECT_ATTRIBUTE_VALUE` |
+| All identities in a group | `principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/group/GROUP_ID` |
+| All identities with a specific *attribute value* | `principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/attribute.ATTRIBUTE_NAME/ATTRIBUTE_VALUE` |
 
 ## What's next
 
-- 
+- Use Workload Identity Federation to let your workloads access resources from [AWS or Azure](/iam/docs/workload-identity-federation-with-other-clouds), [X.509 Certificates](/iam/docs/workload-identity-federation-with-x509-certificates), [Active Directory](/iam/docs/workload-identity-federation-with-active-directory), [Deployment pipelines](/iam/docs/workload-identity-federation-with-deployment-pipelines), or [OIDC or SAML providers](/iam/docs/workload-identity-federation-with-other-providers).
 
-Use Workload Identity Federation to let your workloads access resources
-from [AWS or Azure](/iam/docs/workload-identity-federation-with-other-clouds),
-[X.509 Certificates](/iam/docs/workload-identity-federation-with-x509-certificates),
-[Active Directory](/iam/docs/workload-identity-federation-with-active-directory),
-[Deployment pipelines](/iam/docs/workload-identity-federation-with-deployment-pipelines), or
-[OIDC or SAML providers](/iam/docs/workload-identity-federation-with-other-providers).
-
-- 
-
-Learn how to [manage workload identity pools](/iam/docs/manage-workload-identity-pools-providers)
-using the Google Cloud CLI or the REST API.
+- Learn how to [manage workload identity pools](/iam/docs/manage-workload-identity-pools-providers) using the Google Cloud CLI or the REST API.

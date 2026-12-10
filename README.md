@@ -133,7 +133,7 @@ The skill's reference files are synthesized and automatically synchronized from 
 
 | Reference file | Content |
 |---|---|
-| `product-differences.md` | Per-product sovereign cloud vs GCP differences across all 42 product `tpc-differences` pages (Compute, BigQuery, Bigtable, Cloud Run, GKE, IAM, Secret Manager, Composer, Managed Spark, Filestore, Storage Transfer, Networking, etc.) |
+| `product-differences.md` | Per-product sovereign cloud vs GCP differences across all 43 product `tpc-differences` pages (Compute, BigQuery, Bigtable, Cloud Run, GKE, IAM, Secret Manager, Composer, Managed Spark, Filestore, Storage Transfer, Networking, etc.) |
 | `services.md` | Complete catalog of available and unavailable services by Technology Area, plus auto-synced documentation inventory |
 | `terraform.md` | Provider config, state storage, resources, best practices |
 | `quotas.md` | Quota management, monitoring, gcloud CLI examples |
@@ -168,7 +168,7 @@ Every item in the sovereign cloud docs "Technology Areas" menu is covered:
 Each available service has its `tpc-differences` page plus region-specific sub-pages scraped and synchronized into `references/product-differences.md`:
 
 <!-- AUTO-SYNC:COVERAGE-TABLE:START -->
-Total scraped pages: **494** in `docs-raw/` (Berlin GCD) and **493** in `docs-raw-s3ns/` (S3NS Cloud de Confiance).
+Total scraped pages: **497** in `docs-raw/` (Berlin GCD) and **496** in `docs-raw-s3ns/` (S3NS Cloud de Confiance).
 
 | Product | Berlin Pages | S3NS Pages | S3NS SecNumCloud 3.2 | Includes |
 |---|---:|---:|---|---|
@@ -196,7 +196,7 @@ Total scraped pages: **494** in `docs-raw/` (Berlin GCD) and **493** in `docs-ra
 | Cloud Run | 14 | 14 | Qualification en cours | Landing, differences, container services & jobs, Direct VPC egress |
 | Cloud SQL | 3 | 3 | Qualifié SecNumCloud 3.2 | Landing, differences, MySQL & PostgreSQL Enterprise Plus, C3 series |
 | Cloud Storage | 10 | 10 | Qualifié SecNumCloud 3.2 | Landing, differences, single-region buckets, uploads, FUSE, HMAC |
-| Cloud VPN | 2 | 2 | Qualifié SecNumCloud 3.2 | Landing, differences, HA VPN topologies and tunnels |
+| Cloud VPN | 3 | 3 | Qualifié SecNumCloud 3.2 | Landing, differences, HA VPN topologies and tunnels |
 | Compute Engine | 12 | 12 | Qualifié SecNumCloud 3.2 | Landing, differences, C3/M3/A3 VMs, Hyperdisk, Shielded VM, OS images |
 | Container-Optimized OS | 3 | 3 | Qualifié SecNumCloud 3.2 | Landing, differences, H100 GPU drivers, release notes |
 | Filestore | 16 | 16 | Qualification en cours | Landing, differences, Regional tier NFS, Direct Peering, GKE CSI |
@@ -205,10 +205,11 @@ Total scraped pages: **494** in `docs-raw/` (Berlin GCD) and **493** in `docs-ra
 | IAM | 18 | 18 | Qualifié SecNumCloud 3.2 | Landing, differences, Workforce/Workload Identity, service accounts, custom roles |
 | Managed Airflow (Cloud Composer 3) | 18 | 18 | Qualification en cours | Landing, differences, Composer 3 HA environments, DAGs, plugins |
 | Managed Service for Apache Spark (Dataproc) | 10 | 10 | Qualification en cours | Landing, differences, GCE Spark clusters (image 2.3+), jobs, CMEK |
+| NCC | 1 | 1 | — | Landing, differences, guides, release notes |
 | Network Service Tiers | 3 | 3 | Qualifié SecNumCloud 3.2 | Landing, differences, Premium Tier overview |
 | Organization Policy | 3 | 3 | Qualifié SecNumCloud 3.2 | Landing, differences, managed & custom constraints |
 | Pub/Sub | 11 | 11 | Qualifié SecNumCloud 3.2 | Landing, differences, topics, push/pull subscriptions, IAM |
-| Resource Manager | 11 | 11 | Qualifié SecNumCloud 3.2 | Landing, differences, organizations, folders, projects, tags |
+| Resource Manager | 12 | 12 | Qualifié SecNumCloud 3.2 | Landing, differences, organizations, folders, projects, tags |
 | Secret Manager | 10 | 10 | Qualification en cours | Landing, differences, global & regional secrets, v1 API, CMEK |
 | Service Usage | 9 | 9 | Qualifié SecNumCloud 3.2 | Landing, differences, enabling/disabling services, REST reference |
 | Spanner | 25 | 25 | — | Landing, differences, guides, release notes |

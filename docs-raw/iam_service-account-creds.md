@@ -3,142 +3,6 @@
 Source: https://berlin.devsitetest.how/iam/docs/service-account-creds
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/iam/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Security
-
-](https://berlin.devsitetest.how/docs/security)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-IAM
-
-](https://berlin.devsitetest.how/iam/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/iam/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Service account credentials 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Like any principal, a service account can authenticate itself to Google, obtain
 an OAuth 2.0 access token, and call Google APIs. However, this process works
 differently for service accounts than for users.
@@ -147,8 +11,7 @@ Service accounts authenticate by doing one of the following:
 
 - Obtaining [short-lived credentials](#short-lived-credentials)
 
-- Using a [service account key](#key-types) to sign a JSON Web Token (JWT) and
-exchange it for an access token
+- Using a [service account key](#key-types) to sign a JSON Web Token (JWT) and exchange it for an access token
 
 ## Short-lived service account credentials
 
@@ -164,31 +27,13 @@ also create less risk than long-lived credentials, such as service account keys.
 In many cases, these credentials are obtained automatically—you don't need
 to create or manage them yourself. Here are some examples:
 
-- If you run a Google Cloud CLI command, and you include the
-[`--impersonate-service-account` flag](/sdk/gcloud/reference#--impersonate-service-account), then the
-gcloud CLI creates short-lived credentials for the service account
-and runs the command with those credentials.
+- If you run a Google Cloud CLI command, and you include the [`--impersonate-service-account` flag](/sdk/gcloud/reference#--impersonate-service-account), then the gcloud CLI creates short-lived credentials for the service account and runs the command with those credentials.
 
-- 
+- If you [attach a service account](/iam/docs/attach-service-accounts) to a Compute Engine virtual machine (VM) instance, then workloads on that instance can use the Cloud Client Libraries to access Google Cloud Dedicated services. The Cloud Client Libraries use Application Default Credentials (ADC) to obtain short-lived credentials for the service account. For details about this process, see [Authenticating applications using service account credentials](/compute/docs/access/create-enable-service-accounts-for-instances#authenticate-with-service-account).
 
-If you [attach a service account](/iam/docs/attach-service-accounts) to a Compute Engine virtual
-machine (VM) instance, then workloads on that instance can use the
-Cloud Client Libraries to access Google Cloud Dedicated services. The
-Cloud Client Libraries use Application Default Credentials (ADC) to obtain
-short-lived credentials for the service account.
+- If you configured [workload identity federation](/iam/docs/workload-identity-federation), then the Cloud Client Libraries can use credentials from your identity provider to generate short-lived service account credentials.
 
-For details about this process, see
-[Authenticating applications using service account credentials](/compute/docs/access/create-enable-service-accounts-for-instances#authenticate-with-service-account).
-
-- 
-
-If you configured [workload identity
-federation](/iam/docs/workload-identity-federation), then the Cloud Client Libraries can
-use credentials from your identity provider to generate short-lived service
-account credentials.
-
-You can also use the Service Account Credentials API to [create short-lived
-credentials manually](/iam/docs/create-short-lived-credentials-direct). For example, you could create a
+You can also use the Service Account Credentials API to [create short-lived credentials manually](/iam/docs/create-short-lived-credentials-direct). For example, you could create a
 service that gives users short-lived service account credentials to let them
 temporarily access Google Cloud Dedicated resources.
 
@@ -203,8 +48,7 @@ credentials:
 
 - Self-signed binary blobs
 
-For more information, see [Creating short-lived service account
-credentials](/iam/docs/create-short-lived-credentials-direct).
+For more information, see [Creating short-lived service account credentials](/iam/docs/create-short-lived-credentials-direct).
 
 ### Interpreting audit logs
 
@@ -214,7 +58,6 @@ for your Google Cloud Dedicated resources.
 When you use short-lived credentials to impersonate a service account, most
 Google Cloud Dedicated services create log entries that show the following
 identities:
-
 
 - The service account that the short-lived credentials are impersonating
 
@@ -235,25 +78,15 @@ generate a new credential for the service account.
 The Service Account Credentials API prohibits the following kinds
 of self-impersonation:
 
-- 
+- Using a short-lived credential for a service account to generate a new [access token](/docs/authentication/token-types#access-tokens) for the service account. [Self-signed JSON Web Tokens (JWTs)](/docs/authentication/token-types#sa-jwts) are the exception to this rule—you can use a self-signed JWT for a service account to generate a new access token for the service account.
 
-Using a short-lived credential for a service account to generate a new [access
-token](/docs/authentication/token-types#access-tokens) for the service account.
+- Using a short-lived credential for a service account to sign a binary object (blob) or JWT that can be used to call the following APIs:
 
-[Self-signed JSON Web Tokens (JWTs)](/docs/authentication/token-types#sa-jwts) are the exception to this
-rule—you can use a self-signed JWT for a service account to generate a
-new access token for the service account.
+  - [Identity and Access Management API](/iam/docs/reference/rest)
 
-- 
+  - [Service Account Credentials API](/iam/docs/reference/credentials/rest)
 
-Using a short-lived credential for a service account to sign a binary object
-(blob) or JWT that can be used to call the following APIs:
-
-- [Identity and Access Management API](/iam/docs/reference/rest)
-
-- [Service Account Credentials API](/iam/docs/reference/credentials/rest)
-
-- [OAuth 2.0 API](https://developers.google.com/identity/protocols/oauth2)
+  - [OAuth 2.0 API](https://developers.google.com/identity/protocols/oauth2)
 
 Google Cloud Dedicated prohibits this kind of self-impersonation because it lets
 malicious actors refresh stolen tokens indefinitely.
@@ -261,12 +94,10 @@ malicious actors refresh stolen tokens indefinitely.
 If you try to use self-impersonation in one of the prohibited ways, you might
 encounter the following error:
 
-
 ```
 FAILED_PRECONDITION: You can't create a token for the same service account that
 you used to authenticate the request.
 ```
-
 
 If you encounter this error, try using different credentials to generate the new
 short-lived credential for your service account—for example, your end-user
@@ -287,8 +118,7 @@ APIs. This private key is known as a *service account key*.
 Always store your service account keys in a secure location. If you don't store your keys securely,
 then bad actors can find the keys and use them to access the resources that the service account can
 access. We strongly recommend storing your keys in a hardware-based or software-based key store. For
-more guidance on storing service account keys securely, see [Protecting
-against privilege escalation](/iam/docs/best-practices-for-managing-service-account-keys#privilege-escalation). 
+more guidance on storing service account keys securely, see [Protecting against privilege escalation](/iam/docs/best-practices-for-managing-service-account-keys#privilege-escalation).
 
 ### Google Cloud-powered key pairs
 
@@ -310,14 +140,11 @@ The public key in a Google Cloud-powered key pair is publicly
 accessible, so that anyone can verify signatures that are created with the
 private key. You can access the public key in several different formats:
 
-- X.509 certificate:
-`https://www.googleapis.com/service_accounts/v1/metadata/x509/ SERVICE_ACCOUNT_EMAIL `
+- X.509 certificate: `https://www.googleapis.com/service_accounts/v1/metadata/x509/SERVICE_ACCOUNT_EMAIL`
 
-- JSON Web Key (JWK):
-`https://www.googleapis.com/service_accounts/v1/jwk/ SERVICE_ACCOUNT_EMAIL `
+- JSON Web Key (JWK): `https://www.googleapis.com/service_accounts/v1/jwk/SERVICE_ACCOUNT_EMAIL`
 
-- Raw format:
-`https://www.googleapis.com/service_accounts/v1/metadata/raw/ SERVICE_ACCOUNT_EMAIL `
+- Raw format: `https://www.googleapis.com/service_accounts/v1/metadata/raw/SERVICE_ACCOUNT_EMAIL`
 
 If you download and cache the public key, we recommend caching it for at most 24
 hours to ensure that you always have the current key. Regardless of when you
@@ -341,29 +168,20 @@ account keys. Google stores only the public portion of a user-managed key pair.
 There are a few different ways to create a user-managed key pair for a service
 account:
 
-- Use the IAM API to
-[create a user-managed key pair automatically](/iam/docs/creating-managing-service-account-keys#creating). Google generates
-a public/private key pair; stores only the public key; and returns the private
-key to you.
+- Use the IAM API to [create a user-managed key pair automatically](/iam/docs/creating-managing-service-account-keys#creating). Google generates a public/private key pair; stores only the public key; and returns the private key to you.
 
-- Create a user-managed key pair yourself, then
-[upload only the public key](/iam/docs/keys-upload). Google never sees the private key.
+- Create a user-managed key pair yourself, then [upload only the public key](/iam/docs/keys-upload). Google never sees the private key.
 
 User-managed keys are extremely powerful credentials. To limit the use of
 user-managed keys, you can enforce the following
 [organization policy constraints](/resource-manager/docs/organization-policy/org-policy-constraints) in an organization,
 project, or folder:
 
-- `constraints/iam.disableServiceAccountKeyCreation`: Prevents principals from
-creating user-managed service account keys.
+- `constraints/iam.disableServiceAccountKeyCreation`: Prevents principals from creating user-managed service account keys.
 
-- `constraints/iam.disableServiceAccountKeyUpload`: Prevents principals from
-uploading a public key for a service account.
+- `constraints/iam.disableServiceAccountKeyUpload`: Prevents principals from uploading a public key for a service account.
 
-If you enforce these constraints because you are using [workload identity
-federation](/iam/docs/workload-identity-federation), consider using the [organization
-policy constraints for workload identity
-federation](/iam/docs/manage-workload-identity-pools-providers#constraints) to specify which identity providers
+If you enforce these constraints because you are using [workload identity federation](/iam/docs/workload-identity-federation), consider using the [organization policy constraints for workload identity federation](/iam/docs/manage-workload-identity-pools-providers#constraints) to specify which identity providers
 are allowed.
 
 #### Expiry times for user-managed keys
@@ -377,23 +195,17 @@ Use expiry times when you need temporary
 access to a system that requires a service account key. For example, use expiry
 times when you're doing the following:
 
-- Developing code in a non-production environment for an application that can
-only authenticate with service account keys
+- Developing code in a non-production environment for an application that can only authenticate with service account keys
 
 - Using a third-party tool that can only authenticate with service account keys
 
 Avoid using expiry times for these scenarios:
 
-- Production workloads. In production, an expired service account key could
-cause an accidental outage. Instead, use keys that do not expire, and manage
-their lifecycle with key rotation.
+- Production workloads. In production, an expired service account key could cause an accidental outage. Instead, use keys that do not expire, and manage their lifecycle with key rotation.
 
-- Non-production workloads that need permanent access, such as a continuous
-integration (CI) pipeline.
+- Non-production workloads that need permanent access, such as a continuous integration (CI) pipeline.
 
-- Key-rotation systems that prevent a key from being used after a specified
-amount of time. To learn about recommended key rotation strategies, see
-[Service account key rotation](/iam/docs/key-rotation).
+- Key-rotation systems that prevent a key from being used after a specified amount of time. To learn about recommended key rotation strategies, see [Service account key rotation](/iam/docs/key-rotation).
 
 To help prevent outages, we recommend that you do not set an expiry time unless
 the `constraints/iam.disableServiceAccountKeyCreation`
@@ -405,14 +217,9 @@ details about this constraint, see
 
 To set an expiry time, do the following:
 
-- Identify the project, folder, or organization where you want to set an
-expiry time for service account keys.
+- Identify the project, folder, or organization where you want to set an expiry time for service account keys.
 
-- [Add an organization policy](/resource-manager/docs/organization-policy/creating-managing-policies#list_constraints) that enforces the
-[`constraints/iam.serviceAccountKeyExpiryHours` constraint](/resource-manager/docs/organization-policy/restricting-service-accounts#limit_key_expiry).
-After you enforce this constraint for your project, folder, or organization,
-the expiry time applies to all newly created service account keys within
-that parent resource. Existing keys are not affected.
+- [Add an organization policy](/resource-manager/docs/organization-policy/creating-managing-policies#list_constraints) that enforces the [`constraints/iam.serviceAccountKeyExpiryHours` constraint](/resource-manager/docs/organization-policy/restricting-service-accounts#limit_key_expiry). After you enforce this constraint for your project, folder, or organization, the expiry time applies to all newly created service account keys within that parent resource. Existing keys are not affected.
 
 Expiry times are measured in hours. As a best practice, use short expiry times,
 such as 8 hours; 24 hours (1 day); or 168 hours (7 days). Short expiry times

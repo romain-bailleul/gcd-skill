@@ -3,142 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/terraform/maturity
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/terraform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://documentation.s3ns.fr/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Terraform on Google Cloud
-
-](https://documentation.s3ns.fr/docs/terraform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/docs/terraform/terraform-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Terraform on Cloud de Confiance maturity model 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page explains the maturity model for Terraform on Cloud de Confiance.
 This model provides best practices, recommendations, and learning materials that
 meet you at your level of comfort and expertise with Terraform on
@@ -158,8 +22,6 @@ Determine which of these personas represent you the best and look
 at the associated content to find resources that will help you and your
 organization advance through the maturity stages, enabling you to apply your use
 case to Terraform on Cloud de Confiance at scale.
-
-
 
 ### Adopt (Learner)
 
@@ -194,8 +56,7 @@ You may be a **Builder** if you are:
 
 - a SRE
 
-- familiar with working on Cloud de Confiance, Terraform, and have a
-Infrastructure as Code operation model
+- familiar with working on Cloud de Confiance, Terraform, and have a Infrastructure as Code operation model
 
 ### Scale (Operator)
 
@@ -219,314 +80,35 @@ You may be an **Operator** if you are:
 
 This table details some of the criteria for each maturity stage to help you
 determine which fits best with your level of familiarity with Terraform on
-Cloud de Confiance and your use case. 
+Cloud de Confiance and your use case.
 
-
-
-
-
-| 
-| 
-Adopt | 
-Build | 
-Scale | 
-|
-
-
-
-| 
-Method | 
-UI, CLI, and/or Terraform as a Service | 
-Infrastructure as Code via Infra Manager | 
-Infrastructure as Code via (1) Terraform OSS + Custom Pipelines or (2) Terraform Enterprise on Cloud de Confiance | 
-|
-
-| 
-Automation | 
-None or Limited | 
-Limited | 
-Yes | 
-|
-
-| 
-Consistency | 
-None or Limited | 
-Limited | 
-Yes | 
-|
-
-| 
-Configuration | 
-Unstructured, stored in a variety of locations | 
-Structured, stored in a central location | 
-Structured, stored in a version control system and versioned | 
-|
-
-| 
-Deployment | 
-Manual | 
-Automated using a CI/CD pipeline | 
-Automated using a CI/CD pipeline | 
-|
-
-| 
-State | 
-Not stored | 
-Stored in a central location | 
-Stored in a central location | 
-|
-
-| 
-Drift | 
-Not monitored or managed | 
-Monitored and managed | 
-Monitored and managed | 
-|
-
-| 
-Documentation | 
-Not maintained | 
-Maintained | 
-Well-documented | 
-|
-
-| 
-Review and Approval | 
-Not required | 
-Required | 
-Required | 
-|
-
-| 
-Integration with Cloud Management Platform | 
-Not integrated | 
-Not integrated | 
-Integrated with a cloud management platform | 
-|
-
-| 
-Range of Cloud Resources | 
-Limited | 
-Wide | 
-Wide | 
-|
-
-| 
-Cost Optimization | 
-Some concern | 
-Some concern | 
-Used | 
-|
-
-| 
-Security | 
-Not a concern | 
-Some concern | 
-High concern | 
-|
-
-| 
-Compliance | 
-Not a concern | 
-Some concern | 
-High concern | 
-|
-
-
+| | Adopt | Build | Scale |
+| --- | --- | --- | --- |
+| Method | UI, CLI, and/or Terraform as a Service | Infrastructure as Code via Infra Manager | Infrastructure as Code via (1) Terraform OSS + Custom Pipelines or (2) Terraform Enterprise on Cloud de Confiance |
+| Automation | None or Limited | Limited | Yes |
+| Consistency | None or Limited | Limited | Yes |
+| Configuration | Unstructured, stored in a variety of locations | Structured, stored in a central location | Structured, stored in a version control system and versioned |
+| Deployment | Manual | Automated using a CI/CD pipeline | Automated using a CI/CD pipeline |
+| State | Not stored | Stored in a central location | Stored in a central location |
+| Drift | Not monitored or managed | Monitored and managed | Monitored and managed |
+| Documentation | Not maintained | Maintained | Well-documented |
+| Review and Approval | Not required | Required | Required |
+| Integration with Cloud Management Platform | Not integrated | Not integrated | Integrated with a cloud management platform |
+| Range of Cloud Resources | Limited | Wide | Wide |
+| Cost Optimization | Some concern | Some concern | Used |
+| Security | Not a concern | Some concern | High concern |
+| Compliance | Not a concern | Some concern | High concern |
 
 ## Recommendations
 
 The following table lists some recommended topics based on the maturity stage of your
 organization and your use case with Terraform on Cloud de Confiance.
 
-
-
-
-
-| 
-| 
-Adopt | 
-Build | 
-Scale | 
-|
-
-
-| 
-Discover & Learn | 
-
-
-
-
-- [Terraform on Cloud de Confiance Landing page](https://documentation.s3ns.fr/docs/terraform)
-
-- [HashiCorp Terraform docs](https://developer.hashicorp.com/terraform/docs)
-
-
-| 
-
-
-
-
-- [Terraform on Cloud de Confiance docs](https://documentation.s3ns.fr/docs/terraform)
-
-- [HashiCorp Terraform docs](https://developer.hashicorp.com/terraform/docs)
-
-
-| 
-
-
-
-
-- [Architecture Center](https://documentation.s3ns.fr/architecture)
-
-
-| 
-|
-
-| 
-Training & Tutorials | 
-
-
-
-
-- [ Get Started - Google Cloud (HashiCorp Learning Center)](https://developer.hashicorp.com/terraform/tutorials/gcp-get-started)
-
-- [Get started with Terraform](/docs/terraform/get-started-with-terraform)
-
-- [Basic Terraform commands](/docs/terraform/basic-commands)
-
-- [ Best practices](/docs/terraform/best-practices-for-terraform)
-
-- [ Cloud Skill Boost for Terraform](https://www.cloudskillsboost.google/catalog?keywords=terraform&locale=&solution%5B%5D=any&role%5B%5D=any&skill-badge%5B%5D=any&format%5B%5D=any&level%5B%5D=1&duration%5B%5D=any&language%5B%5D=any) (Beginner)
-
-
-| 
-
-
-
-
-- [Manage infrastructure as code](/docs/terraform/resource-management/managing-infrastructure-as-code)
-
-- [ Cloud Skill Boost for Terraform](https://www.cloudskillsboost.google/catalog?keywords=terraform&locale=&solution%5B%5D=any&role%5B%5D=any&skill-badge%5B%5D=any&format%5B%5D=any&level%5B%5D=3&duration%5B%5D=any&language%5B%5D=any) (Intermediate)
-
-- [ Cloud Foundations Toolkit 101](https://codelabs.developers.google.com/cft-onboarding/#0)
-
-- [ Reuse Configuration with Modules](https://developer.hashicorp.com/terraform/tutorials/modules?utm_source=WEBSITE&utm_medium=WEB_IO&utm_offer=ARTICLE_PAGE&utm_content=DOCS)
-
-
-| 
-
-
-
-
-- [Export resources into Terraform](/docs/terraform/resource-management/export)
-
-- [Import resources into Terraform state](/docs/terraform/resource-management/import)
-
-- [ Cloud Skill Boost for Terraform](https://www.cloudskillsboost.google/catalog?keywords=terraform&locale=&solution%5B%5D=any&role%5B%5D=any&skill-badge%5B%5D=any&format%5B%5D=any&level%5B%5D=4&duration%5B%5D=any&language%5B%5D=any) (Advanced)
-
-- Policy:
-
-
-
-- `gcloud terraform vet`
-
-
-| 
-|
-
-| 
-Templates/
-Ready to use | 
-
-
-
-
-- [ Jump Start Solutions](https://documentation.s3ns.fr/solutions#jump-start-solutions)
-
-- [ Cloud de Confiance Terraform modules on GitHub](https://github.com/terraform-google-modules)
-
-- [ Terraform Registry](https://registry.terraform.io/providers/hashicorp/google/latest)
-| 
-
-
-
-
-- Customize Jump Start Solutions
-
-- Customize Terraform Blueprints and Modules
-
-- Create your own Terraform Blueprint
-
-- [](https://github.com/terraform-google-modules/terraform-docs-samples/blob/main/CONTRIBUTING.md)Create your own Terraform module 
-
-
-| 
-
-
-
-
-- [ Cloud de Confiance Terraform modules on GitHub](https://github.com/terraform-google-modules) (customize for scale)
-
-- [Create & publish your own standardized Terraform Blueprints and modules](https://googlecloudplatform.github.io/samples-style-guide/)
-
-
-| 
-|
-
-| 
-Deploy & Manage | 
-
-
-
-
-- [ Infrastructure Manager](https://documentation.s3ns.fr/infrastructure-manager/docs)
-
-- [ Cloud Shell + Terraform](https://www.hashicorp.com/blog/kickstart-terraform-on-gcp-with-google-cloud-shell)
-
-
-| 
-
-
-
-
-- [ Infrastructure Manager](https://documentation.s3ns.fr/infrastructure-manager/docs)
-
-- [Terraform GitOps with Cloud Build (CI/CD) 
-
-- Terraform Cloud or Enterprise on Cloud de Confiance](/docs/terraform/resource-management/managing-infrastructure-as-code)
-
-
-| 
-
-
-
-
-- [ Terraform GitOps with Cloud Build (CI/CD)](/docs/terraform/resource-management/managing-infrastructure-as-code)
-
-- [ Terraform Cloud or Enterprise on Cloud de Confiance](https://developer.hashicorp.com/terraform/cloud-docs)
-
-- [Getting started with Terraform CDK in GCP](https://medium.com/google-cloud/terraform-cdk-gcp-5455c481f364)
-
-
-| 
-|
-
-| 
-| 
-Support | 
-|
-
-| 
-| 
-
-
-
-
-- Cloud de Confiance Cloud Customer Care
-
-- Cloud de Confiance + HashiCorp Support (Priority support if customer has support for both)
-
-
-| 
-|
+| | Adopt | Build | Scale |
+| --- | --- | --- | --- |
+| Discover & Learn | - [Terraform on Cloud de Confiance Landing page](https://documentation.s3ns.fr/docs/terraform) - [HashiCorp Terraform docs](https://developer.hashicorp.com/terraform/docs) | - [Terraform on Cloud de Confiance docs](https://documentation.s3ns.fr/docs/terraform) - [HashiCorp Terraform docs](https://developer.hashicorp.com/terraform/docs) | - [Architecture Center](https://documentation.s3ns.fr/architecture) |
+| Training & Tutorials | - [Get Started - Google Cloud (HashiCorp Learning Center)](https://developer.hashicorp.com/terraform/tutorials/gcp-get-started) - [Get started with Terraform](/docs/terraform/get-started-with-terraform) - [Basic Terraform commands](/docs/terraform/basic-commands) - [Best practices](/docs/terraform/best-practices-for-terraform) - [Cloud Skill Boost for Terraform](https://www.cloudskillsboost.google/catalog?keywords=terraform&locale=&solution%5B%5D=any&role%5B%5D=any&skill-badge%5B%5D=any&format%5B%5D=any&level%5B%5D=1&duration%5B%5D=any&language%5B%5D=any) (Beginner) | - [Manage infrastructure as code](/docs/terraform/resource-management/managing-infrastructure-as-code) - [Cloud Skill Boost for Terraform](https://www.cloudskillsboost.google/catalog?keywords=terraform&locale=&solution%5B%5D=any&role%5B%5D=any&skill-badge%5B%5D=any&format%5B%5D=any&level%5B%5D=3&duration%5B%5D=any&language%5B%5D=any) (Intermediate) - [Cloud Foundations Toolkit 101](https://codelabs.developers.google.com/cft-onboarding/#0) - [Reuse Configuration with Modules](https://developer.hashicorp.com/terraform/tutorials/modules?utm_source=WEBSITE&utm_medium=WEB_IO&utm_offer=ARTICLE_PAGE&utm_content=DOCS) | - [Export resources into Terraform](/docs/terraform/resource-management/export) - [Import resources into Terraform state](/docs/terraform/resource-management/import) - [Cloud Skill Boost for Terraform](https://www.cloudskillsboost.google/catalog?keywords=terraform&locale=&solution%5B%5D=any&role%5B%5D=any&skill-badge%5B%5D=any&format%5B%5D=any&level%5B%5D=4&duration%5B%5D=any&language%5B%5D=any) (Advanced) - Policy: - `gcloud terraform vet` |
+| Templates/ Ready to use | - [Jump Start Solutions](https://documentation.s3ns.fr/solutions#jump-start-solutions) - [Cloud de Confiance Terraform modules on GitHub](https://github.com/terraform-google-modules) - [Terraform Registry](https://registry.terraform.io/providers/hashicorp/google/latest) | - Customize Jump Start Solutions - Customize Terraform Blueprints and Modules - Create your own Terraform Blueprint - Create your own Terraform module | - [Cloud de Confiance Terraform modules on GitHub](https://github.com/terraform-google-modules) (customize for scale) - [Create & publish your own standardized Terraform Blueprints and modules](https://googlecloudplatform.github.io/samples-style-guide/) |
+| Deploy & Manage | - [Infrastructure Manager](https://documentation.s3ns.fr/infrastructure-manager/docs) - [Cloud Shell + Terraform](https://www.hashicorp.com/blog/kickstart-terraform-on-gcp-with-google-cloud-shell) | - [Infrastructure Manager](https://documentation.s3ns.fr/infrastructure-manager/docs) - [Terraform Cloud or Enterprise on Cloud de Confiance](https://developer.hashicorp.com/terraform/cloud-docs) | - [Terraform GitOps with Cloud Build (CI/CD)](/docs/terraform/resource-management/managing-infrastructure-as-code) - [Terraform Cloud or Enterprise on Cloud de Confiance](https://developer.hashicorp.com/terraform/cloud-docs) - [Getting started with Terraform CDK in GCP](https://medium.com/google-cloud/terraform-cdk-gcp-5455c481f364) |
+| | Support | | |
+| | - Cloud de Confiance Cloud Customer Care - Cloud de Confiance + HashiCorp Support (Priority support if customer has support for both) | | |

@@ -10,54 +10,55 @@ All products share these platform-wide constraints:
 - **No Cloud Shell:** Install `gcloud` and CLI tools locally or on a sovereign cloud VM.
 
 <!-- AUTO-SYNC:TPC-DIFFERENCES-INDEX:START -->
-> **Auto-synced coverage:** 42 product-specific `tpc-differences` guides tracked across Berlin (`docs-raw/`) and S3NS (`docs-raw-s3ns/`), latest upstream update `2026-12-08`.
+> **Auto-synced coverage:** 43 product-specific `tpc-differences` guides tracked across Berlin (`docs-raw/`) and S3NS (`docs-raw-s3ns/`), latest upstream update `2026-12-10`.
 
 <details>
-<summary>Tracked <code>tpc-differences</code> inventory (42 guides)</summary>
+<summary>Tracked <code>tpc-differences</code> inventory (43 guides)</summary>
 
 | Product | S3NS SecNumCloud 3.2 | Differences File | Last Updated | Digest |
 |---|---|---|---|---|
 | Access Context Manager | Qualifié SecNumCloud 3.2 | `access-context-manager_tpc-differences.md` | 2026-12-08 | `74571076b2` |
-| Agent Platform (Gemini Enterprise Agent Platform) | Qualification en cours | `gemini-enterprise-agent-platform_tpc-differences.md` | 2026-12-07 | `d2439267e1` |
-| Artifact Registry | Qualifié SecNumCloud 3.2 | `artifact-registry_tpc-differences.md` | 2026-12-03 | `881c6a448e` |
-| BigQuery | Qualifié SecNumCloud 3.2 | `bigquery_tpc-differences.md` | 2026-12-03 | `40eb9066e7` |
-| Bigtable | Qualification en cours | `bigtable_tpc-differences.md` | 2026-12-03 | `8399e6dd61` |
+| Agent Platform (Gemini Enterprise Agent Platform) | Qualification en cours | `gemini-enterprise-agent-platform_tpc-differences.md` | 2026-12-09 | `9fea7cea27` |
+| Artifact Registry | Qualifié SecNumCloud 3.2 | `artifact-registry_tpc-differences.md` | 2026-12-03 | `60a9f34f99` |
+| BigQuery | Qualifié SecNumCloud 3.2 | `bigquery_tpc-differences.md` | 2026-12-03 | `2ac276aa4e` |
+| Bigtable | Qualification en cours | `bigtable_tpc-differences.md` | 2026-12-03 | `3a25ec0ce7` |
 | Cloud Armor | Qualifié SecNumCloud 3.2 | `armor_tpc-differences.md` | 2026-12-04 | `5a62e9796d` |
 | Cloud Asset Inventory | — | `asset-inventory_tpc-differences.md` | 2026-12-03 | `8b17425588` |
-| Cloud Billing | — | `billing_tpc-differences.md` | 2026-12-08 | `c908f78403` |
-| Cloud Build | — | `build_tpc-differences.md` | 2026-12-03 | `e394f41ba4` |
+| Cloud Billing | — | `billing_tpc-differences.md` | 2026-12-08 | `029ee126c9` |
+| Cloud Build | — | `build_tpc-differences.md` | 2026-12-03 | `09e8f7d817` |
 | Cloud DNS | Qualifié SecNumCloud 3.2 | `dns_tpc-differences.md` | 2026-12-03 | `fbb94d9e80` |
 | Cloud Interconnect | Qualifié SecNumCloud 3.2 | `network-connectivity_interconnect_tpc-differences.md` | 2026-12-03 | `e8eefa543b` |
 | Cloud KMS | Qualifié SecNumCloud 3.2 | `kms_tpc-differences.md` | 2026-12-03 | `407d108d82` |
-| Cloud Load Balancing | Qualifié SecNumCloud 3.2 | `load-balancing_tpc-differences.md` | 2026-12-03 | `0b3869431a` |
+| Cloud Load Balancing | Qualifié SecNumCloud 3.2 | `load-balancing_tpc-differences.md` | 2026-12-03 | `0216e3ed10` |
 | Cloud Logging | Qualifié SecNumCloud 3.2 | `logging_tpc-differences.md` | 2026-12-04 | `3c7ede3f89` |
 | Cloud Monitoring | Qualifié SecNumCloud 3.2 | `monitoring_tpc-differences.md` | 2026-12-04 | `64c4c68e30` |
 | Cloud NAT | Qualifié SecNumCloud 3.2 | `nat_tpc-differences.md` | 2026-12-03 | `355f0cd2d2` |
 | Cloud NGFW | Qualifié SecNumCloud 3.2 | `firewall_tpc-differences.md` | 2026-12-03 | `b038ad3e50` |
 | Cloud Quotas | Qualification en cours | `quotas_tpc-differences.md` | 2026-12-03 | `8ab8f5aa35` |
 | Cloud Router | Qualifié SecNumCloud 3.2 | `network-connectivity_router_tpc-differences.md` | 2026-12-03 | `539f8b73c2` |
-| Cloud Run | Qualification en cours | `run_tpc-differences.md` | 2026-12-03 | `a9f3e4b762` |
+| Cloud Run | Qualification en cours | `run_tpc-differences.md` | 2026-12-03 | `9511deeb57` |
 | Cloud SQL | Qualifié SecNumCloud 3.2 | `sql_tpc-differences.md` | 2026-12-07 | `04e0837d24` |
 | Cloud Storage | Qualifié SecNumCloud 3.2 | `storage_tpc-differences.md` | 2026-12-03 | `f5a3d260b4` |
-| Cloud VPN | Qualifié SecNumCloud 3.2 | `network-connectivity_vpn_concepts_tpc-differences.md` | 2026-12-03 | `09d1827aa5` |
-| Compute Engine | Qualifié SecNumCloud 3.2 | `compute_tpc-differences.md` | 2026-12-08 | `1cb083ae41` |
+| Cloud VPN | Qualifié SecNumCloud 3.2 | `network-connectivity_vpn_tpc-differences.md` | 2026-12-03 | `09d1827aa5` |
+| Compute Engine | Qualifié SecNumCloud 3.2 | `compute_tpc-differences.md` | 2026-12-08 | `5b98a1f545` |
 | Container-Optimized OS | Qualifié SecNumCloud 3.2 | `container-optimized-os_tpc-differences.md` | 2026-12-03 | `e4ae3ed663` |
 | Filestore | Qualification en cours | `filestore_tpc-differences.md` | 2026-12-03 | `63ca06de02` |
-| Gemini platform | — | `gemini_platform_tpc-differences.md` | 2026-12-07 | `d2439267e1` |
-| Google Kubernetes Engine (GKE) | Qualifié SecNumCloud 3.2 | `kubernetes-engine_tpc-differences.md` | 2026-12-03 | `d79a61c00c` |
+| Gemini platform | — | `gemini_platform_tpc-differences.md` | 2026-12-09 | `9fea7cea27` |
+| Google Kubernetes Engine (GKE) | Qualifié SecNumCloud 3.2 | `kubernetes-engine_tpc-differences.md` | 2026-12-03 | `bbde6a0890` |
 | IAM | Qualifié SecNumCloud 3.2 | `iam_tpc-differences.md` | 2026-12-07 | `b8139f9fcd` |
-| Managed Airflow (Cloud Composer 3) | Qualification en cours | `composer_tpc-differences.md` | 2026-12-07 | `8b00656c51` |
-| Managed Service for Apache Spark (Dataproc) | Qualification en cours | `managed-spark_tpc-differences.md` | 2026-12-07 | `4fd95170bf` |
+| Managed Airflow (Cloud Composer 3) | Qualification en cours | `composer_tpc-differences.md` | 2026-12-07 | `1030e2162c` |
+| Managed Service for Apache Spark (Dataproc) | Qualification en cours | `managed-spark_tpc-differences.md` | 2026-12-10 | `0ff12753c7` |
+| NCC | — | `network-connectivity_network-connectivity-center_tpc-differences.md` | 2026-12-10 | `dc5de9e5c4` |
 | Network Service Tiers | Qualifié SecNumCloud 3.2 | `network-tiers_tpc-differences.md` | 2026-12-03 | `2dbc42433d` |
-| Organization Policy | Qualifié SecNumCloud 3.2 | `organization-policy_tpc-differences.md` | 2026-12-03 | `4208565439` |
+| Organization Policy | Qualifié SecNumCloud 3.2 | `organization-policy_tpc-differences.md` | 2026-12-03 | `637ff01af6` |
 | Pub/Sub | Qualifié SecNumCloud 3.2 | `pubsub_tpc-differences.md` | 2026-12-03 | `d649238759` |
 | Resource Manager | Qualifié SecNumCloud 3.2 | `resource-manager_tpc-differences.md` | 2026-12-03 | `4ae45cb244` |
-| Secret Manager | Qualification en cours | `secret-manager_tpc-differences.md` | 2026-12-03 | `40aa632c10` |
+| Secret Manager | Qualification en cours | `secret-manager_tpc-differences.md` | 2026-12-03 | `8b91ad9041` |
 | Service Usage | Qualifié SecNumCloud 3.2 | `service-usage_tpc-differences.md` | 2026-12-03 | `c466abb91d` |
 | Spanner | — | `spanner_tpc-differences.md` | 2026-12-03 | `ce5a61820a` |
 | Storage Transfer Service | Qualification en cours | `storage-transfer_tpc-differences.md` | 2026-12-03 | `80ee70db02` |
-| Terraform | — | `terraform_tpc-differences.md` | 2026-12-03 | `bcb0fd2998` |
-| VPC | Qualifié SecNumCloud 3.2 | `vpc_tpc-differences.md` | 2026-12-03 | `06a8de4766` |
+| Terraform | — | `terraform_tpc-differences.md` | 2026-12-03 | `12838c2907` |
+| VPC | Qualifié SecNumCloud 3.2 | `vpc_tpc-differences.md` | 2026-12-03 | `232329b4f9` |
 | VPC Service Controls | Qualifié SecNumCloud 3.2 | `vpc-service-controls_tpc-differences.md` | 2026-12-08 | `0b791747d7` |
 
 </details>
@@ -90,20 +91,20 @@ All products share these platform-wide constraints:
 - **SDKs and tools:** Vertex AI SDK and Google Gen AI SDK are **unavailable**. Use the console, `gcloud`, or REST API calls against the regional endpoint.
 
 <!-- AUTO-SYNC:UPSTREAM-DIFFS:gemini-enterprise-agent-platform:START -->
-**Latest upstream documentation updates (`2026-12-07`):**
+**Latest upstream documentation updates (`2026-12-09`):**
 - Only [Model Garden](https://documentation.s3ns.fr/gemini-enterprise-agent-platform/models/model-garden/explore-models), [Model Registry on Gemini Enterprise Agent Platform](https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction), and [Online inference (predictions)](https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/predictions) are available in Cloud de Confiance. Other components and features of Gemini platform are unavailable.
 - The Agent Platform SDK (Vertex AI SDK) and Google Gen AI SDK are unavailable. Supported interfaces are the Cloud de Confiance console, the Google Cloud CLI (`gcloud` CLI), and the REST API.
 - Open first-party and third-party models (such as Gemma and Mistral) are available. Gemini and other proprietary models are unavailable.
 - Only self-deploy options are available in Cloud de Confiance.
 - **Workflows and tools — SDK and client interfaces:** The Agent Platform SDK (Vertex AI SDK) and Google Gen AI SDK are unavailable in Cloud de Confiance. Supported interfaces are the Cloud de Confiance console, the gcloud CLI (`gcloud` CLI), and the REST API.
-- **Workflows and tools — Unavailable components:** The following components of Gemini platform are unavailable in Cloud de Confiance: all components other than Model Garden, Model Registry, and Online inference.
+- **Workflows and tools — Unavailable components:** The following components of Gemini platform are unavailable in Cloud de Confiance: all components other than Model Garden, Model Registry, and Online inference. | #### Model Garden | Functionality and options differences
 - **Workflows and tools — Features not available in the console interface:** The following areas are not available in the main console interface: - Explore Generative AI - Fast Deployment - Deployment with custom weights - Foundational Models section (including Gemini models) - Fine-tunable Models section
 - **Workflows and tools — Model availability:** Gemini models and third-party proprietary models are unavailable. Gemma and select third-party open-source models are available.
 - **Workflows and tools — Model deployment and actions:** The following actions are unavailable: - Model fine-tuning - Opening a model notebook - Model evaluation - "Try it Out" (Agent Studio feature) - One-click deployment of external models directly from Hugging Face Hub
 - **Workflows and tools — Model deployment options:** Only self-deploy options are available. Model-as-a-Service is unavailable.
-- **Workflows and tools — Deployment targets:** Deploying models from Model Garden to Google Kubernetes Engine (GKE) is unavailable (only deployment to an Gemini platform endpoint is supported).
+- **Workflows and tools — Deployment targets:** Deploying models from Model Garden to Google Kubernetes Engine (GKE) is unavailable (only deployment to an Gemini platform endpoint is supported). | #### Model Registry | Functionality differences
 - **Workflows and tools — Unavailable registry actions:** The following actions are unavailable in Model Registry in Cloud de Confiance: - Create a new model - Train a new model version - Register BigQuery ML models in Model Registry - Batch inference - Evaluate - Data lineage - Deploy a model for batch inference - Export model versions (`ExportModel`) to Cloud Storage
-- **Workflows and tools — Model details page and actions:** Testing models is unavailable on the model details page.
+- **Workflows and tools — Model details page and actions:** Testing models is unavailable on the model details page. | #### Online inference (Predictions) | Functionality differences
 - **Workflows and tools — Inference features:** Only synchronous `Predict` and `RawPredict` prediction methods are available. The following inference features and prediction methods are unavailable in Cloud de Confiance: - Streaming prediction methods (`StreamRawPredict`, `ServerStreamingPredict`, `StreamingPredict`, and `StreamGenerateContent`) - Specialized prediction methods (`ChatCompletions`, `DirectPredict`, `CountTokens`, and `EmbedContent`) - Explanation requests (`Explain`) - Invoke requests - Batch prediction (batch prediction API endpoints are omitted or disabled)
 - **Workflows and tools — Endpoint access:** Only standard-access regional endpoints are available (Private Service Connect and private peering endpoints are unavailable).
 - **Integrations — BigQuery ML integration:** You can't register BigQuery ML models in Model Registry in Cloud de Confiance.
@@ -121,6 +122,21 @@ All products share these platform-wide constraints:
 - **Cleanup policies** are unavailable.
 - **Client tools:** Only Docker CLI, `crictl`, Apt client, and Yum client.
 - **Vulnerability scanning** with Artifact Analysis is unavailable.
+
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:artifact-registry:START -->
+**Latest upstream documentation updates (`2026-12-03`):**
+- The following Artifact Registry repository artifact formats are available in Cloud de Confiance by S3NS: - Apt - Docker - NPM - Yum
+- [GPG Keys](https://gnupg.org/) aren't available for Apt and Yum repositories in Cloud de Confiance by S3NS.
+- Cleanup policies aren't available in Cloud de Confiance by S3NS.
+- **Repository formats and modes — Format:** **Standard**
+- **Repository formats and modes — Remote:** **Virtual**
+- **Workflows and tools — Repository formats:** The following Artifact Registry repository formats are available: - Apt - Docker - NPM - Yum
+- **Workflows and tools — GPG Keys:** [GPG Keys](https://gnupg.org/) aren't available for Apt and Yum repositories.
+- **Workflows and tools — Artifact Registry domain:** Use `s3nsregistry.fr` instead of `pkg.dev` when using Artifact Registry in Cloud de Confiance by S3NS.
+- **Integrations — Client tools:** Pushing or pulling artifacts is only available with the following client tools: - Docker CLI - `critcl` - Apt client - Yum client
+- **Integrations — Cleanup policies:** Cleanup policies aren't available.
+- **Security and access control — Vulnerability Scanning:** Vulnerability scanning with Artifact Analysis isn't available.
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:artifact-registry:END -->
 
 ---
 
@@ -145,6 +161,31 @@ All products share these platform-wide constraints:
 - CMEK provisioning requires manual service account setup.
 - Data Transfer Service: email notifications unavailable.
 - No cross-region replication or failover.
+
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:bigquery:START -->
+**Latest upstream documentation updates (`2026-12-03`):**
+- Most external connections to data sources are unavailable. These include services such as BigQuery Migration Service, BigQuery sharing (formerly known as Analytics Hub), BigQuery Connection API and BigQuery Omni (AWS and Azure connections), and Lakehouse APIs
+- Certain advanced query features are unavailable. These include saved queries and notebooks, Gemini in BigQuery features, and BigQuery ML external models.
+- **Regions and zones — Regions and zones:** Cloud de Confiance has only a single region, though with multiple zones. Multi-region features and cross-region failover are not supported.
+- **Regions and zones — Cross region replication & failover:** Cross region replication and failover are not available in Cloud de Confiance.
+- **Cost management — Cost saving features:** Cloud de Confiance by S3NS offers spend-based committed use discounts (CUDs) for BigQuery reservations. To purchase spend-based commitments, contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/). For more information, see the [billing differences page](https://documentation.s3ns.fr/billing/docs/tpc-differences). All other cost-saving features aren't available in Cloud de Confiance, including capacity commitments.
+- **Security and access control — Data masking:** Data masking is unavailable.
+- **Security and access control — Column level access control:** Column level access control is unavailable.
+- **Security and access control — Customer-managed encryption keys:** Customer-managed encryption key (CMEK) provisioning requires manual provisioning.
+- **Integrations — Cloud Asset Inventory:** Cloud Asset Inventory is unavailable.
+- **Integrations — Active Assist:** Recommendations are unavailable.
+- **Workflows and tools — Terraform support:** Terraform support is unavailable.
+- **Workflows and tools — BigQuery ML:** BigQuery ML supports only [internal models.](https://documentation.s3ns.fr/bigquery/docs/bqml-introduction#internally_trained_models)
+- **Workflows and tools — Gemini in BigQuery:** Gemini in BigQuery is unavailable.
+- **Workflows and tools — bq command-line tool:** Because Cloud Shell is unavailable in Cloud de Confiance, the bq command-line tool must be installed locally.
+- **Workflows and tools — Public datasets:** BigQuery public datasets are not available in Cloud de Confiance. You must import your own data to try BigQuery, including when following our tutorials.
+- **Workflows and tools — Scheduled queries:** Scheduled queries are unavailable.
+- **Workflows and tools — Continuous queries:** Continuous queries are unavailable.
+- **Workflows and tools — Saved queries and notebooks:** Saved queries and notebooks are unavailable in BigQuery Studio.
+- **Workflows and tools — Table sources:** Only Cloud Storage and local data can be used as sources for BigQuery tables. Other sources are unavailable.
+- **Workflows and tools — Lakehouse (formerly BigLake):** Lakehouse (BigLake) tables are not available.
+- **Workflows and tools — BigQuery pipelines:** Pipelines are not available.
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:bigquery:END -->
 
 ---
 
@@ -176,6 +217,34 @@ All products share these platform-wide constraints:
 
 **Available security and governance:**
 - CMEK, VPC Service Controls, IAM, Authorized views, Change streams, and Audit logging.
+
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:bigtable:START -->
+**Latest upstream documentation updates (`2026-12-03`):**
+- Multi-region replication is unavailable.
+- Cross-region backup and restore is unavailable.
+- Knowledge Catalog is unavailable.
+- Querying data with Google SQL is unavailable.
+- Querying data that resides in Bigtable through BigQuery federation is unavailable. A more detailed list of differences is provided in the rest of this section. If you are already familiar with Google Cloud, we recommend that you review these differences carefully, particularly before designing an application to run on Cloud de Confiance. We also recommend reviewing the [general differences between Cloud de Confiance and Google Cloud](https://documentation.s3ns.fr/docs/overview/tpc-key-differences). If you would like to use a particular Bigtable feature that isn't currently available in Cloud de Confiance, contact [Cloud de Confiance support](https://support.s3ns.fr). To be notified when new features roll out in Cloud de Confiance, subscribe to the [release notes](https://documentation.s3ns.fr/release-notes). Unless otherwise specified, features that are in preview are not available in Cloud de Confiance.
+- **Compute and storage — Instance:** Large nodes that use the 2x nodes scaling factor are unavailable.
+- **Compute and storage — Storage type:** The following storage types are available: - Solid-state drives (SSD) - Hard disk drives (HDD) The choice between SSD and HDD is permanent, and every cluster in your instance must use the same type of storage. Tiered storage is unavailable.
+- **Compute and storage — Backups:** The following types of backups are available: - Automated backups that let Bigtable create daily backups for you. - Hot backups that let you restore to production faster. - Backup copy that lets you copy a backup to a different instance is available.
+- **Availability and disaster recovery — Regions and zones:** Bigtable clusters deploy in a single region. Multi-region features and cross-region failover are unavailable. Deployment across multiple zones for resiliency is available.
+- **Availability and disaster recovery — Replication:** Cross-region replication for Bigtable instances is unavailable. You can configure replication within the single available region across multiple zones. For disaster recovery, multi-cluster application profiles are available to enable automatic failover.
+- **Data management — Google SQL:** Querying Bigtable data with Google SQL is unavailable, including the k-nearest neighbor method.
+- **Data management — Views:** Authorized views are available. Logical views and continuous materialized views are unavailable.
+- **Data management — Change streams:** Change streams that capture data changes to a Bigtable table as they happen are available.
+- **Data management — Data Boost:** Data Boost that lets you send large read jobs and queries using serverless compute is unavailable.
+- **Integrations — Integrations:** Bigtable integrates with a more limited set of services than in Google Cloud: Managed Service for Apache Spark, Compute Engine, and Google Kubernetes Engine (GKE). BigQuery federation is unavailable.
+- **Integrations — Third-party integrations:** Terraform and the `BigtableVectorStore` integration for LangChain are unavailable.
+- **Security and compliance — Key management:** Customer-Managed Encryption Keys (CMEK) for Bigtable is available.
+- **Security and compliance — VPC Service Controls:** VPC Service Controls is available to create security perimeters around Bigtable resources.
+- **Security and compliance — Custom organization policies:** Custom organization policies that restrict specific operations on selected Google Cloud resources are unavailable.
+- **Security and compliance — Tags:** Tags that conditionally allow or deny policies based on whether a Bigtable resource has a specific tag are unavailable.
+- **Observability — Key Visualizer:** The Key Visualizer tool that helps you analyze your Bigtable usage is unavailable. Consequently, hot tablets are unavailable.
+- **Observability — Client-side metrics:** Client-side metrics are unavailable.
+- **Interfaces — Bigtable Studio:** The query builder and editor interfaces that let you build, edit, and run queries in the console are unavailable.
+- **Interfaces — API:** The `ListHotTablets` method of the Bigtable Admin API is unavailable.
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:bigtable:END -->
 
 ---
 
@@ -229,6 +298,20 @@ All products share these platform-wide constraints:
   - Cost Table, Cost Breakdown, and Pricing reports in the console (BigQuery billing export is the primary way to analyze costs)
   - Gemini Cloud Assist in Billing
 
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:billing:START -->
+**Latest upstream documentation updates (`2026-12-08`):**
+- Cloud de Confiance by S3NS does not support self-serve (or online) accounts. If you are interested in purchasing Cloud de Confiance by S3NS services, you must work with your operator for Cloud Billing account creation.
+- You cannot create, modify, close, or reopen billing accounts from within Cloud de Confiance by S3NS.
+- Customer invoicing is managed by your universe operator. If you require invoicing or billing support, contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/).
+- **Billing and cost management differences — Cost management:** Cost management self-service features, including **Reports**, **Cost Table**, and **Cost Breakdown**, are available in Cloud de Confiance by S3NS. Budgets, alerts, and anomalies are unavailable. If you need to export billing cost data, contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/).
+- **Billing and cost management differences — Cost optimization:** Cloud de Confiance by S3NS offers committed use discounts (CUDs). To purchase spend-based CUDs, contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/). The following products and services are eligible for spend-based CUDs in Cloud de Confiance by S3NS: - Cloud SQL - Compute Engine (including Cloud Run and GKE) - BigQuery reservations - Bigtable1 - Spanner1 Other cost optimization features, such as FinOps Hub, pricing, cost estimation, and credits, are unavailable in Cloud de Confiance by S3NS. 1 These services are not immediately available for spend-based CUDs but will be supported in the near future.
+- **Billing and cost management differences — Payments:** Payments are managed by your universe operator. For assistance with account payment management, contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/).
+- **Billing and cost management differences — Billing management:** **Billing account creation** To create, close or reopen a Cloud Billing Account, contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/). **Managing existing Cloud Billing accounts** To find your Cloud Billing Accounts, go to the [Account management page](https://console.cloud.s3nscloud.fr/billing") in the Cloud Billing console. The Lock Billing Account function is not available. Other account management features are available.
+- **Other differences — Invoice management:** To manage and access your Cloud Billing documents such as an invoice, statement, or receipt, contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/).
+- **Other differences — Cloud Billing APIs:** You can programmatically manage billing for your Cloud de Confiance by S3NS projects using the Cloud Billing API. Not all methods from the Google Cloud version of this API are available. See the [API reference guide](https://documentation.s3ns.fr/billing/docs/reference/rest/v1/billingAccounts) for details.
+- **Other differences — Cloud Billing Support:** For all Cloud Billing inquiries, support, and issue resolution, please contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/).
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:billing:END -->
+
 ---
 
 ## Cloud Build
@@ -240,13 +323,11 @@ All products share these platform-wide constraints:
 - Default Cloud Storage buckets [aren't fully supported](#observability-differences) for storing log files.
 
 **Hardware and OS:**
-- **Machine types:** Only c3-standard-4 machines are available.
 - **Storage:** Hyperdisk Balanced is the only available storage option for Cloud Build. The `diskSizeGb` field is not available.
 
 **Integrations:**
 - **Provenance:** Cloud Build doesn't support provenance.
 - **Builders:** Cloud Build builders aren't available or supported.
-- **Build notifications:** open-source Cloud Build notifiers don't work without modification.
 - **Image types:** Docker is the only artifact type supported for uploading to Artifact Registry.
 - **Configuration:** There is no Terraform provider for managing Cloud Build resources.
 
@@ -326,6 +407,25 @@ All products share these platform-wide constraints:
   - Certificate Manager and Google-managed SSL certificates (use self-managed certificates)
   - Service Extensions
 
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:load-balancing:START -->
+**Latest upstream documentation updates (`2026-12-03`):**
+- **Load balancers — Load balancers:** Cloud de Confiance by S3NS has a single region, so only the following regional load balancers are available: - Regional internal Application Load Balancer - Regional external Application Load Balancer - Regional internal proxy Network Load Balancer - Regional external proxy Network Load Balancer - Internal passthrough Network Load Balancer - External passthrough Network Load Balancer Global and classic load balancers aren't available.
+- **Load balancer resources — Load balancer components:** Only regional resources that are used by regional load balancers are available in Cloud de Confiance by S3NS. For example, regional IP addresses, regional backend services, regional forwarding rules, regional target proxies, and regional URL maps are available. The global versions of these resources aren't available. Exceptions to this are the legacy global HTTP health checks which are required for target pool-based external passthrough Network Load Balancers, and firewall rules which are always global.
+- **Load balancer resources — Backends:** The following backend types aren't available: - Backend buckets that reference Cloud Storage buckets - Serverless NEGs (Cloud Run, Cloud Run functions, and App Engine aren't available in Cloud de Confiance by S3NS) - Global internet NEGs
+- **Availability and disaster recovery — Regions and zones:** Cloud de Confiance by S3NS has only a single region, though with multiple zones. Multi-region features and cross-region failover aren't available. Load balancers with backends deployed across multiple zones for resiliency are available.
+- **Networking features — Routing and traffic management:** The following features are not available: - Service load balancing policies - In-flight balancing mode - Custom metrics balancing mode
+- **Networking features — Cloud Interconnect:** Partner Interconnect and Cross-Cloud Interconnect aren't available. See the [Cloud Interconnect documentation](https://documentation.s3ns.fr/network-connectivity/docs/interconnect/concepts/overview) to learn more.
+- **Security and access control — Cloud Armor:** See the [Cloud Armor documentation](https://documentation.s3ns.fr/armor/docs/tpc-differences) to learn which Cloud Armor features are available in Cloud de Confiance by S3NS.
+- **Security and access control — TLS/SSL certificates:** The following types of SSL certificates aren't available in Cloud de Confiance by S3NS: - Certificate Manager certificates and certificate maps - Compute Engine Google-managed certificates (global and regional) - Compute Engine self-managed certificates (global only)
+- **Security and access control — Other security features:** The following security features aren't available in Cloud de Confiance by S3NS: - Authorization policies - Frontend and backend mTLS - Global SSL policies
+- **Other cross-product integrations — Cloud CDN:** Not available
+- **Other cross-product integrations — Media CDN:** Not available
+- **Other cross-product integrations — Certificate Manager:** Not available
+- **Other cross-product integrations — Service Extensions:** Not available
+- **Other cross-product integrations — Network Intelligence Center:** Not available
+- **Other cross-product integrations — Cloud Service Mesh:** Not available
+- **Other cross-product integrations — Cloud Trace:** Not available
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:load-balancing:END -->
 
 ---
 
@@ -386,6 +486,36 @@ All products share these platform-wide constraints:
   - Eventarc
   - Identity-Aware Proxy (IAP) and Binary Authorization
   - SLO Monitoring, Error Reporting, and Cloud Trace
+
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:run:START -->
+**Latest upstream documentation updates (`2026-12-03`):**
+- You must create a VPC network and specify the VPC network that you want to send traffic to. If you need to send traffic to the public internet, you must also configure Cloud NAT. If your service sends traffic to private addresses, then you do not need to configure Cloud NAT.
+- Deployments from source code are unavailable; you must deploy services or jobs from a [container image](https://documentation.s3ns.fr/run/docs/resource-model).
+- Multi-region functionality is unavailable because Cloud de Confiance has only a single region.
+- Only deterministic URLs are available for services.
+- GPU configurations aren't available.
+- Deploying Cloud Run functions, Cloud Run worker pools, and Cloud Run instances are not available.
+- The Cloud Run domain mappings feature is unavailable.
+- **Hardware and OS — Execution environment:** Only the [second generation execution environment](https://documentation.s3ns.fr/run/docs/about-execution-environments) is available. The second generation environment provides full Linux compatibility and improved CPU performance.
+- **Hardware and OS — GPUs:** Attaching GPUs to your Cloud Run services or jobs is unavailable.
+- **Availability and disaster recovery — Regions:** Cloud de Confiance has only a [single region](https://documentation.s3ns.fr/docs/get-started-tpc/regions-and-zones). Multi-region features are unavailable.
+- **Integrations — Cloud Build:** The integration with Cloud Build to deploy from source code is unavailable.
+- **Integrations — Cloud Scheduler:** The integration with Cloud Scheduler is unavailable. If you need to execute jobs on a schedule, [create a job scheduler Cloud Run service that uses cron file to schedule jobs](https://documentation.s3ns.fr/run/docs/execute/jobs-on-schedule).
+- **Integrations — Eventarc:** The integration with Eventarc is unavailable. You cannot use Eventarc to trigger Cloud Run services from events.
+- **Integrations — Identity-Aware Proxy (IAP):** Using IAP to secure your applications is unavailable.
+- **Security and access control — Binary Authorization:** Binary Authorization is unavailable.
+- **Security and access control — Identity-Aware Proxy (IAP):** IAP is unavailable.
+- **Network — Domain mapping:** The Cloud Run domain mappings feature is unavailable.
+- **Network — VPC networking:** Direct VPC egress is available and required. Serverless VPC Access connectors are unavailable.
+- **Network — Accessing the internet:** To send requests to the public internet, you must configure Direct VPC egress and [Cloud NAT](https://documentation.s3ns.fr/run/docs/configuring/static-outbound-ip). If your Cloud Run resource only needs to access private addresses and Google APIs, you don't need to configure Cloud NAT.
+- **Workflows and tools — Deploying from source:** Deploying from source code is unavailable. You must build a container image, push it to Artifact Registry, and deploy the image to Cloud Run.
+- **Workflows and tools — Cloud Run functions:** Cloud Run functions are unavailable.
+- **Workflows and tools — Cloud Run worker pools:** Cloud Run worker pools are unavailable.
+- **Workflows and tools — Cloud Run instances:** Cloud Run instances are unavailable.
+- **Insights and observability — Other observability features:** The following features are unavailable: - SLO Monitoring - Error Reporting - Cloud Trace
+- **Other differences — Service URLs:** Only [deterministic URLs](https://documentation.s3ns.fr/run/docs/triggering/https-request#deterministic) are supported. This limits the service name to a maximum of 50 characters. Non-deterministic URLs are unavailable.
+- **Other differences — Assigned HTTPS URL:** Cloud Run in Cloud de Confiance uses the `s3nsrun.fr` URL instead of the `run.app` URL.
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:run:END -->
 
 ---
 
@@ -528,20 +658,20 @@ All other series (N2, E2, T2A, etc.), AMD, and Arm-based types are unavailable. 
 **Encryption:** CMEK available. Customer-supplied encryption keys (CSEK) unavailable.
 
 <!-- AUTO-SYNC:UPSTREAM-DIFFS:compute:START -->
-**Latest upstream documentation updates (`2026-12-05`):**
+**Latest upstream documentation updates (`2026-12-08`):**
 - Only four machine type series are available in Cloud de Confiance
 - Hyperdisk Balanced and Hyperdisk Balanced High Availability are the only disk types available in Cloud de Confiance
 - Image adaptation is the only supported migration path into Cloud de Confiance
 - **Hardware and OS — Machine types:** Only the following machine series and machine types are available in Cloud de Confiance: - [C4](https://documentation.s3ns.fr/compute/docs/general-purpose-machines#c4_series) machine types with up to 288 vCPUs. C4 bare metal instances aren't available. - [C3](https://documentation.s3ns.fr/compute/docs/general-purpose-machines#c3_series) machine types with up to 176 vCPUs. C3 bare metal instances aren't available. - [M3](https://documentation.s3ns.fr/compute/docs/memory-optimized-machines#m3_series) machine types with up to 128 vCPUs. - [A3](https://documentation.s3ns.fr/compute/docs/accelerator-optimized-machines#a3-vms) Edge machine type: `a3-edgegpu-8g-nolssd` - [A3](https://documentation.s3ns.fr/compute/docs/accelerator-optimized-machines#a3-vms) High machine types: - `a3-highgpu-1g-nolssd` - `a3-highgpu-2g-nolssd` - `a3-highgpu-4g-nolssd` - `a3-highgpu-8g-nolssd` All other machine series, including AMD and Arm-based machine types are unavailable. For recommendations about how to adapt your machine usage in Cloud de Confiance, see the [recommendations section](#recommendations). The following instance types are available in Cloud de Confiance: - [Virtual machine (VM) instances](https://documentation.s3ns.fr/compute/docs/instances) - [Confidential VM instances](https://documentation.s3ns.fr/confidential-computing/confidential-vm/docs/tpc-differences) (available on `c3-standard-*` machine types with Intel TDX) - [Managed and unmanaged instance groups](https://documentation.s3ns.fr/compute/docs/instance-groups) - [Sole tenant nodes](https://documentation.s3ns.fr/compute/docs/nodes/sole-tenant-nodes) All other instance types are unavailable, including the following: - Bare metal instances
 - **Hardware and OS — GPUs and TPUs:** Only the following GPUs are available in Cloud de Confiance: - NVIDIA H100 GPUs (`nvidia-h100-80gb`) are available with the [A3 Edge machine type](https://documentation.s3ns.fr/compute/docs/gpus#h100-gpus), with the following differences: - Supported machine type: `a3-edgegpu-8g-nolssd` - Attached Local SSD (GiB): 0. Local SSD isn't supported in Cloud de Confiance - Maximum network bandwidth (Gbps): 800 - NVIDIA H100 GPUs (`nvidia-h100-80gb`) are available with the [A3 High machine type](https://documentation.s3ns.fr/compute/docs/gpus#h100-gpus), with the following differences: - Supported machine types: - `a3-highgpu-1g-nolssd` - `a3-highgpu-2g-nolssd` - `a3-highgpu-4g-nolssd` - `a3-highgpu-8g-nolssd` - Attached Local SSD (GiB): 0. Local SSD isn't supported in Cloud de Confiance All other GPU machine types are unavailable. TPUs are unavailable.
-- **Hardware and OS — Disks and encryption:** The following disk types are available in Cloud de Confiance: - [Hyperdisk Balanced](https://documentation.s3ns.fr/compute/docs/disks/hd-types/hyperdisk-balanced) - [Hyperdisk Balanced High Availability](https://documentation.s3ns.fr/compute/docs/disks/hd-types/hyperdisk-balanced-ha) All other disk types are unavailable. For recommendations about how to adapt your disk usage in Cloud de Confiance, see the [recommendations section](#recommendations). [ Compute Engine automatically encrypts customer content at rest](https://documentation.s3ns.fr/compute/docs/disks/disk-encryption). The following key encryption key (KEK) methods are additionally available in Cloud de Confiance: - [Customer-managed encryption keys (CMEK)](https://documentation.s3ns.fr/compute/docs/disks/customer-managed-encryption) All other KEK encryption methods are unavailable.
+- **Hardware and OS — Disks and encryption:** The following disk types are available in Cloud de Confiance: - [Hyperdisk Balanced](https://documentation.s3ns.fr/compute/docs/disks/hd-types/hyperdisk-balanced) - [Hyperdisk Balanced High Availability](https://documentation.s3ns.fr/compute/docs/disks/hd-types/hyperdisk-balanced-ha) All other disk types are unavailable. For recommendations about how to adapt your disk usage in Cloud de Confiance, see the [recommendations section](#recommendations). [Compute Engine automatically encrypts customer content at rest](https://documentation.s3ns.fr/compute/docs/disks/disk-encryption). The following key encryption key (KEK) methods are additionally available in Cloud de Confiance: - [Customer-managed encryption keys (CMEK)](https://documentation.s3ns.fr/compute/docs/disks/customer-managed-encryption) All other KEK encryption methods are unavailable.
 - **Hardware and OS — Operating system images:** The following Linux operating systems are available in Cloud de Confiance: - [Debian](https://documentation.s3ns.fr/compute/docs/images/os-details#debian) - [Ubuntu LTS](https://documentation.s3ns.fr/compute/docs/images/os-details#ubuntu_lts) - [Rocky Linux](https://documentation.s3ns.fr/compute/docs/images/os-details#rocky_linux) - [Container-Optimized OS](https://documentation.s3ns.fr/compute/docs/images/os-details#container-optimized_os_cos) Arm image families are unavailable in Cloud de Confiance. If you want to use enterprise operating systems, you must bring your own licenses (BYOL). You can import BYOL images for Windows, Red Hat Enterprise Linux (RHEL), and SUSE Linux Enterprise Server (SLES) into Compute Engine by [adapting operating systems for Cloud de Confiance](https://documentation.s3ns.fr/compute/docs/import/image-import). This import process isn't supported for other operating systems.
 - **Hardware and OS — Operating system details:** The following differences apply to [OS images](https://documentation.s3ns.fr/compute/docs/images/os-details) in Cloud de Confiance: - Image project: - Debian: `s3ns-system:debian-cloud` - Ubuntu LTS: `s3ns-system:ubuntu-os-cloud` - Rocky Linux: `s3ns-system:rocky-linux-cloud` - Container-Optimized OS: `s3ns-system:cos-cloud` - Arm image family: Not supported - SCSI interfaces: Not supported - IDPF interfaces: Not supported - Guest environment: Supported. You are responsible for installation and updates. - gcloud CLI: Supported. You are responsible for installing and updating. - OS Login: Not supported - VM Manager: Not supported - Import: [Adapting operating systems for Cloud de Confiance](https://documentation.s3ns.fr/compute/docs/import/image-import) is supported - License: No licenses are required
 - **Networking — VM networking:** [Zonal DNS names](https://documentation.s3ns.fr/compute/docs/networking/zonal-dns) are available in Cloud de Confiance. Global DNS names are unavailable. Public DNS PTR records for VM instances are unavailable. There is no default network created when you create a project. Some examples assume that you have a default network. If you need a default network you can [manually create an equivalent auto mode network called `default`](https://documentation.s3ns.fr/vpc/docs/create-modify-vpc-networks#create-default-network). For detailed information about networking differences in Cloud de Confiance, see the following documents: - [VPC in Cloud de Confiance](https://documentation.s3ns.fr/vpc/docs/tpc-differences) - [Cloud NAT in Cloud de Confiance](https://documentation.s3ns.fr/nat/docs/tpc-differences) - [Cloud Load Balancing in Cloud de Confiance](https://documentation.s3ns.fr/load-balancing/docs/tpc-differences) - [Cloud NGFW in Cloud de Confiance](https://documentation.s3ns.fr/firewall/docs/tpc-differences) - [Network Service Tiers in Cloud de Confiance](https://documentation.s3ns.fr/network-tiers/docs/tpc-differences) - [Cloud VPN in Cloud de Confiance](https://documentation.s3ns.fr/network-connectivity/docs/vpn/concepts/tpc-differences)
 - **Availability and Disaster Recovery — Regions and zones:** Cloud de Confiance has multiple zones in a single region. Multi-region features and cross-region failover are not supported. Deployment across multiple zones for resiliency is supported. We recommend that you use off-cloud data replication to ensure business continuity in case of an outage.
 - **Availability and Disaster Recovery — Disks:** To protect your applications from a zonal outage, use [Hyperdisk Balanced High Availability](https://documentation.s3ns.fr/compute/docs/disks/hd-types/hyperdisk-balanced-ha) volumes for your boot and data disks. Hyperdisk Balanced High Availability volumes synchronously replicate data across two zones in the same region. For more information, see [About synchronous disk replication](https://documentation.s3ns.fr/compute/docs/disks/about-regional-persistent-disk).
 - **Availability and Disaster Recovery — Reservations:** [On-demand reservations](https://documentation.s3ns.fr/compute/docs/instances/reservations-single-project) are available in Cloud de Confiance. Future reservations are not available.
-- **Cost management — Cost saving features:** [Spot VMs](https://documentation.s3ns.fr/compute/docs/instances/spot) are available for all machine series (C4, C3, M3, and A3) in Cloud de Confiance at discounts up to 60% off the on-demand price. Spot VMs pricing is updated quarterly. For the latest prices, see the [pricing page](https://documentation.s3ns.fr/spot-vms/pricing). Preemptible VMs, which are the legacy version of Spot VMs, aren't available in Cloud de Confiance. Cloud de Confiance by S3NS offers compute flexible committed use discounts (CUDs) for eligible spend across Compute Engine, GKE, and Cloud Run. To purchase spend-based commitments, contact [ Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/). For more information, see the [billing differences page](https://documentation.s3ns.fr/billing/docs/tpc-differences). All other cost-savings features aren't available in Cloud de Confiance, including resource-based CUDs and sustained use discounts (SUDs).
+- **Cost management — Cost saving features:** [Spot VMs](https://documentation.s3ns.fr/compute/docs/instances/spot) are available for all machine series (C4, C3, M3, and A3) in Cloud de Confiance at discounts up to 60% off the on-demand price. Spot VMs pricing is updated quarterly. For the latest prices, see the [pricing page](https://documentation.s3ns.fr/spot-vms/pricing). Preemptible VMs, which are the legacy version of Spot VMs, aren't available in Cloud de Confiance. Cloud de Confiance by S3NS offers compute flexible committed use discounts (CUDs) for eligible spend across Compute Engine, GKE, and Cloud Run. To purchase spend-based commitments, contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/). For more information, see the [billing differences page](https://documentation.s3ns.fr/billing/docs/tpc-differences). All other cost-savings features aren't available in Cloud de Confiance, including resource-based CUDs and sustained use discounts (SUDs).
 - **Security and access control — VM security features:** The following VM security features are available in Cloud de Confiance: - [VPC Service Controls](https://documentation.s3ns.fr/compute/docs/instances/protecting-resources-vpc-service-controls) - [Shielded VMs](https://documentation.s3ns.fr/compute/docs/about-shielded-vm) - [Confidential VM instances](https://documentation.s3ns.fr/confidential-computing/confidential-vm/docs/tpc-differences) (available on `c3-standard-*` machine types with Intel TDX)
 - **Workflows and tools — Migration:** [Image adaptation](https://documentation.s3ns.fr/compute/docs/import/image-import) is available in Cloud de Confiance. All other migration options are unavailable.
 - **Workflows and tools — Backup and restoration:** The following backup options are available in Cloud de Confiance: - [Snapshots](https://documentation.s3ns.fr/compute/docs/disks/snapshots) - [Clones](https://documentation.s3ns.fr/compute/docs/disks/clone-duplicate-disks) All other backup and restoration options are unavailable.
@@ -585,14 +715,14 @@ All other series (N2, E2, T2A, etc.), AMD, and Arm-based types are unavailable. 
 
 **Workflows and tools:**
 - **SDK and client interfaces:** The Agent Platform SDK (Vertex AI SDK) and Google Gen AI SDK are unavailable in Cloud de Confiance. Supported interfaces are the Cloud de Confiance console, the gcloud CLI (`gcloud` CLI), and the REST API.
-- **Unavailable components:** The following components of Gemini platform are unavailable in Cloud de Confiance: all components other than Model Garden, Model Registry, and Online inference.
+- **Unavailable components:** The following components of Gemini platform are unavailable in Cloud de Confiance: all components other than Model Garden, Model Registry, and Online inference. | #### Model Garden | Functionality and options differences
 - **Features not available in the console interface:** The following areas are not available in the main console interface: - Explore Generative AI - Fast Deployment - Deployment with custom weights - Foundational Models section (including Gemini models) - Fine-tunable Models section
 - **Model availability:** Gemini models and third-party proprietary models are unavailable. Gemma and select third-party open-source models are available.
 - **Model deployment and actions:** The following actions are unavailable: - Model fine-tuning - Opening a model notebook - Model evaluation - "Try it Out" (Agent Studio feature) - One-click deployment of external models directly from Hugging Face Hub
 - **Model deployment options:** Only self-deploy options are available. Model-as-a-Service is unavailable.
-- **Deployment targets:** Deploying models from Model Garden to Google Kubernetes Engine (GKE) is unavailable (only deployment to an Gemini platform endpoint is supported).
+- **Deployment targets:** Deploying models from Model Garden to Google Kubernetes Engine (GKE) is unavailable (only deployment to an Gemini platform endpoint is supported). | #### Model Registry | Functionality differences
 - **Unavailable registry actions:** The following actions are unavailable in Model Registry in Cloud de Confiance: - Create a new model - Train a new model version - Register BigQuery ML models in Model Registry - Batch inference - Evaluate - Data lineage - Deploy a model for batch inference - Export model versions (`ExportModel`) to Cloud Storage
-- **Model details page and actions:** Testing models is unavailable on the model details page.
+- **Model details page and actions:** Testing models is unavailable on the model details page. | #### Online inference (Predictions) | Functionality differences
 - **Inference features:** Only synchronous `Predict` and `RawPredict` prediction methods are available. The following inference features and prediction methods are unavailable in Cloud de Confiance: - Streaming prediction methods (`StreamRawPredict`, `ServerStreamingPredict`, `StreamingPredict`, and `StreamGenerateContent`) - Specialized prediction methods (`ChatCompletions`, `DirectPredict`, `CountTokens`, and `EmbedContent`) - Explanation requests (`Explain`) - Invoke requests - Batch prediction (batch prediction API endpoints are omitted or disabled)
 - **Endpoint access:** Only standard-access regional endpoints are available (Private Service Connect and private peering endpoints are unavailable).
 
@@ -693,7 +823,7 @@ Google Accounts, Google Groups, and Cloud Identity are unavailable.
 - Performance HPA profile, VPA InPlaceOrRecreate mode
 
 <!-- AUTO-SYNC:UPSTREAM-DIFFS:kubernetes-engine:START -->
-**Latest upstream documentation updates (`2026-11-19`):**
+**Latest upstream documentation updates (`2026-12-03`):**
 - **GKE modes:** Only GKE Autopilot clusters are available. GKE Standard clusters are unavailable.
 - **Storage:** Only Hyperdisk Balanced storage types are available. Other storage types are unavailable.
 - **Compute Engine virtual machines:** Only the C3 and A3 machine series are available. Other machine types are unavailable.
@@ -710,15 +840,15 @@ Google Accounts, Google Groups, and Cloud Identity are unavailable.
 - **Availability and disaster recovery — Autoscaling:** Some customization options are unavailable: - The Performance HPA profile is unavailable. - The VPA `InPlaceOrRecreate` mode is unavailable.
 - **Availability and disaster recovery — Cluster upgrade visibility and scheduled upgrades:** Cluster upgrade visibility and scheduled upgrades are unavailable.
 - **Cost management — Cost optimization metrics:** Some cost optimization recommendations might be unavailable.
-- **Cost management — Committed use discounts (CUDs):** Cloud de Confiance by S3NS offers compute flexible committed use discounts (CUDs) for eligible spend on GKE. To purchase compute flexible commitments, contact [ Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/). For more information, see the [billing differences page](https://documentation.s3ns.fr/billing/docs/tpc-differences).
+- **Cost management — Committed use discounts (CUDs):** Cloud de Confiance by S3NS offers compute flexible committed use discounts (CUDs) for eligible spend on GKE. To purchase compute flexible commitments, contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/). For more information, see the [billing differences page](https://documentation.s3ns.fr/billing/docs/tpc-differences).
 - **Integrations — Cloud Storage:** Transferring data from Cloud Storage by using GKE Volume Populator is unavailable.
-- **Integrations — Cloud Storage FUSE:** The [Cloud Storage FUSE](https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/cloud-storage-fuse-csi-driver) CSI driver is supported on clusters and node pools running GKE version 1.36.0-gke.1266000 or later. Configuration requirements depend on your GKE version: - **GKE version 1.36.0-gke.2684000 or later**: specify the `skipCSIBucketAccessCheck: "true"` volume attribute. The `custom-endpoint` mount option is not required because the CSI driver automatically discovers the storage endpoint. - **GKE versions between 1.36.0-gke.1266000 and 1.36.0-gke.2684000**: specify both the `skipCSIBucketAccessCheck: "true"` volume attribute and the `custom-endpoint` mount option. To configure these settings: - Specify the `skipCSIBucketAccessCheck: "true"` volume attribute in the PersistentVolume specification or Pod's ephemeral storage volume attributes. For example: `` volumeAttributes : skipCSIBucketAccessCheck : "true" `` - *(Versions between 1.36.0-gke.1266000 and 1.36.0-gke.2684000 only)* Specify the `custom-endpoint` mount option in the volume's `mountOptions`, either in a Pod's ephemeral storage volume or in a PersistentVolume, to point to the Cloud Storage API endpoint for your environment: `storage.s3nsapis.fr:443`. You can use either the [CLI flag format](https://documentation.s3ns.fr/storage/docs/cloud-storage-fuse/cli-options#custom-endpoint) or the [configuration file format](https://documentation.s3ns.fr/storage/docs/cloud-storage-fuse/config-file#format-and-fields). Both formats are parsed directly by the driver as mount options, so you don't need to supply a separate configuration file. - **CLI format**: `custom-endpoint=storage.s3nsapis.fr:443` - **Configuration file format**: `gcs-connection:custom-endpoint:storage.s3nsapis.fr:443` For more information about specifying mount options, see [Configure mount options](https://documentation.s3ns.fr/kubernetes-engine/docs/how-to/cloud-storage-fuse-csi-driver-perf#mount-options).
+- **Integrations — Cloud Storage FUSE:** The [Cloud Storage FUSE](https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/cloud-storage-fuse-csi-driver) CSI driver is supported on clusters and node pools running GKE version 1.36.0-gke.1266000 or later. Configuration requirements depend on your GKE version: - **GKE version 1.36.0-gke.2684000 or later**: specify the `skipCSIBucketAccessCheck: "true"` volume attribute. The `custom-endpoint` mount option is not required because the CSI driver automatically discovers the storage endpoint. - **GKE versions between 1.36.0-gke.1266000 and 1.36.0-gke.2684000**: specify both the `skipCSIBucketAccessCheck: "true"` volume attribute and the `custom-endpoint` mount option. To configure these settings: - Specify the `skipCSIBucketAccessCheck: "true"` volume attribute in the PersistentVolume specification or Pod's ephemeral storage volume attributes. For example: `volumeAttributes: skipCSIBucketAccessCheck: "true"` - *(Versions between 1.36.0-gke.1266000 and 1.36.0-gke.2684000 only)* Specify the `custom-endpoint` mount option in the volume's `mountOptions`, either in a Pod's ephemeral storage volume or in a PersistentVolume, to point to the Cloud Storage API endpoint for your environment: `storage.s3nsapis.fr:443`. You can use either the [CLI flag format](https://documentation.s3ns.fr/storage/docs/cloud-storage-fuse/cli-options#custom-endpoint) or the [configuration file format](https://documentation.s3ns.fr/storage/docs/cloud-storage-fuse/config-file#format-and-fields). Both formats are parsed directly by the driver as mount options, so you don't need to supply a separate configuration file. - **CLI format**: `custom-endpoint=storage.s3nsapis.fr:443` - **Configuration file format**: `gcs-connection:custom-endpoint:storage.s3nsapis.fr:443` For more information about specifying mount options, see [Configure mount options](https://documentation.s3ns.fr/kubernetes-engine/docs/how-to/cloud-storage-fuse-csi-driver-perf#mount-options).
 - **Integrations — Filestore:** The [Filestore CSI driver](https://documentation.s3ns.fr/kubernetes-engine/docs/how-to/persistent-volumes/filestore-csi-driver) is available only with the Filestore regional service tier by [creating a custom StorageClass](https://documentation.s3ns.fr/kubernetes-engine/docs/how-to/persistent-volumes/filestore-csi-driver#storage-class). Automatically installed Filestore StorageClasses and Filestore multishares for GKE are unavailable. For more information, see the [Filestore differences page](https://documentation.s3ns.fr/filestore/docs/tpc-differences).
 - **Security — Security features:** The following security features are unavailable: - GKE security posture - Binary Authorization for GKE - Confidential Google Kubernetes Engine Nodes - GKE control plane authority - Policy Controller - Agent Identity for GKE (Preview)
 - **Security — Authentication:** Connect gateway is unavailable.
-- **Security — Workload identity:** Workload identity pool domains (and the Kubernetes principal identifiers that use them) are specified slightly differently in Google Cloud and Cloud de Confiance by S3NS, using `s3ns.svc.id.goog` rather than `svc.id.goog`. So, for example, when specifying a Kubernetes ServiceAccount using Workload Identity Federation for GKE in an [IAM policy](https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/workload-identity#kubernetes-resources-iam-policies), you use `.../ PROJECT_ID .s3ns.svc.id.goog/subject/ns/ NAMESPACE /sa/ KUBERNETES_SERVICE_ACCOUNT `.
+- **Security — Workload identity:** Workload identity pool domains (and the Kubernetes principal identifiers that use them) are specified slightly differently in Google Cloud and Cloud de Confiance by S3NS, using `s3ns.svc.id.goog` rather than `svc.id.goog`. So, for example, when specifying a Kubernetes ServiceAccount using Workload Identity Federation for GKE in an [IAM policy](https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/workload-identity#kubernetes-resources-iam-policies), you use `.../PROJECT_ID.s3ns.svc.id.goog/subject/ns/NAMESPACE/sa/KUBERNETES_SERVICE_ACCOUNT`.
 - **Security — Node security:** Secure kernel module loading is unavailable.
-- **Security — Service agent provisioning:** In Cloud de Confiance, service agents (universe-managed service accounts) are provisioned **Just-In-Time (JIT)** when you create your first resource for a service, rather than when the API is enabled. If you need to grant permissions to a service agent before creating resources (for example, when configuring a [Shared VPC](https://documentation.s3ns.fr/kubernetes-engine/docs/how-to/cluster-shared-vpc)), you must manually create the service agent and grant it the required default roles. For instructions on how to manually trigger service agent creation grant roles, see [Create and grant roles to service agents](https://documentation.s3ns.fr/iam/docs/create-service-agent). Then, grant the default `Kubernetes Engine Service Agent` (`service- PROJECT_NUMBER @container-engine-robot.s3ns-system.iam.gserviceaccount.com`) to the agent that you create.
+- **Security — Service agent provisioning:** In Cloud de Confiance, service agents (universe-managed service accounts) are provisioned **Just-In-Time (JIT)** when you create your first resource for a service, rather than when the API is enabled. If you need to grant permissions to a service agent before creating resources (for example, when configuring a [Shared VPC](https://documentation.s3ns.fr/kubernetes-engine/docs/how-to/cluster-shared-vpc)), you must manually create the service agent and grant it the required default roles. For instructions on how to manually trigger service agent creation grant roles, see [Create and grant roles to service agents](https://documentation.s3ns.fr/iam/docs/create-service-agent). Then, grant the default `Kubernetes Engine Service Agent` (`service-PROJECT_NUMBER@container-engine-robot.s3ns-system.iam.gserviceaccount.com`) to the agent that you create.
 - **Security — GKE Sandbox:** In Cloud de Confiance, only the gVisor sandbox type has been tested for use with GKE Pods.
 - **Network — IP addressing:** Only VPC-native clusters are supported. Route-based clusters are unavailable.
 - **Network — Maximum Pods per node:** There is a maximum limit of 32 Pods per node.
@@ -773,6 +903,17 @@ Google Accounts, Google Groups, and Cloud Identity are unavailable.
 - **Maintenance caveat:** Custom maintenance windows configured on the environment do **not** apply to the underlying Cloud SQL database instance.
 - **Airflow operators:** Only operators for services available in the sovereign cloud work. Operators targeting external Google services (Google Docs, Sheets, Ads) or third-party clouds (AWS, Azure, Snowflake) are unavailable.
 
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:composer:START -->
+**Latest upstream documentation updates (`2026-12-07`):**
+- **Versions — Managed Airflow versions:** Only [Managed Airflow (Gen 3) environments](https://documentation.s3ns.fr/composer/docs/composer-versions#images-composer-3) are available in Cloud de Confiance. It isn't possible to create Managed Airflow (Gen 2) or Managed Airflow (Legacy Gen 1) environments.
+- **Versions — Airflow versions:** Only Airflow versions supported by Managed Airflow (Gen 3) are available in Cloud de Confiance.
+- **Availability — Resilience modes:** Only [highly resilient (highly available) environments](https://documentation.s3ns.fr/composer/docs/composer-3/set-up-highly-resilient-environments) are available in Cloud de Confiance. You can't change the resilience mode of an existing environment.
+- **Availability — Environment size:** Only the Large [environment size](https://documentation.s3ns.fr/composer/docs/composer-3/scale-environments#environment-size) is available in Cloud de Confiance. You can't select other values for the environment's infrastructure size and it's not possible to adjust this parameter for an existing environment.
+- **Availability — Environment presets:** [Environment presets](https://documentation.s3ns.fr/composer/docs/composer-3/scale-environments#presets) other than Custom are not available in Cloud de Confiance. When creating an environment, you must select the Custom preset, the Large environment's infrastructure size, and manually enter values for resource limits.
+- **Availability — Maintenance windows:** In Cloud de Confiance, [custom maintenance windows](https://documentation.s3ns.fr/composer/docs/composer-3/specify-maintenance-windows) don't apply to the Cloud SQL instance that hosts the environment's Airflow database: - The Cloud SQL instance is maintained during standard maintenance windows provided by Cloud SQL. - Other environment components are maintained as usual, during the specified maintenance windows (or use default maintenance windows).
+- **Integrations — Airflow operators:** In Cloud de Confiance, the following Airflow operators aren't available: - Airflow operators for Google services that are outside of Cloud de Confiance, such as Google Docs, Google Sheets, and Google Ads aren't available. - Airflow operators for other service providers like AWS, Azure, Snowflake aren't available in Cloud de Confiance.
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:composer:END -->
+
 ---
 
 ## Managed Service for Apache Spark (Dataproc)
@@ -792,6 +933,39 @@ Google Accounts, Google Groups, and Cloud Identity are unavailable.
   - Enhanced Flexibility Mode (EFM)
   - Workflow templates
   - Granular IAM and Kerberos / secure multi-tenancy
+
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:managed-spark:START -->
+**Latest upstream documentation updates (`2026-12-10`):**
+- Managed Service for Apache Spark serverless (formerly known as Cloud de Confiance by S3NS for Serverless for Apache Spark) is unavailable in Cloud de Confiance.
+- Managed Service for Apache Spark cluster optional OSS components are unavailable in Cloud de Confiance.
+- Managed Service for Apache Spark cluster autoscaling is unavailable in Cloud de Confiance. A more detailed list of differences is provided in the rest of this section. If you are already familiar with Google Cloud, we recommend that you review these differences carefully, particularly before designing an application to run on Cloud de Confiance. We also recommend reviewing the [general differences between Cloud de Confiance and Google Cloud](https://documentation.s3ns.fr/docs/overview/tpc-key-differences). If you would like to use a particular Managed Service for Apache Spark feature that isn't currently available in Cloud de Confiance, contact [Cloud de Confiance support](https://support.s3ns.fr). To be notified when new features roll out in Cloud de Confiance, subscribe to the [release notes](https://documentation.s3ns.fr/release-notes). Unless otherwise specified, features that are in preview are not available in Cloud de Confiance.
+- **Hardware and OS — Machine types:** Only `m3`, `c3-highcpu`, `c3-highmem`, `c3-standard`, and `a3` machine types are supported.
+- **Hardware and OS — GPUs:** Only NVIDIA H100 SXM GPUs are supported.
+- **Hardware and OS — Secondary workers:** Preemptible and spot VMs are not supported.
+- **Hardware and OS — Flexible VMs:** Flexible VMs are not supported.
+- **Hardware and OS — Local solid state drives:** Local SSDs are not supported.
+- **Hardware and OS — Persistent boot disks:** Only hyperdisk boot disks are supported.
+- **Hardware and OS — Cluster image versions:** Only [2.3+ image versions](https://documentation.s3ns.fr/managed-spark/docs/concepts/versioning/dataproc-version-clusters#supported-dataproc-image-versions) are supported.
+- **Hardware and OS — Kubernetes clusters:** Kubernetes clusters are not supported.
+- **Integrations — Optional OSS components:** Managed Service for Apache Spark cluster optional OSS components, and cluster properties related to these components, are not supported.
+- **Integrations — Notebooks:** Notebooks, such as Jupyter, are not supported.
+- **Integrations — Knowledge Catalog:** Knowledge Catalog, including data lineage, is not supported.
+- **Integrations — Pub/Sub Lite Lite:** Pub/Sub Lite Lite is not supported.
+- **Security and access control — Personal cluster authentication:** Personal cluster authentication is not supported.
+- **Security and access control — Granular IAM:** Granular IAM is not supported.
+- **Security and access control — Secure multi-tenancy clusters:** Secure multi-tenancy clusters using service accounts or Kerberos is not supported.
+- **Network — Default network:** A default network is not automatically created in a project. [Users must create a VPC network in a project](https://documentation.s3ns.fr/managed-spark/docs/tpc-differences#network-differences).
+- **Workflows and tools — Initialization actions:** Initialization actions are not supported.
+- **Workflows and tools — Autoscaling:** Autoscaling is not supported.
+- **Workflows and tools — Component Gateway:** The Managed Service for Apache Spark Component Gateway is not supported. | Connecting through the Managed Service for Apache Spark Component Gateway to cluster web interfaces is not supported. | Workforce access to the Managed Service for Apache Spark Component Gateway is not supported.
+- **Workflows and tools — Workflow orchestration:** Managed Service for Apache Airflow is supported without workflow templates, and other workflow tools, such as Managed Service for Apache Spark workflow templates, Cloud Scheduler, and Cloud Functions, are not supported.
+- **Workflows and tools — Custom constraints:** Custom constraints in organization policies are not supported. | Fleet management with custom organization policies with custom constraints is not supported.
+- **Workflows and tools — Persistent History Server:** Persistent History Server (PHS) is not supported.
+- **Workflows and tools — Enhanced Flexibility Mode:** Enhanced Flexibility Mode (EFM) is not supported.
+- **Workflows and tools — MCP server:** The MCP server is not supported.
+- **Insights and observability — Managed Service for Apache Spark cluster metrics:** `dataproc.googleapis` metrics are available, but Managed Service for Apache Spark serverless and custom metrics are not available.
+- **Insights and observability — Metric dashboards and alerts:** Managed Service for Apache Spark metric dashboards and metric alerts are not available.
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:managed-spark:END -->
 
 ---
 
@@ -817,6 +991,23 @@ Google Accounts, Google Groups, and Cloud Identity are unavailable.
 
 ---
 
+## NCC
+<!-- AUTO-GENERATED-PRODUCT:network-connectivity_network-connectivity-center:START -->
+
+**Key differences:**
+- Only VPC spokes and hybrid spokes are available.
+- NCC Gateway spokes are unavailable.
+- Producer VPC spokes are unavailable.
+- Support for global Google APIs for Private Service Connect endpoint propagation through NCC is unavailable.
+
+**Network:**
+- **NCC Gateway spokes:** NCC Gateway spokes are unavailable in Trusted Cloud
+- **Producer VPC spokes:** Producer VPC spokes are unavailable in Trusted Cloud.
+- **Global Private Service Connect endpoint propagation:** Support for global Private Service Connect endpoint propagation through NCC is unavailable in Trusted Cloud.
+
+<!-- AUTO-GENERATED-PRODUCT:network-connectivity_network-connectivity-center:END -->
+---
+
 ## Network Service Tiers
 
 - Only **Premium Tier** is available. Standard Network Service Tier is unavailable.
@@ -829,6 +1020,17 @@ Google Accounts, Google Groups, and Cloud Identity are unavailable.
 - **Unavailable features:**
   - Dry-run organization policies
   - Policy Intelligence tools (Policy Simulator, Policy Analyzer, Policy Troubleshooter)
+
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:organization-policy:START -->
+**Latest upstream documentation updates (`2026-12-03`):**
+- Organization Policy Service dry-run policies are unavailable
+- Only a subset of managed constraints and custom constraints is available. See [Organization policy constraints](https://documentation.s3ns.fr/organization-policy/reference/org-policy-constraints) and [Services that support custom constraints](https://documentation.s3ns.fr/organization-policy/reference/custom-constraint-supported-services).
+- Policy Intelligence for Organization Policy Service features such as Analyzer, Simulator, and Recommender are unavailable.
+- **Integrations — Policy Intelligence:** Policy Intelligence tools for Organization Policy Service, including Recommender, Simulator, and Analyzer, are not available in Cloud de Confiance by S3NS.
+- **Security and access control — Organization policy managed constraints:** A subset of managed constraints is unavailable in Cloud de Confiance by S3NS. All [legacy managed constraints](https://documentation.s3ns.fr/organization-policy/overview#legacy-constraints) are available. For a list of available constraints, see [Organization policy constraints](https://documentation.s3ns.fr/organization-policy/reference/org-policy-constraints).
+- **Security and access control — Organization policy custom constraints:** A subset of custom constraints are unavailable in Cloud de Confiance by S3NS. For a list of services with available custom constraints, see [Services that support custom constraints](https://documentation.s3ns.fr/organization-policy/reference/custom-constraint-supported-services).
+- **Security and access control — Dry-run organization policies:** Dry-run organization policies are unavailable in Cloud de Confiance by S3NS.
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:organization-policy:END -->
 
 ---
 
@@ -878,6 +1080,21 @@ Features in preview are not available.
 - **Unavailable features and integrations:**
   - GKE Secret Manager add-on
   - Parameter Manager
+
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:secret-manager:START -->
+**Latest upstream documentation updates (`2026-12-03`):**
+- The Secret Manager add-on for Google Kubernetes Engine is unavailable.
+- User-managed replication for secrets is unavailable.
+- The regional service uses a global base URL instead of regional endpoints for secret access.
+- Parameter Manager is unavailable.
+- Discovery document endpoint requests require an API key.
+- **Availability and disaster recovery — Secret replication:** Only automatic replication is available for the global secret service. User-managed replication is unavailable. If you prefer to use the regional service, regional secrets are available. Note that because Cloud de Confiance by S3NS has only a single region, global secrets satisfy the same data residency requirements as regional secrets: both are stored and processed within that single region.
+- **Workflows and tools — API versions:** Only the v1 version of the Secret Manager API is available. The v1beta1 and v1beta2 API versions are unavailable.
+- **Workflows and tools — Discovery document endpoint:** In Cloud de Confiance, the Secret Manager REST discovery document endpoint (`/$discovery/rest`) is not accessible with an [identity access token](https://documentation.s3ns.fr/docs/authentication/token-types#access-tokens). To access the discovery document endpoint, use an API key passed as a query parameter: `https://secretmanager.s3nsapis.fr/$discovery/rest?version=v1&key=API_KEY` To learn how to create an API key, see [Use API keys](https://documentation.s3ns.fr/docs/authentication/api-keys). As a security best practice, [apply API key restrictions](https://documentation.s3ns.fr/docs/authentication/api-keys#api_key_restrictions) to only allow calls to the Secret Manager API.
+- **Workflows and tools — Parameter Manager:** Parameter Manager is unavailable.
+- **Integrations — Google Kubernetes Engine add-on:** The Secret Manager add-on for Google Kubernetes Engine is unavailable.
+- **Network — Regional endpoints:** Regional endpoints are unavailable. Instead of using regional endpoints, the regional service in Cloud de Confiance automatically directs traffic to the appropriate location using a Global Service Load Balancer. The URL format for accessing regional secrets differs between Google Cloud and Cloud de Confiance universes. Google Cloud: `https://secretmanager.REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/secrets?secret_id=SECRET_ID` Cloud de Confiance: `https://secretmanager.s3nsapis.fr/v1/projects/PROJECT_ID/locations/REGION/secrets?secret_id=SECRET_ID`
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:secret-manager:END -->
 
 ---
 
@@ -954,6 +1171,14 @@ Features in preview are not available.
   - Policy validation with `gcloud beta terraform vet` is unavailable (use native `terraform` checks instead).
   - Bulk resource export with `gcloud beta resource-config bulk-export` is unavailable (use native `terraform import` / configuration generation instead).
 
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:terraform:START -->
+**Latest upstream documentation updates (`2026-12-03`):**
+- Policy validation for Terraform with `gcloud terraform vet` isn't supported in Cloud de Confiance.
+- [Exporting your Cloud de Confiance resources to Terraform format using `gcloud beta resource-config bulk-export`](https://documentation.s3ns.fr/docs/terraform/resource-management/export) isn't supported in Cloud de Confiance.
+- **Security and access control — Policy validation:** Policy validation using `gcloud beta terraform vet` isn't supported in Cloud de Confiance. However, you can use [Terraform checks](https://developer.hashicorp.com/terraform/language/checks) to validate your Terraform configuration in Cloud de Confiance. There may be other Terraform policy tools that aren't managed by Google Cloud that work in Cloud de Confiance.
+- **Workflows and tools — Export to Terraform format:** Exporting your resources to Terraform format using `gcloud beta resource-config bulk-export` isn't supported in Cloud de Confiance. Alternately, you can use HashiCorp's [Generating Configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration) export method in Cloud de Confiance. You may be able to export your Terraform configurations using other Terraform-supported tools that are not managed by Google Cloud.
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:terraform:END -->
+
 ---
 
 ## VPC (Virtual Private Cloud)
@@ -968,6 +1193,22 @@ Features in preview are not available.
   - Private Services Access (service networking peering; use Private Service Connect or Direct Peering depending on the service)
   - Policy-based routes
   - Network Connectivity Center VPC spokes
+
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:vpc:START -->
+**Latest upstream documentation updates (`2026-12-03`):**
+- **Network — VPC networks:** - Because there's only one region in Cloud de Confiance, auto mode networks contain only one subnet. - There is no default network created when you create a project. Some guides assume that you have a default network. If you need a default network you can [manually create an equivalent auto mode network called `default`](https://documentation.s3ns.fr/vpc/docs/create-modify-vpc-networks#create-default-network).
+- **Network — Legacy networks:** Not available
+- **Network — IP addresses:** Global external IPv4 addresses aren't available.
+- **Network — Network Service Tiers:** Only Premium Tier is available.
+- **Network — Routing:** Policy-based routes aren't available.
+- **Network — Private Service Connect:** - Automatic DNS configuration isn't available for endpoints that have published service targets. - Endpoints with regional Google API targets aren't available. - Backends with global or regional Google API targets aren't available. - Service connection policies and service connectivity automation aren't available. - Connection propagation for Private Service Connect endpoints isn't available. - Cross-regional failover for published services, including Composite Health, isn't available.
+- **Network — Private Google Access:** The IP addresses for Private Google Access are different: - `private.s3nsapis.fr` VIP (equivalent to `private.googleapis.com`): - IPv4: `177.222.88.0/30` - IPv6: `2a13:7500:8302::/64` - `restricted.s3nsapis.fr` VIP (equivalent to `restricted.googleapis.com`): - IPv4: `177.222.88.4/30` - IPv6: `2a13:7500:8302:1::/64` Use these IP addresses when you [configure DNS](https://documentation.s3ns.fr/vpc/docs/configure-private-google-access#dns-config-other-domains). Use the appropriate Cloud de Confiance domain in your DNS configuration— for example, `s3nsapis.fr`. Don't use the `googleapis.com` domain.
+- **Network — Private services access:** Not available
+- **Network — Bring your own IP address:** - Only v2 prefixes are available in Cloud de Confiance. - BYOIP IPv6 sub-prefixes in subnet creation mode aren't available in Cloud de Confiance.
+- **Network — Network profiles:** Not available.
+- **Regions and zones — Regions and zones:** Cloud de Confiance has only a single region, though with multiple zones. Multi-region features and cross-region failover aren't supported.
+- **Insights and observability — VPC Flow Logs:** - Only flow logs for subnets through the Compute Engine API are available. VPC Flow Logs for organizations, VPC networks, subnets, VLAN attachments for Cloud Interconnect, and Cloud VPN tunnels through the Network Management API isn't available. - The following metadata fields aren't available: - `internet_routing_details` - `rdma_traffic_type` - `src_gke_details` and `dest_gke_details` - `src_serverless_details` and `dest_serverless_details`
+<!-- AUTO-SYNC:UPSTREAM-DIFFS:vpc:END -->
 
 ---
 

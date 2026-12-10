@@ -3,142 +3,6 @@
 Source: https://berlin.devsitetest.how/organization-policy/overview
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/organization-policy/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Security
-
-](https://berlin.devsitetest.how/docs/security)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Organization Policy
-
-](https://berlin.devsitetest.how/organization-policy)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/organization-policy/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Organization Policy overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 The Organization Policy Service gives you centralized and programmatic control over your
 organization's Google Cloud Dedicated resources. As the
 [organization policy administrator](/organization-policy/create-organization-policies#delegate-admin),
@@ -147,14 +11,11 @@ you can configure constraints across your entire
 
 ## Benefits
 
-- Centralize control to configure restrictions on how your organization's
-resources can be used.
+- Centralize control to configure restrictions on how your organization's resources can be used.
 
-- Define and establish guardrails for your development teams to stay within
-compliance boundaries.
+- Define and establish guardrails for your development teams to stay within compliance boundaries.
 
-- Help project owners and their teams move quickly without fear of breaking
-compliance.
+- Help project owners and their teams move quickly without fear of breaking compliance.
 
 ## Common use cases
 
@@ -195,8 +56,6 @@ Descendants of the resource to which the organization policy is attached
 policy to the organization resource, the organization policy administrator can
 control enforcement of that organization policy and configuration of
 restrictions across your organization.
-
-
 
 ## Constraints
 
@@ -244,14 +103,12 @@ example, the following organization policy enforces
 `iam.managed.disableServiceAccountCreation`, which is the equivalent constraint
 to `iam.disableServiceAccountCreation`:
 
-
 ```
-name : organizations/1234567890123/policies/iam.managed.disableServiceAccountCreation 
-spec : 
-rules : 
-- enforce : true 
+name: organizations/1234567890123/policies/iam.managed.disableServiceAccountCreation
+spec:
+  rules:
+  - enforce: true
 ```
-
 
 If the equivalent legacy managed constraint has a constraint type of list, the
 managed constraint supports defining parameters that define the resources and
@@ -260,21 +117,18 @@ organization policy enforces a managed constraint that only allows the
 `example.com` and `altostrat.com` domains to be added to
 Essential Contacts for `organizations/1234567890123`:
 
-
 ```
-name : organizations/1234567890123/policies/essentialcontacts.managed.allowedContactDomains 
-spec : 
-rules : 
-- enforce : true 
-parameters : 
-allowedDomains : 
-- @ example.com 
-- @ altostrat.com 
+name: organizations/1234567890123/policies/essentialcontacts.managed.allowedContactDomains
+spec:
+   rules:
+     - enforce: true
+       parameters:
+          allowedDomains:
+               - @example.com
+               - @altostrat.com
 ```
 
-
-By default, managed constraints support simulation in [Policy Simulator
-for Organization Policy](/policy-intelligence/docs/test-organization-policies).
+By default, managed constraints support simulation in [Policy Simulator for Organization Policy](/policy-intelligence/docs/test-organization-policies).
 If a managed constraint doesn't support simulation, it's noted in the
 [table of constraints](/organization-policy/reference/org-policy-constraints), and
 by the `simulation_disabled` field being set to `true` in the
@@ -314,37 +168,23 @@ previously known as *list constraints*. The list of allowed or denied values is
 expressed as a hierarchy subtree string. The subtree string specifies the type
 of resource it applies to. For example, the legacy managed constraint
 `constraints/compute.trustedImageProjects` takes a list of project IDs in the
-form of `projects/ PROJECT_ID `.
+form of `projects/PROJECT_ID`.
 
 You can specify that all values are allowed, all values are denied, or that a
 specific list of values are either allowed or denied. When you specify a list
 of allowed or denied values, Organization Policy implicitly evaluates that only
 those values are allowed or denied. For example, if you have a constraint that
-allows only `projects/ PROJECT_ID `, then all other values are
+allows only `projects/PROJECT_ID`, then all other values are
 implicitly denied.
 
 Values can be given a prefix in the form `prefix:value` for constraints that
 support them, which gives the value additional meaning:
 
-- 
+- `is:` - applies a comparison against the exact value. This is the same behavior as not having a prefix, and is required when the value includes a colon.
 
-`is:` - applies a comparison against the exact value. This is the same
-behavior as not having a prefix, and is required when the value includes a
-colon.
+- `under:` - applies a comparison to the value and all of its child values. If a resource is allowed or denied with this prefix, its child resources are also allowed or denied. The value provided must be the ID of an organization, folder, or project resource.
 
-- 
-
-`under:` - applies a comparison to the value and all of its child values. If
-a resource is allowed or denied with this prefix, its child resources are also
-allowed or denied. The value provided must be the ID of an organization,
-folder, or project resource.
-
-- 
-
-`in:` - applies a comparison to all resources that include this value. For
-example, you can add `in:us-locations` to the denied list of the
-`constraints/gcp.resourceLocations` constraint to block all locations that are
-included in the `us` region.
+- `in:` - applies a comparison to all resources that include this value. For example, you can add `in:us-locations` to the denied list of the `constraints/gcp.resourceLocations` constraint to block all locations that are included in the `us` region.
 
 If no list of values is provided, or the organization policy is set to the
 Google-managed default, then the default behavior of the constraint takes
@@ -354,17 +194,15 @@ The following organization policy enforces a legacy managed constraint that
 allows the Compute Engine VM instances `vm-1` and `vm-2` in
 `organizations/1234567890123` to access external IP addresses:
 
-
 ```
-name : organizations/1234567890123/policies/compute.vmExternalIpAccess 
-spec : 
-rules : 
-- values : 
-allowedValues : 
-- is:projects/project_a/zones/us-central1-a/instances/vm-1 
-- is:projects/project_b/zones/us-central1-a/instances/vm-2 
+name: organizations/1234567890123/policies/compute.vmExternalIpAccess
+spec:
+  rules:
+  - values:
+      allowedValues:
+      - is:projects/project_a/zones/us-central1-a/instances/vm-1
+      - is:projects/project_b/zones/us-central1-a/instances/vm-2
 ```
-
 
 #### Boolean rules
 
@@ -372,11 +210,9 @@ A legacy managed constraint with a boolean rule is either enforced or not
 enforced. For example, `constraints/compute.disableSerialPortAccess` has two
 possible states:
 
-- Enforced - the constraint is enforced, and serial port access is not
-allowed.
+- Enforced - the constraint is enforced, and serial port access is not allowed.
 
-- Not enforced - the `disableSerialPortAccess` constraint is not enforced or
-checked, so serial port access is allowed.
+- Not enforced - the `disableSerialPortAccess` constraint is not enforced or checked, so serial port access is allowed.
 
 If the organization policy is set to the Google-managed default, then the
 default behavior for the constraint takes effect.
@@ -387,14 +223,12 @@ The following organization policy enforces a legacy managed constraint that
 disables the creation of external service accounts in
 `organizations/1234567890123`:
 
-
 ```
-name : organizations/1234567890123/policies/iam.disableServiceAccountCreation 
-spec : 
-rules : 
-- enforce : true 
+name: organizations/1234567890123/policies/iam.disableServiceAccountCreation
+spec:
+  rules:
+  - enforce: true
 ```
-
 
 ## Conditional organization policies
 
@@ -446,11 +280,6 @@ completely shutting down your business continuity.
 
 - Learn about the [Organization Policy differences in Google Cloud Dedicated versus Google Cloud](/organization-policy/tpc-differences).
 
-- 
+- Learn [how to define organization policies](/organization-policy/create-organization-policies).
 
-Learn [how to define organization policies](/organization-policy/create-organization-policies).
-
-- 
-
-Explore the [solutions you can accomplish](/organization-policy/reference/org-policy-constraints)
-with organization policy constraints.
+- Explore the [solutions you can accomplish](/organization-policy/reference/org-policy-constraints) with organization policy constraints.

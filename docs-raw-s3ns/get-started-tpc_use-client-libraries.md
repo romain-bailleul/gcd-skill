@@ -3,86 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/get-started-tpc/use-client-libraries
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://documentation.s3ns.fr/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Use client libraries in Cloud de Confiance 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud de Confiance provides a range of client
 libraries in many languages, such as Go, Java, and C++, that you can use to
 interact with services programmatically. These libraries include our recommended
@@ -103,11 +23,9 @@ Cloud de Confiance. Set the
 `s3nsapis.fr` before using
 client libraries, including running any of our code samples that use them:
 
-
 ```
-export GOOGLE_CLOUD_UNIVERSE_DOMAIN = s3nsapis.fr
+export GOOGLE_CLOUD_UNIVERSE_DOMAIN=s3nsapis.fr
 ```
-
 
 You can also specify a target universe in your own code. The syntax for this
 varies per language.
@@ -118,38 +36,13 @@ The following key differences exist between using client libraries in
 Cloud de Confiance and
 Google Cloud:
 
-- 
+- Default API service names are the same as in Google Cloud, such as `bigquery.googleapis.com`. These service names are visible when you enable or disable APIs, for example. However, the service endpoint FQDN is different, based on Cloud de Confiance's hostname. For example, `bigquery.googleapis.com` becomes `bigquery.s3nsapis.fr`.
 
-Default API service names are the same as in Google Cloud,
-such as `bigquery.googleapis.com`. These service names are
-visible when you enable or disable APIs, for example. However, the service
-endpoint FQDN is different, based on
-Cloud de Confiance's hostname. For example,
-`bigquery.googleapis.com` becomes 
-`bigquery.s3nsapis.fr`.
+- You must specify a universe when using client libraries in Cloud de Confiance, as described in the previous [Before you begin](#before_you_begin) section.
 
-- 
+- When specifying project IDs, Cloud de Confiance projects all have the universe prefix `s3ns:`: for example, `s3ns:example-project`.
 
-You must specify a universe when using client libraries in
-Cloud de Confiance, as described in the
-previous [Before you begin](#before_you_begin) section.
-
-- 
-
-When specifying project IDs,
-Cloud de Confiance projects all have the
-universe prefix
-`s3ns:`: for
-example,
-`s3ns:example-project`.
-
-- 
-
-Because not all Google Cloud features and services are
-available in Cloud de Confiance, some client
-libraries or REST calls might not work in
-Cloud de Confiance. If your code makes a
-request to an unavailable product or service, the request will fail.
+- Because not all Google Cloud features and services are available in Cloud de Confiance, some client libraries or REST calls might not work in Cloud de Confiance. If your code makes a request to an unavailable product or service, the request will fail.
 
 ## Install client libraries
 

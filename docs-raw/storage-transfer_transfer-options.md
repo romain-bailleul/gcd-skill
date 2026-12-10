@@ -3,185 +3,16 @@
 Source: https://berlin.devsitetest.how/storage-transfer/docs/transfer-options
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/storage-transfer/docs/overview/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Storage
-
-](https://berlin.devsitetest.how/docs/storage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Storage Transfer Service
-
-](https://berlin.devsitetest.how/storage-transfer/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Data transfer options 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Google Cloud Dedicated in Germany offers multiple solutions for transferring your data to or from
 Cloud Storage, or between file systems.
 
-
-
-| 
-
-Transfer scenario
-| 
-
-Recommendation
-| 
-|
-
-| 
-
-Transferring from another cloud storage provider
-| 
-
-Use Storage Transfer Service.
-| 
-|
-
-| 
-
-Transferring less than 1 TB from on-premises
-| 
-
-Use [`gcloud storage`](/sdk/gcloud/reference/storage).
-| 
-|
-
-| 
-
-Transferring more than 1 TB from on-premises
-| 
-
-
-Use
-[Storage Transfer Service](/storage-transfer/docs/create-transfers).
-
-| 
-|
-
-| 
-
-Transferring less than 1 TB between Cloud Storage buckets
-| 
-
-Use [`gcloud storage`](/sdk/gcloud/reference/storage).
-| 
-|
-
-| 
-
-Transferring more than 1 TB between Cloud Storage buckets
-| 
-
-Use Storage Transfer Service.
-| 
-|
-
+| Transfer scenario | Recommendation |
+| --- | --- |
+| Transferring from another cloud storage provider | Use Storage Transfer Service. |
+| Transferring less than 1 TB from on-premises | Use [`gcloud storage`](/sdk/gcloud/reference/storage). |
+| Transferring more than 1 TB from on-premises | Use [Storage Transfer Service](/storage-transfer/docs/create-transfers). |
+| Transferring less than 1 TB between Cloud Storage buckets | Use [`gcloud storage`](/sdk/gcloud/reference/storage). |
+| Transferring more than 1 TB between Cloud Storage buckets | Use Storage Transfer Service. |
 
 Use this guidance as a starting point. The specific details of your transfer
 scenario will also help you determine which tool is more appropriate.
@@ -206,14 +37,9 @@ Cloud Storage buckets.
 
 To get started, see:
 
-- 
+- [Transfer between Cloud Storage buckets with Storage Transfer Service](/storage-transfer/docs/cloud-storage-to-cloud-storage).
 
-[Transfer between Cloud Storage buckets with Storage Transfer Service](/storage-transfer/docs/cloud-storage-to-cloud-storage).
-
-- 
-
-[Move data from one bucket to another](/storage/docs/moving-buckets#move-buckets-cli)
-using the command line (`gcloud storage`).
+- [Move data from one bucket to another](/storage/docs/moving-buckets#move-buckets-cli) using the command line (`gcloud storage`).
 
 ## Move or back up data from on-premises storage
 

@@ -3,86 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/get-started/access-apis
 Last updated: 2026-12-08
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://berlin.devsitetest.how/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Set up API access 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Google Cloud Dedicated APIs help you programmatically access Google Cloud Dedicated
 services from the command line, through automated scripts, or in your own
 applications.
@@ -103,11 +23,9 @@ To set up API access, implement the following:
 To make sure you can set up APIs and use tools, ask your administrators to
 complete the following tasks:
 
-- Create an account that you use to sign in and use Google Cloud Dedicated
-products, including Google Cloud Dedicated console and Google Cloud CLI.
+- Create an account that you use to sign in and use Google Cloud Dedicated products, including Google Cloud Dedicated console and Google Cloud CLI.
 
-- Create a project that serves as an access boundary for your
-Google Cloud Dedicated resources.
+- Create a project that serves as an access boundary for your Google Cloud Dedicated resources.
 
 - Enable billing on your project so you can pay for service and API usage.
 
@@ -145,10 +63,6 @@ To choose and install a library, see
 
 ## What's next?
 
-- 
+- [Understand authentication in Google Cloud Dedicated in Germany](/docs/get-started/authentication)
 
-[Understand authentication in Google Cloud Dedicated in Germany](/docs/get-started/authentication)
-
-- 
-
-[Google Cloud Dedicated samples](/docs/samples)
+- [Google Cloud Dedicated samples](/docs/samples)

@@ -3,162 +3,6 @@
 Source: https://documentation.s3ns.fr/storage/docs/json_api
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/storage/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Storage
-
-](https://documentation.s3ns.fr/docs/storage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Storage
-
-](https://documentation.s3ns.fr/storage/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Reference
-
-](https://documentation.s3ns.fr/storage/docs/apis)
-
-
-
-
-
-
-
-
-
-
-
-
-# Cloud Storage JSON API overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 The Cloud Storage JSON API is a simple, JSON-backed interface for
 accessing and manipulating Cloud Storage projects in a programmatic way. It
 is fully compatible with the
@@ -193,77 +37,23 @@ amount of data you send when modifying resources, use a
 The format of the `fields` request parameter value is loosely based on XPath
 syntax. When using the `fields` parameter, follow these guidelines:
 
-- 
+- Use a comma-separated list to return multiple fields. For example, `fields=name,generation,size`.
 
-Use a comma-separated list to return multiple fields.
+- Use `a/b` to return a field `b` that is nested within field `a`; use `a/b/c` to return a field `c` nested within `b`. For example, `fields=metadata/key1`.
 
-For example, `fields=name,generation,size`.
+- By default, if your request specifies particular fields, the server returns the objects or array elements in their entirety.Use a sub-selector to request a set of specific sub-fields of arrays or objects by placing expressions in parentheses. For example: `fields=items(id,metadata/key1)` returns only the item ID and the `key1` custom metadata for each element in the items array. You can also specify a single sub-field, where `fields=items(id)` is equivalent to `fields=items/id`.
 
-- 
-
-Use `a/b` to return a field `b` that is nested within field `a`; use `a/b/c`
-to return a field `c` nested within `b`.
-
-For example, `fields=metadata/key1`.
-
-- 
-
-By default, if your request specifies particular fields, the server returns
-the objects or array elements in their entirety.Use a sub-selector to request
-a set of specific sub-fields of arrays or objects by placing expressions in
-parentheses.
-
-For example: `fields=items(id,metadata/key1)` returns only the item ID and
-the `key1` custom metadata for each element in the items array. You can also
-specify a single sub-field, where `fields=items(id)` is equivalent to
-`fields=items/id`.
-
-- 
-
-Each field specified in `fields` is relative to the root of the response. So
-if you are performing an operation to list objects, the response is a
-collection that includes as part of it an array of objects. If you are
-performing an operation that returns a single object or bucket, fields are
-specified relative to that particular resource. If the field you select is
-(or is part of) an array, the server returns the selected portion of all
-elements in the array.
+- Each field specified in `fields` is relative to the root of the response. So if you are performing an operation to list objects, the response is a collection that includes as part of it an array of objects. If you are performing an operation that returns a single object or bucket, fields are specified relative to that particular resource. If the field you select is (or is part of) an array, the server returns the selected portion of all elements in the array.
 
 Here are some collection-level examples, which typically apply when listing
 resources such as buckets and objects:
 
-
-
-| 
-Example | 
-Effect | 
-|
-
-
-
-
-| 
-`items` | 
-Returns all elements in the items array, including all fields in each element, but no other fields. | 
-|
-
-| 
-`etag,items` | 
-Returns both the `etag` field and all elements in the items array. | 
-|
-
-| 
-`items/metadata/key` | 
-Returns only the `key` field for all members of the `metadata` object, which is itself nested under the `items` array.
-
-Whenever a nested field is returned, the response includes the enclosing parent objects. The parent fields do not include any other child fields unless they are also selected explicitly. | | 
-|
-
-| 
-`items(id,metadata/key)` | 
-Returns only the values of the `id` and metadata `key` for each element in the items array. | 
-|
-
-
+| Example | Effect |
+| --- | --- |
+| `items` | Returns all elements in the items array, including all fields in each element, but no other fields. |
+| `etag,items` | Returns both the `etag` field and all elements in the items array. |
+| `items/metadata/key` | Returns only the `key` field for all members of the `metadata` object, which is itself nested under the `items` array. Whenever a nested field is returned, the response includes the enclosing parent objects. The parent fields do not include any other child fields unless they are also selected explicitly. |
+| `items(id,metadata/key)` | Returns only the values of the `id` and metadata `key` for each element in the items array. |
 
 #### Handling partial responses
 
@@ -282,34 +72,28 @@ Cloud Storage returns the [full object resource](/storage/docs/json_api/v1/objec
 However, by using the `fields` parameter in your request, you can significantly
 reduce the amount of data returned in the response:
 
-
 ```
 https://storage.s3nsapis.fr/storage/v1/b/my-bucketT/o/my-object?fields=id,name,metadata/key1
 ```
-
 
 **Partial response:** In response to the request above, the server sends back a
 response that contains only the kind information along with a pared-down items
 array that includes only the id, name, and the metadata/key property in
 each item, if present.
 
-
 ```
 200 OK
 ```
 
-
-
 ```
-{ 
-"id" : "my-bucket/my-object.png/456456456456" , 
-"name" : "my-object.png" , 
-"metadata" : { 
-"key1" : "val1" 
-} 
-} 
+{
+  "id": "my-bucket/my-object.png/456456456456",
+  "name": "my-object.png",
+  "metadata": {
+    "key1": "val1"
+  }
+}
 ```
-
 
 Note that the response is a JSON object that includes only the selected fields
 and their enclosing parent objects.
@@ -339,16 +123,11 @@ modify. When you specify a field, you must include any enclosing parent objects,
 just as the enclosing parents are returned with a partial response. The modified
 data you send is merged into the data for the parent object, if there is one.
 
-- **Add:** To add a field that doesn't already exist, specify the new field and
-its value.
+- **Add:** To add a field that doesn't already exist, specify the new field and its value.
 
-- **Modify:** To change the value of an existing field, specify the field and
-set it to the new value.
+- **Modify:** To change the value of an existing field, specify the field and set it to the new value.
 
-- **Delete:** Although many fields cannot be deleted, some, such as
-[Object Lifecycle Management](/storage/docs/lifecycle) configurations and [custom metadata](/storage/docs/metadata#custom-metadata),
-can be deleted. To do so, specify the field and set it to `null`. For
-example, `"metadata": null`.
+- **Delete:** Although many fields cannot be deleted, some, such as [Object Lifecycle Management](/storage/docs/lifecycle) configurations and [custom metadata](/storage/docs/metadata#custom-metadata), can be deleted. To do so, specify the field and set it to `null`. For example, `"metadata": null`.
 
 **Note about arrays:** Patch requests that contain arrays replace the existing
 array with the one you provide. You cannot modify, add, or delete items in an
@@ -373,13 +152,11 @@ field, the server returns an error.
 If your firewall does not allow HTTP `PATCH` requests, then you can send an HTTP
 `POST` request and set the override header to `PATCH`, as shown below:
 
-
 ```
 POST https://storage.s3nsapis.fr/...
 X-HTTP-Method-Override: PATCH
 ...
 ```
-
 
 #### Example
 
@@ -388,40 +165,34 @@ Cloud Storage JSON API object. The object also has an id, a name,
 generation, and many other fields, but this request only sends the `metadata`
 field, since that's the only field being modified:
 
-
 ```
-PATCH https://storage.s3nsapis.fr/storage/v1/b/ BUCKET_NAME /o/ OBJECT_NAME 
-Authorization: Bearer OAUTH2_TOKEN 
+PATCH https://storage.s3nsapis.fr/storage/v1/b/BUCKET_NAME/o/OBJECT_NAME
+Authorization: Bearer OAUTH2_TOKEN
 Content-Type: application/json
 
 {
-"metadata": {" NEW_KEY " : " NEW_VALUE "}
+  "metadata": {"NEW_KEY" : "NEW_VALUE"}
 }
 ```
 
-
 Response:
-
 
 ```
 200 OK
 ```
 
-
-
 ```
-{ 
-"id" : " OBJECT_ID " , 
-"name" : " OBJECT_NAME " , 
-"bucket" : " BUCKET_NAME " , 
-"metadata" : { 
-" EXISTING_KEY " : " EXISTING_VALUE " , 
-" NEW_KEY " : " NEW_VALUE " 
-}, 
-... 
-} 
+{
+  "id": "OBJECT_ID",
+  "name": "OBJECT_NAME",
+  "bucket": "BUCKET_NAME",
+  "metadata": {
+    "EXISTING_KEY" : "EXISTING_VALUE",
+    "NEW_KEY" : "NEW_VALUE"
+  },
+  ...
+}
 ```
-
 
 The server returns a `200 OK` status code, along with the full representation
 of the updated resource. Since only the `metadata` field was included in the
@@ -433,35 +204,25 @@ To use query parameters with a request, add `?`, the name of the query parameter
 and the desired value to the end of the request URL. You can use this syntax
 with all JSON query parameters:
 
-
 ```
-https://storage.s3nsapis.fr/storage/v1/b/ BUCKET_NAME /o/ OBJECT_NAME ? QUERY_PARAMETER = VALUE 
+https://storage.s3nsapis.fr/storage/v1/b/BUCKET_NAME/o/OBJECT_NAME?QUERY_PARAMETER=VALUE
 ```
-
 
 For an example, see [Accessing noncurrent object versions](/storage/docs/using-versioned-objects#access).
 
 You can specify multiple query parameters in the same request by using an `&`
 between each one:
 
-
 ```
-https://storage.s3nsapis.fr/storage/v1/b/ BUCKET_NAME /o/ OBJECT_NAME ? QUERY_PARAMETER = VALUE & QUERY_PARAMETER_2 = VALUE_2 
+https://storage.s3nsapis.fr/storage/v1/b/BUCKET_NAME/o/OBJECT_NAME?QUERY_PARAMETER=VALUE&QUERY_PARAMETER_2=VALUE_2
 ```
-
 
 For an example, see the [Uploading objects](/storage/docs/uploading-objects#upload-object-json) page.
 
 ## What's next
 
-- 
+- Learn more about [authenticating to the API](/storage/docs/authentication).
 
-Learn more about [authenticating to the API](/storage/docs/authentication).
+- Learn about [request endpoints and URI path encoding](/storage/docs/request-endpoints).
 
-- 
-
-Learn about [request endpoints and URI path encoding](/storage/docs/request-endpoints).
-
-- 
-
-[Read the JSON API reference pages](/storage/docs/json_api/v1).
+- [Read the JSON API reference pages](/storage/docs/json_api/v1).

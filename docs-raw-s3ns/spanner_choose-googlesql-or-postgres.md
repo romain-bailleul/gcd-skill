@@ -3,141 +3,6 @@
 Source: https://documentation.s3ns.fr/spanner/docs/choose-googlesql-or-postgres
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/spanner/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Databases
-
-](https://documentation.s3ns.fr/docs/databases)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Spanner
-
-](https://documentation.s3ns.fr/spanner/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/spanner/docs/create-query-database-console)
-
-
-
-
-
-
-
-
-
-
-
-
-# Choosing the Right Dialect for Your Spanner Database 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 When creating a Spanner database, you can choose between two SQL
 dialects: GoogleSQL and PostgreSQL. Both dialects offer
 the same core Spanner features, performance, and scalability.
@@ -148,24 +13,15 @@ dialect databases.
 
 **Key Considerations:**
 
-- **Portability**: if you choose PostgreSQL, you have the option of
-migrating from Spanner to another PostgreSQL
-database.
+- **Portability**: if you choose PostgreSQL, you have the option of migrating from Spanner to another PostgreSQL database.
 
-- **Familiarity:** if your team is already familiar with either
-PostgreSQL or GoogleSQL syntax and tools, choosing
-that dialect can streamline development and reduce the learning curve.
+- **Familiarity:** if your team is already familiar with either PostgreSQL or GoogleSQL syntax and tools, choosing that dialect can streamline development and reduce the learning curve.
 
-- **Ecosystem:** consider the tools and libraries available for each dialect.
-GoogleSQL is well-integrated with Cloud de Confiance by S3NS services,
-while PostgreSQL has a vast open-source ecosystem.
+- **Ecosystem:** consider the tools and libraries available for each dialect. GoogleSQL is well-integrated with Cloud de Confiance by S3NS services, while PostgreSQL has a vast open-source ecosystem.
 
-- **Application requirements:** assess your application's specific
-requirements regarding SQL syntax, data types, and potential future needs.
+- **Application requirements:** assess your application's specific requirements regarding SQL syntax, data types, and potential future needs.
 
-- **Migration:** if you are migrating from an existing database, choosing the
-dialect closer to your current environment might simplify the migration
-process.
+- **Migration:** if you are migrating from an existing database, choosing the dialect closer to your current environment might simplify the migration process.
 
 If portability is your highest priority, giving you the option to move away from Cloud de Confiance, choose PostgreSQL. If you want the tightest
 integration with Cloud de Confiance (for example, to use BigQuery),
@@ -174,19 +30,12 @@ then choose GoogleSQL.
 **Spanner implementation of GoogleSQL and the
 PostgreSQL interface:**
 
-- **Feature parity:** Both GoogleSQL and PostgreSQL
-dialects provide equivalent support for Spanner's unique
-features, such as interleaved tables and query hints.
+- **Feature parity:** Both GoogleSQL and PostgreSQL dialects provide equivalent support for Spanner's unique features, such as interleaved tables and query hints.
 
-- **Underlying engine:** Both dialects share the same underlying distributed
-storage and query processing engine, ensuring consistent performance,
-scalability, and reliability.
+- **Underlying engine:** Both dialects share the same underlying distributed storage and query processing engine, ensuring consistent performance, scalability, and reliability.
 
-- **Management and development:** You can manage and develop applications for
-both dialects using the same Spanner tools, APIs, and client
-libraries.
+- **Management and development:** You can manage and develop applications for both dialects using the same Spanner tools, APIs, and client libraries.
 
 ## What's next
 
-- Learn about [dialect parity between GoogleSQL and
-PostgreSQL](/spanner/docs/reference/dialect-differences).
+- Learn about [dialect parity between GoogleSQL and PostgreSQL](/spanner/docs/reference/dialect-differences).

@@ -3,396 +3,127 @@
 Source: https://documentation.s3ns.fr/filestore/docs/creating-instances
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/filestore/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Storage
-
-](https://documentation.s3ns.fr/docs/storage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Filestore
-
-](https://documentation.s3ns.fr/filestore/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/filestore/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Create an instance 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page shows you how to create a Filestore instance by using either
 the Cloud de Confiance console or the Google Cloud CLI.
 
 ## Instructions for creating an instance
 
-
-
 ### Cloud de Confiance console
 
 ### Before you begin
 
-- 
+- [Enable Filestore API](/endpoints/docs/openapi/enable-api#console). It might take a few minutes for Filestore API to appear on the **Service** list under **Quotas & System Limits**.
 
-[Enable Filestore API](/endpoints/docs/openapi/enable-api#console). It might take a few minutes for Filestore API to appear on the **Service** list under **Quotas & System Limits**.
+- The quota for a zonal or regional instance starts at `0`. To use these capacities, you must first create and receive approval for a [quota increase request](/filestore/docs/requesting-quota-increases) before you can create an instance.
 
-- 
-
-The quota for a zonal or
-regional instance starts at `0`. To
-use these capacities, you must first create and receive approval for a
-[quota increase request](/filestore/docs/requesting-quota-increases)
-before you can create an instance.
-
-- 
-
-If you need to create an instance using an
-enterprise or high scale SSD tier, you must run your operations directly through
-the Filestore API or by using `gcloud`. These `create` operations
-are not supported through the Cloud de Confiance console.
-
-For more information, see [Service tiers](/filestore/docs/service-tiers).
+- If you need to create an instance using an enterprise or high scale SSD tier, you must run your operations directly through the Filestore API or by using `gcloud`. These `create` operations are not supported through the Cloud de Confiance console. For more information, see [Service tiers](/filestore/docs/service-tiers).
 
 ### Cloud de Confiance instructions
 
-- 
+- In the Cloud de Confiance console, go to the Filestore **Instances** page. [Go to Instances](https://console.cloud.s3nscloud.fr/filestore/instances)
 
-In the Cloud de Confiance console, go to the Filestore **Instances** page.
+- Click **Create Instance**.
 
-[Go to Instances](https://console.cloud.s3nscloud.fr/filestore/instances) 
+- Enter all required fields and optional fields as needed based on the instructions in the following sections of this page.
 
-- 
-
-Click **Create Instance**.
-
-- 
-
-Enter all required fields and optional fields as needed based on the
-instructions in the following sections of this page.
-
-- 
-
-Click **Create**.
-
-
+- Click **Create**.
 
 ### gcloud
 
 ### Before you begin
 
-- 
+- To use the gcloud CLI, you must either [install the gcloud CLI](/sdk/downloads) or use the Cloud Shell that's built into the Cloud de Confiance console: [Go to the Cloud de Confiance console](https://console.cloud.s3nscloud.fr/)
 
-To use the gcloud CLI, you must either
-[install the gcloud CLI](/sdk/downloads)
-or use the Cloud Shell
-
-
-
-that's built into the Cloud de Confiance console:
-
-[Go to the Cloud de Confiance console](https://console.cloud.s3nscloud.fr/) 
-
-- 
-
-[Enable Filestore API](/endpoints/docs/openapi/enable-api#gcloud). It might take a few minutes for Filestore API to appear on the **Service** list under **Quotas & System Limits**.
+- [Enable Filestore API](/endpoints/docs/openapi/enable-api#gcloud). It might take a few minutes for Filestore API to appear on the **Service** list under **Quotas & System Limits**.
 
 ### `gcloud` command for creating a Filestore instance
 
-You can create a Filestore instance by running the [`filestore
-instances create`](/sdk/gcloud/reference/filestore/instances/create) command.
+You can create a Filestore instance by running the [`filestore instances create`](/sdk/gcloud/reference/filestore/instances/create) command.
 Quota for instances varies by project, region, and tier. For more information,
 see [Quotas](/filestore/docs/service-tiers#quota) or [Request a quota increase](/filestore/docs/requesting-quota-increases).
 
-
 ```
 gcloud filestore instances create INSTANCE_ID \
-[--project= PROJECT_ID ] \
-[--location= LOCATION ] \
-[--description= DESCRIPTION ] \
-[--performance= PERFORMANCE ] \
---tier= TIER \
---file-share=name=" FILE_SHARE_NAME ",capacity= FILE_SHARE_SIZE \
---network=name=" VPC-NETWORK ",[connect-mode= CONNECT_MODE ],[reserved-ip-range=" RESERVED_IP_ADDRESS "] \
-[--labels= KEY = VALUE ,[ KEY = VALUE ,…]] \
-[--kms-key= KMS_KEY ] \
-[--deletion-protection] \
-[--deletion-protection-reason=" PROTECTION_REASON "]
+    [--project=PROJECT_ID] \
+    [--location=LOCATION] \
+    [--description=DESCRIPTION] \
+    [--performance=PERFORMANCE] \
+    --tier=TIER \
+    --file-share=name="FILE_SHARE_NAME",capacity=FILE_SHARE_SIZE \
+    --network=name="VPC-NETWORK",[connect-mode=CONNECT_MODE],[reserved-ip-range="RESERVED_IP_ADDRESS"] \
+    [--labels=KEY=VALUE,[KEY=VALUE,…]] \
+    [--kms-key=KMS_KEY] \
+    [--deletion-protection] \
+    [--deletion-protection-reason="PROTECTION_REASON"]
 ```
-
 
 Where:
 
-- INSTANCE_ID with the instance ID of the Filestore
-instance that you want to create. See [Name your instance](/filestore/docs/creating-instances#name_your_instance).
+- INSTANCE_ID with the instance ID of the Filestore instance that you want to create. See [Name your instance](/filestore/docs/creating-instances#name_your_instance).
 
-- 
-
-PROJECT_ID with the project ID of the Cloud de Confiance project that
-contains the Filestore instance. You can skip this
-flag if the Filestore instance is in the `gcloud` default
-project. You can set the default project by running the [`config set project`](/sdk/gcloud/reference/config/set)
-command:
-
+- PROJECT_ID with the project ID of the Cloud de Confiance project that contains the Filestore instance. You can skip this flag if the Filestore instance is in the `gcloud` default project. You can set the default project by running the [`config set project`](/sdk/gcloud/reference/config/set) command:
 
 ```
-gcloud config set project PROJECT_ID 
+  gcloud config set project PROJECT_ID
 ```
 
-
-- 
-
-LOCATION with the location where you want the
-Filestore instance to reside. See
-[Select a location](#select_a_location).
-You can skip this flag if the Filestore instance is in
-the `gcloud` default location. You can set the default location by running
-the [`config set filestore/zone`](/sdk/gcloud/reference/config/set) command:
-
+- LOCATION with the location where you want the Filestore instance to reside. See [Select a location](#select_a_location). You can skip this flag if the Filestore instance is in the `gcloud` default location. You can set the default location by running the [`config set filestore/zone`](/sdk/gcloud/reference/config/set) command:
 
 ```
-gcloud config set filestore/zone zone 
+  gcloud config set filestore/zone zone
 ```
 
-
-For the regional or enterprise tier, use the
-[`config set filestore/region`](/sdk/gcloud/reference/config/set) command:
-
+For the regional or enterprise tier, use the [`config set filestore/region`](/sdk/gcloud/reference/config/set) command:
 
 ```
-gcloud config set filestore/region region 
+  gcloud config set filestore/region region
 ```
 
+- DESCRIPTION A [description](/sdk/gcloud/reference/filestore/instances/create#--description) of the Filestore instance.
 
-- 
+- PERFORMANCE if you want to use the `--performance` flag to configure [custom performance](/filestore/docs/custom-performance), use one of the following options:
 
-DESCRIPTION A [description](/sdk/gcloud/reference/filestore/instances/create#--description) of the Filestore instance.
+  - `max-iops-per-tb` specifies an IOPS per TiB rate that scales IOPS linearly with instance capacity.
 
-- 
-
-PERFORMANCE if you want to use the `--performance` flag to configure [custom performance](/filestore/docs/custom-performance), use one of the following options:
-
-- `max-iops-per-tb` specifies an IOPS per TiB rate that scales IOPS linearly with instance capacity.
-
-- `max-iops` specifies an IOPS rate that doesn't scale IOPS with instance capacity.
+  - `max-iops` specifies an IOPS rate that doesn't scale IOPS with instance capacity.
 
 The format is as follows:
-
 
 ```
 --performance=max-iops-per-tb=17000
 ```
 
+When you create regional or zonal instances with capacity lower than 1,024 GiB, you must specify the `--performance` flag. For more information, see [Small capacity instances](/filestore/docs/service-tiers#small-instances).
 
-When you create regional or zonal instances
-with capacity lower than 1,024 GiB, you must specify the
-`--performance` flag. For more information, see
-[Small capacity instances](/filestore/docs/service-tiers#small-instances).
+- TIER with the [service tier](/filestore/docs/service-tiers) you want to use.
 
-- 
+- FILE_SHARE_NAME with the name you specify for the NFS file share that is served from the instance. See [Name the file share](#name_the_file_share).
 
-TIER with the [service tier](/filestore/docs/service-tiers) you
-want to use.
+- FILE_SHARE_SIZE with the size you want for the file share. See [Allocate capacity](#allocate_capacity).
 
-- 
-
-FILE_SHARE_NAME with the name you specify for the NFS file share
-that is served from the instance. See
-[Name the file share](#name_the_file_share).
-
-- 
-
-FILE_SHARE_SIZE with the size you want for the file share. See
-[Allocate capacity](#allocate_capacity).
-
-- 
-
-VPC_NETWORK with the name of the Virtual Private Cloud (VPC) network you
-want the instance to use. See
-[Select the VPC network](#select_vpc_network).
-If you want to specify a Shared VPC from a service project, you must
-specify the fully qualified network name, which is in the format
-`projects/ HOST_PROJECT_ID /global/networks/ SHARED_VPC_NAME `
-and you must specify `connect-mode=PRIVATE_SERVICE_ACCESS`. For example:
-
+- VPC_NETWORK with the name of the Virtual Private Cloud (VPC) network you want the instance to use. See [Select the VPC network](#select_vpc_network). If you want to specify a Shared VPC from a service project, you must specify the fully qualified network name, which is in the format `projects/HOST_PROJECT_ID/global/networks/SHARED_VPC_NAME` and you must specify `connect-mode=PRIVATE_SERVICE_ACCESS`. For example:
 
 ```
---network = name = projects/host/global/networks/shared-vpc-1,connect-mode = PRIVATE_SERVICE_ACCESS
+--network=name=projects/host/global/networks/shared-vpc-1,connect-mode=PRIVATE_SERVICE_ACCESS
 ```
 
+You can't specify a [legacy network](/vpc/docs/legacy) for the VPC_NETWORK value. If necessary, create a new VPC network to use by following the instructions at [Creating a new auto mode VPC network](/vpc/docs/create-modify-vpc-networks#create-auto-network).
 
-You can't specify a
-[legacy network](/vpc/docs/legacy) 
-for the VPC_NETWORK value. If necessary, create a new
-VPC network to use by following the instructions at
-[Creating a new auto mode VPC network](/vpc/docs/create-modify-vpc-networks#create-auto-network).
+- CONNECT_MODE with `DIRECT_PEERING` or `PRIVATE_SERVICE_ACCESS`. If you are specifying a Shared VPC as the network, you must also specify `PRIVATE_SERVICE_ACCESS` as the connect mode.
 
-- 
+- RESERVED_IP_ADDRESS with the IP address range for the Filestore instance. If you are specifying `connect-mode=PRIVATE_SERVICE_ACCESS`, and want to use a reserved IP address range, you must specify the name of an [allocated address range](/vpc/docs/configure-private-services-access#allocating-range) instead of a CIDR range. See [Configure a reserved IP address](#configure_a_reserved_ip_address_range). We recommend that you skip this flag to allow Filestore to automatically find a free IP address range and assign it to the instance.
 
-CONNECT_MODE with `DIRECT_PEERING` or `PRIVATE_SERVICE_ACCESS`.
-If you are specifying a Shared VPC as the network, you must also
-specify `PRIVATE_SERVICE_ACCESS` as the connect mode.
+- KEY with a label that you want to add. Adding labels is not required when creating a Filestore instance. You can also add, delete, or update labels after you create an instance. For details, see [Managing labels](/filestore/docs/managing-labels).
 
-- 
+- VALUE with the value for a label.
 
-RESERVED_IP_ADDRESS with the IP address range for the
-Filestore instance. If you are specifying
-`connect-mode=PRIVATE_SERVICE_ACCESS`, and want to use a reserved IP
-address range, you must specify the name of an
-[allocated address range](/vpc/docs/configure-private-services-access#allocating-range)
-instead of a CIDR range. See
-[Configure a reserved IP address](#configure_a_reserved_ip_address_range).
-We recommend that you skip this flag to allow Filestore to
-automatically find a free IP address range and assign it to the instance.
-
-- 
-
-KEY with a label that you want to add. Adding labels is not
-required when creating a Filestore instance. You can also add,
-delete, or update labels after you create an instance. For details, see
-[Managing labels](/filestore/docs/managing-labels).
-
-- 
-
-VALUE with the value for a label.
-
-- 
-
-KMS_KEY is the fully qualified name of the
-[Cloud Key Management Service](/kms) encryption key that you want to use when you
-want to manage your own data encryption. The format looks like:
-
+- KMS_KEY is the fully qualified name of the [Cloud Key Management Service](/kms) encryption key that you want to use when you want to manage your own data encryption. The format looks like:
 
 ```
-projects/ KMS_PROJECT_ID /locations/ REGION /keyRings/ KEY_RING /cryptoKeys/ KEY 
+projects/KMS_PROJECT_ID/locations/REGION/keyRings/KEY_RING/cryptoKeys/KEY
 ```
 
-
-- 
-
-PROTECTION_REASON if you choose to use the
-`--deletion-protection` flag, you have the option of adding a note
-regarding the setting. To add the note, use the optional
-`--deletion-protection-reason` flag and include a description of the
-justification for the setting you chose. For example, "All genomics data
-must adhere to current organization policies." For more information, see
-[Deletion protection](/filestore/docs/deletion-protection).
+- PROTECTION_REASON if you choose to use the `--deletion-protection` flag, you have the option of adding a note regarding the setting. To add the note, use the optional `--deletion-protection-reason` flag and include a description of the justification for the setting you chose. For example, "All genomics data must adhere to current organization policies." For more information, see [Deletion protection](/filestore/docs/deletion-protection).
 
 ## Name your instance
 
@@ -410,171 +141,123 @@ The following command creates an instance with the following characteristics:
 
 - File share name is `my_vol`.
 
-- File share size is 2 TiB.
+- File share size is 2 TiB.
 
 - VPC network is `default`.
 
 - Reserved IP address range is `10.0.7.0/29`.
 
-- Grants read and write access with root squashed to the client with IP
-address `10.0.2.0`.
+- Grants read and write access with root squashed to the client with IP address `10.0.2.0`.
 
 - Deletion protection is enabled.
 
 - A justification for the deletion protection setting is provided.
 
-
 ```
 gcloud filestore instances create render1 \
---project=myproject \
---region=us-central1 \
---tier=REGIONAL \
---performance=max-iops-per-tb=17000 \
---network=name="default",reserved-ip-range="10.0.7.0/29" \
---flags-file=nfs-export-options.json \
---deletion-protection \
---deletion-protection-reason="All genomics data must adhere to current
-organization policies."
+  --project=myproject \
+  --region=us-central1 \
+  --tier=REGIONAL \
+  --performance=max-iops-per-tb=17000 \
+  --network=name="default",reserved-ip-range="10.0.7.0/29" \
+  --flags-file=nfs-export-options.json \
+  --deletion-protection \
+  --deletion-protection-reason="All genomics data must adhere to current
+  organization policies."
 ```
-
 
 `nfs-export-options.json` file contents:
 
-
 ```
-{
+ {
 "--file-share":
-{
-"capacity": "2048",
-"name": "my_vol",
-"nfs-export-options": [
-{
-"access-mode": "READ_WRITE",
-"ip-ranges": [
-"10.0.0.0/29",
-"10.2.0.0/29"
-],
-"squash-mode": "ROOT_SQUASH",
-"anon_uid": 1003,
-"anon_gid": 1003
-},
-{
-"access-mode": "READ_ONLY",
-"ip-ranges": [
-"192.168.0.0/26"
-],
-"squash-mode": "NO_ROOT_SQUASH"
-}
-]
-}
+  {
+    "capacity": "2048",
+    "name": "my_vol",
+    "nfs-export-options": [
+      {
+        "access-mode": "READ_WRITE",
+        "ip-ranges": [
+          "10.0.0.0/29",
+          "10.2.0.0/29"
+        ],
+        "squash-mode": "ROOT_SQUASH",
+        "anon_uid": 1003,
+        "anon_gid": 1003
+      },
+      {
+        "access-mode": "READ_ONLY",
+        "ip-ranges": [
+          "192.168.0.0/26"
+        ],
+        "squash-mode": "NO_ROOT_SQUASH"
+      }
+    ]
+  }
 }
 ```
-
 
 ### REST API
 
-- 
+- Have gcloud CLI [installed and initialized](/sdk/docs/install), which lets you generate an access token for the `Authorization` header.
 
-Have gcloud CLI [installed and initialized](/sdk/docs/install), which lets
-you generate an access token for the `Authorization` header.
-
-- 
-
-Use [`cURL`](http://curl.haxx.se/) to call the [Filestore API](/filestore/docs/reference/rest/v1/projects.locations.instances/create):
-
+- Use [`cURL`](http://curl.haxx.se/) to call the [Filestore API](/filestore/docs/reference/rest/v1/projects.locations.instances/create):
 
 ```
 curl --request POST \
-'https://file.googleapis.com/v1/projects/ PROJECT /locations/ LOCATION /instances?instanceId= NAME ' \
---header "Authorization: Bearer $(gcloud auth print-access-token)" \
---header 'Accept: application/json' \
---header 'Content-Type: application/json' \
---data '{
-"tier":" TIER ",
-"networks":[
-{
-"network":" NETWORK "
-}
-],
-"performanceConfig": {" PERFORMANCE "}
-"fileShares":[
-{"capacityGb": CAPACITY ,"name":" SHARE_NAME "}
-],
-"deletionProtectionEnabled": true,
-"deletionProtectionReason": " PROTECTION_REASON "}' \
---compressed
+    'https://file.googleapis.com/v1/projects/PROJECT/locations/LOCATION/instances?instanceId=NAME' \
+    --header "Authorization: Bearer $(gcloud auth print-access-token)" \
+    --header 'Accept: application/json' \
+    --header 'Content-Type: application/json' \
+    --data '{
+            "tier":"TIER",
+            "networks":[
+                {
+                "network":"NETWORK"
+                }
+              ],
+            "performanceConfig": {"PERFORMANCE"}
+            "fileShares":[
+              {"capacityGb":CAPACITY,"name":"SHARE_NAME"}
+              ],
+            "deletionProtectionEnabled": true,
+            "deletionProtectionReason": "PROTECTION_REASON"}' \
+    --compressed
 ```
-
 
 Where:
 
-- ` PROJECT ` is the name of the project where your
-instance will reside. For example, `my-genomics-project`.
+  - `PROJECT` is the name of the project where your instance will reside. For example, `my-genomics-project`.
 
-- ` LOCATION ` is the location where the instance
-will reside. For example, `us-east1` or `us-central1-a`.
+  - `LOCATION` is the location where the instance will reside. For example, `us-east1` or `us-central1-a`.
 
-- ` NAME ` is the name of the instance you
-want to create. For example, `my-genomics-instance`.
+  - `NAME` is the name of the instance you want to create. For example, `my-genomics-instance`.
 
-- ` TIER ` is the name of the service tier you want
-to use. For example, `REGIONAL`.
+  - `TIER` is the name of the service tier you want to use. For example, `REGIONAL`.
 
-- 
+  - `PERFORMANCE` is the [performance configuration](/filestore/docs/reference/rest/v1/projects.locations.instances#PerformanceConfig) used to specify custom performance settings. When you create regional or zonal instances with capacity lower than 1,024 GiB, you must specify the `performanceConfig` field. For more information, see [Small capacity instances](/filestore/docs/service-tiers#small-instances). You can use only one of the provided options.
 
-` PERFORMANCE ` is the
-[performance configuration](/filestore/docs/reference/rest/v1/projects.locations.instances#PerformanceConfig)
-used to specify custom performance settings. When you
-create regional or zonal instances with
-capacity lower than 1,024 GiB, you must specify the
-`performanceConfig` field. For more information, see
-[Small capacity instances](/filestore/docs/service-tiers#small-instances).
+    - `PerformanceConfig.iopsPerTb.maxIopsPerTb` specifies an IOPS per TiB rate that scales IOPS linearly with instance capacity.
 
-You can use only one of the provided options.
-
-- `PerformanceConfig.iopsPerTb.maxIopsPerTb` specifies an IOPS per TiB rate that scales IOPS linearly with instance capacity.
-
-- `PerformanceConfig.fixedIops.maxIops` specifies a fixed IOPS rate that doesn't scale IOPS with instance capacity.
+    - `PerformanceConfig.fixedIops.maxIops` specifies a fixed IOPS rate that doesn't scale IOPS with instance capacity.
 
 The format is as follows:
 
-
 ```
-"performanceConfig": {
-"iopsPerTb" : {
-"maxIopsPerTb":17000
-}
-}
+   "performanceConfig": {
+      "iopsPerTb" : {
+          "maxIopsPerTb":17000
+      }
+    }
 ```
 
+  - `NETWORK` is the name of the network you want to use. For example, `default`.
 
-- 
+  - `CAPACITY` is the size, in GiB, you want to allocate for the instance. For example, `1024`.
 
-` NETWORK ` is the name of the network you want
-to use. For example, `default`.
+  - `SHARE_NAME` is the name of the file share. For example, `vol1`.
 
-- 
-
-` CAPACITY ` is the size, in GiB, you want to
-allocate for the instance. For example, `1024`.
-
-- 
-
-` SHARE_NAME ` is the name of the file share. For
-example, `vol1`.
-
-- 
-
-` PROTECTION_REASON ` if you choose to use the
-`deletionProtectionEnabled` flag, you have the option of adding a note
-regarding the setting. To add the note, use the optional
-`deletionProtectionReason` flag and include a description of the
-justification for the setting you chose. For example, "All genomics
-data must adhere to current organization policies." For more
-information, see [Deletion protection](/filestore/docs/deletion-protection).
-
-
-
+  - `PROTECTION_REASON` if you choose to use the `deletionProtectionEnabled` flag, you have the option of adding a note regarding the setting. To add the note, use the optional `deletionProtectionReason` flag and include a description of the justification for the setting you chose. For example, "All genomics data must adhere to current organization policies." For more information, see [Deletion protection](/filestore/docs/deletion-protection).
 
 ## Understand instances and shares
 
@@ -596,7 +279,7 @@ instances.
 
 The name of your Filestore instance, or instance ID, is used to
 identify the instance and is used in `gcloud` commands. Instance IDs must comply
-with the ` ` element of
+with the `<label>` element of
 [RFC 1035](https://www.ietf.org/rfc/rfc1035.txt).
 Specifically, they must:
 
@@ -636,79 +319,26 @@ using either `GiB` or `TiB`. The default unit is `GiB`.
 
 The following table shows the instance sizes available for each tier:
 
-
-
-
-| 
-Tier | 
-Minimum size | 
-Maximum size | 
-Incremental step size | 
-|
-
-
-
-| 
-Zonal | 
-100 GiB | 
-10,239 GiB | 
-1 GiB | 
-|
-
-| 
-Zonal | 
-10 TiB | 
-100 TiB | 
-2.5 TiB | 
-|
-
-| 
-Regional | 
-100 GiB | 
-10,239 GiB | 
-1 GiB | 
-|
-
-| 
-Regional | 
-10 TiB | 
-100 TiB | 
-2.5 TiB | 
-|
-
-| 
-Basic HDD | 
-1 TiB | 
-63.9 TiB | 
-1 GiB | 
-|
-
-| 
-Basic SSD | 
-2.5 TiB | 
-63.9 TiB | 
-1 GiB | 
-|
-
-| 
-Enterprise | 
-1 TiB | 
-10 TiB | 
-256 GiB | 
-|
-
-
+| Tier | Minimum size | Maximum size | Incremental step size |
+| --- | --- | --- | --- |
+| Zonal | 100 GiB | 10,239 GiB | 1 GiB |
+| Zonal | 10 TiB | 100 TiB | 2.5 TiB |
+| Regional | 100 GiB | 10,239 GiB | 1 GiB |
+| Regional | 10 TiB | 100 TiB | 2.5 TiB |
+| Basic HDD | 1 TiB | 63.9 TiB | 1 GiB |
+| Basic SSD | 2.5 TiB | 63.9 TiB | 1 GiB |
+| Enterprise | 1 TiB | 10 TiB | 256 GiB |
 
 The size of instances can be any whole gibibyte value or its tebibyte
 equivalent that's between the minimum and maximum instance size and is divisible
 by its incremental step size. For example, valid sizes for zonal-tier instances
-with a higher capacity range include 10 TiB, 12.5 TiB, and 15 TiB.
+with a higher capacity range include 10 TiB, 12.5 TiB, and 15 TiB.
 
 Once created, basic HDD and basic SSD instances can only scale up in size. All other service tiers can scale up or down in capacity. For more information, see
 [Edit instances](/filestore/docs/editing-instances) and [Scale capacity](/filestore/docs/scale).
 
 Regional and zonal instances with capacity lower
-than 1,024 GiB require custom performance. For more
+than 1,024 GiB require custom performance. For more
 information, see the [Configure performance](#configure-performance) section of
 this document.
 
@@ -721,7 +351,7 @@ Once you have reached your quota limit, you won't be able to create more
 Filestore instances or increase the capacity of your existing instances.
 To see your available quota, go to the **Quotas** page in the Cloud de Confiance console:
 
-[Go to Quotas](https://console.cloud.s3nscloud.fr/iam-admin/quotas) 
+[Go to Quotas](https://console.cloud.s3nscloud.fr/iam-admin/quotas)
 
 For information on requesting more quota, see [Requesting quota increases](/filestore/docs/requesting-quota-increases).
 
@@ -731,24 +361,15 @@ Instance performance depends on the [service tier](/filestore/docs/service-tiers
 
 ### Regional and zonal tiers
 
-- 
+- For regional and zonal tiers, custom performance is enabled by default when using Cloud de Confiance console, letting you configure performance based on workload and scale. You can set an IOPS per TiB ratio which allows instance IOPS to scale with capacity, or a constant IOPS value that doesn't scale with capacity but can be adjusted at any time if the capacity changes. For details on limits, see [custom performance limits](/filestore/docs/custom-performance#custom-performance-limits).
 
-For regional and zonal tiers, custom performance is enabled by default when using Cloud de Confiance console, letting you configure performance based on workload and scale.
-You can set an IOPS per TiB ratio which allows instance IOPS to scale with capacity, or a constant IOPS value that doesn't scale with capacity but can be adjusted at any time if the capacity changes. For details on limits, see [custom performance limits](/filestore/docs/custom-performance#custom-performance-limits).
-
-- 
-
-To create regional or zonal instances with
-capacity lower than 1,024 GiB, you must enable
-custom performance with a minimum of 2,000 IOPS. For more
-information, see
-[Small capacity instances](/filestore/docs/service-tiers#small-instances).
+- To create regional or zonal instances with capacity lower than 1,024 GiB, you must enable custom performance with a minimum of 2,000 IOPS. For more information, see [Small capacity instances](/filestore/docs/service-tiers#small-instances).
 
 ### Basic SSD and basic HDD tiers
 
 - For basic SSD tiers the number of IOPS is constant and doesn't change when you change capacity settings.
 
-- For basic HDD tiers the performance limits change depending if the capacity falls within the range of 1 TiB to 10 TiB or from 10 TiB to 63.9 TiB.
+- For basic HDD tiers the performance limits change depending if the capacity falls within the range of 1 TiB to 10 TiB or from 10 TiB to 63.9 TiB.
 
 For additional information on performance limits and settings,
 see [performance](/filestore/docs/performance).
@@ -761,7 +382,7 @@ If you want to use fixed IOPS, clear the **Scale performance with capacity** che
 
 Assuming you have specified the following initial performance values:
 
-- **Capacity**: 1 TiB
+- **Capacity**: 1 TiB
 
 - **IOPS per TiB**: 6,000
 
@@ -771,7 +392,7 @@ The following examples show how performance scales based on changed settings:
 
 - Increasing **IOPS per TiB** to 7,000 adjusts **Performance** to 7,000 IOPS.
 
-- Increasing **Capacity** to 2 TiB adjusts **Performance** to 14,000 IOPS.
+- Increasing **Capacity** to 2 TiB adjusts **Performance** to 14,000 IOPS.
 
 - Decreasing **Performance** to 8,000 IOPS adjusts **IOPS per TiB** to 4,000.
 
@@ -781,8 +402,8 @@ If you clear the **Scale performance with capacity** checkbox, the
 **Performance** field specifies the number of IOPS you want to use. This number
 must be within the
 [performance range](/filestore/docs/performance#instance-performance). Specify a
-multiple of 100 for the lower capacity range (100 GiB to 10,239 GiB)
-or 1,000 for the higher capacity range (10 TiB to 100 TiB).
+multiple of 100 for the lower capacity range (100 GiB to 10,239 GiB)
+or 1,000 for the higher capacity range (10 TiB to 100 TiB).
 
 Setting a fixed number of IOPS independently of capacity allows performance
 tuning. However, this option prevents automatic performance scaling with
@@ -791,12 +412,12 @@ and the other way around.
 
 For example, you specified the following values:
 
-- **Capacity**: 4 TiB
+- **Capacity**: 4 TiB
 
 - **Performance** 40,000 IOPS
 
-At this point, you can increase the performance up to 68,000 IOPS, which is the limit for 4 TiB of capacity.
-You want to increase performance to 70,000 IOPS which is beyond the performance range for the capacity of 4 TiB. To maintain compatibility, you must increase the capacity to 4.25 TiB or higher to fall within the performance range.
+At this point, you can increase the performance up to 68,000 IOPS, which is the limit for 4 TiB of capacity.
+You want to increase performance to 70,000 IOPS which is beyond the performance range for the capacity of 4 TiB. To maintain compatibility, you must increase the capacity to 4.25 TiB or higher to fall within the performance range.
 
 ## Select a location
 
@@ -856,11 +477,9 @@ project, private services access is not required.
 Shared VPC networks are displayed in the Cloud de Confiance console in the
 format:
 
-
 ```
-projects/ HOST_PROJECT_ID /global/networks/ SHARED_VPC_NAME 
+projects/HOST_PROJECT_ID/global/networks/SHARED_VPC_NAME
 ```
-
 
 For detailed procedures, see
 [Creating an instance on a Shared VPC network](/filestore/docs/shared-vpc).
@@ -887,8 +506,7 @@ client VM.
 
 The name of the file share must comply with the following:
 
-- Be between 1-32 characters long for zonal, regional, and enterprise tiers, and
-1-16 characters long for basic tiers.
+- Be between 1-32 characters long for zonal, regional, and enterprise tiers, and 1-16 characters long for basic tiers.
 
 - Begin with a letter.
 
@@ -912,54 +530,12 @@ The following table describes the privileges of each access level. These access
 levels are only used in the Cloud de Confiance console. In the gcloud CLI
 and the API, you must specify the rule configurations directly.
 
-
-
-| 
-Access level | 
-Rule configuration | 
-Description | 
-|
-
-
-
-
-| 
-`admin` | 
-
-- read-write
-- no-root-squash
-| 
-The client can view and modify all files, folders, and metadata as a root user. It can also grant ownership to files or folders by setting its `uid` and `gid`, and in doing so, grant access to clients that don't have root level access to the file share. | 
-|
-
-| 
-`admin-viewer` | 
-
-- read-only
-- no-root-squash
-| 
-The client can view all files, folders, and metadata as a root user but cannot modify them. | 
-|
-
-| 
-`editor` | 
-
-- read-write
-- root-squash
-| 
-The client can view and modify the files, folders, and metadata according to its assigned `uid` and `gid`. | 
-|
-
-| 
-`viewer` | 
-
-- read-only
-- root-squash
-| 
-The client can view the files, folders, and metadata according to its assigned `uid` and `gid`. | 
-|
-
-
+| Access level | Rule configuration | Description |
+| --- | --- | --- |
+| `admin` | - read-write - no-root-squash | The client can view and modify all files, folders, and metadata as a root user. It can also grant ownership to files or folders by setting its `uid` and `gid`, and in doing so, grant access to clients that don't have root level access to the file share. |
+| `admin-viewer` | - read-only - no-root-squash | The client can view all files, folders, and metadata as a root user but cannot modify them. |
+| `editor` | - read-write - root-squash | The client can view and modify the files, folders, and metadata according to its assigned `uid` and `gid`. |
+| `viewer` | - read-only - root-squash | The client can view the files, folders, and metadata according to its assigned `uid` and `gid`. |
 
 `root-squash` maps all requests from `uid 0` and `gid 0` to `anon_uid` and
 `anon_gid`, respectively. This configuration removes root level access from
@@ -969,12 +545,9 @@ When creating IP-based access rules:
 
 - You must specify an internal IP address or range and the access level granted.
 
-- At least one rule must grant `admin` access at the time of instance creation.
-This rule can be removed once the instance is created.
+- At least one rule must grant `admin` access at the time of instance creation. This rule can be removed once the instance is created.
 
-- Zonal, regional, and enterprise instances support configuration settings for
-overlapping IP address ranges. Basic-tier instances are not supported. For more
-information, see [Overlapping permissions](/filestore/docs/access-control#overlapping-permissions).
+- Zonal, regional, and enterprise instances support configuration settings for overlapping IP address ranges. Basic-tier instances are not supported. For more information, see [Overlapping permissions](/filestore/docs/access-control#overlapping-permissions).
 
 In the Cloud de Confiance console, you can create up to 4 different rules (`admin`,
 `admin-viewer`, `editor`, `viewer`) involving up to 64 different IP addresses or
@@ -1004,65 +577,50 @@ To create IP-based access control rules using the gcloud CLI, use the
 and point it to a JSON configuration file. For example, if the JSON
 configuration file is named `nfs-export-options.json`, the flag would be:
 
-
 ```
--- flags - file = nfs - export - options . json 
+--flags-file=nfs-export-options.json
 ```
-
 
 Example JSON configuration file:
 
-
 ```
-{
-"--file-share":
-{
-"capacity": "2048",
-"name": "my_vol",
-"nfs-export-options": [
-{
-"access-mode": "READ_WRITE",
-"ip-ranges": [
-"10.0.0.0/29",
-"10.2.0.0/29"
-],
-"squash-mode": "ROOT_SQUASH",
-"anon_uid": 1003,
-"anon_gid": 1003
-},
-{
-"access-mode": "READ_ONLY",
-"ip-ranges": [
-"192.168.0.0/26"
-],
-"squash-mode": "NO_ROOT_SQUASH"
-}
-]
-}
+   {
+  "--file-share":
+    {
+      "capacity": "2048",
+      "name": "my_vol",
+      "nfs-export-options": [
+        {
+          "access-mode": "READ_WRITE",
+          "ip-ranges": [
+            "10.0.0.0/29",
+            "10.2.0.0/29"
+          ],
+          "squash-mode": "ROOT_SQUASH",
+          "anon_uid": 1003,
+          "anon_gid": 1003
+        },
+         {
+          "access-mode": "READ_ONLY",
+          "ip-ranges": [
+            "192.168.0.0/26"
+          ],
+          "squash-mode": "NO_ROOT_SQUASH"
+        }
+      ]
+    }
 }
 ```
 
+- **ip-ranges** is the IP address or range to grant access to. You can specify multiple IP addresses or ranges by separating them with a comma. Only zonal, regional, and enterprise instances support configuration settings for overlapping IP address ranges. For more information, see [Overlapping permissions](/filestore/docs/access-control#overlapping-permissions).
 
-- **ip-ranges** is the IP address or range to grant access to. You can specify
-multiple IP addresses or ranges by separating them with a comma. Only zonal,
-regional, and enterprise instances support configuration settings for
-overlapping IP address ranges. For more information, see
-[Overlapping permissions](/filestore/docs/access-control#overlapping-permissions).
+- **access-mode** is the access level to grant to the clients whose IP address falls within **ip-range**. It can have the values of `READ_WRITE` or `READ_ONLY`. The default value is `READ_WRITE`.
 
-- **access-mode** is the access level to grant to the clients whose
-IP address falls within **ip-range**. It can have the values of
-`READ_WRITE` or `READ_ONLY`. The default value is `READ_WRITE`.
+- **squash-mode** can have the values `ROOT_SQUASH` or `NO_ROOT_SQUASH`. `ROOT_SQUASH` removes root level access to the clients whose IP address falls within **ip-range**, while `NO_ROOT_SQUASH` enables root access. The default value is `NO_ROOT_SQUASH`.
 
-- **squash-mode** can have the values `ROOT_SQUASH` or
-`NO_ROOT_SQUASH`. `ROOT_SQUASH` removes root level access to the clients
-whose IP address falls within **ip-range**, while `NO_ROOT_SQUASH`
-enables root access. The default value is `NO_ROOT_SQUASH`.
+- **anon_uid** is the user ID value that you want to map to `anon_uid`. The default value is `65534`.
 
-- **anon_uid** is the user ID value that you want to map to `anon_uid`. The
-default value is `65534`.
-
-- **anon_gid** is the group ID value that you want to map to `anon_gid`. The
-default value is `65534`.
+- **anon_gid** is the group ID value that you want to map to `anon_gid`. The default value is `65534`.
 
 ### Clients on non-RFC 1918 ranges
 
@@ -1114,72 +672,40 @@ Users are encouraged to let Filestore automatically determine a
 free IP address range and assign it to the instance. When selecting your own
 range, consider the following Filestore IP resource requirements:
 
-- 
+- Must use CIDR notation.
 
-Must use CIDR notation.
+- Must be a [valid VPC subnet range](/vpc/docs/subnets#valid-ranges).
 
-- 
+- Basic instances require a block size of 29. For example, `10.123.123.0/29`.
 
-Must be a [valid VPC subnet range](/vpc/docs/subnets#valid-ranges).
+- Zonal, regional, and enterprise instances require a block size of 26. For example, `172.16.123.0/26`.
 
-- 
+- The IP address range must not overlap with the following:
 
-Basic instances require a block size of 29. For example, `10.123.123.0/29`.
+  - Existing subnets in the VPC network that the Filestore instance uses.
 
-- 
+  - Existing subnets in a VPC network that's peered with the one that the Filestore instance uses. For details, see [Overlapping subnets at time of peering](/vpc/docs/vpc-peering#overlapping_subnets_at_time_of_peering).
 
-Zonal, regional, and enterprise instances require a block size of 26. For
-example, `172.16.123.0/26`.
+  - IP address ranges assigned to any other existing Filestore instances in that network.
 
-- 
+  - The `172.17.0.0/16` address range is reserved for internal Filestore components. As a result, the following limitations apply:
 
-The IP address range must not overlap with the following:
+    - Clients in this range can't be connected to Filestore instances.
 
-- 
+    - Filestore instances can't be created within this IP range. For more information, see [Known issues](/filestore/docs/known-issues#clients_cant_have_an_ip_address_from_the_172170016_range).
 
-Existing subnets in the VPC network that the
-Filestore instance uses.
-
-- 
-
-Existing subnets in a VPC network that's peered with the one
-that the Filestore instance uses. For details, see
-[Overlapping subnets at time of peering](/vpc/docs/vpc-peering#overlapping_subnets_at_time_of_peering).
-
-- 
-
-IP address ranges assigned to any other existing Filestore
-instances in that network.
-
-- 
-
-The `172.17.0.0/16` address range is reserved for internal Filestore
-components. As a result, the following limitations apply:
-
-- 
-
-Clients in this range can't be connected to Filestore instances.
-
-- 
-
-Filestore instances can't be created within this IP range. For
-more information, see [Known issues](/filestore/docs/known-issues#clients_cant_have_an_ip_address_from_the_172170016_range).
-
-- 
-
-There must be at least one VPC Network Peering or private services access
-connections per VPC.
+- There must be at least one VPC Network Peering or private services access connections per VPC.
 
 You can see the IP address ranges for the subnets of your network by going to
 the VPC networks page in the Cloud de Confiance console:
 
-[Go to VPC Networks](https://console.cloud.s3nscloud.fr/networking/networks) 
+[Go to VPC Networks](https://console.cloud.s3nscloud.fr/networking/networks)
 
 You can get the reserved IP address range for any Filestore
 instance on the Filestore instances page in the
 Cloud de Confiance console:
 
-[Go to Filestore Instances](https://console.cloud.s3nscloud.fr/filestore/instances) 
+[Go to Filestore Instances](https://console.cloud.s3nscloud.fr/filestore/instances)
 
 If you want to use private services access and specify a reserved IP address
 range, you must specify the name of an
@@ -1213,21 +739,17 @@ you chose. For more information, see [Deletion protection](/filestore/docs/delet
 
 - Learn how to connect instances to clients:
 
-- [Mount the Filestore file share on a Compute Engine VM instance](/filestore/docs/mounting-fileshares).
+  - [Mount the Filestore file share on a Compute Engine VM instance](/filestore/docs/mounting-fileshares).
 
-- [Access Filestore instances with the Filestore CSI driver](/filestore/docs/csi-driver).
+  - [Access Filestore instances with the Filestore CSI driver](/filestore/docs/csi-driver).
 
-- [Use Filestore instances as external datastores for VMware ESXi
-hosts in Google Cloud VMware Engine](/filestore/docs/gcve-datastores).
+  - [Use Filestore instances as external datastores for VMware ESXi hosts in Google Cloud VMware Engine](/filestore/docs/gcve-datastores).
 
-- [Mount file shares on remote clients](/filestore/docs/remote-mounting).
+  - [Mount file shares on remote clients](/filestore/docs/remote-mounting).
 
-- [Mount a Filestore instance to a Cloud Run service to
-share data between containers and
-services](/filestore/docs/mount-filestore-cloud-run).
+  - [Mount a Filestore instance to a Cloud Run service to share data between containers and services](/filestore/docs/mount-filestore-cloud-run).
 
-- [See how to retrieve instance details, such as the instance's IP address, so
-that you can access the Filestore file share from clients](/filestore/docs/getting-instance-information#get-instance).
+- [See how to retrieve instance details, such as the instance's IP address, so that you can access the Filestore file share from clients](/filestore/docs/getting-instance-information#get-instance).
 
 - [Troubleshoot instance creation issues related to Filestore](/filestore/docs/troubleshooting#unable_to_create_an_instance).
 

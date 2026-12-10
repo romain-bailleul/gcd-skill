@@ -3,66 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/overview/cloud-platform-services
 Last updated: 2026-12-07
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-
-
-
-
-
-
-# Products and Services 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Available Services
 
 - [Access Context Manager](/access-context-manager/docs)
@@ -119,27 +59,27 @@ Documentation
 
 - Networking
 
-- [Cloud Armor](/armor/docs)
+  - [Cloud Armor](/armor/docs)
 
-- [Cloud DNS](/dns/docs)
+  - [Cloud DNS](/dns/docs)
 
-- [Cloud Interconnect](/network-connectivity/docs/interconnect)
+  - [Cloud Interconnect](/network-connectivity/docs/interconnect)
 
-- [Cloud Load Balancing](/load-balancing/docs)
+  - [Cloud Load Balancing](/load-balancing/docs)
 
-- [Cloud NAT](/nat/docs)
+  - [Cloud NAT](/nat/docs)
 
-- [Cloud Next Generation Firewall](/firewall/docs)
+  - [Cloud Next Generation Firewall](/firewall/docs)
 
-- [Cloud Router](/network-connectivity/docs/router)
+  - [Cloud Router](/network-connectivity/docs/router)
 
-- [Cloud VPN](/network-connectivity/docs/vpn)
+  - [Cloud VPN](/network-connectivity/docs/vpn)
 
-- [Network Service Tiers](/network-tiers/docs)
+  - [Network Service Tiers](/network-tiers/docs)
 
-- [VPC Service Controls](/vpc-service-controls/docs)
+  - [VPC Service Controls](/vpc-service-controls/docs)
 
-- [Virtual Private Cloud](/vpc/docs)
+  - [Virtual Private Cloud](/vpc/docs)
 
 - [Organization Policy](/organization-policy/overview)
 

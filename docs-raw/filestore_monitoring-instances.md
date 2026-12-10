@@ -3,141 +3,6 @@
 Source: https://berlin.devsitetest.how/filestore/docs/monitoring-instances
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/filestore/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Storage
-
-](https://berlin.devsitetest.how/docs/storage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Filestore
-
-](https://berlin.devsitetest.how/filestore/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/filestore/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Monitoring instances and quota 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page shows you how to monitor your Filestore instances and set up
 alerts for low disk space and low backups quota.
 
@@ -159,202 +24,47 @@ To see how to grant access to these roles, see [Grant access to Cloud Monitoring
 To see Filestore performance metrics in a Cloud Monitoring
 dashboard, follow these steps:
 
-- 
-
-In the Google Cloud Dedicated console, go to the
-*leaderboard* **Metrics explorer** page:
-
-
-[Go to **Metrics explorer**](https://console.cloud.berlin-build0.goog/monitoring/metrics-explorer)
-
-If you use the search bar to find this page, then select the result whose subheading is
-**Monitoring**.
+- In the Google Cloud Dedicated console, go to the *leaderboard* **Metrics explorer** page: [Go to **Metrics explorer**](https://console.cloud.berlin-build0.goog/monitoring/metrics-explorer) If you use the search bar to find this page, then select the result whose subheading is **Monitoring**.
 
 - Click the **Select a metric** expandable section.
 
-- In the **Filter by resource or metric name** field, type `filestore` and
-select the **Filestore Instance** expandable section.
+- In the **Filter by resource or metric name** field, type `filestore` and select the **Filestore Instance** expandable section.
 
 - Select an available metric to view:
 
+| Metric | Description | Basic tiers | Regional, zonal, and enterprise tiers |
+| --- | --- | --- | --- |
+| **Average read latency** | The average time a read operation takes (in milliseconds). | | ✓ |
+| **Average write latency** | The average time a write operation takes (in milliseconds). | | ✓ |
+| **Bytes written** | Number of bytes written. | ✓ | ✓ |
+| **Bytes read** | Number of bytes read from persistent storage. This can be less than the number of bytes read by clients, as some reads might be served from a memory cache. * | ✓ | ✓ |
+| **Disk read operation count** | Number of disk read operations. If the Filestore instance caches the data, some read operations are not reflected as disk reads. * | ✓ | ✓ |
+| **Disk write operation count** | Number of disk write operations. If the Filestore instance caches the data, some write operations are not reflected as disk writes. * | ✓ | ✓ |
+| **Metadata operations count** | Number of disk metadata operations. | | ✓ |
+| **Free bytes** | Number of free disk bytes. | ✓ | ✓ |
+| **Free disk space percent** | Percentage of free disk bytes. | ✓ | ✓ |
+| **[Free raw capacity percent](#free-raw-capacity-percent)** | Free raw capacity as a percentage of total space. | | ✓ |
+| **Procedure call count** | Returns the same information as the [nfsstat -s](https://linux.die.net/man/8/nfsstat) command. | ✓ | |
+| **[Snapshots used bytes](#snapshots-used-bytes)** | The amount of space used for storing snapshots, measured in bytes. | | ✓ |
+| **Time (in milliseconds) spent on read operations** | Time spent on disk reads. | ✓ | |
+| **Time (in milliseconds) spent on write operations** | Time spent on disk writes. | ✓ | |
+| **Used bytes** | Number of used disk bytes. | ✓ | ✓ |
+| **Used space percent** | Percentage of used disk bytes. | ✓ | ✓ |
 
+*Memory-cached operations only occur in basic tier instances.
 
+- Optional configurations:
 
-| 
-Metric | 
-Description | 
-Basic tiers | 
-Regional, zonal, and enterprise tiers | 
-|
+| Field | Description |
+| --- | --- |
+| [**Filter**](/monitoring/charts/metrics-selector#filter-option) | Filter to the Filestore instances that you want to monitor. |
+| [**Group by**](/monitoring/charts/metrics-selector#groupby-option) | Combining data from similar time series. |
+| [**Aggregator**](/monitoring/charts/metrics-selector#groupby-option) | Combine time series using common functions. |
+| [**Minimum alignment period**](/monitoring/charts/metrics-selector#alignment) | The time interval for which aggregation takes place. |
 
+- If you want to add more metrics to the chart, click **Add another metric**.
 
-
-| 
-**Average read latency** | 
-The average time a read operation takes (in milliseconds). | 
-| 
-✓ | 
-|
-
-| 
-**Average write latency** | 
-The average time a write operation takes (in milliseconds). | 
-| 
-✓ | 
-|
-
-| 
-**Bytes written** | 
-Number of bytes written. | 
-✓ | 
-✓ | 
-|
-
-| 
-**Bytes read** | 
-Number of bytes read from persistent storage. This can be less than the
-number of bytes read by clients, as some reads might be served from a memory
-cache. * | 
-✓ | 
-✓ | 
-|
-
-| 
-**Disk read operation count** | 
-Number of disk read operations. If the Filestore instance
-caches the data, some read operations are not reflected as disk reads.
-* | 
-✓ | 
-✓ | 
-|
-
-| 
-**Disk write operation count** | 
-Number of disk write operations. If the Filestore instance
-caches the data, some write operations are not reflected as disk writes.
-* | 
-✓ | 
-✓ | 
-|
-
-| 
-**Metadata operations count** | 
-Number of disk metadata operations. | 
-| 
-✓ | 
-|
-
-| 
-**Free bytes** | 
-Number of free disk bytes. | 
-✓ | 
-✓ | 
-|
-
-| 
-**Free disk space percent** | 
-Percentage of free disk bytes. | 
-✓ | 
-✓ | 
-|
-
-| 
-**[Free raw capacity percent](#free-raw-capacity-percent)** | 
-Free raw capacity as a percentage of total space. | 
-| 
-✓ | 
-|
-
-| 
-**Procedure call count** | 
-Returns the same information as the [nfsstat -s](https://linux.die.net/man/8/nfsstat) command. | 
-✓ | 
-| 
-|
-
-| 
-**[Snapshots used bytes](#snapshots-used-bytes)** | 
-The amount of space used for storing snapshots, measured in bytes. | 
-| 
-✓ | 
-|
-
-| 
-**Time (in milliseconds) spent on read operations** | 
-Time spent on disk reads. | 
-✓ | 
-| 
-|
-
-| 
-**Time (in milliseconds) spent on write operations** | 
-Time spent on disk writes. | 
-✓ | 
-| 
-|
-
-| 
-**Used bytes** | 
-Number of used disk bytes. | 
-✓ | 
-✓ | 
-|
-
-| 
-**Used space percent** | 
-Percentage of used disk bytes. | 
-✓ | 
-✓ | 
-|
-
-
-
-* Memory-cached operations only occur in basic tier instances.
-
-- 
-
-Optional configurations:
-
-
-
-| 
-Field | 
-Description | 
-|
-
-
-
-
-| 
-[**Filter**](/monitoring/charts/metrics-selector#filter-option) | 
-Filter to the Filestore instances that you want to monitor. | 
-|
-
-| 
-[**Group by**](/monitoring/charts/metrics-selector#groupby-option) | 
-Combining data from similar time series. | 
-|
-
-| 
-[**Aggregator**](/monitoring/charts/metrics-selector#groupby-option) | 
-Combine time series using common functions. | 
-|
-
-| 
-[**Minimum alignment period**](/monitoring/charts/metrics-selector#alignment) | 
-The time interval for which aggregation takes place. | 
-|
-
-
-
-- 
-
-If you want to add more metrics to the chart, click **Add another metric**.
-
-- 
-
-Click **Save Chart** to create a dashboard. Alternatively, you can add the
-chart to an existing dashboard.
+- Click **Save Chart** to create a dashboard. Alternatively, you can add the chart to an existing dashboard.
 
 ## Metric definitions
 
@@ -393,8 +103,6 @@ The [used bytes](/monitoring/api/metrics_gcp_d_h#gcp-file) metric represents the
 raw data written by the user. It doesn't take into account the space required
 for [inodes](/filestore/docs/scale#inode-usage) and metadata.
 
-
-
 ### Anticipating capacity
 
 For a better understanding of an instance's available capacity, we recommend
@@ -412,8 +120,6 @@ see [Scale capacity](/filestore/docs/scale) and [Troubleshoot capacity issues](/
 
 ## Set up alerts
 
-
-
 ### Low disk space
 
 To ensure that your Filestore instances don't run out of free
@@ -422,23 +128,13 @@ This guide uses the **free disk space percent** metric to measure the free disc 
 
 If you want to measure low disk space for zonal, regional, or enterprise instances, use the following steps to set up two separate alerts using **free disk space percent** and **free raw capacity percent** metrics.
 
-- 
-
-In the Google Cloud Dedicated console, go to the
-*notifications* **Alerting** page:
-
-
-[Go to **Alerting**](https://console.cloud.berlin-build0.goog/monitoring/alerting)
-
-If you use the search bar to find this page, then select the result whose subheading is
-**Monitoring**.
+- In the Google Cloud Dedicated console, go to the *notifications* **Alerting** page: [Go to **Alerting**](https://console.cloud.berlin-build0.goog/monitoring/alerting) If you use the search bar to find this page, then select the result whose subheading is **Monitoring**.
 
 - Click **Create Policy**.
 
 - Click the **Select a metric** expandable section.
 
-- In the **Filter by resource or metric name** field, type `filestore` and
-select the **Filestore Instance** expandable section.
+- In the **Filter by resource or metric name** field, type `filestore` and select the **Filestore Instance** expandable section.
 
 - Select the **Nfs** active metric category.
 
@@ -450,106 +146,41 @@ select the **Filestore Instance** expandable section.
 
 - Click the **Filter** expandable section and select **instance_name**.
 
-- In the **Value** field, enter the Filestore instance name
-for which you want to receive alerts.
+- In the **Value** field, enter the Filestore instance name for which you want to receive alerts.
 
-- 
+- Click **Done**. For more information about filtering Cloud Monitoring metrics, see [Filtering](/monitoring/charts/metrics-selector#filter-option).
 
-Click **Done**.
+- In the **Transform data** section, specify the **Rolling window** and **Rolling window function**. Indicate whether you want to include a secondary data transformation and click **Next**.
 
-For more information about filtering Cloud Monitoring metrics, see
-[Filtering](/monitoring/charts/metrics-selector#filter-option).
+- In the **Configure alert trigger** window, choose a condition type.
 
-- 
+- Set the following specifications:
 
-In the **Transform data** section, specify the **Rolling window** and
-**Rolling window function**. Indicate whether you want to include a
-secondary data transformation and click **Next**.
+| Field | Configuration |
+| --- | --- |
+| **Alert trigger** | **Any time series violates** |
+| **Threshold position** | **Below threshold** |
+| **Threshold value** | Enter the lowest acceptable free disk space percentage for each of your Filestore instances. |
 
-- 
+You can test the alert by setting a low limit and seeing whether the alert gets triggered. For more information, see [Default create alerting policy flow](/monitoring/alerts/using-alerting-ui#default).
 
-In the **Configure alert trigger** window, choose a condition type.
+- Enter any advanced options.
 
-- 
+- In the **Condition name** field, enter a name for the condition.
 
-Set the following specifications:
+- Click **Next**.
 
+- In the **Configure notifications and finalize alert** window, indicate which notification channels you want to use. For information on how to create new channels, see [Manage notification channels](/monitoring/support/notification-options).
 
+- In the **Incident autoclose duration** menu, select the duration you want to use.
 
-| 
-Field | 
-Configuration | 
-|
+- In the **Policy user labels** section, indicate the labels you want to use.
 
+- In the **Documentation** section, add any documentation you want to include such as instructions on how to address the issue.
 
+- In the **Alert policy name** field, enter an alert policy name and click **Next**.
 
-
-| 
-**Alert trigger** | 
-**Any time series violates** | 
-|
-
-| 
-**Threshold position** | 
-**Below threshold** | 
-|
-
-| 
-**Threshold value** | 
-Enter the lowest acceptable free disk space percentage for each of your Filestore instances. | 
-|
-
-
-
-You can test the alert by setting a low limit and seeing whether the alert
-gets triggered.
-
-For more information, see [Default create alerting policy flow](/monitoring/alerts/using-alerting-ui#default).
-
-- 
-
-Enter any advanced options.
-
-- 
-
-In the **Condition name** field, enter a name for the condition.
-
-- 
-
-Click **Next**.
-
-- 
-
-In the **Configure notifications and finalize alert** window, indicate
-which notification channels you want to use.
-
-For information on how to create new channels, see [Manage notification
-channels](/monitoring/support/notification-options).
-
-- 
-
-In the **Incident autoclose duration** menu, select the duration you want
-to use.
-
-- 
-
-In the **Policy user labels** section, indicate the labels you want to use.
-
-- 
-
-In the **Documentation** section, add any documentation you want to include 
-such as instructions on how to address the issue.
-
-- 
-
-In the **Alert policy name** field, enter an alert policy name and click
-**Next**.
-
-- 
-
-Click **Create policy**.
-
-
+- Click **Create policy**.
 
 ### Low backups quota
 
@@ -557,23 +188,13 @@ If you are scheduling or automating backups creation for your
 Filestore instances, you should set up alerts for when you're
 running low on backups quota.
 
-- 
-
-In the Google Cloud Dedicated console, go to the
-*notifications* **Alerting** page:
-
-
-[Go to **Alerting**](https://console.cloud.berlin-build0.goog/monitoring/alerting)
-
-If you use the search bar to find this page, then select the result whose subheading is
-**Monitoring**.
+- In the Google Cloud Dedicated console, go to the *notifications* **Alerting** page: [Go to **Alerting**](https://console.cloud.berlin-build0.goog/monitoring/alerting) If you use the search bar to find this page, then select the result whose subheading is **Monitoring**.
 
 - Click **Create Policy**.
 
 - Click the **Select a metric** expandable section.
 
-- In the **Filter by resource or metric name** field, type `quota` and
-select the **Consumer quota** expandable section.
+- In the **Filter by resource or metric name** field, type `quota` and select the **Consumer quota** expandable section.
 
 - Select the **Quota** active metric category.
 
@@ -589,106 +210,39 @@ select the **Consumer quota** expandable section.
 
 - Click **Done**.
 
-- 
+- Optional: To add another filter, click **Add filter** and repeat the process. For more information about filtering Cloud Monitoring metrics, see [Filtering](/monitoring/charts/metrics-selector#filter-option).
 
-Optional: To add another filter, click **Add filter** and repeat the
-process.
+- In the **Transform data** section, specify the **Rolling window** and **Rolling window function**. Indicate whether you want to include a secondary data transformation and click **Next**.
 
-For more information about filtering Cloud Monitoring metrics, see
-[Filtering](/monitoring/charts/metrics-selector#filter-option).
+- In the **Configure alert trigger** window, choose a condition type.
 
-- 
+- Set the following specifications:
 
-In the **Transform data** section, specify the **Rolling window** and
-**Rolling window function**. Indicate whether you want to include a
-secondary data transformation and click **Next**.
+| Field | Configuration |
+| --- | --- |
+| **Alert trigger** | **Any time series violates** |
+| **Threshold position** | **Below threshold** |
+| **Threshold value** | Enter the lowest acceptable backups quota remaining. |
 
-- 
+You can test the alert by setting a low limit and seeing whether the alert gets triggered. For more information, see [Default create alerting policy flow](/monitoring/alerts/using-alerting-ui#default).
 
-In the **Configure alert trigger** window, choose a condition type.
+- Enter any advanced options.
 
-- 
+- In the **Condition name** field, enter a name for the condition.
 
-Set the following specifications:
+- Click **Next**.
 
+- In the **Configure notifications and finalize alert** window, indicate which notification channels you want to use. For information on how to create new channels, see [Manage notification channels](/monitoring/support/notification-options).
 
+- In the **Incident autoclose duration** menu, select the duration you want to use.
 
-| 
-Field | 
-Configuration | 
-|
+- In the **Policy user labels** section, indicate the labels you want to use.
 
+- In the **Documentation** section, add any documentation you want to include such as instructions on how to address the issue, for example, "Delete older backups" or "Request additional quota".
 
+- In the **Alert policy name** field, enter an alert policy name and click **Next**.
 
-
-| 
-**Alert trigger** | 
-**Any time series violates** | 
-|
-
-| 
-**Threshold position** | 
-**Below threshold** | 
-|
-
-| 
-**Threshold value** | 
-Enter the lowest acceptable backups quota remaining. | 
-|
-
-
-
-You can test the alert by setting a low limit and seeing whether the alert
-gets triggered.
-
-For more information, see [Default create alerting policy flow](/monitoring/alerts/using-alerting-ui#default).
-
-- 
-
-Enter any advanced options.
-
-- 
-
-In the **Condition name** field, enter a name for the condition.
-
-- 
-
-Click **Next**.
-
-- 
-
-In the **Configure notifications and finalize alert** window, indicate
-which notification channels you want to use.
-
-For information on how to create new channels, see [Manage notification
-channels](/monitoring/support/notification-options).
-
-- 
-
-In the **Incident autoclose duration** menu, select the duration you want
-to use.
-
-- 
-
-In the **Policy user labels** section, indicate the labels you want to use.
-
-- 
-
-In the **Documentation** section, add any documentation you want to include
-such as instructions on how to address the issue, for example, "Delete older
-backups" or "Request additional quota".
-
-- 
-
-In the **Alert policy name** field, enter an alert policy name and click
-**Next**.
-
-- 
-
-Click **Create policy**.
-
-
-
+- Click **Create policy**.
 
 ## What's next
 

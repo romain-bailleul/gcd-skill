@@ -3,127 +3,6 @@
 Source: https://berlin.devsitetest.how/storage-transfer/docs/overview
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/storage-transfer/docs/overview/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Storage
-
-](https://berlin.devsitetest.how/docs/storage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Storage Transfer Service
-
-](https://berlin.devsitetest.how/storage-transfer/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Storage Transfer Service 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Storage Transfer Service enables seamless data movement across object and file
 storage systems, including:
 
@@ -141,14 +20,11 @@ For smaller transfers, see our
 
 With Storage Transfer Service, you can:
 
-
 - **Automate data transfers**: Eliminate the need for manual processes and custom scripts.
 
 - **Transfer data at scale**: Move petabytes of data quickly and reliably.
 
-
 - **Control network performance**: Use self-hosted agents for granular control over network routing and bandwidth consumption.
-
 
 - **Support diverse storage systems**: Transfer data seamlessly between cloud providers and on-premises environments.
 
@@ -172,11 +48,9 @@ Cloud Storage to reduce storage cost.
 
 **Secure**
 
-- End-to-end encryption protects your data in transit. Storage Transfer Service
-supports TLS 1.3 for all HTTPS communication.
+- End-to-end encryption protects your data in transit. Storage Transfer Service supports TLS 1.3 for all HTTPS communication.
 
-- Data integrity validation ensures that your data is not corrupted during
-transfer.
+- Data integrity validation ensures that your data is not corrupted during transfer.
 
 **Performant**
 

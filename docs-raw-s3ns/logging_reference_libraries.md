@@ -3,144 +3,6 @@
 Source: https://documentation.s3ns.fr/logging/docs/reference/libraries
 Last updated: 2026-12-05
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/logging/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Observability
-
-](https://documentation.s3ns.fr/docs/observability)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Logging
-
-](https://documentation.s3ns.fr/logging/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Reference
-
-](https://documentation.s3ns.fr/logging/docs/apis)
-
-
-
-
-
-
-
-
-
-
-
-
-# Logging client libraries 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page shows how to get started with the Cloud Client Libraries for the
 Cloud Logging API. Client libraries make it easier to access
 Cloud de Confiance by S3NS APIs from a supported language. Although you can use
@@ -167,322 +29,86 @@ Incoming log entries with timestamps that are more than the
 [logs retention period](/logging/quotas#logs_retention_periods) in the past or that
 are more than 24 hours in the future are discarded.
 
-
-
 ## Install the client library
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### C++ 
-
-
-
-
-
+### C++
 
 See [Setting up a C++ development environment](/cpp/docs/setup)
 for details about this client library's requirements and install dependencies.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### C# 
-
-
-
-
+### C#
 
 ```
 dotnet add package Google.Cloud.Logging.V2
 ```
 
-
-
-
-
 For more information, see [Setting Up a C# Development Environment](/dotnet/docs/setup).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Go 
-
-
-
-
+### Go
 
 ```
 go get cloud.google.com/go/logging
 ```
 
-
-
-
-
 For more information, see [Setting Up a Go Development Environment](/go/docs/setup).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Java 
-
-
-
-
-
+### Java
 
 If you are using [Maven](https://maven.apache.org/) with
 a BOM, add the following to your `pom.xml` file:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.google.cloud</groupId>
+      <artifactId>libraries-bom</artifactId>
+      <version>26.55.0</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
 
+<dependencies>
+  <dependency>
+    <groupId>com.google.cloud</groupId>
+    <artifactId>google-cloud-logging</artifactId>
+  </dependency>
 
-
-com.google.cloud 
-libraries-bom 
-26.55.0 
-pom 
-import 
-
-
-
-
-
-
-com.google.cloud 
-google-cloud-logging 
-
-
-...
-
+   ...
+</dependencies>
 ```
-
-
 
 If you are using [Maven](https://maven.apache.org/)
 without a BOM, add this to your dependencies:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-
-com.google.cloud 
-google-cloud-logging 
-3.21.3 
-
+<dependency>
+  <groupId>com.google.cloud</groupId>
+  <artifactId>google-cloud-logging</artifactId>
+  <version>3.21.3</version>
+</dependency>
 ```
-
-
 
 If you are using [Gradle](https://gradle.org/),
 add the following to your dependencies:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-implementation platform ( ' com . google . cloud : libraries - bom : 26.74.0 ' ) 
+implementation platform('com.google.cloud:libraries-bom:26.74.0')
 
-implementation ' com . google . cloud : google - cloud - logging ' 
+implementation 'com.google.cloud:google-cloud-logging'
 ```
-
-
 
 If you are using [sbt](https://www.scala-sbt.org/), add
 the following to your dependencies:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-libraryDependencies += "com.google.cloud" % "google-cloud-logging" % "3.24.0" 
+libraryDependencies += "com.google.cloud" % "google-cloud-logging" % "3.24.0"
 ```
-
-
 
 If you're using Visual Studio Code or IntelliJ, you can add client libraries to your
 project using the following IDE plugins:
-
 
 - [Cloud Code for VS Code](/code/docs/vscode/client-libraries)
 
@@ -491,138 +117,25 @@ project using the following IDE plugins:
 The plugins provide additional functionality, such as key management for service accounts. Refer
 to each plugin's documentation for details.
 
-
-
-
-
 For more information, see [Setting Up a Java Development Environment](/java/docs/setup).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Node.js 
-
-
-
-
+### Node.js
 
 ```
 npm install @google-cloud/logging
 ```
 
-
-
-
-
 For more information, see [Setting Up a Node.js Development Environment](/nodejs/docs/setup).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### PHP 
-
-
-
-
+### PHP
 
 ```
 composer require google/cloud-logging
 ```
 
-
-
-
-
 For more information, see [Using PHP on Google Cloud](/php/docs).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Python 
-
-
-
-
+### Python
 
 ```
 pip install --upgrade google-cloud-logging
@@ -630,81 +143,15 @@ pip install --upgrade google-cloud-logging
 
 Install the `google-cloud-logging` library, not an explicitly versioned library.
 
-
-
-
 For more information, see [Setting Up a Python Development Environment](/python/docs/setup).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Ruby 
-
-
-
-
+### Ruby
 
 ```
 gem install google-cloud-logging
 ```
 
-
-
-
-
 For more information, see [Setting Up a Ruby Development Environment](/ruby/docs/setup).
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Set up authentication
 
@@ -721,1387 +168,488 @@ and context. For more information, see [Set up Application Default Credentials](
 For a local development environment, you can set up ADC with the credentials
 that are associated with your Google Account:
 
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-[Install](/sdk/docs/install) the Google Cloud CLI, and then
-[
-sign in to the gcloud CLI with your federated identity](/iam/docs/workforce-log-in-gcloud).
-
-After signing in,
-[initialize](/sdk/docs/initializing) the Google Cloud CLI by running the following command:
-
-
-
-
+- [Install](/sdk/docs/install) the Google Cloud CLI, and then [sign in to the gcloud CLI with your federated identity](/iam/docs/workforce-log-in-gcloud). After signing in, [initialize](/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
 ```
 gcloud init
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-Create local authentication credentials for your user account:
-
-
-
+- Create local authentication credentials for your user account:
 
 ```
 gcloud auth application-default login
 ```
 
-
-
-
-
-
-If an authentication error is returned, confirm that you have
-[
-signed in to the gcloud CLI with your federated identity](/iam/docs/workforce-log-in-gcloud).
-
-
-
-
-
-
-
-
-A sign-in screen appears. After you sign in, your credentials are stored in the
-[
-local credential file used by ADC](/docs/authentication/application-default-credentials#personal).
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+If an authentication error is returned, confirm that you have [signed in to the gcloud CLI with your federated identity](/iam/docs/workforce-log-in-gcloud). A sign-in screen appears. After you sign in, your credentials are stored in the [local credential file used by ADC](/docs/authentication/application-default-credentials#personal).
 
 ## Use the client library
 
 The following example shows how to use the client library.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### C++ 
-
-
-
-
-
-
+### C++
 
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-#include "google/cloud/logging/v2/logging_service_v2_client.h" 
-#include "google/cloud/project.h" 
-#include 
+#include "google/cloud/logging/v2/logging_service_v2_client.h"
+#include "google/cloud/project.h"
+#include <iostream>
 
-int main ( int argc , char * argv []) try { 
-if ( argc != 2 ) { 
-std :: cerr "Usage: " argv [ 0 ] " project-id \n " ; 
-return 1 ; 
-} 
+int main(int argc, char* argv[]) try {
+  if (argc != 2) {
+    std::cerr << "Usage: " << argv[0] << " project-id\n";
+    return 1;
+  }
 
-namespace logging = :: google :: cloud :: logging_v2 ; 
-auto client = logging :: LoggingServiceV2Client ( 
-logging :: MakeLoggingServiceV2Connection ()); 
-auto const project = google :: cloud :: Project ( argv [ 1 ]); 
-for ( auto l : client . ListLogs ( project . FullName ())) { 
-if ( ! l ) throw std :: move ( l ). status (); 
-std :: cout * l " \n " ; 
-} 
+  namespace logging = ::google::cloud::logging_v2;
+  auto client = logging::LoggingServiceV2Client(
+      logging::MakeLoggingServiceV2Connection());
+  auto const project = google::cloud::Project(argv[1]);
+  for (auto l : client.ListLogs(project.FullName())) {
+    if (!l) throw std::move(l).status();
+    std::cout << *l << "\n";
+  }
 
-return 0 ; 
-} catch ( google :: cloud :: Status const & status ) { 
-std :: cerr "google::cloud::Status thrown: " status " \n " ; 
-return 1 ; 
-} 
+  return 0;
+} catch (google::cloud::Status const& status) {
+  std::cerr << "google::cloud::Status thrown: " << status << "\n";
+  return 1;
+}
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### C# 
-
-
-
-
-
-
+### C#
 
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-using System ; 
-// Imports the Google Cloud Logging client library 
-using [ Google.Cloud.Logging.V2 ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.html) ; 
-using [ Google.Cloud.Logging.Type ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.Type/latest/Google.Cloud.Logging.Type.html) ; 
-using System.Collections.Generic ; 
-using [ Google.Api ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Api.CommonProtos/latest/Google.Api.html) ; 
+using System;
+// Imports the Google Cloud Logging client library
+using Google.Cloud.Logging.V2;
+using Google.Cloud.Logging.Type;
+using System.Collections.Generic;
+using Google.Api;
 
-namespace GoogleCloudSamples 
-{ 
-public class QuickStart 
-{ 
-public static void Main ( string [] args ) 
-{ 
-// Your Google Cloud Platform project ID. 
-string projectId = "YOUR-PROJECT-ID" ; 
+namespace GoogleCloudSamples
+{
+    public class QuickStart
+    {
+        public static void Main(string[] args)
+        {
+            // Your Google Cloud Platform project ID.
+            string projectId = "YOUR-PROJECT-ID";
 
-// Instantiates a client. 
-var client = [ LoggingServiceV2Client ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LoggingServiceV2Client.html) . [ Create ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LoggingServiceV2Client.html#Google_Cloud_Logging_V2_LoggingServiceV2Client_Create) (); 
+            // Instantiates a client.
+            var client = LoggingServiceV2Client.Create();
 
-// Prepare new log entry. 
-[ LogEntry ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LogEntry.html) logEntry = new [ LogEntry ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LogEntry.html) (); 
-string logId = "my-log" ; 
-[ LogName ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LogName.html) logName = new [ LogName ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LogName.html) ( projectId , logId ); 
-logEntry . [ LogNameAsLogName ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LogEntry.html#Google_Cloud_Logging_V2_LogEntry_LogNameAsLogName) = logName ; 
-logEntry . [ Severity ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LogEntry.html#Google_Cloud_Logging_V2_LogEntry_Severity) = [ LogSeverity ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.Type/latest/Google.Cloud.Logging.Type.LogSeverity.html) . [ Info ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.Type/latest/Google.Cloud.Logging.Type.LogSeverity.html#Google_Cloud_Logging_Type_LogSeverity_Info) ; 
+            // Prepare new log entry.
+            LogEntry logEntry = new LogEntry();
+            string logId = "my-log";
+            LogName logName = new LogName(projectId, logId);
+            logEntry.LogNameAsLogName = logName;
+            logEntry.Severity = LogSeverity.Info;
 
-// Create log entry message. 
-string message = "Hello World!" ; 
-string messageId = DateTime . Now . Millisecond . ToString (); 
-Type myType = typeof ( QuickStart ); 
-string entrySeverity = logEntry . [ Severity ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LogEntry.html#Google_Cloud_Logging_V2_LogEntry_Severity) . ToString (). ToUpper (); 
-logEntry . [ TextPayload ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LogEntry.html#Google_Cloud_Logging_V2_LogEntry_TextPayload) = 
-$"{messageId} {entrySeverity} {myType.Namespace}.LoggingSample - {message}" ; 
+            // Create log entry message.
+            string message = "Hello World!";
+            string messageId = DateTime.Now.Millisecond.ToString();
+            Type myType = typeof(QuickStart);
+            string entrySeverity = logEntry.Severity.ToString().ToUpper();
+            logEntry.TextPayload =
+                $"{messageId} {entrySeverity} {myType.Namespace}.LoggingSample - {message}";
 
-// Set the resource type to control which GCP resource the log entry belongs to. 
-// See the list of resource types at: 
-// https://cloud.google.com/logging/docs/api/v2/resource-list 
-// This sample uses resource type 'global' causing log entries to appear in the 
-// "Global" resource list of the Developers Console Logs Viewer: 
-// https://console.cloud.google.com/logs/viewer 
-[ MonitoredResource ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Api.CommonProtos/latest/Google.Api.MonitoredResource.html) resource = new [ MonitoredResource ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Api.CommonProtos/latest/Google.Api.MonitoredResource.html)
-{ 
-Type = "global" 
-}; 
+            // Set the resource type to control which GCP resource the log entry belongs to.
+            // See the list of resource types at:
+            // https://cloud.google.com/logging/docs/api/v2/resource-list
+            // This sample uses resource type 'global' causing log entries to appear in the
+            // "Global" resource list of the Developers Console Logs Viewer:
+            //  https://console.cloud.google.com/logs/viewer
+            MonitoredResource resource = new MonitoredResource
+            {
+                Type = "global"
+            };
 
-// Create dictionary object to add custom labels to the log entry. 
-IDictionary , string > entryLabels = new Dictionary , string > (); 
-entryLabels . [ Add ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Apis/latest/Google.Apis.Requests.Parameters.ParameterCollection.html#Google_Apis_Requests_Parameters_ParameterCollection_Add_System_String_System_String_) ( "size" , "large" ); 
-entryLabels . [ Add ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Apis/latest/Google.Apis.Requests.Parameters.ParameterCollection.html#Google_Apis_Requests_Parameters_ParameterCollection_Add_System_String_System_String_) ( "color" , "red" ); 
+            // Create dictionary object to add custom labels to the log entry.
+            IDictionary<string, string> entryLabels = new Dictionary<string, string>();
+            entryLabels.Add("size", "large");
+            entryLabels.Add("color", "red");
 
-// Add log entry to collection for writing. Multiple log entries can be added. 
-IEnumerable logEntries = new [ LogEntry ](https://documentation.s3ns.fr/dotnet/docs/reference/Google.Cloud.Logging.V2/latest/Google.Cloud.Logging.V2.LogEntry.html) [] { logEntry }; 
+            // Add log entry to collection for writing. Multiple log entries can be added.
+            IEnumerable<LogEntry> logEntries = new LogEntry[] { logEntry };
 
-// Write new log entry. 
-client . WriteLogEntries ( logName , resource , entryLabels , logEntries ); 
+            // Write new log entry.
+            client.WriteLogEntries(logName, resource, entryLabels, logEntries);
 
-Console . WriteLine ( "Log Entry created." ); 
-} 
-} 
-} 
+            Console.WriteLine("Log Entry created.");
+        }
+    }
+}
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Go 
-
-
-
-
-
-
+### Go
 
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-// Sample logging-quickstart writes a log entry to Cloud Logging. 
-package main 
+// Sample logging-quickstart writes a log entry to Cloud Logging.
+package main
 
-import ( 
-"context" 
-"fmt" 
-"log" 
+import (
+	"context"
+	"fmt"
+	"log"
 
-"cloud.google.com/go/logging" 
-) 
+	"cloud.google.com/go/logging"
+)
 
-func main () { 
-ctx := context . Background () 
+func main() {
+	ctx := context.Background()
 
-// Sets your Google Cloud Platform project ID. 
-projectID := "YOUR_PROJECT_ID" 
+	// Sets your Google Cloud Platform project ID.
+	projectID := "YOUR_PROJECT_ID"
 
-// Creates a client. 
-client , err := logging . NewClient ( ctx , projectID ) 
-if err != nil { 
-log . Fatalf ( "Failed to create client: %v" , err ) 
-} 
+	// Creates a client.
+	client, err := logging.NewClient(ctx, projectID)
+	if err != nil {
+		log.Fatalf("Failed to create client: %v", err)
+	}
 
-// Sets the name of the log to write to. 
-logName := "my-log" 
+	// Sets the name of the log to write to.
+	logName := "my-log"
 
-// Selects the log to write to. 
-logger := client . Logger ( logName ) 
+	// Selects the log to write to.
+	logger := client.Logger(logName)
 
-// Sets the data to log. 
-text := "Hello, world!" 
+	// Sets the data to log.
+	text := "Hello, world!"
 
-// Adds an entry to the log buffer. 
-logger . [ Log ](https://documentation.s3ns.fr/go/docs/reference/cloud.google.com/go/logging/latest/index.html#cloud_google_com_go_logging_Logger_Log) ( logging . [ Entry ](https://documentation.s3ns.fr/go/docs/reference/cloud.google.com/go/logging/latest/index.html#cloud_google_com_go_logging_Entry) { Payload : text }) 
+	// Adds an entry to the log buffer.
+	logger.Log(logging.Entry{Payload: text})
 
-// Closes the client and flushes the buffer to the Cloud Logging 
-// service. 
-if err := client . Close (); err != nil { 
-log . Fatalf ( "Failed to close client: %v" , err ) 
-} 
+	// Closes the client and flushes the buffer to the Cloud Logging
+	// service.
+	if err := client.Close(); err != nil {
+		log.Fatalf("Failed to close client: %v", err)
+	}
 
-fmt . Printf ( "Logged: %v\n" , text ) 
-} 
+	fmt.Printf("Logged: %v\n", text)
+}
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Java 
-
-
-
-
-
-
+### Java
 
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-import com.google.cloud.[MonitoredResource](https://documentation.s3ns.fr/java/docs/reference/google-cloud-core/latest/com.google.cloud.MonitoredResource.html) ; 
-import com.google.cloud.logging.[LogEntry](https://documentation.s3ns.fr/java/docs/reference/google-cloud-logging/latest/com.google.cloud.logging.LogEntry.html) ; 
-import com.google.cloud.logging.[Logging](https://documentation.s3ns.fr/java/docs/reference/google-cloud-logging/latest/com.google.cloud.logging.Logging.html) ; 
-import com.google.cloud.logging.[LoggingOptions](https://documentation.s3ns.fr/java/docs/reference/google-cloud-logging/latest/com.google.cloud.logging.LoggingOptions.html) ; 
-import com.google.cloud.logging.[Payload](https://documentation.s3ns.fr/java/docs/reference/google-cloud-apigee-connect/latest/com.google.cloud.apigeeconnect.v1.Payload.html).StringPayload ; 
-import com.google.cloud.logging.[Severity](https://documentation.s3ns.fr/java/docs/reference/google-cloud-apihub/latest/com.google.cloud.apihub.v1.Severity.html) ; 
-import java.util.Collections ; 
+import com.google.cloud.MonitoredResource;
+import com.google.cloud.logging.LogEntry;
+import com.google.cloud.logging.Logging;
+import com.google.cloud.logging.LoggingOptions;
+import com.google.cloud.logging.Payload.StringPayload;
+import com.google.cloud.logging.Severity;
+import java.util.Collections;
 
-/** 
-* This sample demonstrates writing logs using the Cloud Logging API. The library also offers a 
-* java.util.logging Handler `com.google.cloud.logging.LoggingHandler` Logback integration is also 
-* available : 
-* https://github.com/googleapis/google-cloud-java/tree/master/google-cloud-clients/google-cloud-contrib/google-cloud-logging-logback 
-* Using the java.util.logging handler / Logback appender should be preferred to using the API 
-* directly. 
-*/ 
-public class QuickstartSample { 
+/**
+ * This sample demonstrates writing logs using the Cloud Logging API. The library also offers a
+ * java.util.logging Handler `com.google.cloud.logging.LoggingHandler` Logback integration is also
+ * available :
+ * https://github.com/googleapis/google-cloud-java/tree/master/google-cloud-clients/google-cloud-contrib/google-cloud-logging-logback
+ * Using the java.util.logging handler / Logback appender should be preferred to using the API
+ * directly.
+ */
+public class QuickstartSample {
 
-/** Expects a new or existing Cloud log name as the first argument. */ 
-public static void main ( [ String ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigtable/latest/com.google.cloud.bigtable.common.Type.String.html) ... args ) throws Exception { 
-// The name of the log to write to 
-[ String ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigtable/latest/com.google.cloud.bigtable.common.Type.String.html) logName = args [ 0 ] ; // "my-log"; 
-[ String ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-bigtable/latest/com.google.cloud.bigtable.common.Type.String.html) textPayload = "Hello, world!" ; 
+  /** Expects a new or existing Cloud log name as the first argument. */
+  public static void main(String... args) throws Exception {
+    // The name of the log to write to
+    String logName = args[0]; // "my-log";
+    String textPayload = "Hello, world!";
 
-// Instantiates a client 
-try ( [ Logging ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-logging/latest/com.google.cloud.logging.Logging.html) logging = [ LoggingOptions ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-logging/latest/com.google.cloud.logging.LoggingOptions.html) . getDefaultInstance (). getService ()) { 
+    // Instantiates a client
+    try (Logging logging = LoggingOptions.getDefaultInstance().getService()) {
 
-[ LogEntry ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-logging/latest/com.google.cloud.logging.LogEntry.html) entry = 
-[ LogEntry ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-logging/latest/com.google.cloud.logging.LogEntry.html) . newBuilder ( StringPayload . of ( textPayload )) 
-. setSeverity ( [ Severity ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-apihub/latest/com.google.cloud.apihub.v1.Severity.html) . ERROR ) 
-. setLogName ( logName ) 
-. setResource ( [ MonitoredResource ](https://documentation.s3ns.fr/java/docs/reference/google-cloud-core/latest/com.google.cloud.MonitoredResource.html) . newBuilder ( "global" ). build ()) 
-. build (); 
+      LogEntry entry =
+          LogEntry.newBuilder(StringPayload.of(textPayload))
+              .setSeverity(Severity.ERROR)
+              .setLogName(logName)
+              .setResource(MonitoredResource.newBuilder("global").build())
+              .build();
 
-// Writes the log entry asynchronously 
-logging . write ( Collections . singleton ( entry )); 
+      // Writes the log entry asynchronously
+      logging.write(Collections.singleton(entry));
 
-// Optional - flush any pending log entries just before Logging is closed 
-logging . flush (); 
-} 
-System . out . printf ( "Logged: %s%n" , textPayload ); 
-} 
-} 
+      // Optional - flush any pending log entries just before Logging is closed
+      logging.flush();
+    }
+    System.out.printf("Logged: %s%n", textPayload);
+  }
+}
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Node.js 
-
-
-
-
-
-
+### Node.js
 
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-// Imports the Google Cloud client library 
-const { Logging } = require ( '[@google-cloud/logging](https://documentation.s3ns.fr/nodejs/docs/reference/logging/latest/overview.html)' ); 
+// Imports the Google Cloud client library
+const {Logging} = require('@google-cloud/logging');
 
-async function quickstart ( 
-projectId = 'YOUR_PROJECT_ID' , // Your Google Cloud Platform project ID 
-logName = 'my-log' // The name of the log to write to 
-) { 
-// Creates a client 
-const logging = new [ Logging ](https://documentation.s3ns.fr/nodejs/docs/reference/logging/latest/logging/logging.html) ({ projectId }); 
+async function quickstart(
+  projectId = 'YOUR_PROJECT_ID', // Your Google Cloud Platform project ID
+  logName = 'my-log' // The name of the log to write to
+) {
+  // Creates a client
+  const logging = new Logging({projectId});
 
-// Selects the log to write to 
-const log = logging . log ( logName ); 
+  // Selects the log to write to
+  const log = logging.log(logName);
 
-// The data to write to the log 
-const text = 'Hello, world!' ; 
+  // The data to write to the log
+  const text = 'Hello, world!';
 
-// The metadata associated with the entry 
-const metadata = { 
-resource : { type : 'global' }, 
-// See: https://cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#logseverity 
-severity : 'INFO' , 
-}; 
+  // The metadata associated with the entry
+  const metadata = {
+    resource: {type: 'global'},
+    // See: https://cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry#logseverity
+    severity: 'INFO',
+  };
 
-// Prepares a log entry 
-const entry = log . entry ( metadata , text ); 
+  // Prepares a log entry
+  const entry = log.entry(metadata, text);
 
-async function writeLog () { 
-// Writes the log entry 
-await log . write ( entry ); 
-console . log ( `Logged: ${ text } ` ); 
-} 
-writeLog (); 
-} 
+  async function writeLog() {
+    // Writes the log entry
+    await log.write(entry);
+    console.log(`Logged: ${text}`);
+  }
+  writeLog();
+}
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### PHP 
-
-
-
-
-
-
+### PHP
 
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-# Includes the autoloader for libraries installed with composer 
-require __DIR__ . '/vendor/autoload.php'; 
+# Includes the autoloader for libraries installed with composer
+require __DIR__ . '/vendor/autoload.php';
 
-# Imports the Google Cloud client library 
-use Google\Cloud\Logging\LoggingClient; 
+# Imports the Google Cloud client library
+use Google\Cloud\Logging\LoggingClient;
 
-# Your Google Cloud Platform project ID 
-$projectId = 'YOUR_PROJECT_ID'; 
+# Your Google Cloud Platform project ID
+$projectId = 'YOUR_PROJECT_ID';
 
-# Instantiates a client 
-$logging = new LoggingClient([ 
-'projectId' => $projectId 
-]); 
+# Instantiates a client
+$logging = new LoggingClient([
+    'projectId' => $projectId
+]);
 
-# The name of the log to write to 
-$logName = 'my-log'; 
+# The name of the log to write to
+$logName = 'my-log';
 
-# Selects the log to write to 
-$logger = $logging->logger($logName); 
+# Selects the log to write to
+$logger = $logging->logger($logName);
 
-# The data to log 
-$text = 'Hello, world!'; 
+# The data to log
+$text = 'Hello, world!';
 
-# Creates the log entry 
-$entry = $logger->entry($text); 
+# Creates the log entry
+$entry = $logger->entry($text);
 
-# Writes the log entry 
-$logger->write($entry); 
+# Writes the log entry
+$logger->write($entry);
 
-echo 'Logged ' . $text; 
+echo 'Logged ' . $text;
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Python 
-
-
-
-
-
-
+### Python
 
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-# Imports the Google Cloud client library 
-from google.cloud import logging 
+# Imports the Google Cloud client library
+from google.cloud import logging
 
-# Instantiates a client 
-logging_client = logging . [ Client ](https://documentation.s3ns.fr/python/docs/reference/logging/latest/google.cloud.logging_v2.client.Client.html) () 
+# Instantiates a client
+logging_client = logging.Client()
 
-# The name of the log to write to 
-log_name = "my-log" 
-# Selects the log to write to 
-logger = logging_client . [ logger ](https://documentation.s3ns.fr/python/docs/reference/logging/latest/google.cloud.logging_v2.client.Client.html#google_cloud_logging_v2_client_Client_logger) ( log_name ) 
+# The name of the log to write to
+log_name = "my-log"
+# Selects the log to write to
+logger = logging_client.logger(log_name)
 
-# The data to log 
-text = "Hello, world!" 
+# The data to log
+text = "Hello, world!"
 
-# Writes the log entry 
-logger . log_text ( text ) 
+# Writes the log entry
+logger.log_text(text)
 
-print ( "Logged: {} " . format ( text )) 
+print("Logged: {}".format(text))
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Ruby 
-
-
-
-
-
-
+### Ruby
 
 Before running code samples, set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment
 variable to `s3nsapis.fr`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
-# Imports the Google Cloud client library 
-require "google/cloud/logging" 
+# Imports the Google Cloud client library
+require "google/cloud/logging"
 
-# Instantiates a client 
-logging = Google :: Cloud :: [ Logging ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-logging/latest/Google-Cloud-Logging.html) . [ new ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-logging/latest/Google-Cloud-Logging.html)
+# Instantiates a client
+logging = Google::Cloud::Logging.new
 
-# Prepares a log entry 
-entry = logging . [ entry ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-logging/latest/Google-Cloud-Logging-Project.html)
-# payload = "The data you want to log" 
-entry . [ payload ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-logging/latest/Google-Cloud-Logging-Entry.html) = payload 
-# log_name = "The name of the log to write to" 
-entry . log_name = log_name 
-# The resource associated with the data 
-entry . resource . type = "global" 
+# Prepares a log entry
+entry = logging.entry
+# payload = "The data you want to log"
+entry.payload = payload
+# log_name = "The name of the log to write to"
+entry.log_name = log_name
+# The resource associated with the data
+entry.resource.type = "global"
 
-# Writes the log entry 
-logging . write_entries entry 
+# Writes the log entry
+logging.write_entries entry
 
-puts "Logged #{ entry . [ payload ](https://documentation.s3ns.fr/ruby/docs/reference/google-cloud-logging/latest/Google-Cloud-Logging-Entry.html) } " 
+puts "Logged #{entry.payload}"
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Code samples
 
 For all code samples, see [All logging samples](/logging/docs/samples).
 
-
-
 ## Additional resources
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### C++ 
-
-
-
-
-
+### C++
 
 The following list contains links to more resources related to the
 client library for C++:
 
-- [API reference](/cpp/docs/reference/logging/latest) 
+- [API reference](/cpp/docs/reference/logging/latest)
 
-- [Client libraries best practices](/apis/docs/client-libraries-best-practices) 
+- [Client libraries best practices](/apis/docs/client-libraries-best-practices)
 
-- [Issue tracker](https://github.com/googleapis/google-cloud-cpp/issues) 
+- [Issue tracker](https://github.com/googleapis/google-cloud-cpp/issues)
 
-- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D%5Bc%2B%2B%5D) 
+- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D%5Bc%2B%2B%5D)
 
-- [Source code](https://github.com/googleapis/google-cloud-cpp) 
+- [Source code](https://github.com/googleapis/google-cloud-cpp)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### C# 
-
-
-
-
-
+### C#
 
 The following list contains links to more resources related to the
 client library for C#:
 
-- [API reference](/dotnet/docs/reference) 
+- [API reference](/dotnet/docs/reference)
 
-- [Client libraries best practices](/apis/docs/client-libraries-best-practices) 
+- [Client libraries best practices](/apis/docs/client-libraries-best-practices)
 
-- [Issue tracker](https://github.com/googleapis/google-cloud-dotnet/issues) 
+- [Issue tracker](https://github.com/googleapis/google-cloud-dotnet/issues)
 
-- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bc%23%5D) 
+- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bc%23%5D)
 
-- [Source code](https://github.com/googleapis/google-cloud-dotnet) 
+- [Source code](https://github.com/googleapis/google-cloud-dotnet)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Go 
-
-
-
-
-
+### Go
 
 The following list contains links to more resources related to the
 client library for Go:
 
-- [API reference](https://godoc.org/cloud.google.com/go/logging) 
+- [API reference](https://godoc.org/cloud.google.com/go/logging)
 
-- [Client libraries best practices](/apis/docs/client-libraries-best-practices) 
+- [Client libraries best practices](/apis/docs/client-libraries-best-practices)
 
-- [Issue tracker](https://github.com/googleapis/google-cloud-go/issues) 
+- [Issue tracker](https://github.com/googleapis/google-cloud-go/issues)
 
-- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bgo%5D) 
+- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bgo%5D)
 
-- [Source code](https://github.com/googleapis/google-cloud-go) 
+- [Source code](https://github.com/googleapis/google-cloud-go)
 
+### Java
 
+The following list contains links to more resources related to the client library for Java:
 
+  - [API reference](/java/docs/reference)
 
+  - [Client libraries best practices](/apis/docs/client-libraries-best-practices)
 
+  - [Issue tracker](https://github.com/googleapis/google-cloud-java/issues)
 
+  - [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bjava%5D)
 
+  - [Source code](https://github.com/googleapis/google-cloud-java)
 
+### Node.js
 
+The following list contains links to more resources related to the client library for Node.js:
 
+    - [API reference](/nodejs/docs/reference/logging/latest)
 
+    - [Client libraries best practices](/apis/docs/client-libraries-best-practices)
 
+    - [Issue tracker](https://github.com/googleapis/nodejs-logging/issues)
 
+    - [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bnode.js%5D)
 
+    - [Source code](https://github.com/googleapis/nodejs-logging)
 
+### PHP
 
+The following list contains links to more resources related to the client library for PHP:
 
+      - [API reference](https://googleapis.github.io/google-cloud-php/#/docs/latest/logging/loggingclient)
 
+      - [Client libraries best practices](/apis/docs/client-libraries-best-practices)
 
+      - [Issue tracker](https://github.com/googleapis/google-cloud-php/issues)
 
+      - [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bphp%5D)
 
+      - [Source code](https://github.com/googleapis/google-cloud-php)
 
+### Python
 
+The following list contains links to more resources related to the client library for Python:
 
+        - [API reference](/python/docs/reference/logging/latest)
 
+        - [Client libraries best practices](/apis/docs/client-libraries-best-practices)
 
+        - [Issue tracker](https://github.com/googleapis/google-cloud-python/issues)
 
+        - [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bpython%5D)
 
+        - [Source code](https://github.com/googleapis/google-cloud-python)
 
-### Java 
+### Ruby
 
+The following list contains links to more resources related to the client library for Ruby:
 
+          - [API reference](https://googleapis.dev/ruby/google-cloud-logging/latest/Google/Cloud/Logging.html)
 
+          - [Client libraries best practices](/apis/docs/client-libraries-best-practices)
 
+          - [Issue tracker](https://github.com/googleapis/google-cloud-ruby/issues)
 
+          - [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bruby%5D)
 
-The following list contains links to more resources related to the
-client library for Java:
-
-- [API reference](/java/docs/reference) 
-
-- [Client libraries best practices](/apis/docs/client-libraries-best-practices) 
-
-- [Issue tracker](https://github.com/googleapis/google-cloud-java/issues) 
-
-- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bjava%5D) 
-
-- [Source code](https://github.com/googleapis/google-cloud-java) 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Node.js 
-
-
-
-
-
-
-The following list contains links to more resources related to the
-client library for Node.js:
-
-- [API reference](/nodejs/docs/reference/logging/latest) 
-
-- [Client libraries best practices](/apis/docs/client-libraries-best-practices) 
-
-- [Issue tracker](https://github.com/googleapis/nodejs-logging/issues) 
-
-- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bnode.js%5D) 
-
-- [Source code](https://github.com/googleapis/nodejs-logging) 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### PHP 
-
-
-
-
-
-
-The following list contains links to more resources related to the
-client library for PHP:
-
-- [API reference](https://googleapis.github.io/google-cloud-php/#/docs/latest/logging/loggingclient) 
-
-- [Client libraries best practices](/apis/docs/client-libraries-best-practices) 
-
-- [Issue tracker](https://github.com/googleapis/google-cloud-php/issues) 
-
-- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bphp%5D) 
-
-- [Source code](https://github.com/googleapis/google-cloud-php) 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Python 
-
-
-
-
-
-
-The following list contains links to more resources related to the
-client library for Python:
-
-- [API reference](/python/docs/reference/logging/latest) 
-
-- [Client libraries best practices](/apis/docs/client-libraries-best-practices) 
-
-- [Issue tracker](https://github.com/googleapis/google-cloud-python/issues) 
-
-- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bpython%5D) 
-
-- [Source code](https://github.com/googleapis/google-cloud-python) 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Ruby 
-
-
-
-
-
-
-The following list contains links to more resources related to the
-client library for Ruby:
-
-- [API reference](https://googleapis.dev/ruby/google-cloud-logging/latest/Google/Cloud/Logging.html) 
-
-- [Client libraries best practices](/apis/docs/client-libraries-best-practices) 
-
-- [Issue tracker](https://github.com/googleapis/google-cloud-ruby/issues) 
-
-- [`google-cloud-logging` on Stack Overflow](https://stackoverflow.com/search?q=%5Bgoogle-cloud-logging%5D+%5Bruby%5D) 
-
-- [Source code](https://github.com/googleapis/google-cloud-ruby) 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+          - [Source code](https://github.com/googleapis/google-cloud-ruby)
 
 ## Additional client libraries
 
-In addition to the libraries previously listed, a set of integration libraries
-are available to support using popular third-party logging libraries with
-Cloud Logging.
+In addition to the libraries previously listed, a set of integration libraries are available to support using popular third-party logging libraries with Cloud Logging.
 
-
-
-| 
-Language | 
-Library | 
-|
-
-
-
-
-| 
-C# | 
-[ASP.NET](https://www.nuget.org/packages/Google.Cloud.Diagnostics.AspNetCore) | 
-|
-
-| 
-C# | 
-[log4Net](https://www.nuget.org/packages/Google.Cloud.Logging.Log4Net) | 
-|
-
-| 
-Java | 
-[logback](https://github.com/googleapis/java-logging-logback) | 
-|
-
-| 
-Node | 
-[bunyan](https://www.npmjs.com/package/@google-cloud/logging-bunyan) | 
-|
-
-| 
-Node | 
-[winston](https://www.npmjs.com/package/@google-cloud/logging-winston) | 
-|
-
-| 
-PHP | 
-[PSR-3](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-3-logger-interface.md) | 
-|
+| Language | Library |
+| --- | --- |
+| C# | [ASP.NET](https://www.nuget.org/packages/Google.Cloud.Diagnostics.AspNetCore) |
+| C# | [log4Net](https://www.nuget.org/packages/Google.Cloud.Logging.Log4Net) |
+| Java | [logback](https://github.com/googleapis/java-logging-logback) |
+| Node | [bunyan](https://www.npmjs.com/package/@google-cloud/logging-bunyan) |
+| Node | [winston](https://www.npmjs.com/package/@google-cloud/logging-winston) |
+| PHP | [PSR-3](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-3-logger-interface.md) |

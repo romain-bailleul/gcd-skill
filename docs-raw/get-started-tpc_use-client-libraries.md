@@ -3,86 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/get-started-tpc/use-client-libraries
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://berlin.devsitetest.how/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Use client libraries in Google Cloud Dedicated 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Google Cloud Dedicated provides a range of client
 libraries in many languages, such as Go, Java, and C++, that you can use to
 interact with services programmatically. These libraries include our recommended
@@ -103,11 +23,9 @@ Google Cloud Dedicated. Set the
 `apis-berlin-build0.goog` before using
 client libraries, including running any of our code samples that use them:
 
-
 ```
-export GOOGLE_CLOUD_UNIVERSE_DOMAIN = apis-berlin-build0.goog
+export GOOGLE_CLOUD_UNIVERSE_DOMAIN=apis-berlin-build0.goog
 ```
-
 
 You can also specify a target universe in your own code. The syntax for this
 varies per language.
@@ -118,38 +36,13 @@ The following key differences exist between using client libraries in
 Google Cloud Dedicated and
 Google Cloud:
 
-- 
+- Default API service names are the same as in Google Cloud, such as `bigquery.googleapis.com`. These service names are visible when you enable or disable APIs, for example. However, the service endpoint FQDN is different, based on Google Cloud Dedicated's hostname. For example, `bigquery.googleapis.com` becomes `bigquery.apis-berlin-build0.goog`.
 
-Default API service names are the same as in Google Cloud,
-such as `bigquery.googleapis.com`. These service names are
-visible when you enable or disable APIs, for example. However, the service
-endpoint FQDN is different, based on
-Google Cloud Dedicated's hostname. For example,
-`bigquery.googleapis.com` becomes 
-`bigquery.apis-berlin-build0.goog`.
+- You must specify a universe when using client libraries in Google Cloud Dedicated, as described in the previous [Before you begin](#before_you_begin) section.
 
-- 
+- When specifying project IDs, Google Cloud Dedicated projects all have the universe prefix `eu0:`: for example, `eu0:example-project`.
 
-You must specify a universe when using client libraries in
-Google Cloud Dedicated, as described in the
-previous [Before you begin](#before_you_begin) section.
-
-- 
-
-When specifying project IDs,
-Google Cloud Dedicated projects all have the
-universe prefix
-`eu0:`: for
-example,
-`eu0:example-project`.
-
-- 
-
-Because not all Google Cloud features and services are
-available in Google Cloud Dedicated, some client
-libraries or REST calls might not work in
-Google Cloud Dedicated. If your code makes a
-request to an unavailable product or service, the request will fail.
+- Because not all Google Cloud features and services are available in Google Cloud Dedicated, some client libraries or REST calls might not work in Google Cloud Dedicated. If your code makes a request to an unavailable product or service, the request will fail.
 
 ## Install client libraries
 

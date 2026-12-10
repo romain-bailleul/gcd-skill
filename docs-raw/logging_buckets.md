@@ -3,141 +3,6 @@
 Source: https://berlin.devsitetest.how/logging/docs/buckets
 Last updated: 2026-12-04
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/logging/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Observability
-
-](https://berlin.devsitetest.how/docs/observability)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Logging
-
-](https://berlin.devsitetest.how/logging/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/logging/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Configure log buckets 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 You can create, view, and manage Cloud Logging buckets to store and centralize
 your log data using the Google Cloud Dedicated console, [Google Cloud CLI](/sdk/docs),
 or the [Logging API](/logging/docs/reference/v2/rest/v2/projects.locations.buckets). You can also configure
@@ -154,414 +19,46 @@ that you plan to use.
 
 To get started with buckets, do the following:
 
-
 - Configure your Google Cloud Dedicated project:
 
+  - Verify that [billing is enabled](/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud Dedicated project.
 
+  - To get the permissions that you need to create, upgrade, and link a log bucket, ask your administrator to grant you the [Logs Configuration Writer](/iam/docs/roles-permissions/logging#logging.configWriter) (`roles/logging.configWriter`) IAM role on your project. For more information about granting roles, see [Manage access to projects, folders, and organizations](/iam/docs/granting-changing-revoking-access). You might also be able to get the required permissions through [custom roles](/iam/docs/creating-custom-roles) or other [predefined roles](/iam/docs/roles-overview#predefined). For the full list of permissions and roles, see [Access control with IAM](/logging/docs/access-control).
 
-- 
+- Understand the [supported regions](/logging/docs/region-support#bucket-regions) in which you can store your logs.
 
-
-
-
-Verify that
-[billing is enabled](/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud Dedicated project.
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-To get the permissions that
-you need to create, upgrade, and link a log bucket,
-
-ask your administrator to grant you the
-[Logs Configuration Writer ](/iam/docs/roles-permissions/logging#logging.configWriter) (`roles/logging.configWriter`) IAM role on your project.
-
-
-
-
-
-
-For more information about granting roles, see [Manage access to projects, folders, and organizations](/iam/docs/granting-changing-revoking-access).
-
-
-
-
-
-
-
-
-
-You might also be able to get
-the required permissions through [custom
-roles](/iam/docs/creating-custom-roles) or other [predefined
-roles](/iam/docs/roles-overview#predefined).
-
-
-
-
-
-
-
-
-
-
-
-For the full list of permissions and roles, see
-[Access control with IAM](/logging/docs/access-control).
-
-
-
-
-
-
-
-- Understand the [supported regions](/logging/docs/region-support#bucket-regions)
-in which you can store your logs.
-
-
-- If you plan to use the Google Cloud CLI or Cloud Logging API to
-create or manage your log buckets, then understand the
-[`LogBucket`](/logging/docs/reference/v2/rest/v2/locations.buckets) formatting requirements.
-
+- If you plan to use the Google Cloud CLI or Cloud Logging API to create or manage your log buckets, then understand the [`LogBucket`](/logging/docs/reference/v2/rest/v2/locations.buckets) formatting requirements.
 
 ### Select the interface you plan to use
 
-
-
 ### Google Cloud Dedicated console
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 When you use the Google Cloud Dedicated console to access Google Cloud Dedicated in Germany services and
 APIs, you don't need to set up authentication.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ### gcloud
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 [Install](/sdk/docs/install) the Google Cloud CLI, and then
-[
-sign in to the gcloud CLI with your federated identity](/iam/docs/workforce-log-in-gcloud).
+[sign in to the gcloud CLI with your federated identity](/iam/docs/workforce-log-in-gcloud).
 
 After signing in,
 [initialize](/sdk/docs/initializing) the Google Cloud CLI by running the following command:
-
-
-
-
 
 ```
 gcloud init
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ### REST
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 To use the REST API samples on this page in a local development environment, you use the
 credentials you provide to the gcloud CLI.
 
-
-
-
-
-
-
-
-
-
 [Install](/sdk/docs/install) the Google Cloud CLI, and then
-[
-sign in to the gcloud CLI with your federated identity](/iam/docs/workforce-log-in-gcloud).
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+[sign in to the gcloud CLI with your federated identity](/iam/docs/workforce-log-in-gcloud).
 
 For more information, see
 [Authenticate for using REST](/docs/authentication/rest)
 in the Google Cloud Dedicated authentication documentation.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Create a bucket
 
@@ -576,80 +73,38 @@ organizations.
 To create a user-defined log bucket for your Google Cloud Dedicated project, do the
 following:
 
-
-
 ### Google Cloud Dedicated console
 
 To create a log bucket in your Google Cloud Dedicated project, do the following:
 
-- 
+- In the Google Cloud Dedicated console, go to the **Logs Storage** page: [Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage) If you use the search bar to find this page, then select the result whose subheading is **Logging**.
 
-In the Google Cloud Dedicated console, go to the **Logs Storage** page:
+- Click **Create log bucket**.
 
+- Enter a **Name** and **Description** for your bucket.
 
-[Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage)
+- To select the storage [region](/logging/docs/region-support#bucket-regions) for your logs, click the **Select log bucket region** menu and select a region.
 
-If you use the search bar to find this page, then select the result whose subheading is
-**Logging**.
+- Optional: To set a [custom retention](#custom-retention) period for the logs in the bucket, click **Next**. In the **Retention period** field, enter the number of days, between 1 day and 400 days, that you want Cloud Logging to retain your logs. If you don't customize the retention period, the default is `30 days`. You can also update the retention period for your log bucket after you create it.
 
-- 
-
-Click **Create log bucket**.
-
-- 
-
-Enter a **Name** and **Description** for your bucket.
-
-- 
-
-To select the storage [region](/logging/docs/region-support#bucket-regions)
-for your logs, click the **Select log bucket region** menu and select a
-region.
-
-- 
-
-Optional: To set a [custom retention](#custom-retention) period for the
-logs in the bucket, click **Next**.
-
-In the **Retention period** field, enter the number of days, between
-1 day and
-400 days, that you want Cloud Logging to
-retain your logs. If you don't customize the retention period, the default
-is `30 days`.
-
-You can also update the retention period for your log bucket
-after you create it.
-
-- 
-
-Click **Create bucket**.
-
-It might take a moment for these steps to complete.
-
-
+- Click **Create bucket**. It might take a moment for these steps to complete.
 
 ### gcloud
 
 To create a log bucket,
 run the [`gcloud logging buckets create`](/sdk/gcloud/reference/logging/buckets/create) command:
 
-
 ```
-gcloud logging buckets create BUCKET_ID --location= LOCATION 
+gcloud logging buckets create BUCKET_ID --location=LOCATION
 ```
 
-
-For example, if you want to create a bucket with the BUCKET_ID 
+For example, if you want to create a bucket with the BUCKET_ID
 `my-bucket` in the `global` region, your command would look like the
 following:
-
 
 ```
 gcloud logging buckets create my-bucket --location global --description "My first bucket"
 ```
-
-
-
 
 ### REST
 
@@ -657,32 +112,11 @@ To create a bucket, use the
 [`projects.locations.buckets.create`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/create)
 method. Prepare the arguments to the method as follows:
 
-- 
+- Set the `parent` parameter to be the resource in which to create the bucket: `projects/PROJECT_ID/locations/LOCATION` The variable LOCATION refers to the [region](/logging/docs/region-support#bucket-regions) in which you want your logs to be stored. For example, if you want to create a bucket for project `my-project` in the `global` region, your `parent` parameter would look like this: `projects/my-project/locations/global`
 
-Set the `parent` parameter to be the resource in which
-to create the bucket:
-`projects/ PROJECT_ID /locations/ LOCATION `
+- Set the `bucketId` parameter; for example, `my-bucket`.
 
-The variable LOCATION refers to the
-[region](/logging/docs/region-support#bucket-regions) in which you
-want your logs to be stored.
-
-For example, if you want to create a bucket for project `my-project` in
-the `global` region, your `parent` parameter would look like
-this: `projects/my-project/locations/global`
-
-- 
-
-Set the `bucketId` parameter; for example, `my-bucket`.
-
-- 
-
-Call the synchronous method
-[`projects.locations.buckets.create`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/create)
-to create the bucket.
-
-
-
+- Call the synchronous method [`projects.locations.buckets.create`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/create) to create the bucket.
 
 After creating a bucket, create a sink to route log entries to your bucket and
 [configure log views](/logging/docs/logs-views) to control who can access the logs in
@@ -699,12 +133,9 @@ a project, folder, or organization.
 To list the log buckets associated with a Google Cloud Dedicated project, and to see
 details such as retention settings, do the following:
 
-
-
 ### Google Cloud Dedicated console
 
 In the Google Cloud Dedicated console, go to the **Logs Storage** page:
-
 
 [Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage)
 
@@ -720,67 +151,53 @@ The table lists the following attributes for each log bucket:
 
 - **Description**: The description of the bucket.
 
-- **Retention period**: The number of days that the bucket's data will
-be stored by Cloud Logging.
+- **Retention period**: The number of days that the bucket's data will be stored by Cloud Logging.
 
 - **Region**: The geographic location in which the bucket's data is stored.
 
-- **Status**: Whether the bucket is [locked](#locking-logs-buckets) or
-unlocked.
+- **Status**: Whether the bucket is [locked](#locking-logs-buckets) or unlocked.
 
 If a bucket is pending [deletion](#deleting-logs-bucket) by Cloud Logging,
 then its table entry is annotated with a *warning* **warning**
 symbol.
 
-
 ### gcloud
 
 Run the [`gcloud logging buckets list`](/sdk/gcloud/reference/logging/buckets/list) command:
-
 
 ```
 gcloud logging buckets list
 ```
 
-
 You see the following attributes for the log buckets:
 
-- `LOCATION`: The [region](/logging/docs/region-support#bucket-regions)
-in which the bucket's data is stored.
+- `LOCATION`: The [region](/logging/docs/region-support#bucket-regions) in which the bucket's data is stored.
 
 - `BUCKET_ID`: The name of the log bucket.
 
-- `RETENTION_DAYS`: The number of days that the bucket's data will be
-stored by Cloud Logging.
+- `RETENTION_DAYS`: The number of days that the bucket's data will be stored by Cloud Logging.
 
-- `LIFECYCLE_STATE`: Indicates whether the bucket is pending
-[deletion](#deleting-logs-bucket) by Cloud Logging.
+- `LIFECYCLE_STATE`: Indicates whether the bucket is pending [deletion](#deleting-logs-bucket) by Cloud Logging.
 
-- `LOCKED`: Whether the bucket is [locked](#locking-logs-buckets) or
-unlocked.
+- `LOCKED`: Whether the bucket is [locked](#locking-logs-buckets) or unlocked.
 
 - `CREATE_TIME`: A timestamp that indicates when the bucket was created.
 
-- `UPDATE_TIME`: A timestamp that indicates when the bucket was last
-modified.
+- `UPDATE_TIME`: A timestamp that indicates when the bucket was last modified.
 
 You can also view the attributes for just one bucket. For example, to view
 the details for the `_Default` log bucket in the `global` region, run the
 [`gcloud logging buckets describe`](/sdk/gcloud/reference/logging/buckets/describe) command:
 
-
 ```
 gcloud logging buckets describe _Default --location=global
 ```
-
 
 ### REST
 
 To list the log buckets associated with a Google Cloud Dedicated project, use
 [`projects.locations.buckets.list`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/list)
 in the Logging API.
-
-
 
 ### View a bucket's details
 
@@ -790,12 +207,9 @@ log bucket was created and when it was last updated.
 
 To view the details of a single log bucket, do the following:
 
-
-
 ### Google Cloud Dedicated console
 
 In the Google Cloud Dedicated console, go to the **Logs Storage** page:
-
 
 [Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage)
 
@@ -811,12 +225,9 @@ The dialog lists the following attributes for the log bucket:
 
 - **Description**: The description of the log bucket.
 
-- **Retention period**: The number of days that the bucket's data will
-be stored by Cloud Logging.
+- **Retention period**: The number of days that the bucket's data will be stored by Cloud Logging.
 
 - **Region**: The geographic location in which the bucket's data is stored.
-
-
 
 ### gcloud
 
@@ -825,11 +236,9 @@ Run the [`gcloud logging buckets describe`](/sdk/gcloud/reference/logging/bucket
 For example, the following command reports the details of the `_Default`
 bucket:
 
-
 ```
 gcloud logging buckets describe _Default --location=global
 ```
-
 
 You see the following attributes for the log bucket:
 
@@ -837,26 +246,19 @@ You see the following attributes for the log bucket:
 
 - `description`: The description of the log bucket.
 
-- `lifecycleState`: Indicates whether the bucket is pending
-[deletion](#deleting-logs-bucket) by Cloud Logging.
+- `lifecycleState`: Indicates whether the bucket is pending [deletion](#deleting-logs-bucket) by Cloud Logging.
 
 - `name`: The name of the log bucket.
 
-- `retentionDays`: The number of days that the bucket's data will be
-stored by Cloud Logging.
+- `retentionDays`: The number of days that the bucket's data will be stored by Cloud Logging.
 
-- `updateTime`: A timestamp that indicates when the bucket was last
-modified.
-
-
+- `updateTime`: A timestamp that indicates when the bucket was last modified.
 
 ### REST
 
 To view the details of a single log bucket, use
 [`projects.locations.buckets.get`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/get)
 in the Logging API.
-
-
 
 ## Manage buckets
 
@@ -868,66 +270,40 @@ or the Google Cloud Dedicated console.
 To update the properties of your bucket, such as the
 description or retention period, do the following:
 
-
-
 ### Google Cloud Dedicated console
 
 To update your bucket's properties, do the following:
 
-- 
+- In the Google Cloud Dedicated console, go to the **Logs Storage** page: [Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage) If you use the search bar to find this page, then select the result whose subheading is **Logging**.
 
-In the Google Cloud Dedicated console, go to the **Logs Storage** page:
+- For the bucket you want to update, click *more_vert* **More**.
 
+- Select **Edit bucket**.
 
-[Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage)
+- Edit your bucket as needed.
 
-If you use the search bar to find this page, then select the result whose subheading is
-**Logging**.
-
-- 
-
-For the bucket you want to update, click *more_vert* **More**.
-
-- 
-
-Select **Edit bucket**.
-
-- 
-
-Edit your bucket as needed.
-
-- 
-
-Click **Update bucket**.
-
-
+- Click **Update bucket**.
 
 ### gcloud
 
 To update your bucket's properties, run the
 [`gcloud logging buckets update`](/sdk/gcloud/reference/logging/buckets/update) command:
 
-
 ```
-gcloud logging buckets update BUCKET_ID --location= LOCATION UPDATED_ATTRIBUTES 
+gcloud logging buckets update BUCKET_ID --location=LOCATION UPDATED_ATTRIBUTES
 ```
-
 
 For example:
-
 
 ```
 gcloud logging buckets update my-bucket --location=global --description "Updated description"
 ```
-
 
 ### REST
 
 To update your bucket's properties, use
 [`projects.locations.buckets.patch`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/patch)
 in the Logging API.
-
-
 
 ### Configure custom retention
 
@@ -961,64 +337,35 @@ retention period.
 To update the retention period for a custom log bucket or for the
 `_Default` log bucket that is in a project, do the following:
 
-
-
 ### Google Cloud Dedicated console
 
 To update a log bucket's retention period, do the following:
 
-- 
+- In the Google Cloud Dedicated console, go to the **Logs Storage** page: [Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage) If you use the search bar to find this page, then select the result whose subheading is **Logging**.
 
-In the Google Cloud Dedicated console, go to the **Logs Storage** page:
+- For the bucket you want to update, click *more_vert* **More**, and then select **Edit bucket**.
 
+- In the **Retention** field, enter the number of days, between 1 day and 400 days, that you want Cloud Logging to retain your logs.
 
-[Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage)
-
-If you use the search bar to find this page, then select the result whose subheading is
-**Logging**.
-
-- 
-
-For the bucket you want to update,
-click *more_vert* **More**, and then select
-**Edit bucket**.
-
-- 
-
-In the **Retention** field, enter the number of days, between
-1 day and
-400 days, that you want Cloud Logging to
-retain your logs.
-
-- 
-
-Click **Update bucket**. Your new retention period appears in the
-**Logs bucket** list.
-
-
+- Click **Update bucket**. Your new retention period appears in the **Logs bucket** list.
 
 ### gcloud
 
 To update the retention period for a user-defined log bucket or for the
 `_Default` log bucket that is in a project, run the
 [`gcloud logging buckets update`](/sdk/gcloud/reference/logging/buckets/update) command, after setting a value for
-RETENTION_DAYS :
-
+RETENTION_DAYS:
 
 ```
-gcloud logging buckets update BUCKET_ID --location= LOCATION --retention-days= RETENTION_DAYS 
+gcloud logging buckets update BUCKET_ID  --location=LOCATION --retention-days=RETENTION_DAYS
 ```
-
 
 For example, to retain the logs in the `_Default` bucket in the
 `global` location for a year, your command would look like the following:
 
-
 ```
 gcloud logging buckets update _Default --location=global --retention-days=365
 ```
-
-
 
 If you extend a bucket's retention period, then the retention rules apply going
 forward and not retroactively. Logs can't be recovered after the applicable
@@ -1035,39 +382,30 @@ To learn more, see [Protecting projects with liens](/resource-manager/docs/proje
 To prevent anyone from updating or deleting a log bucket, lock the bucket. To
 lock the bucket, do the following:
 
-
-
 ### Google Cloud Dedicated console
 
 The Google Cloud Dedicated console doesn't support locking a log bucket.
-
 
 ### gcloud
 
 To lock your bucket, run the [`gcloud logging buckets update`](/sdk/gcloud/reference/logging/buckets/update)
 command with the `--locked` flag:
 
-
 ```
-gcloud logging buckets update BUCKET_ID --location= LOCATION --locked
+gcloud logging buckets update BUCKET_ID --location=LOCATION --locked
 ```
-
 
 For example:
-
 
 ```
 gcloud logging buckets update my-bucket --location=global --locked
 ```
-
 
 ### REST
 
 To lock your bucket's attributes, use
 [`projects.locations.buckets.patch`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/patch)
 in the Logging API. Set the `locked` parameter to `true`.
-
-
 
 ### Delete a bucket
 
@@ -1091,279 +429,118 @@ that is in the `DELETE_REQUESTED` state.
 
 To delete a log bucket, do the following:
 
-
-
 ### Google Cloud Dedicated console
 
 To delete a log bucket, do the following:
 
-- 
+- In the Google Cloud Dedicated console, go to the **Logs Storage** page: [Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage) If you use the search bar to find this page, then select the result whose subheading is **Logging**.
 
-In the Google Cloud Dedicated console, go to the **Logs Storage** page:
+- Locate the bucket that you want to delete, and click *more_vert***More**.
 
+  - Select **Delete bucket**.
 
-[Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage)
+  - On the confirmation panel, click **Delete**.
 
-If you use the search bar to find this page, then select the result whose subheading is
-**Logging**.
-
-- 
-
-Locate the bucket that you want to delete, and click
-*more_vert***More**.
-
-- 
-
-Select **Delete bucket**.
-
-- 
-
-On the confirmation panel, click **Delete**.
-
-- 
-
-On the **Logs Storage** page, your bucket has an indicator that it's
-pending deletion. The bucket, including all the logs in it, is deleted
-after 7 days.
-
-
+  - On the **Logs Storage** page, your bucket has an indicator that it's pending deletion. The bucket, including all the logs in it, is deleted after 7 days.
 
 ### gcloud
 
-To delete a log bucket, run the
-[`gcloud logging buckets delete`](/sdk/gcloud/reference/logging/buckets/delete) command:
-
+To delete a log bucket, run the [`gcloud logging buckets delete`](/sdk/gcloud/reference/logging/buckets/delete) command:
 
 ```
-gcloud logging buckets delete BUCKET_ID --location= LOCATION 
+gcloud logging buckets delete BUCKET_ID --location=LOCATION
 ```
-
 
 ### REST
 
-To delete a bucket, use
-[`projects.locations.buckets.delete`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/delete)
-in the Logging API.
-
-
+To delete a bucket, use [`projects.locations.buckets.delete`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/delete) in the Logging API.
 
 ### Restore a deleted bucket
 
-You can restore, or undelete, a log bucket that's in the pending deletion state.
-To restore a log bucket, do the following:
-
-
+You can restore, or undelete, a log bucket that's in the pending deletion state. To restore a log bucket, do the following:
 
 ### Google Cloud Dedicated console
 
 To restore a log bucket that is pending deletion, do the following:
 
-- 
+  - In the Google Cloud Dedicated console, go to the **Logs Storage** page: [Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage) If you use the search bar to find this page, then select the result whose subheading is **Logging**.
 
-In the Google Cloud Dedicated console, go to the **Logs Storage** page:
+  - For the bucket you want to restore, click *more_vert* **More**, and then select **Restore deleted bucket**.
 
+  - On the confirmation panel, click **Restore**.
 
-[Go to **Logs Storage**](https://console.cloud.berlin-build0.goog/logs/storage)
-
-If you use the search bar to find this page, then select the result whose subheading is
-**Logging**.
-
-- 
-
-For the bucket you want to restore,
-click *more_vert* **More**, and then select
-**Restore deleted bucket**.
-
-- 
-
-On the confirmation panel, click **Restore**.
-
-- 
-
-On the **Logs Storage** page, the pending-deletion indicator is removed
-from your log bucket.
-
-
+  - On the **Logs Storage** page, the pending-deletion indicator is removed from your log bucket.
 
 ### gcloud
 
-To restore a log bucket that is pending deletion, run the
-[`gcloud logging buckets undelete`](/sdk/gcloud/reference/logging/buckets/undelete) command:
-
+To restore a log bucket that is pending deletion, run the [`gcloud logging buckets undelete`](/sdk/gcloud/reference/logging/buckets/undelete) command:
 
 ```
-gcloud logging buckets undelete BUCKET_ID --location= LOCATION 
+gcloud logging buckets undelete BUCKET_ID --location=LOCATION
 ```
-
 
 ### REST
 
-To restore a bucket that is pending deletion, use
-[`projects.locations.buckets.undelete`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/undelete)
-in the Logging API.
-
-
+To restore a bucket that is pending deletion, use [`projects.locations.buckets.undelete`](/logging/docs/reference/v2/rest/v2/projects.locations.buckets/undelete) in the Logging API.
 
 ## Read and write log entries
 
-You don't directly write logs to a log bucket. Rather, you write logs to a
-Google Cloud Dedicated resource: a Google Cloud Dedicated project, folder, or organization.
-The sinks in the parent resource then route the logs to destinations, including
-log buckets. A sink routes logs to a log bucket destination when the logs match
-the sink's filter and the sink has permission to route the logs to the log
-bucket. For more information, see [Route log entries](/logging/docs/routing/overview).
-
-Each log bucket has a set of log views. To read logs from a log bucket, you
-need access to a log view on the log bucket. Log views let you grant a user
-access to only a subset of the logs stored in a log bucket. To learn more
-about log views, see [Store log entries](/logging/docs/store-log-entries) and
-[Configure log views on a log bucket](/logging/docs/logs-views).
-
-To read logs from a log bucket, do the following:
-
-
+You don't directly write logs to a log bucket. Rather, you write logs to a Google Cloud Dedicated resource: a Google Cloud Dedicated project, folder, or organization. The sinks in the parent resource then route the logs to destinations, including log buckets. A sink routes logs to a log bucket destination when the logs match the sink's filter and the sink has permission to route the logs to the log bucket. For more information, see [Route log entries](/logging/docs/routing/overview). Each log bucket has a set of log views. To read logs from a log bucket, you need access to a log view on the log bucket. Log views let you grant a user access to only a subset of the logs stored in a log bucket. To learn more about log views, see [Store log entries](/logging/docs/store-log-entries) and [Configure log views on a log bucket](/logging/docs/logs-views). To read logs from a log bucket, do the following:
 
 ### Google Cloud Dedicated console
 
-- 
+  - In the Google Cloud Dedicated console, go to the segment **Logs Explorer** page: [Go to **Logs Explorer**](https://console.cloud.berlin-build0.goog/logs/query) If you use the search bar to find this page, then select the result whose subheading is **Logging**.
 
-In the Google Cloud Dedicated console, go to the
-segment 
-**Logs Explorer** page:
+  - To customize which logs are displayed in the Logs Explorer, click **Refine scope**, and then select an option. For example, you can view logs stored in a project or by log view.
 
+  - Click **Apply**. The **Query results** pane reloads with logs that match the option you selected.
 
-[Go to **Logs Explorer**](https://console.cloud.berlin-build0.goog/logs/query)
-
-If you use the search bar to find this page, then select the result whose subheading is
-**Logging**.
-
-- 
-
-To customize which logs are displayed in the Logs Explorer,
-click **Refine scope**, and then select an option. For example,
-you can view logs stored in a project or by log view.
-
-- 
-
-Click **Apply**. The **Query results** pane reloads with logs that match
-the option you selected.
-
-For more information, see
-[Logs Explorer overview: Refine scope](/logging/docs/view/logs-explorer-interface#refine_scope).
-
+For more information, see [Logs Explorer overview: Refine scope](/logging/docs/view/logs-explorer-interface#refine_scope).
 
 ### gcloud
 
-To read logs from a log bucket, use the
-[`gcloud logging read`](/sdk/gcloud/reference/logging/read) command and add
-a [`LOG_FILTER`](/sdk/gcloud/reference/logging/read#LOG_FILTER) to select
-data:
-
+To read logs from a log bucket, use the [`gcloud logging read`](/sdk/gcloud/reference/logging/read) command and add a [`LOG_FILTER`](/sdk/gcloud/reference/logging/read#LOG_FILTER) to select data:
 
 ```
-gcloud logging read LOG_FILTER --bucket= BUCKET_ID --location= LOCATION --view= LOG_VIEW_ID 
+gcloud logging read LOG_FILTER --bucket=BUCKET_ID --location=LOCATION --view=LOG_VIEW_ID
 ```
-
 
 ### REST
 
-To read logs from a log bucket, use the
-[entries.list](/logging/docs/reference/v2/rest/v2/entries/list) method. Set
-`resourceNames` to specify the appropriate bucket and log view, and set
-`filter` to select data.
-
-
-
-For detailed information about the filtering syntax, see
-[Logging query language](/logging/docs/view/logging-query-language).
+To read logs from a log bucket, use the [entries.list](/logging/docs/reference/v2/rest/v2/entries/list) method. Set `resourceNames` to specify the appropriate bucket and log view, and set `filter` to select data. For detailed information about the filtering syntax, see [Logging query language](/logging/docs/view/logging-query-language).
 
 ## Troubleshoot common issues
 
-If you encounter problems when using log buckets, refer to the following
-troubleshooting steps and answers to common questions.
+If you encounter problems when using log buckets, refer to the following troubleshooting steps and answers to common questions.
 
 ### Why can't I delete this bucket?
 
 If you're trying to delete a user-defined log bucket, do the following:
 
-- 
+  - Verify that you have the correct permissions to delete the log bucket. For the list of the permissions that you need, see [Access control with IAM](/logging/docs/access-control).
 
-Verify that you have the correct permissions to delete the log bucket. For
-the list of the permissions that you need, see
-[Access control with IAM](/logging/docs/access-control).
-
-- 
-
-Determine whether the log bucket is locked by
-[listing the bucket's attributes](#listing-log-buckets). You can't delete a
-locked bucket.
+  - Determine whether the log bucket is locked by [listing the bucket's attributes](#listing-log-buckets). You can't delete a locked bucket.
 
 ### Which service accounts are routing logs to my bucket?
 
-To determine if any service accounts have IAM permissions to
-route logs to your bucket, do the following:
+To determine if any service accounts have IAM permissions to route logs to your bucket, do the following:
 
-- 
+  - In the Google Cloud Dedicated console, go to the **IAM** page: [Go to **IAM**](https://console.cloud.berlin-build0.goog/iam-admin/iam) If you use the search bar to find this page, then select the result whose subheading is **IAM & Admin**.
 
-In the Google Cloud Dedicated console, go to the **IAM** page:
+  - From the **Permissions** tab, view by **Roles**. You see a table with all the IAM roles and principals associated with your Google Cloud Dedicated project.
 
+  - In the table's **Filter** **text box*** filter_list*, enter **Logs Bucket Writer**. You see any principals with the **Logs Bucket Writer** role. If a principal is a service account, its ID contains the string `eu0-system.iam.gserviceaccount.com`.
 
-[Go to **IAM**](https://console.cloud.berlin-build0.goog/iam-admin/iam)
-
-If you use the search bar to find this page, then select the result whose subheading is
-**IAM & Admin**.
-
-- 
-
-From the **Permissions** tab, view by **Roles**. You see a table with all
-the IAM roles and principals associated with your
-Google Cloud Dedicated project.
-
-- 
-
-In the table's **Filter**
-**text box*** filter_list*,
-enter **Logs Bucket Writer**.
-
-You see any principals with the **Logs Bucket Writer** role. If a principal
-is a service account, its ID contains the string `eu0-system.iam.gserviceaccount.com`.
-
-- 
-
-Optional: If you want to remove a service account from being able to route
-logs to your Google Cloud Dedicated project, select the
-**check box*** check_box_outline_blank*
-for the service account and click **Remove**.
+  - Optional: If you want to remove a service account from being able to route logs to your Google Cloud Dedicated project, select the **check box*** check_box_outline_blank* for the service account and click **Remove**.
 
 ### Why do I see logs for a Google Cloud Dedicated project even though I excluded them from my `_Default` sink?
 
-You might be viewing logs in a log bucket in a
-[centralized Google Cloud Dedicated project](/logging/docs/central-log-storage), which
-aggregates logs from across your organization.
-
-If you're using the Logs Explorer to access these logs and see logs that you
-excluded from the `_Default` sink, then your view might be set to the
-Google Cloud Dedicated project level.
-
-To fix this issue, select **Log view** in the
-[Refine scope](/logging/docs/view/logs-explorer-interface#refine_scope) menu
-and then select the log view associated with the `_Default` bucket in your
-Google Cloud Dedicated project. You shouldn't see the excluded logs anymore.
+You might be viewing logs in a log bucket in a [centralized Google Cloud Dedicated project](/logging/docs/central-log-storage), which aggregates logs from across your organization. If you're using the Logs Explorer to access these logs and see logs that you excluded from the `_Default` sink, then your view might be set to the Google Cloud Dedicated project level. To fix this issue, select **Log view** in the [Refine scope](/logging/docs/view/logs-explorer-interface#refine_scope) menu and then select the log view associated with the `_Default` bucket in your Google Cloud Dedicated project. You shouldn't see the excluded logs anymore.
 
 ## What's next
 
-For information on the log bucket API methods, refer to the
-[`LogBucket`](/logging/docs/reference/v2/rest/v2/locations.buckets) reference documentation.
+For information on the log bucket API methods, refer to the [`LogBucket`](/logging/docs/reference/v2/rest/v2/locations.buckets) reference documentation. If you manage an organization or a folder, then you can specify the location of the `_Default` and `_Required` log buckets of child resources. You can also configure whether log buckets use CMEK and the behavior of the `_Default` log sink. For more information, see [Configure default settings for organizations and folders](/logging/docs/default-settings). For information on addressing common use cases with log buckets, see the following topics:
 
-If you manage an organization or a folder, then you can specify the location of
-the `_Default` and `_Required` log buckets of child resources. You can also
-configure whether log buckets use CMEK and the behavior of the
-`_Default` log sink. For more information, see
-[Configure default settings for organizations and folders](/logging/docs/default-settings).
+  - [Aggregate and store your organization's logs](/logging/docs/central-log-storage).
 
-For information on addressing common use cases with log buckets, see the
-following topics:
-
-- [Aggregate and store your organization's logs](/logging/docs/central-log-storage).
-
-- [Regionalize your logs](/logging/docs/regionalized-logs).
+  - [Regionalize your logs](/logging/docs/regionalized-logs).

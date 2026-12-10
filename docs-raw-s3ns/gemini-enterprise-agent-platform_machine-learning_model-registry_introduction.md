@@ -1,143 +1,7 @@
 # Introduction to Model Registry
 
 Source: https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
-Last updated: 2026-12-09
-
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/gemini-enterprise-agent-platform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-AI and ML
-
-](https://documentation.s3ns.fr/docs/ai-ml)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Gemini platform
-
-](https://documentation.s3ns.fr/gemini-enterprise-agent-platform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Models
-
-](https://documentation.s3ns.fr/gemini/platform/models)
-
-
-
-
-
-
-
-
-
-
-
-
-# Introduction to Model Registry 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Last updated: 2026-12-10
 
 Model Registry on Gemini Enterprise Agent Platform is a central repository where you can manage
 the lifecycle of your ML models.
@@ -166,8 +30,7 @@ Model Registry.
 
 - Import models to Model Registry.
 
-- Add other aliases or labels to help you manage and organize your models and
-model versions.
+- Add other aliases or labels to help you manage and organize your models and model versions.
 
 - Deploy your models to an endpoint for online inference.
 
@@ -179,8 +42,7 @@ Knowledge Catalog is a platform for storing, managing, and accessing your
 metadata. Knowledge Catalog provides a way to search
 for your Gemini platform models across projects and regions.
 
-For more information, see [About data catalog management in
-Knowledge Catalog](/dataplex/docs/catalog-overview).
+For more information, see [About data catalog management in Knowledge Catalog](/dataplex/docs/catalog-overview).
 
 ## What's next
 

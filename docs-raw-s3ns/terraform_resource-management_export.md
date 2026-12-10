@@ -3,144 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/terraform/resource-management/export
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/terraform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://documentation.s3ns.fr/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Terraform on Google Cloud
-
-](https://documentation.s3ns.fr/docs/terraform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/docs/terraform/terraform-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Export your Cloud de Confiance by S3NS resources to Terraform format 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 You've deployed resources in Cloud de Confiance, and now need to manage your
 infrastructure as code (IaC) with Terraform. Google provides a tool that you
 can use to generate Terraform code for resources in a project, folder, or
@@ -148,276 +10,76 @@ organization.
 
 ## Roles
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 To get the permissions that
 you need to export assets to Terraform,
 
 ask your administrator to grant you the
 following IAM roles on the organization, folder, or project:
 
+- [Service Usage Consumer](/iam/docs/roles-permissions/serviceusage#serviceusage.serviceUsageConsumer) (`roles/serviceusage.serviceUsageConsumer`)
 
+- If writing state to an existing bucket (`--storage-path=BUCKET`):
 
+  - [Storage Object Creator](/iam/docs/roles-permissions/storage#storage.objectCreator) (`roles/storage.objectCreator`)
 
+  - [Storage Object Viewer](/iam/docs/roles-permissions/storage#storage.objectViewer) (`roles/storage.objectViewer`)
 
-
-
-
-
-
-
-
-
-- [Service Usage Consumer ](/iam/docs/roles-permissions/serviceusage#serviceusage.serviceUsageConsumer) (`roles/serviceusage.serviceUsageConsumer`)
-
-
-
-
-- 
-If writing state to an existing bucket (`--storage-path=BUCKET`):
-
-
-
-
-- [Storage Object Creator ](/iam/docs/roles-permissions/storage#storage.objectCreator) (`roles/storage.objectCreator`)
-
-
-- [Storage Object Viewer ](/iam/docs/roles-permissions/storage#storage.objectViewer) (`roles/storage.objectViewer`)
-
-
-
-
-
-
-
-- 
-If writing state to a new bucket:
-[Storage Object Viewer ](/iam/docs/roles-permissions/storage#storage.objectViewer) (`roles/storage.objectViewer`)
-
-
-
-
-
-
-
-
-
+- If writing state to a new bucket: [Storage Object Viewer](/iam/docs/roles-permissions/storage#storage.objectViewer) (`roles/storage.objectViewer`)
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](/iam/docs/granting-changing-revoking-access).
 
-
-
-
-
-
-
-
-
 You might also be able to get
-the required permissions through [custom
-roles](/iam/docs/creating-custom-roles) or other [predefined
-roles](/iam/docs/roles-overview#predefined).
-
-
-
-
-
-
-
-
+the required permissions through [custom roles](/iam/docs/creating-custom-roles) or other [predefined roles](/iam/docs/roles-overview#predefined).
 
 ## Before you begin
 
-- 
-
-Prepare Cloud Shell.
-
-Launch [Cloud Shell](https://shell.cloud.google.com/), and set
-the default Cloud de Confiance project where you want to generate Terraform code for the
-deployed resources.
-
-You only need to run this command once per project, and you can run it in any
-directory.
-
+- Prepare Cloud Shell. Launch [Cloud Shell](https://shell.cloud.google.com/), and set the default Cloud de Confiance project where you want to generate Terraform code for the deployed resources. You only need to run this command once per project, and you can run it in any directory.
 
 ```
-export GOOGLE_CLOUD_PROJECT= PROJECT_ID 
+export GOOGLE_CLOUD_PROJECT=PROJECT_ID
 ```
 
+Environment variables are overridden if you set explicit values in a Terraform configuration file.
 
-Environment variables are overridden if you set explicit values in a
-Terraform configuration file.
-
-- 
-
-In Cloud Shell, install the command-line interface (CLI) for Config Connector.
-
+- In Cloud Shell, install the command-line interface (CLI) for Config Connector.
 
 ```
 gcloud components install config-connector
 ```
 
-
-Config Connector lets you use Cloud de Confiance's Terraform bulk-export tool.
-
-If you see `ERROR: (gcloud.components.install) You cannot perform this action
-because the Google Cloud CLI component manager is disabled for this
-installation`, run the following command instead:
-
+Config Connector lets you use Cloud de Confiance's Terraform bulk-export tool. If you see `ERROR: (gcloud.components.install) You cannot perform this action because the Google Cloud CLI component manager is disabled for this installation`, run the following command instead:
 
 ```
 sudo apt-get install google-cloud-sdk-config-connector
 ```
 
-
-- 
-
-Enable the Cloud Asset API.
-
+- Enable the Cloud Asset API.
 
 ```
 gcloud services enable cloudasset.googleapis.com
 ```
 
-
-- 
-
-Create a service account to use for this export:
-
+- Create a service account to use for this export:
 
 ```
 gcloud beta services identity create --service=cloudasset.googleapis.com
 ```
 
-
-- 
-
-Ensure that the [Cloud Asset Service
-Agent](/iam/docs/service-agents)
-(`gcp-sa-cloudasset.s3ns-system.iam.gserviceaccount.com`) has the
-`roles/cloudasset.serviceAgent` role:
-
+- Ensure that the [Cloud Asset Service Agent](/iam/docs/service-agents) (`gcp-sa-cloudasset.s3ns-system.iam.gserviceaccount.com`) has the `roles/cloudasset.serviceAgent` role:
 
 ```
 gcloud projects add-iam-policy-binding PROJECT_ID \
---member=serviceAccount:service- PROJECT_NUMBER @gcp-sa-cloudasset.s3ns-system.iam.gserviceaccount.com \
---role=roles/cloudasset.serviceAgent
+  --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-cloudasset.s3ns-system.iam.gserviceaccount.com \
+  --role=roles/cloudasset.serviceAgent
 ```
 
-
-- 
-
-Ensure that the [Cloud Asset Service
-Agent](/iam/docs/service-agents)
-(`gcp-sa-cloudasset.s3ns-system.iam.gserviceaccount.com`) has the
-`roles/storage.objectAdmin` role:
-
+- Ensure that the [Cloud Asset Service Agent](/iam/docs/service-agents) (`gcp-sa-cloudasset.s3ns-system.iam.gserviceaccount.com`) has the `roles/storage.objectAdmin` role:
 
 ```
 gcloud projects add-iam-policy-binding PROJECT_ID \
---member=serviceAccount:service- PROJECT_NUMBER @gcp-sa-cloudasset.s3ns-system.iam.gserviceaccount.com \
---role=roles/storage.objectAdmin
+  --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-cloudasset.s3ns-system.iam.gserviceaccount.com \
+  --role=roles/storage.objectAdmin
 ```
-
 
 ## Limitations
 
@@ -432,50 +94,37 @@ The [`gcloud beta resource-config bulk-export --resource-format=terraform`](/sdk
 resources configured in the project, folder, or
 organization and prints them to the screen in [HCL code format](https://www.terraform.io/language/configuration-0-11/syntax).
 
-
 ```
 gcloud beta resource-config bulk-export \
---project= PROJECT_ID \
---resource-format=terraform
+  --project=PROJECT_ID \
+  --resource-format=terraform
 ```
-
 
 ### Write the output to a directory structure
 
-- 
-
-If you haven't done so already, create the directory where you want to
-output the project's configuration:
-
+- If you haven't done so already, create the directory where you want to output the project's configuration:
 
 ```
-mkdir OUTPUT_DIRECTORY 
+mkdir OUTPUT_DIRECTORY
 ```
 
-
-- 
-
-Export the project's entire configuration to the directory:
-
+- Export the project's entire configuration to the directory:
 
 ```
 gcloud beta resource-config bulk-export \
---path= OUTPUT_DIRECTORY \
---project= PROJECT_ID \
---resource-format=terraform
+ --path=OUTPUT_DIRECTORY \
+ --project=PROJECT_ID \
+ --resource-format=terraform
 ```
-
 
 The `--path` flag specifies the location to output the HCL code.
 
 After running the command, the HCL code for each resource is output to a
 separate `.tf` file in the following directory structure:
 
-
 ```
-OUTPUT_DIRECTORY /projects/ PROJECT_ID / RESOURCE_TYPE 
+OUTPUT_DIRECTORY/projects/PROJECT_ID/RESOURCE_TYPE
 ```
-
 
 ### Write the output to a single file
 
@@ -483,14 +132,12 @@ If you don't want to print the output to the screen or create separate `.tf`
 files, you can write all of the output to a single file, as shown in this
 example:
 
-
 ```
 gcloud beta resource-config bulk-export \
---resource-format=terraform \
---project= PROJECT_ID \
->> gcp_resources.tf
+  --resource-format=terraform \
+  --project=PROJECT_ID \
+  >> gcp_resources.tf
 ```
-
 
 ## Filter the output
 
@@ -501,27 +148,21 @@ Filter the output of the bulk export command by specifying resource types.
 For a list of resource types that are supported for export to Terraform format,
 run the [`gcloud beta resource-config list-resource-types`](/sdk/gcloud/reference/beta/resource-config/list-resource-types) command:
 
-
 ```
 gcloud beta resource-config list-resource-types
 ```
 
-
 Optionally, write the output to a file:
-
 
 ```
 gcloud beta resource-config list-resource-types >> strings.txt
 ```
 
-
 In the output, the resource type for Compute Engine VMs is listed as:
-
 
 ```
 KRM KIND: ComputeInstance
 ```
-
 
 You can ignore the `KRM KIND:` prefix.
 
@@ -530,14 +171,12 @@ You can ignore the `KRM KIND:` prefix.
 Use a string, such as `ComputeInstance`, to export specific resource types for
 your project in HCL code format:
 
-
 ```
 gcloud beta resource-config bulk-export \
---resource-types= RESOURCE_TYPE \
---project= PROJECT_ID \
---resource-format=terraform
+  --resource-types=RESOURCE_TYPE \
+  --project=PROJECT_ID \
+  --resource-format=terraform
 ```
-
 
 The `--resource-types` flag specifies the resource type to output.
 
@@ -545,32 +184,22 @@ The `--resource-types` flag specifies the resource type to output.
 
 Export VM instances and firewall rules in HCL code format:
 
-
 ```
 gcloud beta resource-config bulk-export \
---resource-types=ComputeFirewall,ComputeInstance \
---project= PROJECT_ID \
---resource-format=terraform
+  --resource-types=ComputeFirewall,ComputeInstance \
+  --project=PROJECT_ID \
+  --resource-format=terraform
 ```
-
 
 ### Use a file to specify the resource types to export
 
-- 
-
-Create a directory called `tf-output`.
-
+- Create a directory called `tf-output`.
 
 ```
 cd && mkdir tf-output && cd tf-output
 ```
 
-
-- 
-
-Create a file called `types.txt`, and add a list of resource types. For
-example:
-
+- Create a file called `types.txt`, and add a list of resource types. For example:
 
 ```
 ComputeBackendBucket
@@ -578,21 +207,15 @@ ComputeBackendService
 ComputeForwardingRule
 ```
 
-
-- 
-
-Run the `gcloud beta resource-config bulk-export` command with the
-`--resource-types-file` flag:
-
+- Run the `gcloud beta resource-config bulk-export` command with the `--resource-types-file` flag:
 
 ```
 gcloud beta resource-config bulk-export \
---resource-types-file=types.txt \
---path=tf-output \
---project= PROJECT_ID \
---resource-format=terraform
+ --resource-types-file=types.txt \
+ --path=tf-output \
+ --project=PROJECT_ID \
+ --resource-format=terraform
 ```
-
 
 If the project doesn't contain any of a particular resource type, the command
 succeeds but nothing is output for that resource type.
@@ -609,5 +232,4 @@ Make sure that you have followed the instructions in the
 
 ## Next steps
 
-- [Import your Cloud de Confiance by S3NS resources into Terraform
-state](/docs/terraform/resource-management/import).
+- [Import your Cloud de Confiance by S3NS resources into Terraform state](/docs/terraform/resource-management/import).

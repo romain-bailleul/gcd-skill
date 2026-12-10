@@ -3,158 +3,6 @@
 Source: https://berlin.devsitetest.how/storage/docs/xml-api/overview
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/storage/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Storage
-
-](https://berlin.devsitetest.how/docs/storage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Storage
-
-](https://berlin.devsitetest.how/storage/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Reference
-
-](https://berlin.devsitetest.how/storage/docs/apis)
-
-
-
-
-
-
-
-
-
-
-
-
-# XML API overview 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This document gives an overview of the Cloud Storage XML API and is intended
 for software developers. It assumes that you are familiar with RESTful services
 and web programming and that you are comfortable creating applications that
@@ -171,21 +19,9 @@ Cloud Storage data in a programmatic way. As a RESTful API, it relies on
 *method information* and *scoping information* to define the operations to
 perform:
 
-- 
+- **Method information** You specify the method information with standard HTTP methods, such as `DELETE`, `GET`, `HEAD`, `POST`, and `PUT`.
 
-**Method information**
-
-You specify the method information with standard HTTP methods, such as
-`DELETE`, `GET`, `HEAD`, `POST`, and `PUT`.
-
-- 
-
-**Scoping information**
-
-You specify the scoping information with a [publicly-accessible endpoint](/storage/docs/request-endpoints)
-(URI) and various scoping parameters. For the XML API, the primary scoping
-parameters are the bucket and object names. You can further scope
-your operations by using [HTTP headers and query string parameters](/storage/docs/reference-headers).
+- **Scoping information** You specify the scoping information with a [publicly-accessible endpoint](/storage/docs/request-endpoints) (URI) and various scoping parameters. For the XML API, the primary scoping parameters are the bucket and object names. You can further scope your operations by using [HTTP headers and query string parameters](/storage/docs/reference-headers).
 
 You use HTTP methods to perform operations on the resource you specify in the
 scope. For a list of operations available in the XML API, see
@@ -223,21 +59,17 @@ typically authenticated using the [`Authorization` header](/storage/docs/xml-api
 Most Cloud Storage XML API requests use the following URI for accessing
 buckets and objects:
 
-
 ```
 storage.apis-berlin-build0.goog
 ```
 
-
 You can scope this further by adding a bucket and object to the URI. The
 resulting URL can take two forms:
 
-
 ```
-BUCKET_NAME .storage.apis-berlin-build0.goog/ OBJECT_NAME 
-storage.apis-berlin-build0.goog/ BUCKET_NAME / OBJECT_NAME 
+BUCKET_NAME.storage.apis-berlin-build0.goog/OBJECT_NAME
+storage.apis-berlin-build0.goog/BUCKET_NAME/OBJECT_NAME
 ```
-
 
 You can use the Cloud Storage URI with unsecured requests (HTTP) and secured
 requests (HTTPS) that use secure sockets layer (SSL) encryption.
@@ -252,64 +84,22 @@ supports several extension (custom) request headers, which have an `x-goog-`
 prefix. Request header requirements vary depending on the kind of request you're
 making. Some frequently used request headers include:
 
-
-
-| 
-Request Header | 
-Description | 
-Usage | 
-|
-
-
-
-
-| 
-`Authorization` | 
-The authentication string for requests. | 
-Required for all authenticated requests. | 
-|
-
-| 
-`Content-Length` | 
-The size of the request body (excluding headers) in bytes. | 
-Required for all PUT and POST requests, except chunked transfers. | 
-|
-
-| 
-`Content-Type` | 
-The MIME type of the request body, such as `application/xml` or `text/html`. | 
-Recommended for requests that contain an entity body. | 
-|
-
-| 
-`Date` | 
-The date and time of the request. | 
-Required for all requests, except for [signed URLs](/storage/docs/access-control/signed-urls), which can use `x-goog-date` instead. | 
-|
-
-| 
-`Host` | 
-The URI for the request. | 
-Required for all requests. | 
-|
-
-| 
-`x-goog-project-id` | 
-The ID of the project you want to use. | 
-Required for creating buckets or listing buckets except when you are using the XML API for interoperability, such as for compatibility with Amazon S3. For more information, see [Simple migration from Amazon S3 to Cloud Storage](/storage/docs/aws-simple-migration). | 
-|
-
-
+| Request Header | Description | Usage |
+| --- | --- | --- |
+| `Authorization` | The authentication string for requests. | Required for all authenticated requests. |
+| `Content-Length` | The size of the request body (excluding headers) in bytes. | Required for all PUT and POST requests, except chunked transfers. |
+| `Content-Type` | The MIME type of the request body, such as `application/xml` or `text/html`. | Recommended for requests that contain an entity body. |
+| `Date` | The date and time of the request. | Required for all requests, except for [signed URLs](/storage/docs/access-control/signed-urls), which can use `x-goog-date` instead. |
+| `Host` | The URI for the request. | Required for all requests. |
+| `x-goog-project-id` | The ID of the project you want to use. | Required for creating buckets or listing buckets except when you are using the XML API for interoperability, such as for compatibility with Amazon S3. For more information, see [Simple migration from Amazon S3 to Cloud Storage](/storage/docs/aws-simple-migration). |
 
 The Cloud Storage XML API also supports a variety of query string parameters,
 which you can use to scope your requests. Append query string parameters to the
 HTTP path portion of the request with the following syntax:
 
-
 ```
-PATH_TO_OBJECT /? PARAMETER = VALUE & PARAMETER = VALUE ...
+PATH_TO_OBJECT/?PARAMETER=VALUE&PARAMETER=VALUE...
 ```
-
 
 For a complete list of XML API headers and query string parameters, see
 [HTTP headers and query string parameters](/storage/docs/reference-headers).
@@ -321,7 +111,6 @@ example. This request [retrieves a list of objects](/storage/docs/xml-api/get-bu
 bucket named `travel-maps`. The request limits the list of objects to only those
 objects that have the prefix `/europe/france`.
 
-
 ```
 GET /?list-type=2&prefix=/europe/france/ HTTP/1.1
 Host: travel-maps.storage.apis-berlin-build0.goog
@@ -330,49 +119,19 @@ Content-Length: 0
 Authorization: Bearer ya29.AHES6ZRVmB7fkLtd1XTmq6mo0S1wqZZi3-Lh_s-6Uw7p8vtgSwg
 ```
 
-
 ## Responses
 
 The Cloud Storage XML API returns standard HTTP response headers and
 several extension (custom) response headers. The response headers vary according
 to the operation you perform. Some frequently used response headers include:
 
-
-
-| 
-Response Header | 
-Description | 
-|
-
-
-
-
-| 
-`Cache-Control` | 
-The cache control setting for the response. | 
-|
-
-| 
-`Content-Length` | 
-The size of the response body (excluding headers) in bytes. | 
-|
-
-| 
-`Content-Type` | 
-The MIME type of the response body, such as `application/xml` or `text/html`. | 
-|
-
-| 
-`Date` | 
-The date and time of the response. | 
-|
-
-| 
-`ETag` | 
-An [HTTP 1.1 entity tag](https://datatracker.ietf.org/doc/html/rfc7232#section-2.3), which you can use to determine whether an object has changed. | 
-|
-
-
+| Response Header | Description |
+| --- | --- |
+| `Cache-Control` | The cache control setting for the response. |
+| `Content-Length` | The size of the response body (excluding headers) in bytes. |
+| `Content-Type` | The MIME type of the response body, such as `application/xml` or `text/html`. |
+| `Date` | The date and time of the response. |
+| `ETag` | An [HTTP 1.1 entity tag](https://datatracker.ietf.org/doc/html/rfc7232#section-2.3), which you can use to determine whether an object has changed. |
 
 Responses can also include a status code. Cloud Storage uses standard
 HTTP status codes. An error response includes an XML document in the
@@ -384,7 +143,6 @@ example is a response to a request for [listing a bucket's contents](/storage/do
 bucket name is `travel-maps` and the request is scoped so that only objects
 with the prefix `/europe/france/` are returned in the list.
 
-
 ```
 HTTP/1.1 200 OK
 Content-Length: 4061
@@ -392,25 +150,25 @@ Content-Type: application/xml
 Date: Wed, 17 Feb 2010 23:31:57 GMT
 Cache-Control: private, max-age=0
 
-
-
-travel-maps 
-/europe/france/ 
-
-false 
-
-europe/france/cannes.jpg 
-2010-02-17T22:11:12.487Z 
-"53fc311c15eda0a031809982ccf92aac" 
-5061631 
-STANDARD 
-
-
-europe/france/paris.jpg 
-2010-02-17T22:09:57.457Z 
-"53fc311c15eda0a031809982ccf92aac" 
-5061631 
-STANDARD 
-
-
+<?xml version='1.0' encoding='utf-8'?>
+<ListBucketResult xmlns='http://doc.storage.apis-berlin-build0.goog/2010-03-01'>
+  <Name>travel-maps</Name>
+  <Prefix>/europe/france/</Prefix>
+  <StartAfter></StartAfter>
+  <IsTruncated>false</IsTruncated>
+  <Contents>
+    <Key>europe/france/cannes.jpg</Key>
+    <LastModified>2010-02-17T22:11:12.487Z</LastModified>
+    <ETag>"53fc311c15eda0a031809982ccf92aac"</ETag>
+    <Size>5061631</Size>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
+  <Contents>
+    <Key>europe/france/paris.jpg</Key>
+    <LastModified>2010-02-17T22:09:57.457Z</LastModified>
+    <ETag>"53fc311c15eda0a031809982ccf92aac"</ETag>
+    <Size>5061631</Size>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
+</ListBucketResult>
 ```

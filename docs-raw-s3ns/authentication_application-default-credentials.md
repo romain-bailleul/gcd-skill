@@ -3,168 +3,9 @@
 Source: https://documentation.s3ns.fr/docs/authentication/application-default-credentials
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/authentication/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://documentation.s3ns.fr/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud SDK
-
-](https://documentation.s3ns.fr/sdk/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Authentication
-
-](https://documentation.s3ns.fr/docs/authentication)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/sdk/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# How Application Default Credentials works 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page describes the locations where Application Default Credentials (ADC)
 looks for credentials. Understanding how ADC works can help you understand which
 credentials ADC is using, and how it's finding them.
-
-
-
-
 
 Application Default Credentials (ADC) is a strategy used by the authentication libraries to automatically find
 credentials based on the application environment. The authentication libraries make those
@@ -198,35 +39,11 @@ You can use the `GOOGLE_APPLICATION_CREDENTIALS` environment variable to provide
 the location of a credential JSON file. This JSON file can be one of the
 following types of files:
 
-- 
+- A credential configuration file for Workforce Identity Federation Workforce Identity Federation lets you use an external identity provider (IdP) to authenticate and authorize users to access Cloud de Confiance resources. For more information, see [Workforce Identity Federation](/iam/docs/workforce-identity-federation) in the Identity and Access Management (IAM) documentation.
 
-A credential configuration file for Workforce Identity Federation
+- A credential configuration file for Workload Identity Federation Workload Identity Federation lets you use an external IdP to authenticate and authorize workloads to access Cloud de Confiance resources. For more information, see [Authenticating by using client libraries, the gcloud CLI, or Terraform](/iam/docs/using-workload-identity-federation#generate-automatic) in the Identity and Access Management (IAM) documentation.
 
-Workforce Identity Federation lets you use an external identity provider
-(IdP) to authenticate and authorize users to access Cloud de Confiance
-resources. For more information, see
-[Workforce Identity Federation](/iam/docs/workforce-identity-federation) in the
-Identity and Access Management (IAM) documentation.
-
-- 
-
-A credential configuration file for Workload Identity Federation
-
-Workload Identity Federation lets you use an external
-IdP to authenticate and authorize workloads to access
-Cloud de Confiance resources. For more information, see
-[Authenticating by using client libraries, the gcloud CLI, or Terraform](/iam/docs/using-workload-identity-federation#generate-automatic)
-in the Identity and Access Management (IAM) documentation.
-
-- 
-
-A service account key
-
-Service account keys create a security risk and are not recommended. Unlike
-the other credential file types, compromised service account keys can be
-used by a bad actor without any additional information. For more
-information, see
-[Best practices for using and managing service account keys](/iam/docs/best-practices-for-managing-service-account-keys).
+- A service account key Service account keys create a security risk and are not recommended. Unlike the other credential file types, compromised service account keys can be used by a bad actor without any additional information. For more information, see [Best practices for using and managing service account keys](/iam/docs/best-practices-for-managing-service-account-keys).
 
 ### A credential file created by using the `gcloud auth application-default login` command
 
@@ -245,7 +62,7 @@ The credentials you provide to ADC by using the gcloud CLI are
 distinct from your gcloud credentials—the credentials the
 gcloud CLI uses to authenticate to Cloud de Confiance. For more
 information about these two sets of credentials, see
-[gcloud CLI authentication configuration and ADC configuration ](/docs/authentication/provide-credentials-adc#gcloud-credentials).
+[gcloud CLI authentication configuration and ADC configuration](/docs/authentication/provide-credentials-adc#gcloud-credentials).
 
 ### The attached service account
 
@@ -262,8 +79,7 @@ use the attached service account, follow these steps:
 
 - Create a user-managed service account.
 
-- Grant that service account the [least privileged](/iam/docs/using-iam-securely#least_privilege)
-IAM roles possible.
+- Grant that service account the [least privileged](/iam/docs/using-iam-securely#least_privilege) IAM roles possible.
 
 - Attach the service account to the resource where your code is running.
 

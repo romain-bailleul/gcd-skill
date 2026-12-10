@@ -3,161 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/authentication/mfa-requirement
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/authentication/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://documentation.s3ns.fr/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud SDK
-
-](https://documentation.s3ns.fr/sdk/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Authentication
-
-](https://documentation.s3ns.fr/docs/authentication)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/sdk/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# 2-step verification requirement for Cloud de Confiance by S3NS 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud de Confiance by S3NS strives to provide its customers with the strongest security
 possible. We prioritize protecting your identity, to help keep your account and
 sensitive information safe. To help keep this commitment, Google is phasing in
@@ -191,13 +36,9 @@ If you have questions that aren't answered in this document, contact
 When 2SV is required for specific account types in your organization, those
 accounts must have 2SV enabled to access the following Cloud de Confiance by S3NS interfaces:
 
-- 
+- The [Cloud de Confiance console](/cloud-console)
 
-The [Cloud de Confiance console](/cloud-console)
-
-- 
-
-The [Firebase console](https://console.firebase.google.com/)
+- The [Firebase console](https://console.firebase.google.com/)
 
 User accounts that don't have 2SV enabled are prompted to set it up before they
 can proceed to these interfaces.
@@ -205,17 +46,9 @@ can proceed to these interfaces.
 Access to the following interfaces and services is **not** affected by the
 Cloud de Confiance 2SV requirement:
 
-- 
+- Google Workspace, including Gmail, Google Drive, Google Sheets, and Google Slides. However, Google Workspace has a separate 2SV requirement. Contact [your Google Workspace administrator](https://support.google.com/a/answer/6208960) for more information.
 
-Google Workspace, including Gmail, Google Drive, Google Sheets,
-and Google Slides. However, Google Workspace has a separate 2SV
-requirement. Contact
-[your Google Workspace administrator](https://support.google.com/a/answer/6208960)
-for more information.
-
-- 
-
-YouTube.
+- YouTube.
 
 Your applications and workloads running on Cloud de Confiance, including
 applications secured by Identity-Aware Proxy (IAP) and workloads run by
@@ -238,69 +71,13 @@ you are prompted for your second factor as part of the sign-in process.
 When 2SV is required for your user account in Cloud de Confiance by S3NS depends on your
 account type, as shown in the following table.
 
-
-
-| 
-Account type | 
-Description | 
-Requirement start date | 
-|
-
-| 
-Personal Google Accounts | 
-
-User accounts you created for your own use, including Gmail
-accounts, that are used as
-[principals](/iam/docs/principals-overview) in Cloud de Confiance by S3NS.
-| 
-On or after May 12, 2025 | 
-|
-
-| 
-
-Enterprise Cloud Identity accounts (not using SSO), for organizations
-created before August 3, 2026
-| 
-
-User accounts with usernames and passwords created and managed by your
-Google Workspace administrator in Cloud Identity.
-| 
-On or after October 20, 2026 | 
-|
-
-| 
-
-Enterprise Cloud Identity accounts (not using SSO), for organizations
-created on or after August 3, 2026
-| 
-
-User accounts with usernames and passwords created and managed by your
-Google Workspace administrator in Cloud Identity.
-| 
-30 days after the organization creation date | 
-|
-
-| 
-Enterprise accounts using federated authentication | 
-
-User accounts created and managed by your Google Workspace
-administrator that use Google Workspace SSO,
-[Cloud Identity](/identity/docs/overview) SSO, or
-[
-Workforce Identity Federation](/iam/docs/workforce-identity-federation).
-| 
-To be announced | 
-|
-
-| 
-Reseller accounts | 
-
-User accounts created and managed in a Cloud de Confiance by S3NS reseller domain. End
-users of the reseller are not affected.
-| 
-On or after April 28, 2025 | 
-|
-
+| Account type | Description | Requirement start date |
+| --- | --- | --- |
+| Personal Google Accounts | User accounts you created for your own use, including Gmail accounts, that are used as [principals](/iam/docs/principals-overview) in Cloud de Confiance by S3NS. | On or after May 12, 2025 |
+| Enterprise Cloud Identity accounts (not using SSO), for organizations created before August 3, 2026 | User accounts with usernames and passwords created and managed by your Google Workspace administrator in Cloud Identity. | On or after October 20, 2026 |
+| Enterprise Cloud Identity accounts (not using SSO), for organizations created on or after August 3, 2026 | User accounts with usernames and passwords created and managed by your Google Workspace administrator in Cloud Identity. | 30 days after the organization creation date |
+| Enterprise accounts using federated authentication | User accounts created and managed by your Google Workspace administrator that use Google Workspace SSO, [Cloud Identity](/identity/docs/overview) SSO, or [Workforce Identity Federation](/iam/docs/workforce-identity-federation). | To be announced |
+| Reseller accounts | User accounts created and managed in a Cloud de Confiance by S3NS reseller domain. End users of the reseller are not affected. | On or after April 28, 2025 |
 
 If you don't have 2SV enabled, an email reminder is sent at least 90 days before
 the 2SV requirement starts. The Cloud de Confiance console also begins displaying
@@ -333,40 +110,15 @@ Personal Google Accounts and enterprise accounts that use Google as their
 identity provider (IdP) can use any of the following additional factors with
 Cloud de Confiance:
 
-- 
+- **Authenticator apps**: you can set up an authenticator application, such as [Google Authenticator](https://documentation.s3ns.fr/store/apps/details?id=com.google.android.apps.authenticator2), or [Authy](https://www.authy.com/), on your mobile or desktop device to act as your second factor.
 
-**Authenticator apps**: you can set up an authenticator application, such as
-[Google Authenticator](https://documentation.s3ns.fr/store/apps/details?id=com.google.android.apps.authenticator2),
-or [Authy](https://www.authy.com/), on your mobile or desktop device to act as
-your second factor.
+- **Backup codes**: you can create backup codes and use them as your second factor. Backup codes must be stored securely, and can be used only once, so this method should be used only when you have no other method available. For more information, see [Sign in with backup codes](https://support.google.com/accounts/answer/1187538).
 
-- 
+- **Google Prompts**: if you are signed into your Google Account on another device, you can receive a prompt on that device asking you whether it is you signing in. You can confirm that it's you in a browser, on a tablet, or your phone. For more information, see [Sign in with Google prompts](https://support.google.com/accounts/answer/7026266).
 
-**Backup codes**: you can create backup codes and use them as your second
-factor. Backup codes must be stored securely, and can be used only once, so
-this method should be used only when you have no other method available. For
-more information, see
-[Sign in with backup codes](https://support.google.com/accounts/answer/1187538).
+- **Physical security key**: you can touch a physical security key to provide your second factor. For more information, see [Use a security key for 2-Step Verification](https://support.google.com/accounts/answer/6103523).
 
-- 
-
-**Google Prompts**: if you are signed into your Google Account on another
-device, you can receive a prompt on that device asking you whether it is you
-signing in. You can confirm that it's you in a browser, on a tablet, or your
-phone. For more information, see
-[Sign in with Google prompts](https://support.google.com/accounts/answer/7026266).
-
-- 
-
-**Physical security key**: you can touch a physical security key to provide
-your second factor. For more information, see
-[Use a security key for 2-Step Verification](https://support.google.com/accounts/answer/6103523).
-
-- 
-
-**SMS codes**: you can use a code sent to your phone number as a second
-factor. Before you can use SMS as a second factor, your phone number must be
-associated with your Google Account.
+- **SMS codes**: you can use a code sent to your phone number as a second factor. Before you can use SMS as a second factor, your phone number must be associated with your Google Account.
 
 ## Enable 2SV in Google Workspace
 
@@ -388,17 +140,11 @@ for steps to recover your account.
 Organizations that use Enterprise [Cloud Identity](/identity) (non-SSO) have
 the following features available to them:
 
-- 
+- [2SV conformance monitoring](#monitor)
 
-[2SV conformance monitoring](#monitor)
+- [2SV requirement deadline extension](#extend)
 
-- 
-
-[2SV requirement deadline extension](#extend)
-
-- 
-
-[2SV opt out](#opt-out)
+- [2SV opt out](#opt-out)
 
 ### Monitor 2SV conformance
 
@@ -412,45 +158,29 @@ Principals with the
 (`roles/logging.viewer`) role at the organization level can view conformance log
 entries using Logs Explorer:
 
-- 
+- In the Cloud de Confiance console, go to the **Logs Explorer** page: [Go to Logs Explorer](https://console.cloud.s3nscloud.fr/projectselector2/logs/query?supportedpurview=organizationId)
 
-In the Cloud de Confiance console, go to the **Logs Explorer** page:
+- Select your organization.
 
-[Go to Logs Explorer](https://console.cloud.s3nscloud.fr/projectselector2/logs/query?supportedpurview=organizationId)
+- Pick a time range for the logs you want to query.
 
-- 
-
-Select your organization.
-
-- 
-
-Pick a time range for the logs you want to query.
-
-- 
-
-Add the following query:
-
+- Add the following query:
 
 ```
 jsonPayload.@type="type.googleapis.com/google.identity.mfaforall.LogEntry"
 ```
 
-
-- 
-
-Click **Run query**.
+- Click **Run query**.
 
 You can filter the log results using the **Fields** pane. Alternatively, you
 can expand your query to require other fields, such as in the following example:
 
-
 ```
 jsonPayload.@type="type.googleapis.com/google.identity.mfaforall.LogEntry"
 jsonPayload.enforcementState="ENFORCEMENT_STATE_UPCOMING_ENFORCEMENT"
-jsonPayload.userEmail: " PRINCIPAL_IDENTIFIER "
+jsonPayload.userEmail: "PRINCIPAL_IDENTIFIER"
 jsonPayload.mfaEligibility: "MFA_ELIGIBILITY_ELIGIBLE"
 ```
-
 
 For the fields you can filter by and their definitions, see
 [Understand conformance log entries](#understand-conformance-log).
@@ -459,88 +189,52 @@ For the fields you can filter by and their definitions, see
 
 Conformance log entries look similar to the following:
 
-
 ```
-{ 
-i nsert Id : "00000000" 
-jso n Payload : { 
-@ t ype : "type.googleapis.com/google.identity.mfaforall.LogEntry" 
-e nf orceme nt S tate : "ENFORCEMENT_STATE_UPCOMING_ENFORCEMENT" 
-m fa Eligibili t y : "MFA_ELIGIBILITY_ELIGIBLE" 
-userEmail : " PRINCIPAL_IDENTIFIER " 
-} 
-logName : "organizations/ ORGANIZATION_ID /logs/mfaforall.googleapis.com%2Fmfa_conformance_check" 
-receiveTimes ta mp : "2026-06-02T21:52:21.150677295Z" 
-resource : { 
-labels : { 
-loca t io n : "global" 
-resource_co nta i ner : "organizations/ ORGANIZATION_ID " 
-} 
-t ype : "mfaforall.googleapis.com/Location" 
-} 
-severi t y : "INFO" 
-t imes ta mp : "2026-06-02T21:52:20.838Z" 
-} 
+{
+  insertId: "00000000"
+  jsonPayload: {
+    @type: "type.googleapis.com/google.identity.mfaforall.LogEntry"
+    enforcementState: "ENFORCEMENT_STATE_UPCOMING_ENFORCEMENT"
+    mfaEligibility: "MFA_ELIGIBILITY_ELIGIBLE"
+    userEmail: "PRINCIPAL_IDENTIFIER"
+  }
+  logName: "organizations/ORGANIZATION_ID/logs/mfaforall.googleapis.com%2Fmfa_conformance_check"
+  receiveTimestamp: "2026-06-02T21:52:21.150677295Z"
+  resource: {
+    labels: {
+      location: "global"
+      resource_container: "organizations/ORGANIZATION_ID"
+    }
+    type: "mfaforall.googleapis.com/Location"
+  }
+  severity: "INFO"
+  timestamp: "2026-06-02T21:52:20.838Z"
+}
 ```
-
 
 The following fields can help you to monitor 2SV conformance for user accounts:
 
-- 
+- `userEmail`: This key's value is the principal identifier for the monitored user account, which is an email address.
 
-`userEmail`: This key's value is the principal identifier for the monitored
-user account, which is an email address.
+- `mfaEligibility`: This key's value is one of following:
 
-- 
+  - `MFA_ELIGIBILITY_ELIGIBLE`: This user account is eligible for the 2SV requirement.
 
-`mfaEligibility`: This key's value is one of following:
+  - `MFA_ELIGIBILITY_INELIGIBLE`: This user account is blocked from enrolling in 2SV due to their organization's policy settings in Google Workspace.
 
-- 
+  - `MFA_ELIGIBILITY_UNSPECIFIED`: This user account's eligibility for the 2SV requirement is unknown. This value is returned when the user is authenticated through a third-party IdP using single sign-on.
 
-`MFA_ELIGIBILITY_ELIGIBLE`: This user account is eligible for the 2SV
-requirement.
+- `enforcementState`: This key's value is one of the following:
 
-- 
+  - `ENFORCEMENT_STATE_UPCOMING_ENFORCEMENT`: User action is required. This user account is in the [reminder window](#timelines) for the 2SV requirement.
 
-`MFA_ELIGIBILITY_INELIGIBLE`: This user account is blocked from enrolling in
-2SV due to their organization's policy settings in Google Workspace.
+  - `ENFORCEMENT_STATE_ENFORCED`: User action is required. 2SV is required for this user account. Users attempting to access the Cloud de Confiance console or the Firebase console are prompted to enable 2SV to continue.
 
-- 
+  - `ENFORCEMENT_STATE_MFA_COMPLIANT`: This user account is compliant with the 2SV requirement.
 
-`MFA_ELIGIBILITY_UNSPECIFIED`: This user account's eligibility for the 2SV
-requirement is unknown. This value is returned when the user is
-authenticated through a third-party IdP using single sign-on.
+  - `ENFORCEMENT_STATE_NO_ENFORCEMENT_ORG_OPTED_OUT`: The organization is opted out of the 2SV requirement. This user account doesn't require 2SV.
 
-- 
-
-`enforcementState`: This key's value is one of the following:
-
-- 
-
-`ENFORCEMENT_STATE_UPCOMING_ENFORCEMENT`: User action is required. This user
-account is in the [reminder window](#timelines) for the 2SV requirement.
-
-- 
-
-`ENFORCEMENT_STATE_ENFORCED`: User action is required. 2SV is required for
-this user account. Users attempting to access the Cloud de Confiance console or
-the Firebase console are prompted to enable 2SV to continue.
-
-- 
-
-`ENFORCEMENT_STATE_MFA_COMPLIANT`: This user account is compliant with the
-2SV requirement.
-
-- 
-
-`ENFORCEMENT_STATE_NO_ENFORCEMENT_ORG_OPTED_OUT`: The organization is opted
-out of the 2SV requirement. This user account doesn't require 2SV.
-
-- 
-
-`ENFORCEMENT_STATE_NO_ENFORCEMENT_SSO_USER`: The user authenticated through
-a third-party IdP using single sign-on. This user account doesn't require
-2SV.
+  - `ENFORCEMENT_STATE_NO_ENFORCEMENT_SSO_USER`: The user authenticated through a third-party IdP using single sign-on. This user account doesn't require 2SV.
 
 ### Extend the deadline for the 2SV requirement
 
@@ -553,20 +247,11 @@ To do so, principals with the
 (`roles/resourcemanager.organizationAdmin`) role must complete the following
 steps:
 
-- 
+- In the Cloud de Confiance console, go to the **Organizations** page. [Go to Organizations](https://console.cloud.s3nscloud.fr/projectselector2/organizations/details?supportedpurview=organizationId)
 
-In the Cloud de Confiance console, go to the **Organizations** page.
+- Select your organization.
 
-[Go to Organizations](https://console.cloud.s3nscloud.fr/projectselector2/organizations/details?supportedpurview=organizationId)
-
-- 
-
-Select your organization.
-
-- 
-
-In the 2SV notification, click **Extend by 90 days**, and then confirm the
-extension. It might take a few minutes for the change to take effect.
+- In the 2SV notification, click **Extend by 90 days**, and then confirm the extension. It might take a few minutes for the change to take effect.
 
 After the extension expires, the 2SV requirement is reenabled.
 
@@ -583,20 +268,11 @@ Principals with the
 (`roles/resourcemanager.organizationAdmin`) role at the organization level can
 opt out of the 2SV requirement by completing the following steps:
 
-- 
+- In the Cloud de Confiance console, go to the **Organizations** page. [Go to Organizations](https://console.cloud.s3nscloud.fr/projectselector2/organizations/details?supportedpurview=organizationId)
 
-In the Cloud de Confiance console, go to the **Organizations** page.
+- Select your organization.
 
-[Go to Organizations](https://console.cloud.s3nscloud.fr/projectselector2/organizations/details?supportedpurview=organizationId)
-
-- 
-
-Select your organization.
-
-- 
-
-Disable **Enforce 2SV**. It might take a few minutes for the settings change
-to take effect.
+- Disable **Enforce 2SV**. It might take a few minutes for the settings change to take effect.
 
 After an organization has opted out of the 2SV requirement, users with 2SV
 disabled are no longer required to enable it to use the Cloud de Confiance console

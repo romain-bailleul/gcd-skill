@@ -3,142 +3,6 @@
 Source: https://documentation.s3ns.fr/docs/terraform/getting-support
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/terraform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://documentation.s3ns.fr/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Terraform on Google Cloud
-
-](https://documentation.s3ns.fr/docs/terraform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Resources
-
-](https://documentation.s3ns.fr/docs/terraform/resources)
-
-
-
-
-
-
-
-
-
-
-
-
-# Get support for Terraform issues 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 The Terraform provider for Cloud de Confiance by S3NS is jointly developed by
 HashiCorp and Google. The core Terraform CLI is developed by HashiCorp.
 
@@ -156,7 +20,7 @@ supported by HashiCorp.
 If you're not sure whether you have a paid technical support package, check your
 Cloud Support console:
 
-[Go to Support](https://console.cloud.s3nscloud.fr/support) 
+[Go to Support](https://console.cloud.s3nscloud.fr/support)
 
 ## Open an issue on GitHub
 
@@ -165,14 +29,11 @@ you can open the following types of issues:
 
 - Provider-related issues
 
-- 
+- Module and sample-related issues in the following GitHub repository collections:
 
-Module and sample-related issues in the following GitHub repository
-collections:
+  - [Terraform modules for Google Cloud](https://github.com/terraform-google-modules)
 
-- [Terraform modules for Google Cloud](https://github.com/terraform-google-modules)
-
-- [Google Community](https://github.com/googlecloudplatform)
+  - [Google Community](https://github.com/googlecloudplatform)
 
 ## Check the Hashicorp community portal and get troubleshooting advice
 

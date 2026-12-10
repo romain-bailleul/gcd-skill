@@ -3,142 +3,6 @@
 Source: https://berlin.devsitetest.how/run/docs/reference/container-contract
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/run/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Application hosting
-
-](https://berlin.devsitetest.how/docs/application-hosting)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Run
-
-](https://berlin.devsitetest.how/run/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/run/docs/overview/what-is-cloud-run)
-
-
-
-
-
-
-
-
-
-
-
-
-# Container runtime contract 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page lists key requirements and behaviors of containers in
 Cloud Run. The page also calls out the differences between Cloud Run
 services, Cloud Run jobs, and Cloud Run worker pools where appropriate.
@@ -186,12 +50,9 @@ to send requests to the port of your choice. Cloud Run injects the
 Cloud Run lets you connect to a VPC network by using
 [Direct VPC](/run/docs/configuring/vpc-direct-vpc).
 
-- To *send* traffic to private resources within your configured
-VPC network, such as databases or internal services, use
-**Direct VPC egress**.
+- To *send* traffic to private resources within your configured VPC network, such as databases or internal services, use **Direct VPC egress**.
 
-- To *receive* traffic from private resources or IP addresses on the
-configured VPC network or subnet, use **Direct VPC ingress**.
+- To *receive* traffic from private resources or IP addresses on the configured VPC network or subnet, use **Direct VPC ingress**.
 
 Each Cloud Run resource supports the following Direct VPC
 configurations:
@@ -201,7 +62,7 @@ configurations:
 - Jobs: Egress only
 
 When using Direct VPC, these IP addresses are not
-static. 
+static.
 
 ### Container running in a job execution must exit upon completion
 
@@ -247,89 +108,24 @@ services and jobs.
 The following environment variables are automatically added to all the running
 containers except `PORT`. The `PORT` variable is only added to the ingress container:
 
-
-
-| 
-Name | 
-Description | 
-Example | 
-|
-
-
-
-
-| 
-`PORT` | 
-The port your HTTP server should listen on. | 
-`8080` | 
-|
-
-| 
-`K_SERVICE` | 
-The name of the Cloud Run service being run. | 
-`hello-world` | 
-|
-
-| 
-`K_REVISION` | 
-The name of the Cloud Run revision being run. | 
-`hello-world.1` | 
-|
-
-| 
-`K_CONFIGURATION` | 
-The name of the Cloud Run configuration that created the revision. | 
-`hello-world` | 
-|
-
-
+| Name | Description | Example |
+| --- | --- | --- |
+| `PORT` | The port your HTTP server should listen on. | `8080` |
+| `K_SERVICE` | The name of the Cloud Run service being run. | `hello-world` |
+| `K_REVISION` | The name of the Cloud Run revision being run. | `hello-world.1` |
+| `K_CONFIGURATION` | The name of the Cloud Run configuration that created the revision. | `hello-world` |
 
 ### Environment variables for jobs
 
 For Cloud Run jobs, the following environment variables are set:
 
-
-
-| 
-Name | 
-Description | 
-Example | 
-|
-
-
-
-
-| 
-`CLOUD_RUN_JOB` | 
-The name of the Cloud Run job being run. | 
-`hello-world` | 
-|
-
-| 
-`CLOUD_RUN_EXECUTION` | 
-The name of the Cloud Run execution being run. | 
-`hello-world-abc` | 
-|
-
-| 
-`CLOUD_RUN_TASK_INDEX` | 
-The index of this task. Starts at 0 for the first task and increments by 1 for every successive task, up to the maximum number of tasks minus 1. If you set `--parallelism` to greater than 1, tasks might not follow the index order. For example, it would be possible for task 2 to start before task 1. | 
-`0` | 
-|
-
-| 
-`CLOUD_RUN_TASK_ATTEMPT` | 
-The number of times this task has been retried. Starts at 0 for the first attempt and increments by 1 for every successive retry, up to the maximum retries value. | 
-`0` | 
-|
-
-| 
-`CLOUD_RUN_TASK_COUNT` | 
-The number of tasks defined in the `--tasks` parameter. | 
-`1` | 
-|
-
-
+| Name | Description | Example |
+| --- | --- | --- |
+| `CLOUD_RUN_JOB` | The name of the Cloud Run job being run. | `hello-world` |
+| `CLOUD_RUN_EXECUTION` | The name of the Cloud Run execution being run. | `hello-world-abc` |
+| `CLOUD_RUN_TASK_INDEX` | The index of this task. Starts at 0 for the first task and increments by 1 for every successive task, up to the maximum number of tasks minus 1. If you set `--parallelism` to greater than 1, tasks might not follow the index order. For example, it would be possible for task 2 to start before task 1. | `0` |
+| `CLOUD_RUN_TASK_ATTEMPT` | The number of times this task has been retried. Starts at 0 for the first attempt and increments by 1 for every successive retry, up to the maximum retries value. | `0` |
+| `CLOUD_RUN_TASK_COUNT` | The number of tasks defined in the `--tasks` parameter. | `1` |
 
 ## Request and response header requirements (services)
 
@@ -343,8 +139,7 @@ space and horizontal tab, according to
 Each container's file system is writable and subject to the following
 behavior:
 
-- It is an in-memory file system, so writing to it uses the
-instance's memory.
+- It is an in-memory file system, so writing to it uses the instance's memory.
 
 - Data written to the file system doesn't persist when the instance stops.
 
@@ -388,8 +183,7 @@ During this startup time, instances are allocated CPU. You can
 temporarily increase CPU allocation during instance startup in order
 to reduce startup latency.
 
-Requests will be sent to the ingress container as soon as it is [listening on
-the configured port](#port).
+Requests will be sent to the ingress container as soon as it is [listening on the configured port](#port).
 
 A request waiting for an instance will be kept pending in a queue as
 follows:
@@ -461,54 +255,14 @@ to successful completion or specific types of errors.
 
 The following table specifies common exit codes and their definitions:
 
-
-
-| 
-Exit code | 
-Signal | 
-Description | 
-|
-
-
-
-
-| 
-0 | 
-| 
-Task completed successfully. | 
-|
-
-| 
-4 | 
-`SIGILL` | 
-Task attempted to access memory at an incorrect address. | 
-|
-
-| 
-7 | 
-`SIGBUS` | 
-Task attempted to access memory outside its allocated boundaries. | 
-|
-
-| 
-9 | 
-`SIGKILL` | 
-Task is forcibly terminated, either by user action or manual intervention. | 
-|
-
-| 
-11 | 
-`SIGSEGV` | 
-Task tried to access unauthorized memory. | 
-|
-
-| 
-15 | 
-`SIGTERM` | 
-When a task exceeds its configured timeout or if the task is canceled, it receives a `SIGTERM` signal. The application server sends the `SIGTERM` signal for the container instance to shut down. If the instance doesn't shut down on its own within a few seconds after receiving `SIGTERM`, Cloud Run sends a `SIGKILL` signal for a [forced termination](#forced-termination-jobs). If the instance exits correctly with `SIGTERM`, it might report a different error code; otherwise, it returns `SIGTERM`. | 
-|
-
-
+| Exit code | Signal | Description |
+| --- | --- | --- |
+| 0 | | Task completed successfully. |
+| 4 | `SIGILL` | Task attempted to access memory at an incorrect address. |
+| 7 | `SIGBUS` | Task attempted to access memory outside its allocated boundaries. |
+| 9 | `SIGKILL` | Task is forcibly terminated, either by user action or manual intervention. |
+| 11 | `SIGSEGV` | Task tried to access unauthorized memory. |
+| 15 | `SIGTERM` | When a task exceeds its configured timeout or if the task is canceled, it receives a `SIGTERM` signal. The application server sends the `SIGTERM` signal for the container instance to shut down. If the instance doesn't shut down on its own within a few seconds after receiving `SIGTERM`, Cloud Run sends a `SIGKILL` signal for a [forced termination](#forced-termination-jobs). If the instance exits correctly with `SIGTERM`, it might report a different error code; otherwise, it returns `SIGTERM`. |
 
 #### Forced termination
 
@@ -586,7 +340,7 @@ Typical uses of memory include:
 
 - Extra processes running in the container such as an nginx server
 
-- In-memory caching systems such as the PHP [OpCache](https://www.php.net/manual/en/book.opcache.php) 
+- In-memory caching systems such as the PHP [OpCache](https://www.php.net/manual/en/book.opcache.php)
 
 - Per request memory usage
 
@@ -641,8 +395,7 @@ through the [fully managed volume mounts feature in your Cloud Run container con
 Other mechanisms of mounting from inside user containers are not supported and
 won't work. Unsupported mechanisms include, but aren't limited to, the following:
 
-- Running a mount process inside the container to mount any of the following:
-NFS, Filestore, SMB/CIFS, or any other network file system.
+- Running a mount process inside the container to mount any of the following: NFS, Filestore, SMB/CIFS, or any other network file system.
 
 - Calling system calls that would perform equivalent actions.
 
@@ -721,12 +474,10 @@ then use the `su` command to switch to another user at runtime.
 For example, in your Dockerfile, remove the `USER` instruction, and in your
 entrypoint script, use the following sequence:
 
-
 ```
-gcsfuse ... # Run gcsfuse as root 
-su myuser -c "/yourapp.sh" # Switch to 'myuser' and run 'yourapp.sh' 
+gcsfuse ...                 # Run gcsfuse as root
+su myuser -c "/yourapp.sh"  # Switch to 'myuser' and run 'yourapp.sh'
 ```
-
 
 ### Executing user
 
@@ -754,68 +505,22 @@ header: no client libraries are required. For more information, see
 
 The following table lists some of the [available metadata](/compute/docs/metadata/predefined-metadata-keys) server information:
 
-
-
-| 
-Path | 
-Description | 
-|
-
-
-
-
-| 
-`/computeMetadata/v1/project/project-id` | 
-Project ID of the project the Cloud Run resource belongs to. | 
-|
-
-| 
-`/computeMetadata/v1/project/numeric-project-id` | 
-Project number of the project the Cloud Run resource belongs to. | 
-|
-
-| 
-`/computeMetadata/v1/instance/region` | 
-Region of this Cloud Run resource, returns `projects/ PROJECT-NUMBER /regions/ REGION ` | 
-|
-
-| 
-`/computeMetadata/v1/instance/id` | 
-Unique identifier of the instance (also available in [logs](/run/docs/logging)). | 
-|
-
-| 
-`/computeMetadata/v1/instance/service-accounts/default/email` | 
-Email for the service identity of this Cloud Run resource. | 
-|
-
-| 
-`/computeMetadata/v1/instance/service-accounts/default/token` | 
-Generates an OAuth2 access token for the [service account of this Cloud Run resource](/run/docs/securing/service-identity). The Cloud Run [service agent](/iam/docs/service-agents) is used to fetch a token. This endpoint will return a JSON response with an `access_token` attribute. [Read more](/compute/docs/access/authenticate-workloads#applications) about how to extract and use this access token. | 
-|
-
-| 
-`/computeMetadata/v1/instance/network-interfaces/0/ip` | 
-IPv4 address of a worker pool instance on a VPC network. | 
-|
-
-| 
-`/computeMetadata/v1/instance/network-interfaces/0/ipv6` | 
-IPv6 address of a worker pool instance. Make sure you create your instance under a [dual-stack subnet](/run/docs/configuring/vpc-dual-stack-subnet). | 
-|
-
-| 
-`/computeMetadata/v1/instance/network-interfaces/` 
-`/computeMetadata/v1/instance/network-interfaces/0/` | 
-Network interface directory path for worker pools. | 
-|
-
-
+| Path | Description |
+| --- | --- |
+| `/computeMetadata/v1/project/project-id` | Project ID of the project the Cloud Run resource belongs to. |
+| `/computeMetadata/v1/project/numeric-project-id` | Project number of the project the Cloud Run resource belongs to. |
+| `/computeMetadata/v1/instance/region` | Region of this Cloud Run resource, returns `projects/PROJECT-NUMBER/regions/REGION` |
+| `/computeMetadata/v1/instance/id` | Unique identifier of the instance (also available in [logs](/run/docs/logging)). |
+| `/computeMetadata/v1/instance/service-accounts/default/email` | Email for the service identity of this Cloud Run resource. |
+| `/computeMetadata/v1/instance/service-accounts/default/token` | Generates an OAuth2 access token for the [service account of this Cloud Run resource](/run/docs/securing/service-identity). The Cloud Run [service agent](/iam/docs/service-agents) is used to fetch a token. This endpoint will return a JSON response with an `access_token` attribute. [Read more](/compute/docs/access/authenticate-workloads#applications) about how to extract and use this access token. |
+| `/computeMetadata/v1/instance/network-interfaces/0/ip` | IPv4 address of a worker pool instance on a VPC network. |
+| `/computeMetadata/v1/instance/network-interfaces/0/ipv6` | IPv6 address of a worker pool instance. Make sure you create your instance under a [dual-stack subnet](/run/docs/configuring/vpc-dual-stack-subnet). |
+| `/computeMetadata/v1/instance/network-interfaces/` `/computeMetadata/v1/instance/network-interfaces/0/` | Network interface directory path for worker pools. |
 
 Cloud Run doesn't provide details about which
 [Google Cloud Dedicated zone](/compute/docs/regions-zones) the instances
 are running in. As a consequence, the metadata attribute `/computeMetadata/v1/instance/zone`
-always returns `projects/ PROJECT-NUMBER /zones/ REGION -1`.
+always returns `projects/PROJECT-NUMBER/zones/REGION-1`.
 
 ## File names
 

@@ -3,126 +3,6 @@
 Source: https://berlin.devsitetest.how/build/docs/overview
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Application development
-
-](https://berlin.devsitetest.how/docs/application-development)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Build
-
-](https://berlin.devsitetest.how/build/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/build/docs/build-push-docker-image)
-
-
-
-
-
-
-
-
-
-
-
-
-# Overview of Cloud Build 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud Build is a service that executes your builds on Google Cloud Dedicated in Germany.
 
 Cloud Build can import source code from a variety of repositories or
@@ -144,8 +24,7 @@ executing commands in a script.
 You can either use the build steps provided by Cloud Build and the
 Cloud Build community, or write your own custom build steps:
 
-- **Custom build steps**: You can [
-create your own build steps](/build/docs/create-custom-build-steps) for use in your builds.
+- **Custom build steps**: You can [create your own build steps](/build/docs/create-custom-build-steps) for use in your builds.
 
 Each build step is run with its container attached to a local Docker network
 named `cloudbuild`. This allows build steps to communicate with each other and
@@ -165,12 +44,10 @@ in Cloud Build using the Google Cloud CLI or the
 ## Viewing build results
 
 You can view your build results using the gcloud CLI, the
-[Cloud Build
-API](/build/docs/api/reference/rest/v1/projects.builds/list) or use the
+[Cloud Build API](/build/docs/api/reference/rest/v1/projects.builds/list) or use the
 **Build History** page in the Cloud Build section in
 Google Cloud Dedicated console, which displays details and logs for every build
-Cloud Build executes. For instructions see [Viewing Build
-Results](/build/docs/view-build-results).
+Cloud Build executes. For instructions see [Viewing Build Results](/build/docs/view-build-results).
 
 ## How builds work
 
@@ -179,19 +56,17 @@ Cloud Build build:
 
 - Prepare your application code and any needed assets.
 
-- Create a build config file in YAML or JSON format, which contains
-instructions for Cloud Build.
+- Create a build config file in YAML or JSON format, which contains instructions for Cloud Build.
 
 - Submit the build to Cloud Build.
 
-- Cloud Build executes your build based on the build config you
-provided.
+- Cloud Build executes your build based on the build config you provided.
 
 - If applicable, any built artifacts are pushed to [Artifact Registry](/artifact-registry/docs).
 
 ### Docker
 
-Cloud Build uses [Docker](https://docker.com/) 
+Cloud Build uses [Docker](https://docker.com/)
 to execute builds. For each build step, Cloud Build executes a Docker container
 as an instance of `docker run`. Currently, Cloud Build is running
 Docker engine version 20.10.24.
@@ -201,17 +76,13 @@ Docker engine version 20.10.24.
 You can use Cloud Build with the Google Cloud Dedicated console, `gcloud`
 command-line tool, or Cloud Build's REST API.
 
-In the Google Cloud Dedicated console, you can [view the Cloud Build build
-results in the **Build History** page](/build/docs/view-build-results).
+In the Google Cloud Dedicated console, you can [view the Cloud Build build results in the **Build History** page](/build/docs/view-build-results).
 
-You can use the gcloud CLI to [create and manage
-builds](/sdk/gcloud/reference/builds). You can run commands to perform tasks
+You can use the gcloud CLI to [create and manage builds](/sdk/gcloud/reference/builds). You can run commands to perform tasks
 such as [submitting a build](/sdk/gcloud/reference/builds/submit),
-[listing builds](/sdk/gcloud/reference/builds/list), and [canceling a
-build](/sdk/gcloud/reference/builds/cancel).
+[listing builds](/sdk/gcloud/reference/builds/list), and [canceling a build](/sdk/gcloud/reference/builds/cancel).
 
-You can request builds using the [Cloud Build REST
-API](/build/docs/api/reference/rest).
+You can request builds using the [Cloud Build REST API](/build/docs/api/reference/rest).
 
 As with other Cloud Platform APIs, you must authorize
 access using [OAuth2](/docs/authentication). After you have authorized access,
@@ -234,84 +105,15 @@ can customize the environment, particularly around private network access.
 
 Cloud Build provides several features to secure your builds including:
 
+- **Automated Builds** An automated build or scripted build defines all build steps in build script or build configuration, including steps to retrieve source code and steps to build the code. The only manual command, if any, is the command to run the build. Cloud Build uses a [build config](/build/docs/build-config) file to provide build steps to Cloud Build. Automated builds provide consistency in the build steps. However, it's also important to run builds in a consistent, trusted environment. Although local builds can be useful for debugging purposes, releasing software from local builds can introduce a lot of security concerns, inconsistencies and inefficiencies into the build process.
 
-- 
+  - Allowing local builds provides a way for an attacker with malicious intent to modify the build process.
 
+  - Inconsistencies in developer local environments and developer practices make it difficult to reproduce builds and diagnose build issues.
 
-**Automated Builds**
+In the [requirements](https://slsa.dev/spec/v0.1/requirements) for the [SLSA](https://slsa.dev) framework, automated builds are a requirement for SLSA level 1, and using a build service instead of developer environments for builds is a requirement for SLSA level 2.
 
-
-
-An automated build or scripted build defines all build steps in build script
-or build configuration, including steps to retrieve source code and steps to
-build the code. The only manual command, if any, is the command to run the
-build. Cloud Build uses a
-[build config](/build/docs/build-config) file to provide build
-steps to Cloud Build.
-
-
-
-Automated builds provide consistency in the build steps. However, it's also
-important to run builds in a consistent, trusted environment.
-
-
-
-Although local builds can be useful for debugging purposes, releasing
-software from local builds can introduce a lot of security concerns,
-inconsistencies and inefficiencies into the build process.
-
-
-
-
-- Allowing local builds provides a way for an attacker with malicious
-intent to modify the build process.
-
-- Inconsistencies in developer local environments and developer practices
-make it difficult to reproduce builds and diagnose build issues.
-
-
-
-
-In the [requirements](https://slsa.dev/spec/v0.1/requirements)
-for the [SLSA](https://slsa.dev) framework, automated builds are a
-requirement for SLSA level 1, and using a build service instead of developer
-environments for builds is a requirement for SLSA level 2.
-
-
-
-
-- 
-
-
-**Ephemeral build environment**
-
-
-
-Ephemeral environments are temporary environments that are meant to last for
-a single build invocation. After the build, the environment is wiped or
-deleted. Ephemeral builds ensure that the build service and build steps run in
-an ephemeral environment, such as a container or virtual machine (VM). Instead of reusing an
-existing build environment, the build service provisions a new environment for
-each build and then destroys it after the build process is complete.
-
-
-
-Ephemeral environments ensure clean builds since there are no residual files
-or environment settings from previous builds that can interfere with the build
-process. A non-ephemeral environment provides an opportunity for attackers to
-inject malicious files and content. An ephemeral environment also reduces
-maintenance overhead and reduces inconsistencies in the build
-environment.
-
-
-
-[Cloud Build](/build/docs/overview) sets up a new VM
-environment for every build and destroys it after the build.
-
-
-
-
-
+- **Ephemeral build environment** Ephemeral environments are temporary environments that are meant to last for a single build invocation. After the build, the environment is wiped or deleted. Ephemeral builds ensure that the build service and build steps run in an ephemeral environment, such as a container or virtual machine (VM). Instead of reusing an existing build environment, the build service provisions a new environment for each build and then destroys it after the build process is complete. Ephemeral environments ensure clean builds since there are no residual files or environment settings from previous builds that can interfere with the build process. A non-ephemeral environment provides an opportunity for attackers to inject malicious files and content. An ephemeral environment also reduces maintenance overhead and reduces inconsistencies in the build environment. [Cloud Build](/build/docs/overview) sets up a new VM environment for every build and destroys it after the build.
 
 To learn how you can use Cloud Build with other Google Cloud Dedicated products
 and features to safeguard your software supply chain, see
@@ -321,13 +123,8 @@ and features to safeguard your software supply chain, see
 
 - Learn about [Cloud Build differences in Google Cloud Dedicated versus Google Cloud](/build/docs/tpc-differences).
 
-- Read the [Docker quickstart](/build/docs/quickstart-docker) to
-learn how to use Cloud Build to build Docker images.
+- Read the [Docker quickstart](/build/docs/quickstart-docker) to learn how to use Cloud Build to build Docker images.
 
-- Learn how to [build, test, and deploy
-artifacts](/build/docs/configuring-builds/build-test-deploy-artifacts)
-in Cloud Build.
+- Learn how to [build, test, and deploy artifacts](/build/docs/configuring-builds/build-test-deploy-artifacts) in Cloud Build.
 
-- Read our resources about [DevOps](https://berlin.devsitetest.how/devops/) and
-explore the [DevOps Research and Assessment](https://dora.dev/) research
-program.
+- Read our resources about [DevOps](https://berlin.devsitetest.how/devops/) and explore the [DevOps Research and Assessment](https://dora.dev/) research program.

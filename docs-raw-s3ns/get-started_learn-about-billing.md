@@ -3,194 +3,37 @@
 Source: https://documentation.s3ns.fr/docs/get-started/learn-about-billing
 Last updated: 2026-12-08
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/get-started/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://documentation.s3ns.fr/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# Learn about Cloud Billing 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud Billing is a collection of services and tools that helps you track,
 understand, pay for, and optimize your costs on Cloud de Confiance by S3NS and
 Google Maps Platform.
 
-- 
+- **Required for all services**: You must have an active Cloud Billing account linked to your Cloud de Confiance by S3NS projects to use any Cloud de Confiance by S3NS or Google Maps Platform service, including services within the [Free Tier](/free/docs/free-cloud-features#free-tier).
 
-**Required for all services**: You must have an active Cloud Billing
-account linked to your Cloud de Confiance by S3NS projects to use any Cloud de Confiance by S3NS
-or Google Maps Platform service, including services within the
-[Free Tier](/free/docs/free-cloud-features#free-tier).
+- **Cost visibility**: Gain insight into how your usage translates to costs.
 
-- 
+- **Cost control**: Implement controls to prevent unexpected expenses.
 
-**Cost visibility**: Gain insight into how your usage translates to costs.
-
-- 
-
-**Cost control**: Implement controls to prevent unexpected expenses.
-
-- 
-
-**Cost optimization**: Find opportunities to reduce your cloud spend.
+- **Cost optimization**: Find opportunities to reduce your cloud spend.
 
 ## Key components and relationships
 
-- Cloud Billing account: This defines who pays for a given set of
-Cloud de Confiance by S3NS resources. It's linked to a Google Payments profile. You
-might have one or multiple billing accounts depending on your needs.
+- Cloud Billing account: This defines who pays for a given set of Cloud de Confiance by S3NS resources. It's linked to a Google Payments profile. You might have one or multiple billing accounts depending on your needs.
 
-- Google Payments profile: This is managed in the Google Payments Center and
-includes your payment methods (like credit cards or bank accounts), address,
-and tax information.
+- Google Payments profile: This is managed in the Google Payments Center and includes your payment methods (like credit cards or bank accounts), address, and tax information.
 
-- Cloud de Confiance by S3NS projects: Your resources (like virtual machines, storage,
-databases) are organized within projects. Each project must be linked to a
-Cloud Billing account to function. A single billing account can pay for
-many projects.
+- Cloud de Confiance by S3NS projects: Your resources (like virtual machines, storage, databases) are organized within projects. Each project must be linked to a Cloud Billing account to function. A single billing account can pay for many projects.
 
-[Learn more about resource organization and access
-management](/billing/docs/onboarding-checklist).
+[Learn more about resource organization and access management](/billing/docs/onboarding-checklist).
 
 ## Types of Cloud Billing accounts
 
 There are two main types of billing accounts:
 
-- ***Self-serve*** (online): Costs are automatically charged to your linked
-payment method. This can happen when your costs reach a certain threshold or
-on a regular monthly cycle. Most new users start with this type.
+- ***Self-serve*** (online): Costs are automatically charged to your linked payment method. This can happen when your costs reach a certain threshold or on a regular monthly cycle. Most new users start with this type.
 
-- ***Invoiced*** (offline): You receive a monthly invoice for your accrued
-costs and pay by using check or bank transfer. This option typically
-requires meeting certain eligibility criteria.
+- ***Invoiced*** (offline): You receive a monthly invoice for your accrued costs and pay by using check or bank transfer. This option typically requires meeting certain eligibility criteria.
 
-[Find out your Cloud Billing account type and charging
-cycle](/billing/docs/how-to/billing-cycle).
+[Find out your Cloud Billing account type and charging cycle](/billing/docs/how-to/billing-cycle).
 
 ## Manage your account and find out your costs
 
@@ -229,30 +72,19 @@ users or groups, such as:
 It's important to set these permissions carefully to ensure the right people
 have the right level of access.
 
-[Learn about Cloud Billing access control and
-permissions](https://documentation.s3ns.fr/billing/docs/how-to/billing-access). You
-can also [Create custom roles for
-Cloud Billing](https://documentation.s3ns.fr/billing/docs/how-to/custom-roles).
+[Learn about Cloud Billing access control and permissions](https://documentation.s3ns.fr/billing/docs/how-to/billing-access). You
+can also [Create custom roles for Cloud Billing](https://documentation.s3ns.fr/billing/docs/how-to/custom-roles).
 
 ### View your costs
 
 The Cloud de Confiance console provides [several tools](/billing/docs/reports)
 to help you understand your spend:
 
-- **Billing reports**: See your cost trends, filter by project, service,
-SKU, and labels, and see the impact of credits. This is the primary tool for
-understanding what drives your costs. [Learn to use Billing
-Reports](/billing/docs/how-to/reports).
+- **Billing reports**: See your cost trends, filter by project, service, SKU, and labels, and see the impact of credits. This is the primary tool for understanding what drives your costs. [Learn to use Billing Reports](/billing/docs/how-to/reports).
 
-- **Cost Table**: Get a detailed, tabular view of your costs for an
-invoice or statement. This is useful for reconciliation. [View the cost
-details of your
-invoice](/billing/docs/how-to/cost-table).
+- **Cost Table**: Get a detailed, tabular view of your costs for an invoice or statement. This is useful for reconciliation. [View the cost details of your invoice](/billing/docs/how-to/cost-table).
 
-- **Cost Breakdown**: See an at-a-glance view of your costs after savings,
-helping you understand the net effect of credits and discounts. [Understand
-your savings with cost breakdown
-reports](/billing/docs/how-to/cost-breakdown).
+- **Cost Breakdown**: See an at-a-glance view of your costs after savings, helping you understand the net effect of credits and discounts. [Understand your savings with cost breakdown reports](/billing/docs/how-to/cost-breakdown).
 
 ## Monitor and optimize your cloud spend
 
@@ -263,20 +95,15 @@ reduce your expenses.
 
 To avoid surprises on your bill, you can create budgets.
 
-- Track planned versus actual spend: Monitor your charges against a target amount
-you set.
+- Track planned versus actual spend: Monitor your charges against a target amount you set.
 
-- Scope: Budgets can apply to the entire billing account, specific projects,
-services, or labels.
+- Scope: Budgets can apply to the entire billing account, specific projects, services, or labels.
 
-- Alerts: Set thresholds (for example, at 50%, 90%, and 100% of your budget
-amount) to trigger email notifications to key stakeholders when costs
-exceed these points.
+- Alerts: Set thresholds (for example, at 50%, 90%, and 100% of your budget amount) to trigger email notifications to key stakeholders when costs exceed these points.
 
 Budgets don't automatically cap your spend, but they provide crucial warnings.
 
-[Learn how to Create, edit, or delete budgets and budget
-alerts](https://documentation.s3ns.fr/billing/docs/how-to/budgets).
+[Learn how to Create, edit, or delete budgets and budget alerts](https://documentation.s3ns.fr/billing/docs/how-to/budgets).
 
 ### View and manage cost anomalies
 
@@ -288,13 +115,11 @@ Access the Anomalies dashboard to do the following:
 
 - Investigate the root causes of anomalies.
 
-- Customize your view by setting thresholds for cost impact amount and
-percent of deviation.
+- Customize your view by setting thresholds for cost impact amount and percent of deviation.
 
 - Manage automated alerts and notifications for detected anomalies.
 
-[Learn more about anomaly detection for
-costs](/billing/docs/how-to/manage-anomalies)
+[Learn more about anomaly detection for costs](/billing/docs/how-to/manage-anomalies)
 
 ### Optimize costs (FinOps)
 
@@ -302,23 +127,15 @@ Cloud Billing tools support your Financial Operations (FinOps) journey,
 helping you maximize business value from the cloud. Key **optimization** levers
 include:
 
-- **FinOps Hub**: Discover personalized recommendations to optimize costs
-and track your FinOps health. [Explore the FinOps
-hub](/billing/docs/how-to/finops-hub).
+- **FinOps Hub**: Discover personalized recommendations to optimize costs and track your FinOps health. [Explore the FinOps hub](/billing/docs/how-to/finops-hub).
 
-- **Committed Use Discounts (CUDs)**: Receive deeply discounted prices in
-exchange for committing to a consistent amount of usage or spend over one or
-three years. Ideal for stable workloads. [Analyze your CUD
-effectiveness](/billing/docs/how-to/cud-analysis).
+- **Committed Use Discounts (CUDs)**: Receive deeply discounted prices in exchange for committing to a consistent amount of usage or spend over one or three years. Ideal for stable workloads. [Analyze your CUD effectiveness](/billing/docs/how-to/cud-analysis).
 
 ## What's next
 
-- Dive deeper into the fundamental concepts in the [Cloud Billing
-overview](/billing/docs/concepts).
+- Dive deeper into the fundamental concepts in the [Cloud Billing overview](/billing/docs/concepts).
 
-- Try the [Interactive
-tutorials](/billing/docs/interactive-tutorials) in
-the Cloud de Confiance console.
+- Try the [Interactive tutorials](/billing/docs/interactive-tutorials) in the Cloud de Confiance console.
 
 - [Create a billing account](/billing/docs/how-to/create-billing-account).
 

@@ -3,141 +3,6 @@
 Source: https://berlin.devsitetest.how/spanner/docs/reference/postgresql/overview
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/spanner/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Databases
-
-](https://berlin.devsitetest.how/docs/databases)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Spanner
-
-](https://berlin.devsitetest.how/spanner/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Reference
-
-](https://berlin.devsitetest.how/spanner/docs/apis)
-
-
-
-
-
-
-
-
-
-
-
-
-# The PostgreSQL language in Spanner 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page summarizes PostgreSQL language support in Spanner.
 
 Spanner provides PostgreSQL language support by
@@ -148,33 +13,23 @@ hints.
 
 For detailed information about this support, refer to these pages:
 
-- [Lexical structure and syntax](/spanner/docs/reference/postgresql/lexical)
-describes how to form valid PostgreSQL statements.
+- [Lexical structure and syntax](/spanner/docs/reference/postgresql/lexical) describes how to form valid PostgreSQL statements.
 
-- [Data definition (DDL)](/spanner/docs/reference/postgresql/data-definition-language)
-defines the syntax of DDL statements like `CREATE DATABASE` and `CREATE
-TABLE`.
+- [Data definition (DDL)](/spanner/docs/reference/postgresql/data-definition-language) defines the syntax of DDL statements like `CREATE DATABASE` and `CREATE TABLE`.
 
-- [Data manipulation (DML)](/spanner/docs/reference/postgresql/dml-syntax)
-defines the syntax of DML statements like `INSERT` and `UPDATE`.
+- [Data manipulation (DML)](/spanner/docs/reference/postgresql/dml-syntax) defines the syntax of DML statements like `INSERT` and `UPDATE`.
 
-- [Queries](/spanner/docs/reference/postgresql/query-syntax) defines the
-syntax of the `SELECT` statement.
+- [Queries](/spanner/docs/reference/postgresql/query-syntax) defines the syntax of the `SELECT` statement.
 
-- [Subqueries](/spanner/docs/reference/postgresql/subqueries) defines the
-syntax of subqueries.
+- [Subqueries](/spanner/docs/reference/postgresql/subqueries) defines the syntax of subqueries.
 
-- [Data types](/spanner/docs/reference/postgresql/data-types) describes the
-data types that Spanner supports.
+- [Data types](/spanner/docs/reference/postgresql/data-types) describes the data types that Spanner supports.
 
-- [Functions](/spanner/docs/reference/postgresql/functions-and-operators)
-describes the functions that Spanner supports.
+- [Functions](/spanner/docs/reference/postgresql/functions-and-operators) describes the functions that Spanner supports.
 
-- [Stored procedures](/spanner/docs/reference/postgresql/stored-procedures-pg)
-describes stored procedures that come with Spanner.
+- [Stored procedures](/spanner/docs/reference/postgresql/stored-procedures-pg) describes stored procedures that come with Spanner.
 
-- [Known issues in the PostgreSQL interface for Spanner](/spanner/docs/reference/postgresql/known-issues-postgresql-interface) describes PostgreSQL language
-features that don't work as expected.
+- [Known issues in the PostgreSQL interface for Spanner](/spanner/docs/reference/postgresql/known-issues-postgresql-interface) describes PostgreSQL language features that don't work as expected.
 
 Spanner doesn't support several open source PostgreSQL
 features, including the following:

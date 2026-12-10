@@ -3,143 +3,6 @@
 Source: https://documentation.s3ns.fr/bigtable/docs/schema-design
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/bigtable/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Databases
-
-](https://documentation.s3ns.fr/docs/databases)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Bigtable
-
-](https://documentation.s3ns.fr/bigtable/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/bigtable/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Schema design best practices
-
-
-
 An effective Bigtable schema lets you maximize read and write
 throughput, prevent hotspots, and scale your storage efficiently. Before you
 begin, review the [Bigtable overview](/bigtable/docs/overview) to understand the
@@ -163,8 +26,7 @@ model of a table, including the structure of the following table components:
 - Columns
 
 In Bigtable, schema design is driven primarily by the *queries*,
-or read requests, that you plan to send to the table. Because [reading a row
-range](/bigtable/docs/reads#row-range) is the fastest way to read your
+or read requests, that you plan to send to the table. Because [reading a row range](/bigtable/docs/reads#row-range) is the fastest way to read your
 Bigtable data, the recommendations on this page are designed to
 help you optimize for row range reads. In most cases, that means sending a query
 based on row key prefixes.
@@ -175,65 +37,29 @@ space in a short amount of time.
 
 The following general concepts apply to Bigtable schema design:
 
-- **Bigtable is a key/value store, not a relational store.** It
-does not support joins, and transactions are supported only within a single row.
+- **Bigtable is a key/value store, not a relational store.** It does not support joins, and transactions are supported only within a single row.
 
-- **Each table has an index: the row key.** Each row key must be unique. To
-create a secondary index, use a continuous materialized view. For more
-information, see [Create an asynchronous secondary index](/bigtable/docs/asynchronous-secondary-index).
+- **Each table has an index: the row key.** Each row key must be unique. To create a secondary index, use a continuous materialized view. For more information, see [Create an asynchronous secondary index](/bigtable/docs/asynchronous-secondary-index).
 
-- **Row keys sort rows lexicographically** from the lowest to the highest byte
-string. This order is big-endian (sometimes called network byte order), the
-binary equivalent of alphabetical order.
+- **Row keys sort rows lexicographically** from the lowest to the highest byte string. This order is big-endian (sometimes called network byte order), the binary equivalent of alphabetical order.
 
 - **Column families are not stored in any specific order.**
 
-- **Columns are grouped by column family and sorted in lexicographic order
-within the column family**. For example, in a column family called
-`SysMonitor` with column qualifiers of `ProcessName`, `User`, `%CPU`, `ID`,
-`Memory`, `DiskRead`, and `Priority`, Bigtable stores the columns
-in this order:
+- **Columns are grouped by column family and sorted in lexicographic order within the column family**. For example, in a column family called `SysMonitor` with column qualifiers of `ProcessName`, `User`, `%CPU`, `ID`, `Memory`, `DiskRead`, and `Priority`, Bigtable stores the columns in this order:
 
+| | | | SysMonitor | | | |
+| --- | --- | --- | --- | --- | --- | --- |
+| %CPU | DiskRead | ID | Memory | Priority | ProcessName | User |
 
+- **The intersection of a row and column can contain multiple timestamped cells.** Each cell contains a unique, timestamped version of the data for that row and column.
 
-| 
-| 
-| 
-| 
-SysMonitor | 
-| 
-|
+- **Aggregate column families contain aggregate cells.** You can create column families that contain only aggregate cells. An aggregate lets you merge new data with data already in the cell.
 
+- **All operations are atomic at the row level.** An operation affects either an entire row or none of the row.
 
+- **Ideally, both reads and writes should be distributed evenly** across the row space of a table.
 
-| 
-%CPU | 
-DiskRead | 
-ID | 
-Memory | 
-Priority | 
-ProcessName | 
-User | 
-|
-
-
-
-- **The intersection of a row and column can contain multiple timestamped
-cells.** Each cell contains a unique, timestamped version of the data for
-that row and column.
-
-- **Aggregate column families contain aggregate cells.** You can create
-column families that contain only aggregate cells. An aggregate lets you
-merge new data with data already in the cell.
-
-- **All operations are atomic at the row level.** An operation affects either
-an entire row or none of the row.
-
-- **Ideally, both reads and writes should be distributed evenly** across the
-row space of a table.
-
-- **Bigtable tables are sparse.** A column doesn't take up any
-space in a row that doesn't use the column.
+- **Bigtable tables are sparse.** A column doesn't take up any space in a row that doesn't use the column.
 
 ## Best practices
 
@@ -283,8 +109,7 @@ Bigtable has a limit of 1,000 tables per
 instance, but we recommend that you **avoid creating a large number of tables**
 for the following reasons:
 
-- Sending requests to many different tables can increase backend connection
-overhead, resulting in increased tail latency.
+- Sending requests to many different tables can increase backend connection overhead, resulting in increased tail latency.
 
 - Creating more tables doesn't improve load balancing and can increase management overhead.
 
@@ -330,11 +155,7 @@ best practice:
 
 - It takes time for Bigtable to process each cell in a row.
 
-- Each cell adds some overhead to the amount of data that's stored in your
-table and sent over the network. For example, if you're storing 1 KB (1,024
-bytes) of data, it's much more space-efficient to store that data in a
-single cell, rather than spreading the data across 1,024 cells that each
-contain 1 byte.
+- Each cell adds some overhead to the amount of data that's stored in your table and sent over the network. For example, if you're storing 1 KB (1,024 bytes) of data, it's much more space-efficient to store that data in a single cell, rather than spreading the data across 1,024 cells that each contain 1 byte.
 
 If your dataset logically requires more columns per row than
 Bigtable can process efficiently, consider storing the data as a
@@ -348,87 +169,22 @@ friendships. Each column qualifier can be the ID of a friend. Then the value for
 each column in that row can be the social circle the friend is in. In this
 example, rows might look like this:
 
-
-
-| 
-Row key | 
-Fred | 
-Gabriel | 
-Hiroshi | 
-Seo Yoon | 
-Jakob | 
-|
-
-| 
-Jose | 
-book-club | 
-work | 
-tennis | 
-| 
-| 
-|
-
-
-| 
-Sofia | 
-| 
-| 
-work | 
-school | 
-chess-club | 
-|
-
-
+| Row key | Fred | Gabriel | Hiroshi | Seo Yoon | Jakob |
+| --- | --- | --- | --- | --- | --- |
+| Jose | book-club | work | tennis | | |
+| Sofia | | | work | school | chess-club |
 
 Contrast this schema with a schema for the same data that *doesn't* treat column
 qualifiers as data and instead has the same columns in every row:
 
-
-
-| 
-Row key | 
-Friend | 
-Circle | 
-|
-
-| 
-Jose#1 | 
-Fred | 
-book-club | 
-|
-
-
-| 
-Jose#2 | 
-Gabriel | 
-work | 
-|
-
-| 
-Jose#3 | 
-Hiroshi | 
-tennis | 
-|
-
-| 
-Sofia#1 | 
-Hiroshi | 
-work | 
-|
-
-| 
-Sofia#2 | 
-Seo Yoon | 
-school | 
-|
-
-| 
-Sofia#3 | 
-Jakob | 
-chess-club | 
-|
-
-
+| Row key | Friend | Circle |
+| --- | --- | --- |
+| Jose#1 | Fred | book-club |
+| Jose#2 | Gabriel | work |
+| Jose#3 | Hiroshi | tennis |
+| Sofia#1 | Hiroshi | work |
+| Sofia#2 | Seo Yoon | school |
+| Sofia#3 | Jakob | chess-club |
 
 The second schema design causes the table to grow much faster.
 
@@ -504,16 +260,13 @@ or hash symbol. The first segment or set of contiguous segments is the row key
 prefix, and the last segment or set of contiguous segments is the row key
 suffix.
 
-
-
 Well-planned row key prefixes let you take advantage of Bigtable's
 built-in sorting order to store related data in contiguous rows. Storing related
 data in contiguous rows lets you access related data as a range of rows, rather
 than running inefficient table scans.
 
 If your data includes integers that you want to store or sort numerically,
-**pad the integers with leading zeroes.** Bigtable [stores data
-lexicographically](#general-concepts). For example, lexicographically, 3 > 20
+**pad the integers with leading zeroes.** Bigtable [stores data lexicographically](#general-concepts). For example, lexicographically, 3 > 20
 but 20 > 03. Padding the 3 with a leading zero ensures that the numbers are
 sorted numerically. This tactic is important for timestamps where range-based
 queries are used.
@@ -526,14 +279,12 @@ For example, if your application tracks mobile device data, you can have a row
 key that consists of device type, device ID, and the day the data is recorded.
 Row keys for this data might look like this:
 
-
 ```
-phone#4c410523#20200501
-phone#4c410523#20200502
-tablet#a0b81f74#20200501
-tablet#a0b81f74#20200502
+        phone#4c410523#20200501
+        phone#4c410523#20200502
+        tablet#a0b81f74#20200501
+        tablet#a0b81f74#20200502
 ```
-
 
 This row key design lets you retrieve data with a single request for:
 
@@ -556,22 +307,18 @@ a granular value**. For example, if your row key includes a continent, country,
 and city, you can create row keys that look like the following so that they
 automatically sort first by values with lower cardinality:
 
-
 ```
-asia#india#bangalore
-asia#india#mumbai
-asia#japan#osaka
-asia#japan#sapporo
-southamerica#bolivia#cochabamba
-southamerica#bolivia#lapaz
-southamerica#chile#santiago
-southamerica#chile#temuco
+        asia#india#bangalore
+        asia#india#mumbai
+        asia#japan#osaka
+        asia#japan#sapporo
+        southamerica#bolivia#cochabamba
+        southamerica#bolivia#lapaz
+        southamerica#chile#santiago
+        southamerica#chile#temuco
 ```
-
 
 #### Structured row keys
-
-
 
 If you plan to query your table using SQL, you can define *structured row keys*,
 which let you access your Bigtable data using multi-part keys,
@@ -579,8 +326,7 @@ similar to composite keys in relational databases. Defining structured row keys
 for a table lets you access specific segments of the row keys using
 GoogleSQL for Bigtable queries.
 
-Structured row keys are created automatically when you create a [continuous
-materialized view](/bigtable/docs/continuous-materialized-views). To implement
+Structured row keys are created automatically when you create a [continuous materialized view](/bigtable/docs/continuous-materialized-views). To implement
 structured row keys for a Bigtable
 table, you can create a *row key schema* that defines that data type and
 encoding of each segment the row key. Bigtable stores the row keys
@@ -592,9 +338,7 @@ Row key schemas are ignored when you query the table using the
 Bigtable Data API `ReadRows` method with a Bigtable
 client library.
 
-For more information, see [Manage row key
-schemas](/bigtable/docs/manage-row-key-schemas) and [Structured row key
-queries](/bigtable/docs/structured-row-key-queries).
+For more information, see [Manage row key schemas](/bigtable/docs/manage-row-key-schemas) and [Structured row key queries](/bigtable/docs/structured-row-key-queries).
 
 #### Row keys to avoid
 
@@ -620,7 +364,6 @@ number of nodes.
 A safer approach is to use a reversed version of the user's numeric ID, which
 spreads traffic more evenly across all of the nodes for your
 Bigtable table.
-
 
 **Frequently updated identifiers.** Avoid using a single row key to identify a
 value that must be updated frequently. For example, if you store memory-usage
@@ -686,8 +429,7 @@ You can get a reversed timestamp by subtracting the timestamp from your
 programming language's maximum value for long integers (in Java,
 `java.lang.Long.MAX_VALUE`).
 
-For information specifically about working with time series data, see [Schema
-design for time series data](/bigtable/docs/schema-design-time-series).
+For information specifically about working with time series data, see [Schema design for time series data](/bigtable/docs/schema-design-time-series).
 
 ### Multi-tenancy
 
@@ -709,16 +451,14 @@ For example, if you are storing mobile device data for customers `altostrat` and
 `altostrat` is no longer your customer, you drop all rows with the row key
 prefix `altostrat`.
 
-
 ```
-altostrat#phone#4c410523#20190501
-altostrat#phone#4c410523#20190502
-altostrat#tablet#a0b41f74#20190501
-examplepetstore#phone#4c410523#20190502
-examplepetstore#tablet#a6b81f79#20190501
-examplepetstore#tablet#a0b81f79#20190502
+        altostrat#phone#4c410523#20190501
+        altostrat#phone#4c410523#20190502
+        altostrat#tablet#a0b41f74#20190501
+        examplepetstore#phone#4c410523#20190502
+        examplepetstore#tablet#a6b81f79#20190501
+        examplepetstore#tablet#a0b81f79#20190502
 ```
-
 
 In contrast, if you store data on behalf of each company in its own table, you
 can experience performance and scalability issues. You are also more likely to
@@ -734,9 +474,7 @@ column families are both customer data and service data, and applications that
 use them, like encryption or logging, can inadvertently expose them to users who
 shouldn't have access to private data.
 
-For more information about how service data is handled, see the [Cloud de Confiance by S3NS
-Privacy
-Notice](https://documentation.s3ns.fr/terms/cloud-privacy-notice).
+For more information about how service data is handled, see the [Cloud de Confiance by S3NS Privacy Notice](https://documentation.s3ns.fr/terms/cloud-privacy-notice).
 
 ### Domain names
 
@@ -760,25 +498,21 @@ domain names.
 To illustrate this point, consider the following domain names, automatically
 sorted in lexicographic order by Bigtable:
 
-
 ```
-drive.google.com
-en.wikipedia.org
-maps.google.com
+      drive.google.com
+      en.wikipedia.org
+      maps.google.com
 ```
-
 
 This is undesirable for the use case where you want to query all rows for the
 `google.com`. In contrast, consider the same rows where the domain names have
 been reversed:
 
-
 ```
-com.google.drive
-com.google.maps
-org.wikipedia.en
+      com.google.drive
+      com.google.maps
+      org.wikipedia.en
 ```
-
 
 In the second example, the related rows are automatically sorted in a way that
 makes it easier to retrieve them as a range of rows.
@@ -800,22 +534,13 @@ one value is more efficient, because reading a single column is faster than
 reading many individual columns. If you store data as protobuf messages, you can
 take advantage of the following Bigtable features:
 
-- Using protocol buffers to store flexible data structures reduces storage
-costs by keeping your data in place and avoiding duplication.
+- Using protocol buffers to store flexible data structures reduces storage costs by keeping your data in place and avoiding duplication.
 
-- Uploading your protobuf schema to Bigtable in schema bundles
-enables server-side querying. The schema bundle lets Bigtable
-understand and parse the structure of your serialized data during query
-execution.
+- Uploading your protobuf schema to Bigtable in schema bundles enables server-side querying. The schema bundle lets Bigtable understand and parse the structure of your serialized data during query execution.
 
-- Using GoogleSQL to query and filter individual fields within your
-protobuf messages directly in Bigtable is fast and efficient.
-By deserializing the data on the server-side, you can perform granular
-queries and projections without the need to transfer the entire protobuf
-object to your client.
+- Using GoogleSQL to query and filter individual fields within your protobuf messages directly in Bigtable is fast and efficient. By deserializing the data on the server-side, you can perform granular queries and projections without the need to transfer the entire protobuf object to your client.
 
-- Using BigQuery external tables to analyze protobuf
-data stored in Bigtable lets you simplify your analytics.
+- Using BigQuery external tables to analyze protobuf data stored in Bigtable lets you simplify your analytics.
 
 For more information, see [Create and manage protobuf schemas](/bigtable/docs/create-manage-protobuf-schemas)
 and [Create and manage Avro schemas](/bigtable/docs/create-manage-avro-schemas) ([Preview](/products#product-launch-stages)).
@@ -826,8 +551,7 @@ and [Create and manage Avro schemas](/bigtable/docs/create-manage-avro-schemas) 
 
 - [Review the steps involved in planning a schema](/bigtable/docs/schema-design-steps)
 
-- [Learn the types of write requests that you can send to
-Bigtable](/bigtable/docs/writes)
+- [Learn the types of write requests that you can send to Bigtable](/bigtable/docs/writes)
 
 - [Implement counters by using aggregate cells](/bigtable/docs/aggregates)
 

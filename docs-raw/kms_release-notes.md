@@ -3,207 +3,33 @@
 Source: https://berlin.devsitetest.how/kms/docs/release-notes
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/kms/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Security
-
-](https://berlin.devsitetest.how/docs/security)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud KMS
-
-](https://berlin.devsitetest.how/kms/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Resources
-
-](https://berlin.devsitetest.how/kms/docs/resources)
-
-
-
-
-
-
-
-
-
-
-
-
-# Cloud KMS release notes 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page documents production updates to Cloud Key Management Service. You can
 periodically check this page for announcements about new or updated features,
 bug fixes, known issues, and deprecated functionality.
 
 **Current version: v1**
 
-
-
-
-
-
-
 You can see the latest product updates for all of Google Cloud Dedicated in Germany on the
-[
-Google Cloud Dedicated](/release-notes) page, browse and filter all release notes in the
+[Google Cloud Dedicated](/release-notes) page, browse and filter all release notes in the
 [Google Cloud Dedicated console](https://console.cloud.berlin-build0.goog/release-notes),
 or programmatically access release notes in
 [BigQuery](https://console.cloud.berlin-build0.goog/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table).
 
-
-
-
-
-
-
-
-
-
-
-
-
 To get the latest product updates delivered to you, add the URL of this page to your
-[feed
-reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
+[feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://berlin.devsitetest.how/feeds/kms-release-notes.xml) directly.
-
-
-
-
-
-
-
-
 
 ## August 24, 2026
 
-
-Feature 
-
+Feature
 
 Cloud KMS supports deleting key rings in General Availability.
 
-For more information about deleting Cloud KMS resources, see [Delete Cloud KMS
-resources](/kms/docs/delete-kms-resources). 
-
+For more information about deleting Cloud KMS resources, see [Delete Cloud KMS resources](/kms/docs/delete-kms-resources).
 
 ## August 06, 2026
 
-
-Feature 
-
+Feature
 
 **Preview:** Cloud KMS supports quantum-safe key import. You can use the
 following quantum-safe import methods:
@@ -214,16 +40,11 @@ following quantum-safe import methods:
 
 - `HPKE_KEM_ML_KEM_1024_HKDF_SHA256_AES_256_GCM`
 
-For more information about quantum-safe key import, see [Quantum-safe key
-import](/kms/docs/quantum-safe-key-import).
-
-
+For more information about quantum-safe key import, see [Quantum-safe key import](/kms/docs/quantum-safe-key-import).
 
 ## July 16, 2026
 
-
-Feature 
-
+Feature
 
 Cloud KMS supports the following post-quantum computing (PQC) signing algorithms
 in General Availability:
@@ -244,18 +65,12 @@ in General Availability:
 
 - `PQ_SIGN_SLH_DSA_SHA2_128S`
 
-For more information about supported algorithms, see [PQC signing
-algorithms](/kms/docs/algorithms#pqc_signing_algorithms). For more information
-about PQC signing, see [Post-quantum cryptography (PQC) digital
-signature](/kms/docs/digital-signatures#pqc).
-
-
+For more information about supported algorithms, see [PQC signing algorithms](/kms/docs/algorithms#pqc_signing_algorithms). For more information
+about PQC signing, see [Post-quantum cryptography (PQC) digital signature](/kms/docs/digital-signatures#pqc).
 
 ## February 21, 2025
 
-
-Feature 
-
+Feature
 
 Cloud KMS now supports the following post-quantum computing (PQC) algorithms for digital signatures in Public Preview:
 
@@ -271,23 +86,15 @@ To [Retrieve a public key](/kms/docs/retrieve-public-key) for a PQC key, you mus
 
 For more information about PQC algorithms, see [PQC signing algorithms](/kms/docs/algorithms#pqc_signing_algorithms). For more information about PQC digital signatures, see [Post-quantum cryptography (PQC) digital signature](/kms/docs/digital-signatures#pqc).
 
-
-
 ## October 18, 2024
 
-
-Feature 
-
+Feature
 
 You can now use custom constraints with Organization Policy to provide more granular control over specific fields for some Cloud KMS resources. For more information, see [Create custom organization policy constraints for Cloud KMS](/kms/docs/custom-org-policies).
 
-
-
 ## June 14, 2024
 
-
-Change 
-
+Change
 
 As previously announced, Cloud KMS has changed the default duration of the scheduled for destruction period from 24 hours to 30 days.
 

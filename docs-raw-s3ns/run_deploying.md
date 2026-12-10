@@ -3,142 +3,6 @@
 Source: https://documentation.s3ns.fr/run/docs/deploying
 Last updated: 2026-12-05
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/run/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Application hosting
-
-](https://documentation.s3ns.fr/docs/application-hosting)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Run
-
-](https://documentation.s3ns.fr/run/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/run/docs/overview/what-is-cloud-run)
-
-
-
-
-
-
-
-
-
-
-
-
-# Deploy container images to Cloud Run services 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud Run lets you run scalable containerized apps through container
 image deployments. When you deploy a container image to run a new service or a
 new revision of an existing service, Cloud Run imports the
@@ -146,8 +10,7 @@ container image. Cloud Run keeps this copy while a serving
 revision uses it, so new Cloud Run instances start without
 pulling the image from your container repository.
 
-For a guided walkthrough of deploying a new service, see the [Deploy a sample
-container quickstart](/run/docs/quickstarts/deploy-container).
+For a guided walkthrough of deploying a new service, see the [Deploy a sample container quickstart](/run/docs/quickstarts/deploy-container).
 
 ## Before you start
 
@@ -155,137 +18,19 @@ If you are under a domain restriction organization policy [restricting](/resourc
 
 ### Required roles
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 To get the permissions that
 you need to deploy Cloud Run services,
 
 ask your administrator to grant you the
 following IAM roles:
 
+- [Cloud Run Developer](/iam/docs/roles-permissions/run#run.developer) (`roles/run.developer`) on the Cloud Run service
 
+- [Service Account User](/iam/docs/roles-permissions/iam#iam.serviceAccountUser) (`roles/iam.serviceAccountUser`) on the service identity
 
+- [Artifact Registry Reader](/iam/docs/roles-permissions/artifactregistry#artifactregistry.reader) (`roles/artifactregistry.reader`) on the Artifact Registry repository of the deployed container image
 
-
-
-
-
-
-
-
-
-
-- [Cloud Run Developer ](/iam/docs/roles-permissions/run#run.developer) (`roles/run.developer`)
-on the Cloud Run service
-
-
-- [Service Account User ](/iam/docs/roles-permissions/iam#iam.serviceAccountUser) (`roles/iam.serviceAccountUser`)
-on the service identity
-
-
-- [Artifact Registry Reader ](/iam/docs/roles-permissions/artifactregistry#artifactregistry.reader) (`roles/artifactregistry.reader`)
-on the Artifact Registry repository of the deployed container image
-
-
-
-
-- 
-If you are using a cross-project service account to deploy a service:
-[Service Account Token Creator ](/iam/docs/roles-permissions/iam#iam.serviceAccountTokenCreator) (`roles/iam.serviceAccountTokenCreator`)
-on the service identity
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- If you are using a cross-project service account to deploy a service: [Service Account Token Creator](/iam/docs/roles-permissions/iam#iam.serviceAccountTokenCreator) (`roles/iam.serviceAccountTokenCreator`) on the service identity
 
 For a list of IAM roles and permissions that are associated with
 Cloud Run, see
@@ -327,242 +72,124 @@ Deploying to a service for the first time creates its first revision. Note that
 revisions are immutable. If you deploy from a container image tag, it will be
 resolved to a digest and the revision will always serve this particular digest.
 
-
-
 ### Console
 
 To deploy a container image:
 
-- 
+- In the Cloud de Confiance console, go to the Cloud Run page: [Go to Cloud Run](https://console.cloud.s3nscloud.fr/run)
 
-In the Cloud de Confiance console, go to the Cloud Run page:
+- Click **Deploy container** to display the **Create service** form.
 
-[Go to Cloud Run](https://console.cloud.s3nscloud.fr/run) 
+- Enter a service name. Service names must be 49 characters or less and must be unique per region and project. A service name cannot be changed later and is publicly visible.
 
-- 
+- In the **Region** field, use the default value.
 
-Click **Deploy container** to display the **Create service** form.
+- Under **Authentication**, configure the following:
 
-- 
+  - If you are creating a public API or website, select **Allow public access**. Selecting this assigns the IAM Invoker role to the special identifier `allUser`. You can [use IAM to edit this setting](/run/docs/securing/authenticating#service-to-service) later after you create the service.
 
-Enter a service name. Service names must be 49 characters
-or less and must be unique per region and project. A
-service name cannot be changed later and is publicly visible.
+  - If you want a secure service protected by authentication, select **Require authentication**.
 
-- 
+- Set [billing](/run/docs/configuring/billing-settings) as needed.
 
-In the **Region** field, use the
-default value.
+- Under **Service scaling**, if you use the default Cloud Run [autoscaling](/run/docs/about-instance-autoscaling), optionally specify the [minimum](/run/docs/configuring/min-instances) and [maximum](/run/docs/configuring/max-instances) instances, or configure [scaling controls](/run/docs/configuring/scaling-controls). If you use [manual scaling](/run/docs/configuring/services/manual-scaling), specify the number of instances for the service.
 
-- 
+- Set the [**Ingress**](/run/docs/securing/ingress) settings in the form as needed.
 
-Under **Authentication**, configure the following:
+- Click **Containers, Networking, Security** to set other optional settings in the appropriate tabs:
 
-- If you are creating a public API or website, select
-**Allow public access**. Selecting this assigns the
-IAM Invoker role to the special identifier `allUser`. You can
-[use IAM to edit this setting](/run/docs/securing/authenticating#service-to-service)
-later after you create the service.
+  - [Concurrency](/run/docs/configuring/concurrency)
 
-- If you want a secure service protected by authentication, select
-**Require authentication**.
+  - [Container configuration](/run/docs/configuring/services/containers)
 
-- 
+  - [CPU limits](/run/docs/configuring/services/cpu)
 
-Set [billing](/run/docs/configuring/billing-settings) as needed.
+  - [Memory limits](/run/docs/configuring/services/memory-limits)
 
-- 
+  - [Request timeout](/run/docs/configuring/request-timeout)
 
-Under **Service scaling**, if you use the default Cloud Run
-[autoscaling](/run/docs/about-instance-autoscaling), optionally specify
-the [minimum](/run/docs/configuring/min-instances) and
-[maximum](/run/docs/configuring/max-instances) instances, or configure
-[scaling controls](/run/docs/configuring/scaling-controls).
-If you use [manual scaling](/run/docs/configuring/services/manual-scaling),
-specify the number of instances for the service.
+  - [Secrets](/run/docs/configuring/services/secrets)
 
-- 
+  - [Environment variables](/run/docs/configuring/services/environment-variables)
 
-Set the [**Ingress**](/run/docs/securing/ingress) settings in the
-form as needed.
+  - [Execution environment](/run/docs/configuring/execution-environments)
 
-- 
+  - [HTTP/2](/run/docs/configuring/http2)
 
-Click **Containers, Networking, Security** to set other optional settings in
-the appropriate tabs:
+  - [Service accounts](/run/docs/configuring/services/service-identity)
 
-- [Concurrency](/run/docs/configuring/concurrency)
+  - [Cloud SQL connections](/run/docs/configuring/connect-cloudsql)
 
-- [Container configuration](/run/docs/configuring/services/containers)
+  - [VPC connection](/run/docs/configuring/connecting-vpc)
 
-- [CPU limits](/run/docs/configuring/services/cpu)
+- When you are finished configuring your service, click **Create** to deploy the image to Cloud Run and wait for the deployment to finish.
 
-- [Memory limits](/run/docs/configuring/services/memory-limits)
-
-- [Request timeout](/run/docs/configuring/request-timeout)
-
-- [Secrets](/run/docs/configuring/services/secrets)
-
-- [Environment variables](/run/docs/configuring/services/environment-variables)
-
-- [Execution environment](/run/docs/configuring/execution-environments)
-
-- [HTTP/2](/run/docs/configuring/http2)
-
-- [Service accounts](/run/docs/configuring/services/service-identity)
-
-- [Cloud SQL connections](/run/docs/configuring/connect-cloudsql)
-
-- [VPC connection](/run/docs/configuring/connecting-vpc)
-
-- 
-
-When you are finished configuring your service, click **Create** to
-deploy the image to Cloud Run and wait for the deployment to finish.
-
-- 
-
-Click the displayed URL link to open the unique and stable
-endpoint of your deployed service.
-
-
+- Click the displayed URL link to open the unique and stable endpoint of your deployed service.
 
 ### gcloud
 
-- 
+- In the Cloud de Confiance console, activate Cloud Shell. [Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true) At the bottom of the Cloud de Confiance console, a [Cloud Shell](/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
+- To deploy a container image:
 
-
-
-
-
-
-In the Cloud de Confiance console, activate Cloud Shell.
-
-
-
-[Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true)
-
-
-
-At the bottom of the Cloud de Confiance console, a
-[Cloud Shell](/shell/docs/how-cloud-shell-works)
-session starts and displays a command-line prompt. Cloud Shell is a shell environment
-with the Google Cloud CLI
-already installed and with values already set for
-your current project. It can take a few seconds for the session to initialize.
-
-
-
-
-
-
-
-- 
-
-To deploy a container image:
-
-- 
-
-Run the following command:
+  - Run the following command:
 
 ```
-gcloud run deploy SERVICE --image IMAGE_URL 
+gcloud run deploy SERVICE --image IMAGE_URL
 ```
-
 
 Replace the following:
 
-- SERVICE : the name of the service you want to
-deploy to. Service names must be 49 characters
-or less and must be unique per region and project. If the service does
-not exist yet, this command creates the
-service during the deployment. You can omit this parameter entirely,
-but you will be prompted for the service name if you omit it.
+    - SERVICE: the name of the service you want to deploy to. Service names must be 49 characters or less and must be unique per region and project. If the service does not exist yet, this command creates the service during the deployment. You can omit this parameter entirely, but you will be prompted for the service name if you omit it.
 
-- ` IMAGE_URL `: a reference to the container image, for
-example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry,
-the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must
-already be created. The URL follows the format of ` LOCATION -docker.pkg.dev/ PROJECT_ID / REPO_NAME / PATH : TAG `
-. Note that if you don't supply the `--image`
-flag, the deploy command will attempt to [deploy from source code](/run/docs/deploying-source-code).
+    - `IMAGE_URL`: a reference to the container image, for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry, the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must already be created. The URL follows the format of `LOCATION-docker.pkg.dev/PROJECT_ID/REPO_NAME/PATH:TAG` . Note that if you don't supply the `--image` flag, the deploy command will attempt to [deploy from source code](/run/docs/deploying-source-code).
 
-If you are creating a
-public API or website, allow public access of
-your service using the `--allow-unauthenticated` flag. This
-[assigns the **Cloud Run Invoker** IAM role](/run/docs/securing/managing-access#making_a_service_public)
-to `allUsers`. You can also specify `--no-allow-unauthenticated` to
-disallow public access. If you omit either of these
-flags, you are prompted to confirm when the `deploy` command runs.
+If you are creating a public API or website, allow public access of your service using the `--allow-unauthenticated` flag. This [assigns the **Cloud Run Invoker** IAM role](/run/docs/securing/managing-access#making_a_service_public) to `allUsers`. You can also specify `--no-allow-unauthenticated` to disallow public access. If you omit either of these flags, you are prompted to confirm when the `deploy` command runs.
 
-- 
+  - Wait for the deployment to finish. Upon successful completion, a success message is displayed along with the URL of the deployed service.
 
-Wait for the deployment to finish. Upon successful completion, a success
-message is displayed along with the URL of the deployed service.
-
-*Note that to deploy to a different location* from the one you set using the
-`run/region` `gcloud` properties, use:
-
+*Note that to deploy to a different location* from the one you set using the `run/region` `gcloud` properties, use:
 
 ```
-gcloud run deploy SERVICE --region REGION 
+gcloud run deploy SERVICE --region REGION
 ```
-
-
-
 
 ### YAML
 
 You can store your service specification in a `YAML` file and then
 deploy it using the gcloud CLI.
 
-- 
-
-Create a new `service.yaml` file with the following content:
-
+- Create a new `service.yaml` file with the following content:
 
 ```
-apiVersion : serving.knative.dev/v1 
-kind : Service 
-metadata : 
-name : SERVICE 
-spec : 
-template : 
-spec : 
-containers : 
-- image : IMAGE 
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: SERVICE
+spec:
+  template:
+    spec:
+      containers:
+      - image: IMAGE
 ```
-
 
 Replace the following:
 
-- SERVICE : the name of your Cloud Run service.
-Service names must be 49 characters
-or less and must be unique per region and project.
+  - SERVICE: the name of your Cloud Run service. Service names must be 49 characters or less and must be unique per region and project.
 
-- IMAGE : the URL of your container image.
+  - IMAGE: the URL of your container image.
 
-You can also specify more configuration such as environment variables or
-memory limits.
+You can also specify more configuration such as environment variables or memory limits.
 
-- 
-
-Deploy the new service using the following command:
-
+- Deploy the new service using the following command:
 
 ```
-gcloud run services replace service.yaml 
+gcloud run services replace service.yaml
 ```
-
 
 The `gcloud run services replace` command defaults to using the `service.yaml` file if present.
 
-- 
-
-Optionally, [make your service public](/run/docs/authenticating/public)
-if you want to allow unauthenticated access to the service.
-
-
+- Optionally, [make your service public](/run/docs/authenticating/public) if you want to allow unauthenticated access to the service.
 
 ### Terraform
 
@@ -573,53 +200,44 @@ Add the following to a
 [`google_cloud_run_v2_service`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloud_run_v2_service)
 resource in your Terraform configuration:
 
-
 ```
-provider "google" { 
-project = " PROJECT-ID " 
-} 
+  provider "google" {
+    project = "PROJECT-ID"
+  }
 
-resource "google_cloud_run_v2_service" "default" { 
-name = " SERVICE " 
-location = " REGION " 
-client = "terraform" 
+  resource "google_cloud_run_v2_service" "default" {
+    name     = "SERVICE"
+    location = "REGION"
+    client   = "terraform"
 
-template { 
-containers { 
-image = " IMAGE_URL " 
-} 
-} 
-} 
+    template {
+      containers {
+        image = "IMAGE_URL"
+      }
+    }
+  }
 
-resource "google_cloud_run_v2_service_iam_member" "noauth" { 
-location = google_cloud_run_v2_service.default.location 
-name = google_cloud_run_v2_service.default.name 
-role = "roles/run.invoker" 
-member = "allUsers" 
-} 
+  resource "google_cloud_run_v2_service_iam_member" "noauth" {
+    location = google_cloud_run_v2_service.default.location
+    name     = google_cloud_run_v2_service.default.name
+    role     = "roles/run.invoker"
+    member   = "allUsers"
+  }
 ```
-
 
 Replace the following:
 
-- PROJECT-ID : the Cloud de Confiance project ID
+- PROJECT-ID: the Cloud de Confiance project ID
 
-- REGION : the Cloud de Confiance region
+- REGION: the Cloud de Confiance region
 
-- SERVICE : the name of your Cloud Run service. Service
-names must be 49 characters or less and must be unique per region
-and project.
+- SERVICE: the name of your Cloud Run service. Service names must be 49 characters or less and must be unique per region and project.
 
-- ` IMAGE_URL `: a reference to the container image, for
-example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry,
-the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must
-already be created. The URL follows the format of ` LOCATION -docker.pkg.dev/ PROJECT_ID / REPO_NAME / PATH : TAG `
+- `IMAGE_URL`: a reference to the container image, for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry, the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must already be created. The URL follows the format of `LOCATION-docker.pkg.dev/PROJECT_ID/REPO_NAME/PATH:TAG`
 
 This configuration allows public access (the equivalent of `--allow-unauthenticated`).
 To make the service private, remove the `google_cloud_run_v2_service_iam_member`
 stanza.
-
-
 
 ### Client libraries
 
@@ -639,8 +257,6 @@ To deploy a new service from code:
 
 - [.NET](/dotnet/docs/reference/Google.Cloud.Run.V2/latest/Google.Cloud.Run.V2.ServicesClient#Google_Cloud_Run_V2_ServicesClient_CreateService_Google_Api_Gax_ResourceNames_LocationName_Google_Cloud_Run_V2_Service_System_String_Google_Api_Gax_Grpc_CallSettings_)
 
-
-
 ### REST API
 
 To deploy a new service, send a `POST` HTTP request to
@@ -648,45 +264,25 @@ the Cloud Run Admin API [`service` endpoint](/run/docs/reference/rest/v2/project
 
 For example, using `curl`:
 
-
 ```
-curl -H "Content-Type: application/json" \ 
--H "Authorization: Bearer ACCESS_TOKEN " \ 
--X POST \ 
--d '{template: {containers: [{image: " IMAGE_URL "}]}}' \ 
-https://run.googleapis.com/v2/projects/ PROJECT_ID /locations/ REGION /services?serviceId = SERVICE 
+curl -H "Content-Type: application/json" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -X POST \
+  -d '{template: {containers: [{image: "IMAGE_URL"}]}}' \
+  https://run.googleapis.com/v2/projects/PROJECT_ID/locations/REGION/services?serviceId=SERVICE
 ```
-
 
 Replace the following:
 
-- ACCESS_TOKEN : a valid access token for an account that
-has the [IAM permissions to deploy services](/run/docs/reference/iam/permissions).
-For example, if you are logged into gcloud, you can retrieve an
-access token using `gcloud auth print-access-token`.
-From within a Cloud Run container instance, you can retrieve
-an access token using the [container instance metadata server](/run/docs/container-contract#metadata-server).
+- ACCESS_TOKEN: a valid access token for an account that has the [IAM permissions to deploy services](/run/docs/reference/iam/permissions). For example, if you are logged into gcloud, you can retrieve an access token using `gcloud auth print-access-token`. From within a Cloud Run container instance, you can retrieve an access token using the [container instance metadata server](/run/docs/container-contract#metadata-server).
 
-- ` IMAGE_URL `: a reference to the container image, for
-example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry,
-the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must
-already be created. The URL follows the format of ` LOCATION -docker.pkg.dev/ PROJECT_ID / REPO_NAME / PATH : TAG `
-.
+- `IMAGE_URL`: a reference to the container image, for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry, the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must already be created. The URL follows the format of `LOCATION-docker.pkg.dev/PROJECT_ID/REPO_NAME/PATH:TAG` .
 
-- SERVICE : the name of the service you want to deploy to.
-Service names must be 49 characters or less and must be unique per region
-and project.
+- SERVICE: the name of the service you want to deploy to. Service names must be 49 characters or less and must be unique per region and project.
 
-- REGION : the Cloud de Confiance region of the service.
+- REGION: the Cloud de Confiance region of the service.
 
-- PROJECT-ID : the Cloud de Confiance project ID.
-
-
-
-
-
-
-
+- PROJECT-ID: the Cloud de Confiance project ID.
 
 ### Cloud Run locations
 
@@ -698,8 +294,7 @@ managed by Google to be redundantly available across
 Meeting your latency, availability, or durability requirements are primary
 factors for selecting the region where your Cloud Run services are run.
 You can generally select the region nearest to your users but you should consider
-the location of the [other Cloud de Confiance
-products](https://documentation.s3ns.fr/about/locations/#locations) that are used by your Cloud Run service.
+the location of the [other Cloud de Confiance products](https://documentation.s3ns.fr/about/locations/#locations) that are used by your Cloud Run service.
 Using Cloud de Confiance products together across multiple locations can affect
 your service's latency as well as cost.
 
@@ -707,182 +302,97 @@ Cloud Run is available in the following regions:
 
 #### Subject to [Tier 1 pricing](https://documentation.s3ns.fr/run/pricing#tables)
 
+- `africa-south1` (Johannesburg)
 
-- `africa-south1` (Johannesburg) 
+- `asia-east1` (Taiwan)
 
+- `asia-northeast1` (Tokyo)
 
-- `asia-east1` (Taiwan) 
+- `asia-northeast2` (Osaka)
 
+- `asia-south1` (Mumbai, India)
 
-- `asia-northeast1` (Tokyo) 
+- `asia-southeast3` (Bangkok)
 
+- `europe-north1` (Finland) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `asia-northeast2` (Osaka) 
+- `europe-north2` (Stockholm) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `europe-southwest1` (Madrid) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `asia-south1` (Mumbai, India) 
+- `europe-west1` (Belgium) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `europe-west4` (Netherlands) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `asia-southeast3` (Bangkok) 
+- `europe-west8` (Milan) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `europe-west9` (Paris) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `europe-north1` (Finland) 
+- `me-west1` (Tel Aviv)
 
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
+- `northamerica-south1` (Mexico)
 
+- `us-central1` (Iowa) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `europe-north2` (Stockholm) 
+- `us-east1` (South Carolina)
 
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
+- `us-east4` (Northern Virginia)
 
+- `us-east5` (Columbus)
 
-- `europe-southwest1` (Madrid) 
+- `us-south1` (Dallas) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west1` (Belgium) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west4` (Netherlands) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west8` (Milan) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west9` (Paris) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `me-west1` (Tel Aviv) 
-
-
-- `northamerica-south1` (Mexico) 
-
-
-- `us-central1` (Iowa) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `us-east1` (South Carolina) 
-
-
-- `us-east4` (Northern Virginia) 
-
-
-- `us-east5` (Columbus) 
-
-
-- `us-south1` (Dallas) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `us-west1` (Oregon) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
+- `us-west1` (Oregon) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
 #### Subject to [Tier 2 pricing](https://documentation.s3ns.fr/run/pricing#tables)
 
+- `asia-east2` (Hong Kong)
 
-- `asia-east2` (Hong Kong) 
+- `asia-northeast3` (Seoul, South Korea)
 
+- `asia-southeast1` (Singapore)
 
-- `asia-northeast3` (Seoul, South Korea) 
+- `asia-southeast2` (Jakarta)
 
+- `asia-south2` (Delhi, India)
 
-- `asia-southeast1` (Singapore) 
+- `australia-southeast1` (Sydney)
 
+- `australia-southeast2` (Melbourne)
 
-- `asia-southeast2` (Jakarta) 
+- `europe-central2` (Warsaw, Poland) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `europe-west10` (Berlin)
 
-- `asia-south2` (Delhi, India) 
+- `europe-west12` (Turin) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `europe-west2` (London, UK) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `australia-southeast1` (Sydney) 
+- `europe-west3` (Frankfurt, Germany)
 
+- `europe-west6` (Zurich, Switzerland) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `australia-southeast2` (Melbourne) 
+- `me-central1` (Doha)
 
+- `me-central2` (Dammam)
 
-- `europe-central2` (Warsaw, Poland) 
+- `northamerica-northeast1` (Montreal) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
+- `northamerica-northeast2` (Toronto) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `southamerica-east1` (Sao Paulo, Brazil) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `europe-west10` (Berlin) 
+- `southamerica-west1` (Santiago, Chile) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `us-west2` (Los Angeles)
 
-- `europe-west12` (Turin) 
+- `us-west3` (Salt Lake City)
 
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west2` (London, UK) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west3` (Frankfurt, Germany) 
-
-
-- `europe-west6` (Zurich, Switzerland) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `me-central1` (Doha) 
-
-
-- `me-central2` (Dammam) 
-
-
-- `northamerica-northeast1` (Montreal) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `northamerica-northeast2` (Toronto) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `southamerica-east1` (Sao Paulo, Brazil) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `southamerica-west1` (Santiago, Chile) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `us-west2` (Los Angeles) 
-
-
-- `us-west3` (Salt Lake City) 
-
-
-- `us-west4` (Las Vegas) 
+- `us-west4` (Las Vegas)
 
 If you already created a Cloud Run service, you can view the
 region in the Cloud Run dashboard in the
 [Cloud de Confiance console](https://console.cloud.s3nscloud.fr/run).
-
-
-
-OK 
-
-
 
 ## Deploy a new revision of an existing service
 
@@ -897,202 +407,118 @@ The container image is imported by Cloud Run when deployed.
 Cloud Run keeps this copy of the container image as long as it is used
 by a serving revision.
 
-
-
 ### Console
 
 To deploy a new revision of an existing service:
 
-- 
+- In the Cloud de Confiance console, go to the Cloud Run **Services** page: [Go to Cloud Run](https://console.cloud.s3nscloud.fr/run/services)
 
-In the Cloud de Confiance console, go to the Cloud Run **Services** page:
+- Click the service you want to update in the services list.
 
-[Go to Cloud Run](https://console.cloud.s3nscloud.fr/run/services) 
+- In the **Containers** tab, you can configure the following:
 
-- 
+  - [Memory limits](/run/docs/configuring/services/memory-limits) and [CPU limits](/run/docs/configuring/services/cpu)
 
-Click the service you want to update in the services list.
+  - [Ephemeral disks](/run/docs/configuring/services/ephemeral-disk)
 
-- 
+  - [GPUs](/run/docs/configuring/services/gpu)
 
-In the **Containers** tab, you can configure the following:
+  - [Health checks](/run/docs/configuring/healthchecks)
 
-- [Memory limits](/run/docs/configuring/services/memory-limits)
-and [CPU limits](/run/docs/configuring/services/cpu)
+  - [Environment variables](/run/docs/configuring/services/environment-variables) and [secrets](/run/docs/configuring/services/secrets)
 
-- [Ephemeral disks](/run/docs/configuring/services/ephemeral-disk)
+  - [Volumes](/run/docs/configuring/services/cloud-storage-volume-mounts)
 
-- [GPUs](/run/docs/configuring/services/gpu)
+  - [Cloud SQL connections](/sql/docs/mysql/connect-run)
 
-- [Health checks](/run/docs/configuring/healthchecks)
+  - [Execution environment](/run/docs/configuring/execution-environments)
 
-- [Environment variables](/run/docs/configuring/services/environment-variables)
-and [secrets](/run/docs/configuring/services/secrets)
+- In the **Networking** tab, you can configure the following:
 
-- [Volumes](/run/docs/configuring/services/cloud-storage-volume-mounts)
+  - [Ingress and disabling the default URL](/run/docs/securing/ingress)
 
-- [Cloud SQL connections](/sql/docs/mysql/connect-run)
+  - [Cloud Service Mesh](/run/docs/configuring/cloud-service-mesh)
 
-- [Execution environment](/run/docs/configuring/execution-environments)
+  - [VPC connection](/run/docs/configuring/connecting-vpc)
 
-- 
+  - [HTTP/2](/run/docs/configuring/http2) and [session affinity](/run/docs/configuring/session-affinity)
 
-In the **Networking** tab, you can configure the following:
+- In the **Security** tab, you can configure the following:
 
-- [Ingress and disabling the default URL](/run/docs/securing/ingress)
+  - [Authentication](/run/docs/authenticating/overview) preferences
 
-- [Cloud Service Mesh](/run/docs/configuring/cloud-service-mesh)
+  - [Service accounts](/run/docs/configuring/services/service-identity)
 
-- [VPC connection](/run/docs/configuring/connecting-vpc)
+  - [Binary Authorization](/run/docs/securing/binary-authorization)
 
-- [HTTP/2](/run/docs/configuring/http2) and
-[session affinity](/run/docs/configuring/session-affinity)
+  - [Customer KMS keys](/run/docs/securing/using-cmek)
 
-- 
+  - [Cloud Run Threat Detection](/run/docs/securing/cloud-run-threat-detection)
 
-In the **Security** tab, you can configure the following:
+- In the **Scaling** tab, you can configure the following:
 
-- [Authentication](/run/docs/authenticating/overview) preferences
+  - [Autoscaling](/run/docs/about-instance-autoscaling) or [manual scaling](/run/docs/configuring/services/manual-scaling)
 
-- [Service accounts](/run/docs/configuring/services/service-identity)
+  - [Billing](/run/docs/configuring/billing-settings) preferences
 
-- [Binary Authorization](/run/docs/securing/binary-authorization)
+  - [Request timeout](/run/docs/configuring/request-timeout) and [concurrency](/run/docs/configuring/concurrency)
 
-- [Customer KMS keys](/run/docs/securing/using-cmek)
-
-- [Cloud Run Threat Detection](/run/docs/securing/cloud-run-threat-detection)
-
-- 
-
-In the **Scaling** tab, you can configure the following:
-
-- [Autoscaling](/run/docs/about-instance-autoscaling) or
-[manual scaling](/run/docs/configuring/services/manual-scaling)
-
-- [Billing](/run/docs/configuring/billing-settings) preferences
-
-- [Request timeout](/run/docs/configuring/request-timeout) and
-[concurrency](/run/docs/configuring/concurrency)
-
-- 
-
-Click **View diff & redeploy**, then **Deploy changes** to deploy your
-changes.
-
-
+- Click **View diff & redeploy**, then **Deploy changes** to deploy your changes.
 
 ### gcloud
 
-- 
+- In the Cloud de Confiance console, activate Cloud Shell. [Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true) At the bottom of the Cloud de Confiance console, a [Cloud Shell](/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
+- To deploy a container image:
 
-
-
-
-
-
-In the Cloud de Confiance console, activate Cloud Shell.
-
-
-
-[Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true)
-
-
-
-At the bottom of the Cloud de Confiance console, a
-[Cloud Shell](/shell/docs/how-cloud-shell-works)
-session starts and displays a command-line prompt. Cloud Shell is a shell environment
-with the Google Cloud CLI
-already installed and with values already set for
-your current project. It can take a few seconds for the session to initialize.
-
-
-
-
-
-
-
-- 
-
-To deploy a container image:
-
-- 
-
-Run the command:
+  - Run the command:
 
 ```
-gcloud run deploy SERVICE --image IMAGE_URL 
+gcloud run deploy SERVICE --image IMAGE_URL
 ```
-
 
 Replace the following:
 
-- SERVICE : the name of the service you are
-deploying to. You can omit this parameter entirely, but you will be
-prompted for the service name if you omit it.
+    - SERVICE: the name of the service you are deploying to. You can omit this parameter entirely, but you will be prompted for the service name if you omit it.
 
-- ` IMAGE_URL `: a reference to the container image, for
-example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry,
-the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must
-already be created. The URL follows the format of ` LOCATION -docker.pkg.dev/ PROJECT_ID / REPO_NAME / PATH : TAG `
-.
+    - `IMAGE_URL`: a reference to the container image, for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry, the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must already be created. The URL follows the format of `LOCATION-docker.pkg.dev/PROJECT_ID/REPO_NAME/PATH:TAG` .
 
-The revision suffix is assigned automatically for new revisions. If you
-want to supply your own revision suffix, use the gcloud CLI
-parameter [--revision-suffix](/sdk/gcloud/reference/run/deploy#--revision-suffix).
+The revision suffix is assigned automatically for new revisions. If you want to supply your own revision suffix, use the gcloud CLI parameter [--revision-suffix](/sdk/gcloud/reference/run/deploy#--revision-suffix).
 
-- 
-
-Wait for the deployment to finish. Upon successful completion, a success
-message is displayed along with the URL of the deployed service.
-
-
+  - Wait for the deployment to finish. Upon successful completion, a success message is displayed along with the URL of the deployed service.
 
 ### YAML
 
 If you need to download or view the configuration of an existing service, use
 the following command to save results to a YAML file:
 
-
 ```
-gcloud run services describe SERVICE --format export > service.yaml 
+gcloud run services describe SERVICE --format export > service.yaml
 ```
-
 
 From a service configuration YAML file, modify any `spec.template` child
 attributes as needed to update revision settings, then deploy the new
 revision:
 
-
 ```
-gcloud run services replace service.yaml 
+gcloud run services replace service.yaml
 ```
-
 
 The `gcloud run services replace` command defaults to using the `service.yaml` file if present.
-
 
 ### Terraform
 
 Make sure you have set up Terraform as described in the [Deploying a new service](#service) example.
 
-- 
+- Make a change to the configuration file.
 
-Make a change to the configuration file.
-
-- 
-
-Apply the Terraform configuration:
-
+- Apply the Terraform configuration:
 
 ```
-terraform apply 
+terraform apply
 ```
-
 
 Confirm you want to apply the actions described by entering `yes`.
-
-
 
 ### Client libraries
 
@@ -1112,8 +538,6 @@ To deploy a new revision from code:
 
 - [.NET](/dotnet/docs/reference/Google.Cloud.Run.V2/latest/Google.Cloud.Run.V2.ServicesClient#Google_Cloud_Run_V2_ServicesClient_UpdateService_Google_Cloud_Run_V2_Service_Google_Api_Gax_Grpc_CallSettings_)
 
-
-
 ### REST API
 
 To deploy a new revision, send a `PATCH` HTTP request to
@@ -1121,44 +545,25 @@ the Cloud Run Admin API [`service` endpoint](/run/docs/reference/rest/v2/project
 
 For example, using `curl`:
 
-
 ```
-curl -H "Content-Type: application/json" \ 
--H "Authorization: Bearer ACCESS_TOKEN " \ 
--X PATCH \ 
--d '{template: {containers: [{image: " IMAGE_URL "}]}}' \ 
-https://run.googleapis.com/v2/projects/ PROJECT_ID /locations/ REGION /services/ SERVICE 
+curl -H "Content-Type: application/json" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -X PATCH \
+  -d '{template: {containers: [{image: "IMAGE_URL"}]}}' \
+  https://run.googleapis.com/v2/projects/PROJECT_ID/locations/REGION/services/SERVICE
 ```
-
 
 Replace the following:
 
-- ACCESS_TOKEN : a valid access token for an account that
-has the [IAM permissions to deploy revisions](/run/docs/reference/iam/permissions).
-For example, if you are logged into gcloud, you can retrieve an
-access token using `gcloud auth print-access-token`.
-From within a Cloud Run container instance, you can retrieve
-an access token using the [container instance metadata server](/run/docs/container-contract#metadata-server).
+- ACCESS_TOKEN: a valid access token for an account that has the [IAM permissions to deploy revisions](/run/docs/reference/iam/permissions). For example, if you are logged into gcloud, you can retrieve an access token using `gcloud auth print-access-token`. From within a Cloud Run container instance, you can retrieve an access token using the [container instance metadata server](/run/docs/container-contract#metadata-server).
 
-- ` IMAGE_URL `: a reference to the container image, for
-example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry,
-the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must
-already be created. The URL follows the format of ` LOCATION -docker.pkg.dev/ PROJECT_ID / REPO_NAME / PATH : TAG `
-.
+- `IMAGE_URL`: a reference to the container image, for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry, the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must already be created. The URL follows the format of `LOCATION-docker.pkg.dev/PROJECT_ID/REPO_NAME/PATH:TAG` .
 
-- SERVICE : the name of the service you are
-deploying to.
+- SERVICE: the name of the service you are deploying to.
 
-- REGION : the Cloud de Confiance region of the service.
+- REGION: the Cloud de Confiance region of the service.
 
-- PROJECT-ID : the Cloud de Confiance project ID.
-
-
-
-
-
-
-
+- PROJECT-ID: the Cloud de Confiance project ID.
 
 ### Cloud Run locations
 
@@ -1170,8 +575,7 @@ managed by Google to be redundantly available across
 Meeting your latency, availability, or durability requirements are primary
 factors for selecting the region where your Cloud Run services are run.
 You can generally select the region nearest to your users but you should consider
-the location of the [other Cloud de Confiance
-products](https://documentation.s3ns.fr/about/locations/#locations) that are used by your Cloud Run service.
+the location of the [other Cloud de Confiance products](https://documentation.s3ns.fr/about/locations/#locations) that are used by your Cloud Run service.
 Using Cloud de Confiance products together across multiple locations can affect
 your service's latency as well as cost.
 
@@ -1179,186 +583,99 @@ Cloud Run is available in the following regions:
 
 #### Subject to [Tier 1 pricing](https://documentation.s3ns.fr/run/pricing#tables)
 
+- `africa-south1` (Johannesburg)
 
-- `africa-south1` (Johannesburg) 
+- `asia-east1` (Taiwan)
 
+- `asia-northeast1` (Tokyo)
 
-- `asia-east1` (Taiwan) 
+- `asia-northeast2` (Osaka)
 
+- `asia-south1` (Mumbai, India)
 
-- `asia-northeast1` (Tokyo) 
+- `asia-southeast3` (Bangkok)
 
+- `europe-north1` (Finland) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `asia-northeast2` (Osaka) 
+- `europe-north2` (Stockholm) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `europe-southwest1` (Madrid) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `asia-south1` (Mumbai, India) 
+- `europe-west1` (Belgium) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `europe-west4` (Netherlands) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `asia-southeast3` (Bangkok) 
+- `europe-west8` (Milan) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `europe-west9` (Paris) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `europe-north1` (Finland) 
+- `me-west1` (Tel Aviv)
 
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
+- `northamerica-south1` (Mexico)
 
+- `us-central1` (Iowa) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `europe-north2` (Stockholm) 
+- `us-east1` (South Carolina)
 
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
+- `us-east4` (Northern Virginia)
 
+- `us-east5` (Columbus)
 
-- `europe-southwest1` (Madrid) 
+- `us-south1` (Dallas) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west1` (Belgium) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west4` (Netherlands) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west8` (Milan) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west9` (Paris) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `me-west1` (Tel Aviv) 
-
-
-- `northamerica-south1` (Mexico) 
-
-
-- `us-central1` (Iowa) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `us-east1` (South Carolina) 
-
-
-- `us-east4` (Northern Virginia) 
-
-
-- `us-east5` (Columbus) 
-
-
-- `us-south1` (Dallas) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `us-west1` (Oregon) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
+- `us-west1` (Oregon) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
 #### Subject to [Tier 2 pricing](https://documentation.s3ns.fr/run/pricing#tables)
 
+- `asia-east2` (Hong Kong)
 
-- `asia-east2` (Hong Kong) 
+- `asia-northeast3` (Seoul, South Korea)
 
+- `asia-southeast1` (Singapore)
 
-- `asia-northeast3` (Seoul, South Korea) 
+- `asia-southeast2` (Jakarta)
 
+- `asia-south2` (Delhi, India)
 
-- `asia-southeast1` (Singapore) 
+- `australia-southeast1` (Sydney)
 
+- `australia-southeast2` (Melbourne)
 
-- `asia-southeast2` (Jakarta) 
+- `europe-central2` (Warsaw, Poland) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `europe-west10` (Berlin)
 
-- `asia-south2` (Delhi, India) 
+- `europe-west12` (Turin) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `europe-west2` (London, UK) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `australia-southeast1` (Sydney) 
+- `europe-west3` (Frankfurt, Germany)
 
+- `europe-west6` (Zurich, Switzerland) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `australia-southeast2` (Melbourne) 
+- `me-central1` (Doha)
 
+- `me-central2` (Dammam)
 
-- `europe-central2` (Warsaw, Poland) 
+- `northamerica-northeast1` (Montreal) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
+- `northamerica-northeast2` (Toronto) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `southamerica-east1` (Sao Paulo, Brazil) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
-- `europe-west10` (Berlin) 
+- `southamerica-west1` (Santiago, Chile) [Low CO2](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
 
+- `us-west2` (Los Angeles)
 
-- `europe-west12` (Turin) 
+- `us-west3` (Salt Lake City)
 
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west2` (London, UK) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `europe-west3` (Frankfurt, Germany) 
-
-
-- `europe-west6` (Zurich, Switzerland) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `me-central1` (Doha) 
-
-
-- `me-central2` (Dammam) 
-
-
-- `northamerica-northeast1` (Montreal) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `northamerica-northeast2` (Toronto) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `southamerica-east1` (Sao Paulo, Brazil) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `southamerica-west1` (Santiago, Chile) 
-
-[Low CO 2 ](https://documentation.s3ns.fr/sustainability/region-carbon#region-picker)
-
-
-- `us-west2` (Los Angeles) 
-
-
-- `us-west3` (Salt Lake City) 
-
-
-- `us-west4` (Las Vegas) 
+- `us-west4` (Las Vegas)
 
 If you already created a Cloud Run service, you can view the
 region in the Cloud Run dashboard in the
 [Cloud de Confiance console](https://console.cloud.s3nscloud.fr/run).
 
-
-
-OK 
-
-
-
 ## Validate configuration with dry run
-
-
 
 You can validate your service configuration without deploying it or persisting
 changes by using the `--dry-run` flag.
@@ -1376,24 +693,17 @@ actions:
 
 To validate a container image deployment:
 
-
 ```
-gcloud beta run deploy SERVICE \ 
---image IMAGE_URL \ 
---dry-run
+gcloud beta run deploy SERVICE \
+    --image IMAGE_URL \
+    --dry-run
 ```
-
 
 Replace the following:
 
-- SERVICE : the name of the service you are
-deploying to.
+- SERVICE: the name of the service you are deploying to.
 
-- ` IMAGE_URL `: a reference to the container image, for
-example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry,
-the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must
-already be created. The URL follows the format of ` LOCATION -docker.pkg.dev/ PROJECT_ID / REPO_NAME / PATH : TAG `
-.
+- `IMAGE_URL`: a reference to the container image, for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry, the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must already be created. The URL follows the format of `LOCATION-docker.pkg.dev/PROJECT_ID/REPO_NAME/PATH:TAG` .
 
 ## Deploy images from other Cloud de Confiance projects
 
@@ -1407,45 +717,21 @@ For the required roles for the deployer account, see
 To grant the Cloud Run service agent the required roles, see the
 following instructions:
 
-- 
+- In the Cloud de Confiance console, open the project for your Cloud Run service. [Go to the IAM page](https://console.cloud.s3nscloud.fr/iam-admin/iam)
 
-In the Cloud de Confiance console, open the project for your
-Cloud Run service.
+- Select **Include Google-provided role grants**.
 
-[Go to the IAM page](https://console.cloud.s3nscloud.fr/iam-admin/iam) 
+- Copy the email of the Cloud Run [service agent](/iam/docs/service-agents). It has the suffix **@serverless-robot-prod.s3ns.iam.gserviceaccount.com**
 
-- 
+- Open the project that owns the container registry you want to use. [Go to the IAM page](https://console.cloud.s3nscloud.fr/iam-admin/iam)
 
-Select **Include Google-provided role grants**.
+- Click **Add** to add a new principal.
 
-- 
+- In the **New principals** field, paste in the email of the service account that you copied earlier.
 
-Copy the email of the Cloud Run [service agent](/iam/docs/service-agents).
-It has the suffix **@serverless-robot-prod.s3ns.iam.gserviceaccount.com**
+- In the *Select a role* menu, click **Artifact Registry -> Artifact Registry Reader**.
 
-- 
-
-Open the project that owns the container registry you want to use.
-
-[Go to the IAM page](https://console.cloud.s3nscloud.fr/iam-admin/iam) 
-
-- 
-
-Click **Add** to add a new principal.
-
-- 
-
-In the **New principals** field, paste in the email of the service account
-that you copied earlier.
-
-- 
-
-In the *Select a role* menu, click **Artifact Registry -> Artifact Registry Reader**.
-
-- 
-
-[Deploy the container image](#service) to the project that
-contains your Cloud Run service.
+- [Deploy the container image](#service) to the project that contains your Cloud Run service.
 
 ## Deploy images from other registries
 
@@ -1457,8 +743,7 @@ Artifact Registry remote repositories allow you to:
 
 - Deploy any public container image.
 
-- Deploy container images from private repositories that require authentication—for example,
-JFrog Artifactory or Nexus.
+- Deploy container images from private repositories that require authentication—for example, JFrog Artifactory or Nexus.
 
 Alternatively, if using an Artifact Registry remote repository is not an option,
 you can temporarily pull and push container images to [Artifact Registry](/artifact-registry/docs/overview)
@@ -1477,8 +762,6 @@ and with the ingress container using a localhost port. The localhost port used
 varies depending on the containers you are using.
 
 In the following diagram, the ingress container is communicating with the sidecar using `localhost:5000`.
-
-
 
 You can deploy up to 10 containers per instance including the ingress container.
 All containers within an instance share the same network namespace and can also
@@ -1512,8 +795,7 @@ Use cases for sidecars in a Cloud Run service include:
 
 - Application monitoring, logging and tracing
 
-- Using [Nginx](/run/docs/internet-proxy-nginx-sidecar), Envoy or Apache2 as a
-proxy in front of your application container
+- Using [Nginx](/run/docs/internet-proxy-nginx-sidecar), Envoy or Apache2 as a proxy in front of your application container
 
 - Adding authentication and authorization filters (for example, Open Policy Agent)
 
@@ -1524,180 +806,83 @@ proxy in front of your application container
 You can deploy multiple sidecars to a Cloud Run service using the
 Cloud de Confiance console, the Google Cloud CLI, YAML, or Terraform.
 
-
-
 ### Console
 
 To deploy a new service with sidecars:
 
-- 
+- In the Cloud de Confiance console, go to the Cloud Run **Services** page: [Go to Cloud Run](https://console.cloud.s3nscloud.fr/run/services)
 
-In the Cloud de Confiance console, go to the Cloud Run **Services** page:
+- Click **Deploy container** to display the **Create service** form.
 
-[Go to Cloud Run](https://console.cloud.s3nscloud.fr/run/services) 
+- Supply the service name and the URL to the ingress container image you want to deploy.
 
-- 
+- Click **Containers, Networking, Security**.
 
-Click **Deploy container** to display the **Create service** form.
+- In the **Edit container** card, configure the ingress container as needed.
 
-- 
+- Click **Add container** and configure a sidecar container you want to add alongside the ingress container. If the sidecar depends on another container in the service, indicate this in the **[Container start-up order](/run/docs/configuring/services/containers#container-ordering)** menu. Repeat this step for each sidecar container you are deploying.
 
-Supply the service name and the URL to the ingress container image
-you want to deploy.
-
-- 
-
-Click **Containers, Networking, Security**.
-
-- 
-
-In the **Edit container** card, configure the ingress container as needed.
-
-- 
-
-Click **Add container** and configure a sidecar container you want to
-add alongside the ingress container. If the sidecar depends on another
-container in the service, indicate this in the **[Container start-up order](/run/docs/configuring/services/containers#container-ordering)**
-menu. Repeat this step for each sidecar container you are deploying.
-
-- 
-
-Click **Create**.
+- Click **Create**.
 
 To configure an existing service with sidecars:
 
-- 
+- In the Cloud de Confiance console, go to the Cloud Run **Services** page: [Go to Cloud Run](https://console.cloud.s3nscloud.fr/run/services)
 
-In the Cloud de Confiance console, go to the Cloud Run **Services** page:
+- To deploy to an existing service, click the service.
 
-[Go to Cloud Run](https://console.cloud.s3nscloud.fr/run/services) 
+- Click the **Containers** tab.
 
-- 
+- Click **Add container** and configure a sidecar container you want to add alongside the ingress container. If the sidecar depends on another container in the service, indicate this in the **[Container start-up order](/run/docs/configuring/services/containers#container-ordering)** menu. Repeat this step for each sidecar container you are deploying.
 
-To deploy to an existing service, click the service.
+- Click **View diff & redeploy**.
 
-- 
+- To send all traffic to the new revision, select **Serve this revision immediately**. For a gradual rollout, clear that checkbox. This results in a deployment where no traffic is sent to the new revision. Follow the instructions for [gradual rollouts](/run/docs/rollouts-rollbacks-traffic-migration#gradual) after you deploy.
 
-Click the **Containers** tab.
-
-- 
-
-Click **Add container** and configure a sidecar container you want to
-add alongside the ingress container. If the sidecar depends on another
-container in the service, indicate this in the **[Container start-up order](/run/docs/configuring/services/containers#container-ordering)**
-menu. Repeat this step for each sidecar container you are deploying.
-
-- 
-
-Click **View diff & redeploy**.
-
-- 
-
-To send all traffic to the new revision, select **Serve this revision
-immediately**. For a gradual rollout, clear that checkbox. This results in a
-deployment where no traffic is sent to the new revision. Follow the
-instructions for
-[gradual rollouts](/run/docs/rollouts-rollbacks-traffic-migration#gradual)
-after you deploy.
-
-- 
-
-Click **Deploy changes**.
-
-
+- Click **Deploy changes**.
 
 ### gcloud
 
-- 
+- In the Cloud de Confiance console, activate Cloud Shell. [Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true) At the bottom of the Cloud de Confiance console, a [Cloud Shell](/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-
-
-
-
-
-
-In the Cloud de Confiance console, activate Cloud Shell.
-
-
-
-[Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true)
-
-
-
-At the bottom of the Cloud de Confiance console, a
-[Cloud Shell](/shell/docs/how-cloud-shell-works)
-session starts and displays a command-line prompt. Cloud Shell is a shell environment
-with the Google Cloud CLI
-already installed and with values already set for
-your current project. It can take a few seconds for the session to initialize.
-
-
-
-
-
-
-
-- 
-
-To deploy multiple containers to a service, run the following command:
-
+- To deploy multiple containers to a service, run the following command:
 
 ```
-gcloud run deploy SERVICE \ 
---container INGRESS_CONTAINER_NAME \ 
---image = ' INGRESS_IMAGE ' \ 
---port = ' CONTAINER_PORT ' \ 
---container SIDECAR_CONTAINER_NAME \ 
---image = ' SIDECAR_IMAGE ' 
+gcloud run deploy SERVICE \
+ --container INGRESS_CONTAINER_NAME \
+ --image='INGRESS_IMAGE' \
+ --port='CONTAINER_PORT' \
+ --container SIDECAR_CONTAINER_NAME \
+ --image='SIDECAR_IMAGE'
 ```
-
 
 Replace the following:
 
-- SERVICE : the name of the service you are
-deploying to. You can omit this parameter entirely, but you will be
-prompted for the service name if you omit it.
+  - SERVICE: the name of the service you are deploying to. You can omit this parameter entirely, but you will be prompted for the service name if you omit it.
 
-- INGRESS_CONTAINER_NAME : a name for the container
-receiving requests—for example `app`.
+  - INGRESS_CONTAINER_NAME: a name for the container receiving requests—for example `app`.
 
-- ` INGRESS_IMAGE `: a reference to the container image that
-should receive requests—for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`.
+  - `INGRESS_IMAGE`: a reference to the container image that should receive requests—for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`.
 
-- CONTAINER_PORT : the port where the ingress container
-listens for incoming requests. Unlike a single-container service, for a
-service containing sidecars, there is no default port for the ingress
-container. You must explicitly configure the container port for the
-ingress container and only one container can have the port exposed.
+  - CONTAINER_PORT: the port where the ingress container listens for incoming requests. Unlike a single-container service, for a service containing sidecars, there is no default port for the ingress container. You must explicitly configure the container port for the ingress container and only one container can have the port exposed.
 
-- SIDECAR_CONTAINER_NAME : a name for the sidecar
-container—for example `sidecar`.
+  - SIDECAR_CONTAINER_NAME: a name for the sidecar container—for example `sidecar`.
 
-- ` SIDECAR_IMAGE `: a reference to the sidecar
-container image
+  - `SIDECAR_IMAGE`: a reference to the sidecar container image
 
-If you want to configure each container in the deploy command, supply each
-container's configuration after the `container` parameters, for example:
-
+If you want to configure each container in the deploy command, supply each container's configuration after the `container` parameters, for example:
 
 ```
-gcloud run deploy SERVICE \ 
---container CONTAINER_1_NAME \ 
---image = ' INGRESS_IMAGE ' \ 
---set-env-vars = KEY = VALUE \ 
---port = ' CONTAINER_PORT ' \ 
---container SIDECAR_CONTAINER_NAME \ 
---image = ' SIDECAR_IMAGE ' \ 
---set-env-vars = KEY_N = VALUE_N 
+gcloud run deploy SERVICE \
+  --container CONTAINER_1_NAME \
+  --image='INGRESS_IMAGE' \
+  --set-env-vars=KEY=VALUE \
+  --port='CONTAINER_PORT' \
+  --container SIDECAR_CONTAINER_NAME \
+  --image='SIDECAR_IMAGE' \
+  --set-env-vars=KEY_N=VALUE_N
 ```
 
-
-- 
-
-Wait for the deployment to finish. Upon successful completion, a success
-message is displayed along with the URL of the deployed service.
-
-
+- Wait for the deployment to finish. Upon successful completion, a success message is displayed along with the URL of the deployed service.
 
 ### YAML
 
@@ -1705,54 +890,41 @@ These instructions show a basic YAML file for your Cloud Run
 service with sidecars. Create a file named `service.yaml` and add the
 following to it:
 
+```
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  annotations:
+  name: SERVICE
+spec:
+  template:
+    spec:
+      containers:
+      - image: INGRESS_IMAGE
+        ports:
+          - containerPort: CONTAINER_PORT
+      - image: SIDECAR_IMAGE
 
 ```
-apiVersion : serving.knative.dev/v1 
-kind : Service 
-metadata : 
-annotations : 
-name : SERVICE 
-spec : 
-template : 
-spec : 
-containers : 
-- image : INGRESS_IMAGE 
-ports : 
-- containerPort : CONTAINER_PORT 
-- image : SIDECAR_IMAGE 
-
-```
-
 
 Replace the following:
 
-- SERVICE : the name of your Cloud Run service.
-Service names must be 49 characters or less.
+- SERVICE: the name of your Cloud Run service. Service names must be 49 characters or less.
 
-- CONTAINER_PORT : the port where the ingress container
-listens for incoming requests. Unlike a single-container service, for a
-service containing sidecars, there is no default port for the ingress
-container. You must explicitly configure the container port for the
-ingress container and only one container can have the port exposed.
+- CONTAINER_PORT: the port where the ingress container listens for incoming requests. Unlike a single-container service, for a service containing sidecars, there is no default port for the ingress container. You must explicitly configure the container port for the ingress container and only one container can have the port exposed.
 
-- ` INGRESS_IMAGE `: a reference to the container image that
-should receive requests—for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`.
+- `INGRESS_IMAGE`: a reference to the container image that should receive requests—for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`.
 
-- ` SIDECAR_IMAGE `: a reference to the sidecar
-container image. You can specify multiple sidecars by adding more
-elements to the `containers` array in the YAML.
+- `SIDECAR_IMAGE`: a reference to the sidecar container image. You can specify multiple sidecars by adding more elements to the `containers` array in the YAML.
 
 After you update the YAML to include the ingress and sidecar containers,
 deploy to Cloud Run using the command:
 
-
 ```
-gcloud run services replace service.yaml 
+gcloud run services replace service.yaml
 ```
-
 
 The `gcloud run services replace` command defaults to using the `service.yaml` file if present.
-
 
 ### Terraform
 
@@ -1763,37 +935,33 @@ Add the following to a
 [`google_cloud_run_v2_service`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloud_run_v2_service)
 resource in your Terraform configuration:
 
-
 ```
-resource "google_cloud_run_v2_service" "default" { 
-name = " SERVICE " 
-location = " REGION " 
-ingress = "INGRESS_TRAFFIC_ALL" 
-template { 
-containers { 
-name = " INGRESS_CONTAINER_NAME " 
-ports { 
-container_port = CONTAINER_PORT 
-} 
-image = " INGRESS_IMAGE " 
-depends_on = [ " SIDECAR_CONTAINER_NAME " ] 
-} 
-containers { 
-name = " SIDECAR_CONTAINER_NAME " 
-image = " SIDECAR_IMAGE " 
-} 
-} 
-} 
+resource "google_cloud_run_v2_service" "default" {
+  name     = "SERVICE"
+  location = "REGION"
+  ingress = "INGRESS_TRAFFIC_ALL"
+  template {
+    containers {
+      name = "INGRESS_CONTAINER_NAME"
+      ports {
+        container_port = CONTAINER_PORT
+      }
+      image = "INGRESS_IMAGE"
+      depends_on = ["SIDECAR_CONTAINER_NAME"]
+    }
+    containers {
+      name = "SIDECAR_CONTAINER_NAME"
+      image = "SIDECAR_IMAGE"
+      }
+    }
+  }
 ```
-
 
 The CONTAINER_PORT represents the port where the ingress
 container listens for incoming requests. Unlike a single-container service,
 for a service containing sidecars, there is no default port for the ingress
 container. You must explicitly configure the container port for the
 ingress container and only one container can have the port exposed.
-
-
 
 ### Notable features available to deployments with sidecars
 
@@ -1825,24 +993,22 @@ local network.
 
 Consider this example service:
 
-
 ```
-apiVersion : serving.knative.dev/v1 
-kind : Service 
-metadata : 
-name : example 
-spec : 
-template : 
-spec : 
-containers : 
-- name : ingress 
-image : ... 
-ports : 
-- containerPort : 8080 
-- name : sidecar 
-image : ... 
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: example
+spec:
+  template:
+    spec:
+      containers:
+      - name: ingress
+        image: ...
+        ports:
+          - containerPort: 8080
+      - name: sidecar
+        image: ...
 ```
-
 
 Each instance of this service will run two containers: one named `ingress` and
 another named `sidecar`.
@@ -1913,29 +1079,20 @@ the traffic won't be routed to it.
 If it is not needed or to increase deployment speed, the deployment health check
 can be disabled:
 
-
-
 ### gcloud
 
 To disable the deployment health check, use the `--no-deploy-health-check` flag:
-
 
 ```
 gcloud run deploy --image IMAGE_URL --no-deploy-health-check
 ```
 
-
 Replace the following:
 
-- ` IMAGE_URL `: a reference to the container image, for
-example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry,
-the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must
-already be created. The URL follows the format of ` LOCATION -docker.pkg.dev/ PROJECT_ID / REPO_NAME / PATH : TAG `
-.
+- `IMAGE_URL`: a reference to the container image, for example, `us-docker.pkg.dev/cloudrun/container/hello:latest`. If you use Artifact Registry, the [repository](/artifact-registry/docs/repositories/create-repos#docker) REPO_NAME must already be created. The URL follows the format of `LOCATION-docker.pkg.dev/PROJECT_ID/REPO_NAME/PATH:TAG` .
 
 Use `--deploy-health-check` to re-enable the deployment health check if it
 was previous disabled.
-
 
 ### YAML
 
@@ -1943,38 +1100,33 @@ To disable the deployment health check, add the
 `run.googleapis.com/health-check-disabled` annotation with value `'true'`
 to `spec.template.metadata.annotations`.
 
-
 ```
-apiVersion : serving.knative.dev/v1 
-kind : Service 
-metadata : 
-name : SERVICE 
-spec : 
-template : 
-metadata : 
-annotations : 
-run.googleapis.com/health-check-disabled : 'true' 
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: SERVICE
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/health-check-disabled: 'true'
 ```
-
 
 ### Terraform
 
 To disable the deployment health check, set the `health_check_disabled`
 argument to `true` in the `template` block.
 
-
 ```
-resource "google_cloud_run_v2_service" "default" { 
-name = "SERVICE" 
-... 
-template { 
-health_check_disabled = true 
-... 
-} 
-} 
+resource "google_cloud_run_v2_service" "default" {
+  name     = "SERVICE"
+  ...
+  template {
+    health_check_disabled = true
+    ...
+  }
+}
 ```
-
-
 
 ## What's next
 
@@ -1998,9 +1150,7 @@ After you deploy a new service, you can do the following:
 
 - [Cloud Run OpenTelemetry sidecar example](https://github.com/GoogleCloudPlatform/opentelemetry-cloud-run)
 
-- [Deploy only trusted images with
-Binary Authorization](/binary-authorization/docs/run/enabling-binauthz-cloud-run)
-([Preview](https://documentation.s3ns.fr/products#product-launch-stages))
+- [Deploy only trusted images with Binary Authorization](/binary-authorization/docs/run/enabling-binauthz-cloud-run) ([Preview](https://documentation.s3ns.fr/products#product-launch-stages))
 
 You can automate the builds and deployments of your Cloud Run services
 using Cloud Build Triggers:

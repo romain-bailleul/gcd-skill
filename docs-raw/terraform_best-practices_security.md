@@ -3,142 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/terraform/best-practices/security
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/terraform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://berlin.devsitetest.how/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Terraform on Google Cloud
-
-](https://berlin.devsitetest.how/docs/terraform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/docs/terraform/terraform-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Best practices for security 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This document provides guidelines and recommendations for securely using
 Terraform for Google Cloud Dedicated. Terraform requires sensitive access to your
 cloud infrastructure to operate. Following security best practices can help to
@@ -160,7 +24,7 @@ Make sure that only the build system and highly privileged administrators can
 access the bucket that is used for remote state.
 
 To prevent accidentally committing development state to source control, use
-[gitignore](https://github.com/github/gitignore/blob/master/Terraform.gitignore) 
+[gitignore](https://github.com/github/gitignore/blob/master/Terraform.gitignore)
 for Terraform state files.
 
 ## Encrypt state
@@ -178,13 +42,13 @@ values in plaintext in the state file. Where possible, avoid
 storing secrets in state. Following are some examples of providers that store
 secrets in plaintext:
 
-- [`vault_generic_secret`](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/generic_secret) 
+- [`vault_generic_secret`](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/generic_secret)
 
-- [`tls_private_key`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key) 
+- [`tls_private_key`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key)
 
-- [`google_service_account_key`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/google_service_account_key) 
+- [`google_service_account_key`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/google_service_account_key)
 
-- [`google_client_config`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/data-sources/client_config) 
+- [`google_client_config`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/data-sources/client_config)
 
 ## Mark sensitive outputs
 
@@ -209,9 +73,9 @@ insecure state. The following tools are valid choices for this type of check:
 
 - [Security Health Analytics](/security-command-center/docs/how-to-use-security-health-analytics)
 
-- [InSpec](https://inspec.io) 
+- [InSpec](https://inspec.io)
 
-- [Serverspec](https://serverspec.org/) 
+- [Serverspec](https://serverspec.org/)
 
 ## What's next
 

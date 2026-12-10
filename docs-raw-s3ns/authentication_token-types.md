@@ -3,205 +3,15 @@
 Source: https://documentation.s3ns.fr/docs/authentication/token-types
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Cloud de Confiance by S3NS. See [Differences from Google Cloud](/docs/authentication/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://documentation.s3ns.fr/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud SDK
-
-](https://documentation.s3ns.fr/sdk/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Authentication
-
-](https://documentation.s3ns.fr/docs/authentication)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/sdk/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Token types 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Cloud de Confiance by S3NS uses multiple types of tokens for authentication. You can
 categorize these types of tokens by their purpose and parties they're exchanged
 between.
 
-
-
-
-| 
-Token category | 
-Communication path | 
-Purpose | 
-|
-
-
-
-| 
-[Access tokens](#access-tokens) | 
-Authorization server
-⭢ Client
-⭢ Google API | 
-Lets clients call Cloud de Confiance by S3NS APIs. | 
-|
-
-| 
-[Token-granting tokens](#token-granting-tokens) | 
-Authorization server
-⭤ Client
-| 
-
-Lets clients obtain new or different tokens, possibly at a later point
-in time.
-| 
-|
-
-| 
-[Identity tokens](#identity-tokens) | 
-Authorization server
-⭢ Client
-| 
-Lets clients identify the user they're interacting with. | 
-|
-
-
-
+| Token category | Communication path | Purpose |
+| --- | --- | --- |
+| [Access tokens](#access-tokens) | Authorization server ⭢ Client ⭢ Google API | Lets clients call Cloud de Confiance by S3NS APIs. |
+| [Token-granting tokens](#token-granting-tokens) | Authorization server ⭤ Client | Lets clients obtain new or different tokens, possibly at a later point in time. |
+| [Identity tokens](#identity-tokens) | Authorization server ⭢ Client | Lets clients identify the user they're interacting with. |
 
 Most access and identity tokens are *bearer tokens*. Bearer tokens grant access
 to the party in possession of the token, regardless of how they obtained the
@@ -219,221 +29,53 @@ Access tokens allow clients to make authenticated calls to Cloud de Confiance by
 Cloud de Confiance by S3NS supports multiple different types of access tokens, which have the
 following properties in common:
 
-- 
+- They authenticate a principal, which can be a user or a workload.
 
-They authenticate a principal, which can be a user or a workload.
+- They're issued to one particular client.
 
-- 
+- They're short-lived and expire after at most a few hours.
 
-They're issued to one particular client.
-
-- 
-
-They're short-lived and expire after at most a few hours.
-
-- 
-
-They're restricted to certain OAuth scopes, endpoints, or resources. This
-means that an access token typically doesn't grant access to all of a user's
-resources, but only to a certain subset of them.
+- They're restricted to certain OAuth scopes, endpoints, or resources. This means that an access token typically doesn't grant access to all of a user's resources, but only to a certain subset of them.
 
 Access tokens can differ in the following ways:
 
-- 
+- **Issuer**: The party that issues the token.
 
-**Issuer**: The party that issues the token.
+- **Principal**: The type of principal that the token can authenticate.
 
-- 
-
-**Principal**: The type of principal that the token can authenticate.
-
-- 
-
-**Restrictions**: The restrictions that can be imposed on the token.
+- **Restrictions**: The restrictions that can be imposed on the token.
 
 The following table lists the different types of access tokens:
 
-
-
-
-| 
-Token type | 
-Issuer | 
-Principals | 
-Restrictions | 
-|
-
-
-
-
-| 
-[Service account access token](#sa-access-tokens) | 
-
-
-Cloud de Confiance by S3NS IAM authorization server
-
-| 
-Service account | 
-OAuth scope | 
-|
-
-
-| 
-[Service account JSON Web Token (JWT)](#sa-jwts) | 
-Client | 
-Service account | 
-OAuth scope or API | 
-|
-
-| 
-[Federated access token](#fed-access-tokens) | 
-Cloud de Confiance by S3NS IAM authorization server | 
-
-
-
-
-- Workforce identity pool principal
-
-- Workload identity pool principal
-
-
-| 
-OAuth scope | 
-|
-
-| 
-[Agent identity access token](#agent-identity-access-tokens) | 
-Cloud de Confiance by S3NS IAM authorization server | 
-Agent identity principal | 
-OAuth scope | 
-|
-
-| 
-
-[
-Credential access boundary token](#cred-access-boundary-tokens)
-| 
-Cloud de Confiance by S3NS IAM authorization server | 
-
-
-
-
-- User (managed user)
-
-- User (consumer account)
-
-- Service account
-
-
-| 
-Specific Cloud Storage objects | 
-|
-
-| 
-
-[
-Client-issued credential access boundary token](#client-cred-access-boundary-tokens)
-| 
-Client | 
-Service account | 
-Specific Cloud Storage objects | 
-|
-
-
+| Token type | Issuer | Principals | Restrictions |
+| --- | --- | --- | --- |
+| [Service account access token](#sa-access-tokens) | Cloud de Confiance by S3NS IAM authorization server | Service account | OAuth scope |
+| [Service account JSON Web Token (JWT)](#sa-jwts) | Client | Service account | OAuth scope or API |
+| [Federated access token](#fed-access-tokens) | Cloud de Confiance by S3NS IAM authorization server | - Workforce identity pool principal - Workload identity pool principal | OAuth scope |
+| [Agent identity access token](#agent-identity-access-tokens) | Cloud de Confiance by S3NS IAM authorization server | Agent identity principal | OAuth scope |
+| [Credential access boundary token](#cred-access-boundary-tokens) | Cloud de Confiance by S3NS IAM authorization server | - User (managed user) - User (consumer account) - Service account | Specific Cloud Storage objects |
+| [Client-issued credential access boundary token](#client-cred-access-boundary-tokens) | Client | Service account | Specific Cloud Storage objects |
 
 The different types of access tokens also exhibit different security properties:
 
-- **Format**: Some access tokens are opaque, meaning they are in a proprietary
-format and can't be inspected. Other tokens are encoded as a JSON Web Token,
-which can be decoded by the client.
+- **Format**: Some access tokens are opaque, meaning they are in a proprietary format and can't be inspected. Other tokens are encoded as a JSON Web Token, which can be decoded by the client.
 
-- **Lifetime**: Tokens differ in lifetime and to what extent they can be
-modified.
+- **Lifetime**: Tokens differ in lifetime and to what extent they can be modified.
 
-- **Revocability**: Some tokens can be revoked. Other tokens remain valid until
-expiry.
+- **Revocability**: Some tokens can be revoked. Other tokens remain valid until expiry.
 
-- **Binding**: Some tokens can optionally be bound to an additional credential,
-which makes them *bound tokens*.
+- **Binding**: Some tokens can optionally be bound to an additional credential, which makes them *bound tokens*.
 
 The following table summarizes the differences between the access token types.
 
-
-
-
-| 
-Token type | 
-Format | 
-Introspectable | 
-Lifetime | 
-Revocable | 
-Binding | 
-|
-
-
-
-
-| 
-Service account access token | 
-Opaque | 
-
-No | 
-
-5 minutes–12 hours | 
-No | 
-| 
-|
-
-
-| 
-Service account JSON Web Token (JWT) | 
-JWT | 
-N/A | 
-5 minutes–1 hour | 
-No | 
-| 
-|
-
-| 
-Federated access token | 
-Opaque | 
-No | 
-See [Federated access tokens](#fed-access-tokens) | 
-No | 
-| 
-|
-
-| 
-Agent identity access token | 
-Opaque | 
-No | 
-See [Agent identity access tokens](#agent-identity-access-tokens) | 
-No | 
-X.509 client certificate | 
-|
-
-| 
-Credential access boundary token | 
-Opaque | 
-No | 
-See
-[
-Credential access boundary tokens](#cred-access-boundary-tokens)
-| 
-No | 
-| 
-|
-
-| 
-Client-issued credential access boundary token | 
-Opaque | 
-No | 
-N/A | 
-No | 
-| 
-|
-
-
+| Token type | Format | Introspectable | Lifetime | Revocable | Binding |
+| --- | --- | --- | --- | --- | --- |
+| Service account access token | Opaque | No | 5 minutes–12 hours | No | |
+| Service account JSON Web Token (JWT) | JWT | N/A | 5 minutes–1 hour | No | |
+| Federated access token | Opaque | No | See [Federated access tokens](#fed-access-tokens) | No | |
+| Agent identity access token | Opaque | No | See [Agent identity access tokens](#agent-identity-access-tokens) | No | X.509 client certificate |
+| Credential access boundary token | Opaque | No | See [Credential access boundary tokens](#cred-access-boundary-tokens) | No | |
+| Client-issued credential access boundary token | Opaque | No | N/A | No | |
 
 ### Service account access tokens
 
@@ -443,81 +85,29 @@ account. The tokens are opaque.
 For a service account access token, the API returns output similar to the
 following example:
 
-
 ```
-{ 
-"azp" : "000000000000000000000" , 
-"aud" : "000000000000000000000" , 
-"scope" : "https://www.googleapis.com/auth/userinfo.email" , 
-"exp" : "1744687132" , 
-"expires_in" : "3568" , 
-"email" : "service-account@example.s3ns.iam.gserviceaccount.com" , 
-"email_verified" : "true" , 
-"access_type" : "online" 
-} 
+{
+  "azp": "000000000000000000000",
+  "aud": "000000000000000000000",
+  "scope": "https://www.googleapis.com/auth/userinfo.email",
+  "exp": "1744687132",
+  "expires_in": "3568",
+  "email": "service-account@example.s3ns.iam.gserviceaccount.com",
+  "email_verified": "true",
+  "access_type": "online"
+}
 ```
-
 
 A service account token includes the following fields:
 
-
-
-
-| 
-Field | 
-Name | 
-Description | 
-|
-
-
-
-| 
-`aud` | 
-Audience | 
-
-The service account that the token is for, equivalent to the
-authorized party.
-| 
-|
-
-| 
-`azp` | 
-Authorized party | 
-
-The service account that requested the token, identified by its unique
-ID.
-| 
-|
-
-| 
-`email` | 
-Primary email address | 
-
-
-
-The service account's email address.
-
-
-
-This field is only present if the token includes the
-[
-`https://www.googleapis.com/auth/userinfo.email`](https://www.googleapis.com/auth/userinfo.email)
-scope.
-
-
-| 
-|
-
-| 
-`exp` | 
-Expiry | 
-The expiry time of the token, in Unix epoch time format. | 
-|
-
-
+| Field | Name | Description |
+| --- | --- | --- |
+| `aud` | Audience | The service account that the token is for, equivalent to the authorized party. |
+| `azp` | Authorized party | The service account that requested the token, identified by its unique ID. |
+| `email` | Primary email address | The service account's email address. This field is only present if the token includes the [`https://www.googleapis.com/auth/userinfo.email`](https://www.googleapis.com/auth/userinfo.email) scope. |
+| `exp` | Expiry | The expiry time of the token, in Unix epoch time format. |
 
 Service account access tokens can't be revoked and stay valid until they expire.
-
 
 By default, service account access tokens expire after one hour. By using the
 [`serviceAccounts.generateAccessToken`](/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/generateAccessToken)
@@ -540,114 +130,54 @@ authorization server—for example, when creating your own client libraries.
 
 To issue a service account JWT, clients must perform the following steps:
 
-- 
+- Prepare a JSON web signature payload that includes the service account's email address, an OAuth scope or API endpoint, and an expiry time.
 
-Prepare a JSON web signature payload that includes the service account's
-email address, an OAuth scope or API endpoint, and an expiry time.
-
-- 
-
-Sign the payload using a service account key of the respective service
-account. Clients can sign the payload offline by using a user-managed
-service account key, or online by using the `signJwt` method and a
-Google-managed service account key. For more information, see
-[Create a self-signed JSON Web Token](/iam/docs/create-short-lived-credentials-direct#sa-credentials-jwt).
+- Sign the payload using a service account key of the respective service account. Clients can sign the payload offline by using a user-managed service account key, or online by using the `signJwt` method and a Google-managed service account key. For more information, see [Create a self-signed JSON Web Token](/iam/docs/create-short-lived-credentials-direct#sa-credentials-jwt).
 
 A decoded service account JWT looks similar to the following, with
-` SIGNATURE ` replaced by the token's signature:
-
+`SIGNATURE` replaced by the token's signature:
 
 ```
-{ 
-"alg" : "RS256" , 
-"kid" : "290b7bf588eee0c35d02bf1164f4336229373300" , 
-"typ" : "JWT" 
-} . { 
-"iss" : "service-account@example.s3ns.iam.gserviceaccount.com" , 
-"sub" : "service-account@example.s3ns.iam.gserviceaccount.com" , 
-"scope" : "https://www.googleapis.com/auth/cloud-platform" , 
-"exp" : 1744851267 , 
-"iat" : 1744850967 
-} . SIGNATURE 
+{
+  "alg": "RS256",
+  "kid": "290b7bf588eee0c35d02bf1164f4336229373300",
+  "typ": "JWT"
+}.{
+  "iss": "service-account@example.s3ns.iam.gserviceaccount.com",
+  "sub": "service-account@example.s3ns.iam.gserviceaccount.com",
+  "scope": "https://www.googleapis.com/auth/cloud-platform",
+  "exp": 1744851267,
+  "iat": 1744850967
+}.SIGNATURE
 ```
-
 
 Instead of specifying an OAuth scope in the `scope` key, a service account JWT
 can specify an API endpoint in the `aud` key:
 
-
 ```
-{ 
-"alg" : "RS256" , 
-"kid" : "290b7bf588eee0c35d02bf1164f4336229373300" , 
-"typ" : "JWT" 
-} . { 
-"iss" : "service-account@example.s3ns.iam.gserviceaccount.com" , 
-"sub" : "service-account@example.s3ns.iam.gserviceaccount.com" , 
-"aud" : "https://cloudresourcemanager.s3nsapis.fr/" , 
-"exp" : 1744854799 , 
-"iat" : 1744851199 
-} . SIGNATURE 
+{
+  "alg": "RS256",
+  "kid": "290b7bf588eee0c35d02bf1164f4336229373300",
+  "typ": "JWT"
+}.{
+  "iss": "service-account@example.s3ns.iam.gserviceaccount.com",
+  "sub": "service-account@example.s3ns.iam.gserviceaccount.com",
+  "aud": "https://cloudresourcemanager.s3nsapis.fr/",
+  "exp": 1744854799,
+  "iat": 1744851199
+}.SIGNATURE
 ```
-
 
 A service account JWT includes the following fields:
 
-
-
-
-| 
-Field | 
-Name | 
-Description | 
-|
-
-
-
-| 
-`aud` | 
-Audience | 
-
-API endpoints that the client is allowed to access. Only valid if
-`scope` isn't specified.
-| 
-|
-
-| 
-`exp` | 
-Expiry | 
-The expiry time of the token, in Unix epoch time format. | 
-|
-
-| 
-`iat` | 
-Issue time | 
-The time the token was issued, in Unix epoch time format. | 
-|
-
-| 
-`iss` | 
-Issuer | 
-The issuer of the token, which is the service account itself. | 
-|
-
-| 
-`scope` | 
-OAuth scopes | 
-
-The set of APIs that the client is allowed to access, identified by
-[
-OAuth scope](https://developers.google.com/identity/protocols/oauth2/scopes). Only valid if `aud` isn't specified.
-| 
-|
-
-| 
-`sub` | 
-Subject | 
-Authenticated principal, which is the service account itself. | 
-|
-
-
+| Field | Name | Description |
+| --- | --- | --- |
+| `aud` | Audience | API endpoints that the client is allowed to access. Only valid if `scope` isn't specified. |
+| `exp` | Expiry | The expiry time of the token, in Unix epoch time format. |
+| `iat` | Issue time | The time the token was issued, in Unix epoch time format. |
+| `iss` | Issuer | The issuer of the token, which is the service account itself. |
+| `scope` | OAuth scopes | The set of APIs that the client is allowed to access, identified by [OAuth scope](https://developers.google.com/identity/protocols/oauth2/scopes). Only valid if `aud` isn't specified. |
+| `sub` | Subject | Authenticated principal, which is the service account itself. |
 
 Service account JWTs can be valid for up to one hour, and they can't be revoked.
 
@@ -661,48 +191,32 @@ federated access token that authenticates a workforce pool principal. The
 workforce identity pool principal is identified by a principal identifier
 similar to the following:
 
-
 ```
-principal://iam.googleapis.com/locations/global/workforcePools/ POOL /subject/raha@altostrat.com.
+principal://iam.googleapis.com/locations/global/workforcePools/POOL/subject/raha@altostrat.com.
 ```
-
 
 Workload Identity Federation lets clients exchange an external token against a
 federated access token that authenticates a workload pool principal. The
 workload identity pool principal is identified by a principal identifier similar
 to the following:
 
-
 ```
-principal://iam.googleapis.com/projects/ PROJECT /locations/global/workloadIdentityPools/ POOL /subject/ SUBJECT_ATTRIBUTE_VALUE 
+principal://iam.googleapis.com/projects/PROJECT/locations/global/workloadIdentityPools/POOL/subject/SUBJECT_ATTRIBUTE_VALUE
 ```
-
 
 Federated access tokens are opaque and can't be introspected. The tokens can't
 be revoked and remain valid until expiry. The expiries for each token type are
 set as follows:
 
-- 
+- Workforce Identity Federation sets the token expiry to the smaller of the following two values:
 
-Workforce Identity Federation sets the token expiry to the smaller of the
-following two values:
+  - Time left until the Workforce Identity Federation session expires
 
-- 
+  - 1 hour
 
-Time left until the Workforce Identity Federation session expires
+The expiry of the Workforce Identity Federation session is determined based on the time of sign-in and the session duration configured for the Workforce Identity Federation pool.
 
-- 
-
-1 hour
-
-The expiry of the Workforce Identity Federation session is determined based on
-the time of sign-in and the session duration configured for the
-Workforce Identity Federation pool.
-
-- 
-
-Workload Identity Federation sets the token expiry so that it matches the expiry
-of the external token.
+- Workload Identity Federation sets the token expiry so that it matches the expiry of the external token.
 
 ### Agent identity access tokens
 
@@ -710,11 +224,9 @@ Agent identity access tokens authenticate an agent that has been assigned an
 [agent identity](/agent-builder/agent-engine/agent-identity) and use a principal
 identifier similar to the following:
 
-
 ```
-principal://agents.global.org- ORGANIZATION_ID .system.id.goog/resources/aiplatform/projects/ PROJECT_NUMBER /locations/us-central1/reasoningEngines/ REASONING_ENGINE_ID 
+principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/us-central1/reasoningEngines/REASONING_ENGINE_ID
 ```
-
 
 The principal identifier is based on the SPIFFE ID of the agent's X.509 client
 certificate, but uses the prefix `principal://` instead of `spiffe://`.
@@ -769,193 +281,55 @@ Token-granting tokens allow clients to obtain new or different tokens, possibly
 at a later time. Cloud de Confiance by S3NS supports multiple different types of
 token-granting tokens, and they all have the following in common:
 
-- 
+- They represent a prior authentication.
 
-They represent a prior authentication.
+- They authenticate a principal, which can be a Google identity (a user or workload) or an external identity.
 
-- 
+- They can be redeemed for an access token.
 
-They authenticate a principal, which can be a Google identity (a user or
-workload) or an external identity.
-
-- 
-
-They can be redeemed for an access token.
-
-- 
-
-They can't be used for making Google API calls, which distinguishes them from
-access tokens.
+- They can't be used for making Google API calls, which distinguishes them from access tokens.
 
 Token-granting tokens can differ in the following ways:
 
-- 
+- **Issuer**: The party that issues the token.
 
-**Issuer**: The party that issues the token.
+- **Principal**: The type of principal identity that the token can authenticate.
 
-- 
-
-**Principal**: The type of principal identity that the token can authenticate.
-
-- 
-
-**Restrictions**: The restrictions that can be imposed on the token.
+- **Restrictions**: The restrictions that can be imposed on the token.
 
 The following table lists the different types of token-granting tokens.
 
-
-
-
-| 
-Token type | 
-Issuer | 
-Redeemed access token type | 
-Principals | 
-Restrictions | 
-|
-
-
-
-
-| 
-[Federated refresh token](#federated-refresh-tokens) | 
-Cloud de Confiance by S3NS IAM authorization server | 
-Federated access token | 
-Workforce identity pool principal | 
-OAuth scope | 
-|
-
-| 
-[Federated authorization code](#federated-authorization-codes) | 
-Cloud de Confiance by S3NS IAM authorization server | 
-Federated access token | 
-Workforce identity pool principal | 
-OAuth scope | 
-|
-
-
-| 
-[External JSON Web Token](#external-jwts) | 
-External identity provider | 
-Federated access token | 
-External principal | 
-None | 
-|
-
-| 
-[External SAML assertion or response](#external-saml) | 
-External identity provider | 
-Federated access token | 
-External principal | 
-None | 
-|
-
-| 
-
-[
-Amazon Web Services (AWS) `GetCallerIdentity` token](#aws-token)
-| 
-External identity provider | 
-Federated access token | 
-External principal | 
-None | 
-|
-
-
+| Token type | Issuer | Redeemed access token type | Principals | Restrictions |
+| --- | --- | --- | --- | --- |
+| [Federated refresh token](#federated-refresh-tokens) | Cloud de Confiance by S3NS IAM authorization server | Federated access token | Workforce identity pool principal | OAuth scope |
+| [Federated authorization code](#federated-authorization-codes) | Cloud de Confiance by S3NS IAM authorization server | Federated access token | Workforce identity pool principal | OAuth scope |
+| [External JSON Web Token](#external-jwts) | External identity provider | Federated access token | External principal | None |
+| [External SAML assertion or response](#external-saml) | External identity provider | Federated access token | External principal | None |
+| [Amazon Web Services (AWS) `GetCallerIdentity` token](#aws-token) | External identity provider | Federated access token | External principal | None |
 
 The different types of token-granting tokens also exhibit different security
 properties:
 
-- 
+- **Format**: Some tokens are opaque. Other tokens can be decoded by the client.
 
-**Format**: Some tokens are opaque. Other tokens can be decoded by the client.
+- **Lifetime**: Tokens differ in lifetime, and to what extent they can be modified.
 
-- 
+- **Multi-use**: Some token-granting tokens can only be used once. Other tokens can be used multiple times.
 
-**Lifetime**: Tokens differ in lifetime, and to what extent they can be
-modified.
+- **Revocability**: Some tokens can be revoked. Other tokens remain valid until expiry.
 
-- 
-
-**Multi-use**: Some token-granting tokens can only be used once. Other tokens
-can be used multiple times.
-
-- 
-
-**Revocability**: Some tokens can be revoked. Other tokens remain valid until
-expiry.
-
-- 
-
-**Binding**: Some tokens are bound to an additional credential, which makes
-them *bound tokens*. Other tokens are not bound, which makes them
-*bearer tokens*.
+- **Binding**: Some tokens are bound to an additional credential, which makes them *bound tokens*. Other tokens are not bound, which makes them *bearer tokens*.
 
 The following table summarizes the differences between these properties for
 token-granting tokens:
 
-
-
-
-| 
-Token type | 
-Format | 
-Lifetime | 
-Revocable | 
-Multi-use | 
-Binding | 
-|
-
-
-
-
-| 
-Federated refresh token | 
-Opaque | 
-Varies, see [Federated refresh tokens](#federated-refresh-tokens) | 
-No | 
-Yes | 
-OAuth client credentials | 
-|
-
-| 
-Federated authorization code | 
-Opaque | 
-10 minutes | 
-No | 
-No | 
-OAuth client credentials | 
-|
-
-
-| 
-External token or external JSON Web Token | 
-JWT | 
-Depends on identity provider | 
-Depends on identity provider | 
-Yes | 
-| 
-|
-
-| 
-External SAML assertion or response | 
-SAML | 
-Depends on identity provider | 
-Depends on identity provider | 
-Yes | 
-| 
-|
-
-| 
-Amazon Web Services (AWS) `GetCallerIdentity` token | 
-Text blob | 
-Depends on identity provider | 
-Depends on identity provider | 
-Yes | 
-| 
-|
-
-
+| Token type | Format | Lifetime | Revocable | Multi-use | Binding |
+| --- | --- | --- | --- | --- | --- |
+| Federated refresh token | Opaque | Varies, see [Federated refresh tokens](#federated-refresh-tokens) | No | Yes | OAuth client credentials |
+| Federated authorization code | Opaque | 10 minutes | No | No | OAuth client credentials |
+| External token or external JSON Web Token | JWT | Depends on identity provider | Depends on identity provider | Yes | |
+| External SAML assertion or response | SAML | Depends on identity provider | Depends on identity provider | Yes | |
+| Amazon Web Services (AWS) `GetCallerIdentity` token | Text blob | Depends on identity provider | Depends on identity provider | Yes | |
 
 ### Federated refresh tokens
 
@@ -1038,177 +412,54 @@ Identity (ID) tokens let clients identify the user that they're interacting
 with. Cloud de Confiance by S3NS supports multiple different types of identity tokens, and
 they all have the following in common:
 
-- 
+- They're signed but not encrypted, so that they can be decoded, verified, and interpreted by the client.
 
-They're signed but not encrypted, so that they can be decoded, verified, and
-interpreted by the client.
+- They authenticate a principal, which can be a user or a workload.
 
-- 
+- They're issued to one particular client.
 
-They authenticate a principal, which can be a user or a workload.
+- They're short-lived and expire after at most one hour.
 
-- 
+- They're not revocable.
 
-They're issued to one particular client.
+- They can't be used for making Google API calls, which distinguishes them from [access tokens](#access-tokens).
 
-- 
+- They can't be used to obtain access tokens, which distinguishes them from [token-granting tokens](#token-granting-tokens).
 
-They're short-lived and expire after at most one hour.
-
-- 
-
-They're not revocable.
-
-- 
-
-They can't be used for making Google API calls, which distinguishes them from
-[access tokens](#access-tokens).
-
-- 
-
-They can't be used to obtain access tokens, which distinguishes them from
-[token-granting tokens](#token-granting-tokens).
-
-- 
-
-They can be used to authenticate
-[calls between microservices](/run/docs/authenticating/service-to-service), or
-to [programmatically authenticate to
-Identity-Aware Proxy (IAP)](/iap/docs/authentication-howto).
+- They can be used to authenticate [calls between microservices](/run/docs/authenticating/service-to-service), or to [programmatically authenticate to Identity-Aware Proxy (IAP)](/iap/docs/authentication-howto).
 
 Identity tokens can differ in the following ways:
 
-- 
+- **Audience**: The party that's intended to decode and consume the token.
 
-**Audience**: The party that's intended to decode and consume the token.
+- **Issuer**: The party that issues the token.
 
-- 
-
-**Issuer**: The party that issues the token.
-
-- 
-
-**Principal**: The type of principal identity that the token can authenticate.
+- **Principal**: The type of principal identity that the token can authenticate.
 
 The following table lists the different types of identity tokens.
 
-
-
-
-| 
-Token type | 
-Issuer | 
-Audience | 
-Principal | 
-|
-
-
-
-
-| 
-[Service account ID token](#sa-id-tokens) | 
-Cloud de Confiance by S3NS IAM authorization server | 
-Free to choose any audience | 
-Service account | 
-|
-
-| 
-[Agent identity ID token](#agent-identity-id-tokens) | 
-Cloud de Confiance by S3NS IAM authorization server | 
-Free to choose any audience | 
-Agent identity | 
-|
-
-| 
-
-[
-Identity-Aware Proxy (IAP) assertion](#iap-assertions)
-| 
-IAP | 
-
-
-
-
-- Backend
-
-- App Engine app
-
-
-| 
-
-
-
-
-- User (managed user)
-
-- User (consumer account)
-
-- Workforce identity pool principal
-
-
-| 
-|
-
-
-
+| Token type | Issuer | Audience | Principal |
+| --- | --- | --- | --- |
+| [Service account ID token](#sa-id-tokens) | Cloud de Confiance by S3NS IAM authorization server | Free to choose any audience | Service account |
+| [Agent identity ID token](#agent-identity-id-tokens) | Cloud de Confiance by S3NS IAM authorization server | Free to choose any audience | Agent identity |
+| [Identity-Aware Proxy (IAP) assertion](#iap-assertions) | IAP | - Backend - App Engine app | - User (managed user) - User (consumer account) - Workforce identity pool principal |
 
 The different types of identity tokens also exhibit different security
 properties:
 
-- 
+- **Format**: Some tokens are JSON Web Tokens (JWT), other tokens use XML formatting.
 
-**Format**: Some tokens are JSON Web Tokens (JWT), other tokens use XML
-formatting.
+- **Lifetime**: Tokens differ in lifetime.
 
-- 
-
-**Lifetime**: Tokens differ in lifetime.
-
-- 
-
-**Binding**: Some tokens can optionally be bound to an additional credential,
-which makes them *bound tokens*.
+- **Binding**: Some tokens can optionally be bound to an additional credential, which makes them *bound tokens*.
 
 The following table summarizes the differences between the identity token types.
 
-
-
-
-| 
-Token type | 
-Format | 
-Lifetime | 
-Binding | 
-|
-
-
-
-
-| 
-[Service account ID token](#sa-id-tokens) | 
-JWT | 
-1 hour | 
-| 
-|
-
-| 
-[Agent identity ID token](#agent-identity-id-tokens) | 
-JWT | 
-1 hour | 
-X.509 client certificate | 
-|
-
-| 
-
-[Identity-Aware Proxy (IAP) assertion](#iap-assertions)
-| 
-JWT | 
-10 minutes | 
-| 
-|
-
-
-
+| Token type | Format | Lifetime | Binding |
+| --- | --- | --- | --- |
+| [Service account ID token](#sa-id-tokens) | JWT | 1 hour | |
+| [Agent identity ID token](#agent-identity-id-tokens) | JWT | 1 hour | X.509 client certificate |
+| [Identity-Aware Proxy (IAP) assertion](#iap-assertions) | JWT | 10 minutes | |
 
 ### Service account ID tokens
 
@@ -1221,83 +472,34 @@ aren't signed by a service account key. Instead, service account ID tokens are
 signed by the Google JSON Web Key Set (JWKS).
 
 A decoded service account ID token looks similar to the following, with
-` SIGNATURE ` replaced by the token's signature:
-
+`SIGNATURE` replaced by the token's signature:
 
 ```
-{ 
-"alg" : "RS256" , 
-"kid" : "c37da75c9fbe18c2ce9125b9aa1f300dcb31e8d9" , 
-"typ" : "JWT" 
-} . { 
-"aud" : "example-audience" , 
-"azp" : "112010400000000710080" , 
-"email" : "service-account@example.s3ns.iam.gserviceaccount.com" , 
-"email_verified" : true , 
-"exp" : 1745365618 , 
-"iat" : 1745362018 , 
-"iss" : "https://accounts.google.com" , 
-"sub" : "112010400000000710080" 
-} . SIGNATURE 
+{
+  "alg": "RS256",
+  "kid": "c37da75c9fbe18c2ce9125b9aa1f300dcb31e8d9",
+  "typ": "JWT"
+}.{
+  "aud": "example-audience",
+  "azp": "112010400000000710080",
+  "email": "service-account@example.s3ns.iam.gserviceaccount.com",
+  "email_verified": true,
+  "exp": 1745365618,
+  "iat": 1745362018,
+  "iss": "https://accounts.google.com",
+  "sub": "112010400000000710080"
+}.SIGNATURE
 ```
-
 
 A service account ID token includes the following fields:
 
-
-
-
-| 
-Field | 
-Name | 
-Description | 
-|
-
-
-
-| 
-`aud` | 
-Audience | 
-
-Identifier of the party that this token is for. The value can be freely
-chosen by the token requester.
-| 
-|
-
-| 
-`azp` | 
-Authorized party | 
-
-The service account that requested the token, identified by its unique
-ID.
-| 
-|
-
-| 
-`exp` | 
-Expiry | 
-The expiry time of the token, in Unix epoch time format. | 
-|
-
-| 
-`iss` | 
-Issuer | 
-
-The issuer of the token, always set to
-`https://accounts.google.com`.
-| 
-|
-
-| 
-`sub` | 
-Subject | 
-
-The service account that requested the token, identified by its unique
-ID.
-| 
-|
-
-
+| Field | Name | Description |
+| --- | --- | --- |
+| `aud` | Audience | Identifier of the party that this token is for. The value can be freely chosen by the token requester. |
+| `azp` | Authorized party | The service account that requested the token, identified by its unique ID. |
+| `exp` | Expiry | The expiry time of the token, in Unix epoch time format. |
+| `iss` | Issuer | The issuer of the token, always set to `https://accounts.google.com`. |
+| `sub` | Subject | The service account that requested the token, identified by its unique ID. |
 
 The exact set of claims included in an ID token depends on the way the ID token
 is requested. For example, ID tokens requested by the Compute Engine
@@ -1327,80 +529,34 @@ signed by the Google JSON Web Key Set (JWKS). Instead, agent identity ID tokens
 are signed by a JWKS that is specific to an agent identity pool.
 
 A decoded agent identity ID token looks similar to the following, with
-` SIGNATURE ` replaced by the token's signature:
-
+`SIGNATURE` replaced by the token's signature:
 
 ```
-{ 
-"alg" : "RS256" , 
-"kid" : "78ab40e4a0319f9ced58024f5bb66e6387d68066" , 
-"typ" : "JWT" 
-} . { 
-"iss" : "https://sts.googleapis.com/v1/organizations/1234567890/locations/global/workloadIdentityPools/agents.global.org-1234567890.system.id.goog" , 
-"sub" : "spiffe://agents.global.org-1234567890.system.id.goog/resources/aiplatform/projects/1234567890/locations/us-central1/reasoningEngines/987654321" , 
-"aud" : [ "https://example.com/" ], 
-"iat" : 1775776191 , 
-"exp" : 1775779791 , 
-"cnf" : { 
-"x5t#S256" : "QTB5TSHeDxHrzDzcrrHU+/shhkfCnARcBEvMldp2uis" 
-} 
-} . SIGNATURE 
+{
+  "alg": "RS256",
+  "kid": "78ab40e4a0319f9ced58024f5bb66e6387d68066",
+  "typ": "JWT"
+}.{
+  "iss": "https://sts.googleapis.com/v1/organizations/1234567890/locations/global/workloadIdentityPools/agents.global.org-1234567890.system.id.goog",
+  "sub": "spiffe://agents.global.org-1234567890.system.id.goog/resources/aiplatform/projects/1234567890/locations/us-central1/reasoningEngines/987654321",
+  "aud": ["https://example.com/"],
+  "iat": 1775776191,
+  "exp": 1775779791,
+  "cnf": {
+    "x5t#S256": "QTB5TSHeDxHrzDzcrrHU+/shhkfCnARcBEvMldp2uis"
+  }
+}.SIGNATURE
 ```
-
 
 An agent identity ID token includes the following fields:
 
-
-
-
-| 
-Field | 
-Name | 
-Description | 
-|
-
-
-
-| 
-`aud` | 
-Audience | 
-
-Identifier of the party that this token is for. The value can be
-chosen by the token requester.
-| 
-|
-
-| 
-`exp` | 
-Expiry | 
-The expiry time of the token, in Unix epoch time format. | 
-|
-
-| 
-`iss` | 
-Issuer | 
-
-The issuer of the token, which is the agent identity pool of
-the organization or project that contains the agent.
-| 
-|
-
-| 
-`sub` | 
-Subject | 
-The SPIFFE ID of the agent. | 
-|
-
-| 
-`cnf.x5t#S256` | 
-Confirmation | 
-
-The fingerprint of the X.509 client certificate that the token is
-bound to. The claim is empty if the token is not bound.
-| 
-|
-
-
+| Field | Name | Description |
+| --- | --- | --- |
+| `aud` | Audience | Identifier of the party that this token is for. The value can be chosen by the token requester. |
+| `exp` | Expiry | The expiry time of the token, in Unix epoch time format. |
+| `iss` | Issuer | The issuer of the token, which is the agent identity pool of the organization or project that contains the agent. |
+| `sub` | Subject | The SPIFFE ID of the agent. |
+| `cnf.x5t#S256` | Confirmation | The fingerprint of the X.509 client certificate that the token is bound to. The claim is empty if the token is not bound. |
 
 ### Identity-Aware Proxy assertions
 
@@ -1416,104 +572,50 @@ the
 This JWKS is a global resource, and the same signing keys are used for different
 types of users, including the following:
 
-- 
+- Managed user accounts
 
-Managed user accounts
+- Consumer accounts
 
-- 
+- Service accounts
 
-Consumer accounts
-
-- 
-
-Service accounts
-
-- 
-
-Workforce identity pool principals
+- Workforce identity pool principals
 
 A decoded IAP assertion looks similar to the following, with
-` SIGNATURE ` replaced by the token's signature:
-
+`SIGNATURE` replaced by the token's signature:
 
 ```
-{ 
-"alg" : "ES256" , 
-"typ" : "JWT" , 
-"kid" : "4BCyVw" 
-} . { 
-"aud" : "/projects/0000000000/global/backendServices/000000000000" , 
-"azp" : "/projects/0000000000/global/backendServices/000000000000" , 
-"email" : "user@example.com" , 
-"exp" : 1745374290 , 
-"google" : { 
-"access_levels" : [ 
-"accessPolicies/0000000000/accessLevels/Australia" 
-] 
-}, 
-"iat" : 1745373690 , 
-"identity_source" : "WORKFORCE_IDENTITY" , 
-"iss" : "https://cloud.google.com/iap" , 
-"sub" : "sts.google.com:AAFTZ...Q" , 
-"workforce_identity" : { 
-"iam_principal" : "principal://iam.googleapis.com/locations/global/workforcePools/example/subject/user-0000000000" , 
-"workforce_pool_name" : "locations/global/workforcePools/example" 
-} 
-} . SIGNATURE 
+{
+  "alg": "ES256",
+  "typ": "JWT",
+  "kid": "4BCyVw"
+}.{
+  "aud": "/projects/0000000000/global/backendServices/000000000000",
+  "azp": "/projects/0000000000/global/backendServices/000000000000",
+  "email": "user@example.com",
+  "exp": 1745374290,
+  "google": {
+    "access_levels": [
+      "accessPolicies/0000000000/accessLevels/Australia"
+    ]
+  },
+  "iat": 1745373690,
+  "identity_source": "WORKFORCE_IDENTITY",
+  "iss": "https://cloud.google.com/iap",
+  "sub": "sts.google.com:AAFTZ...Q",
+  "workforce_identity": {
+    "iam_principal": "principal://iam.googleapis.com/locations/global/workforcePools/example/subject/user-0000000000",
+    "workforce_pool_name": "locations/global/workforcePools/example"
+  }
+}.SIGNATURE
 ```
-
 
 An IAP assertion includes the following fields:
 
-
-
-
-| 
-Field | 
-Name | 
-Description | 
-|
-
-
-
-| 
-`aud` | 
-Audience | 
-
-The backend service, App Engine application, or Cloud Run
-service that the IAP assertion is intended for.
-| 
-|
-
-| 
-`iss` | 
-Issuer | 
-
-The issuer of the token, always set to
-`https://cloud.google.com/iap`
-| 
-|
-
-| 
-`sub` | 
-Subject | 
-
-
-
-The authenticated principal, identified by their unique ID.
-
-
-
-If IAP is configured to use Google identities, this ID
-is equivalent to the ID exposed in the
-[
-Directory API](https://developers.google.com/workspace/admin/directory/reference/rest/v1/users).
-
-
-| 
-|
-
-
+| Field | Name | Description |
+| --- | --- | --- |
+| `aud` | Audience | The backend service, App Engine application, or Cloud Run service that the IAP assertion is intended for. |
+| `iss` | Issuer | The issuer of the token, always set to `https://cloud.google.com/iap` |
+| `sub` | Subject | The authenticated principal, identified by their unique ID. If IAP is configured to use Google identities, this ID is equivalent to the ID exposed in the [Directory API](https://developers.google.com/workspace/admin/directory/reference/rest/v1/users). |
 
 For further details about the IAP assertion claims, see
 [Verifying the JWT payload](/iap/docs/signed-headers-howto#verifying_the_jwt_payload).

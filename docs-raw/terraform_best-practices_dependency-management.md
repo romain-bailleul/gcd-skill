@@ -3,142 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/terraform/best-practices/dependency-management
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/terraform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://berlin.devsitetest.how/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Terraform on Google Cloud
-
-](https://berlin.devsitetest.how/docs/terraform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/docs/terraform/terraform-overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Best practices on dependency management 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This document provides recommendations for expressing dependencies between
 resources in your Terraform configuration.
 
@@ -160,8 +24,7 @@ all the actions on the object(s) that a resource or a module depends on, before
 proceeding with the dependent object.
 
 While both approaches ensure a correct order of operations, implicit
-dependencies often lead to more efficiency in planning for [updates and
-replacement of resources](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on#processing-and-planning-consequences). This is because Terraform can
+dependencies often lead to more efficiency in planning for [updates and replacement of resources](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on#processing-and-planning-consequences). This is because Terraform can
 intelligently track the specific fields involved in an implicit dependency,
 potentially avoiding changes to the dependent resource if those specific fields
 remain unaltered within the dependency.
@@ -182,51 +45,47 @@ In the following example, the required project services must be enabled before
 creating a BigQuery dataset. This dependency is declared
 explicitly:
 
-Not recommended: 
-
+Not recommended:
 
 ```
-module "project_services" { 
-source = "terraform-google-modules/project-factory/google//modules/project_services" 
-version = "~> 14.4" 
+module "project_services" {
+  source  = "terraform-google-modules/project-factory/google//modules/project_services"
+  version = "~> 14.4"
 
-project_id = var.project_id 
-activate_apis = [ 
-"bigquery.googleapis.com" , 
-"bigquerystorage.googleapis.com" , 
-] 
-} 
+  project_id = var.project_id
+  activate_apis = [
+    "bigquery.googleapis.com",
+    "bigquerystorage.googleapis.com",
+  ]
+}
 
-module "bigquery" { 
-source = "terraform-google-modules/bigquery/google" 
-version = "~> 5.4" 
+module "bigquery" {
+  source       = "terraform-google-modules/bigquery/google"
+  version      = "~> 5.4"
 
-dataset_id = "demo_dataset" 
-dataset_name = "demo_dataset" 
-project_id = var.project_id 
-depends_on = [ module.project_services ] # 
-} 
+  dataset_id   = "demo_dataset"
+  dataset_name = "demo_dataset"
+  project_id   = var.project_id
+  depends_on = [module.project_services] # <- explicit dependency
+}
 ```
-
 
 The following example replaces the explicit dependency with an implicit
 dependency by referencing the `project_id` argument as the `project_id` output
 attribute of the `project_services` resource:
 
-Recommended: 
-
+Recommended:
 
 ```
-module "bigquery" { 
-source = "terraform-google-modules/bigquery/google" 
-version = "~> 5.4" 
+module "bigquery" {
+  source       = "terraform-google-modules/bigquery/google"
+  version      = "~> 5.4"
 
-dataset_id = "demo_dataset" 
-dataset_name = "demo_dataset" 
-project_id = module.project_services.project_id # 
-} 
+  dataset_id   = "demo_dataset"
+  dataset_name = "demo_dataset"
+  project_id   = module.project_services.project_id # <- implicit dependency
+}
 ```
-
 
 The use of implicit dependencies allows for precise declarations of
 dependencies, such as specifying the exact information that needs to be
@@ -250,23 +109,21 @@ argument (the bucket name) doesn't create an implicit dependency between the
 `google_storage_bucket_object` and the `google_storage_bucket`. This defeats the
 purpose of the implicit dependency declaration between the two resources.
 
-Not recommended: 
-
+Not recommended:
 
 ```
-# Cloud Storage bucket 
-resource "google_storage_bucket" "bucket" { 
-name = "demo-bucket" 
-location = "US" 
-} 
+# Cloud Storage bucket
+resource "google_storage_bucket" "bucket" {
+  name = "demo-bucket"
+  location = "US"
+}
 
-resource "google_storage_bucket_object" "bucket_object" { 
-name = "demo-object" 
-source = "./test.txt" 
-bucket = google_storage_bucket.bucket.name # name is an input argument 
-} 
+resource "google_storage_bucket_object" "bucket_object" {
+  name   = "demo-object"
+  source = "./test.txt"
+  bucket = google_storage_bucket.bucket.name # name is an input argument
+}
 ```
-
 
 Instead, `google_storage_bucket_object` resource must reference the `id`
 output attribute of the `google_storage_bucket_object` resource. Since the `id`
@@ -275,17 +132,15 @@ resource has been executed. Therefore, Terraform will wait for the creation of
 the `google_storage_bucket_object` resource to complete before beginning the
 creation of the `google_storage_bucket_object` resource.
 
-Recommended: 
-
+Recommended:
 
 ```
-resource "google_storage_bucket_object" "bucket_object" { 
-name = "demo-object" 
-source = "./test.txt" 
-bucket = google_storage_bucket.bucket.id # id is an output attribute 
-} 
+resource "google_storage_bucket_object" "bucket_object" {
+  name   = "demo-object"
+  source = "./test.txt"
+  bucket = google_storage_bucket.bucket.id # id is an output attribute
+}
 ```
-
 
 Sometimes there is no obvious output attribute to reference. For example,
 consider the following example where `module_a` takes the name of the generated
@@ -297,38 +152,34 @@ examination of the output attribute of the `local_file` resource reveals that
 there are no obvious fields that you can use in place of the filename input
 argument.
 
-Not recommended: 
-
+Not recommended:
 
 ```
-resource "local_file" "generated_file" { 
-filename = "./generated_file.text" 
-content = templatefile ( "./template.tftpl" , { 
-project_id = var.project_id 
-}) 
-} 
+resource "local_file" "generated_file" {
+ filename = "./generated_file.text"
+ content = templatefile("./template.tftpl", {
+   project_id = var.project_id
+ })
+}
 
-module "module_a" { 
-source = "./modules/module-a" 
-root_config_file_path = local_file.generated_file.filename 
-} 
+module "module_a" {
+ source = "./modules/module-a"
+ root_config_file_path = local_file.generated_file.filename
+}
 ```
-
 
 You can solve this problem by introducing an explicit dependency. As a best
 practice, make sure add a comment on why the explicit dependency is needed:
 
-Recommended: 
-
+Recommended:
 
 ```
-module "module_a" { 
-source = "./modules/module-a" 
-root_config_file_path = local_file.generated_file.filename 
-depends_on = [ local_file.generated_file ] # waiting for generated_file to be created 
-} 
+module "module_a" {
+ source = "./modules/module-a"
+ root_config_file_path = local_file.generated_file.filename
+ depends_on = [local_file.generated_file] # waiting for generated_file to be created
+}
 ```
-
 
 ## What's next
 

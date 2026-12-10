@@ -3,141 +3,6 @@
 Source: https://berlin.devsitetest.how/spanner/docs/troubleshooting-query-performance-regressions
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/spanner/docs/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Databases
-
-](https://berlin.devsitetest.how/docs/databases)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Spanner
-
-](https://berlin.devsitetest.how/spanner/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/spanner/docs/create-query-database-console)
-
-
-
-
-
-
-
-
-
-
-
-
-# Troubleshoot query performance regressions 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This page explains how to detect changes in query execution speed, inspect
 query execution plans, and specify a different index for future queries if
 necessary.
@@ -154,25 +19,11 @@ Before you update your query mode, create a [session](/spanner/docs/sessions), w
 represents a communication channel with the Spanner database
 service.
 
-- Go to the
-[`projects.instances.databases.sessions.create`](/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/create) page.
+- Go to the [`projects.instances.databases.sessions.create`](/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/create) page.
 
-- 
+- Provide the project ID, instance ID, and database ID in the following form: `projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID`
 
-Provide the project ID, instance ID, and database ID in the following form:
-
-`projects/ PROJECT_ID /instances/ INSTANCE_ID /databases/ DATABASE_ID `
-
-- 
-
-Click **Execute**. The response shows the session that you created in this
-form:
-
-`projects/ PROJECT_ID /instances/ INSTANCE_ID /databases/ DATABASE_ID /sessions/ SESSION_ID `
-
-Use this session to profile the query in the next step. A session remains
-active for up to one hour between consecutive uses before
-Spanner deletes it.
+- Click **Execute**. The response shows the session that you created in this form: `projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID/sessions/SESSION_ID` Use this session to profile the query in the next step. A session remains active for up to one hour between consecutive uses before Spanner deletes it.
 
 For more information about how to use sessions, see [Sessions](/spanner/docs/sessions).
 
@@ -180,27 +31,13 @@ For more information about how to use sessions, see [Sessions](/spanner/docs/ses
 
 Enable `PROFILE` mode for the query.
 
-- Go to the
-[`projects.instances.databases.sessions.executeSql`](/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/executeSql)
-page.
+- Go to the [`projects.instances.databases.sessions.executeSql`](/spanner/docs/reference/rest/v1/projects.instances.databases.sessions/executeSql) page.
 
-- 
+- For **session**, enter the session ID that you created in [Create a session](#create-session): `projects/PROJECT_ID/instances/INSTANCE_ID/databases/DATABASE_ID/sessions/SESSION_ID`
 
-For **session**, enter the session ID that you created in
-[Create a session](#create-session):
+- For **Request body**, use the following: `{ "sql": "SQL_QUERY", "queryMode": "PROFILE" }`
 
-`projects/ PROJECT_ID /instances/ INSTANCE_ID /databases/ DATABASE_ID /sessions/ SESSION_ID `
-
-- 
-
-For **Request body**, use the following:
-
-`{ "sql": " SQL_QUERY ", "queryMode": "PROFILE" }`
-
-- 
-
-Click **Execute**. The response includes the query results,
-[query plan](/spanner/docs/reference/rest/v1/ResultSetStats#QueryPlan), and the execution statistics for the query.
+- Click **Execute**. The response includes the query results, [query plan](/spanner/docs/reference/rest/v1/ResultSetStats#QueryPlan), and the execution statistics for the query.
 
 ## Troubleshoot index usage
 
@@ -215,8 +52,7 @@ that some queries run slower than expected.
 You are most likely to see a change in query execution speed after you make one
 of these changes:
 
-- Significantly changing a large amount of existing data that has a secondary
-index.
+- Significantly changing a large amount of existing data that has a secondary index.
 
 - Adding, changing, or dropping a secondary index.
 
@@ -225,21 +61,11 @@ Spanner is executing more slowly than usual:
 
 - [Query insights](/spanner/docs/using-query-insights#view-query-details) and [Query statistics](/spanner/docs/introspection/query-statistics).
 
-- 
+- [Latency metrics](/spanner/docs/latency-metrics).
 
-[Latency metrics](/spanner/docs/latency-metrics).
+- Application-specific metrics that you capture and analyze with [Cloud Monitoring](/monitoring/docs). For example, you can monitor the [Count of queries](/spanner/docs/query-optimizer/manage-query-optimizer#visualize_query_optimizer_version_in_metrics_explorer) metric to determine the number of queries in an instance over time and to find out what query optimizer version was used to run a query.
 
-- 
-
-Application-specific metrics that you capture and analyze with [
-Cloud Monitoring](/monitoring/docs). For example, you can monitor the [Count of
-queries](/spanner/docs/query-optimizer/manage-query-optimizer#visualize_query_optimizer_version_in_metrics_explorer) metric to determine the number of queries in an
-instance over time and to find out what query optimizer version was used to
-run a query.
-
-- 
-
-Client-side monitoring tools that measure your application's performance.
+- Client-side monitoring tools that measure your application's performance.
 
 #### Optimizer statistics for newly created databases
 
@@ -261,63 +87,33 @@ Determine whether any of the indexes include the columns you're querying, which
 means that Spanner might use one of the indexes to process the
 query.
 
-- **If there are applicable indexes**, the next step is to [find the index
-that Spanner used for the query](#find-index).
+- **If there are applicable indexes**, the next step is to [find the index that Spanner used for the query](#find-index).
 
-- 
-
-**If there are no applicable indexes**, use the [`gcloud spanner operations
-list`](/sdk/gcloud/reference/spanner/operations/list) command to check whether you recently dropped
-an applicable index:
-
+- **If there are no applicable indexes**, use the [`gcloud spanner operations list`](/sdk/gcloud/reference/spanner/operations/list) command to check whether you recently dropped an applicable index:
 
 ```
-gcloud spanner operations list \ 
---instance = INSTANCE \ 
---database = DATABASE \ 
---filter = "@TYPE:UpdateDatabaseDdlMetadata" 
+gcloud spanner operations list \
+    --instance=INSTANCE \
+    --database=DATABASE \
+    --filter="@TYPE:UpdateDatabaseDdlMetadata"
 ```
 
-
-If you dropped an applicable index, that change might have affected query
-performance. [Add the secondary index back to the table](/spanner/docs/secondary-indexes#add-index). After
-Spanner adds the index, run the query again and look at its
-performance. If performance does not improve, the next step is to [find the
-index that Spanner used for the query](#find-index).
-
-If you did not drop an applicable index, then index selection did not cause
-query performance to regress. Look for other changes to your data or usage
-patterns that might have affected performance.
+If you dropped an applicable index, that change might have affected query performance. [Add the secondary index back to the table](/spanner/docs/secondary-indexes#add-index). After Spanner adds the index, run the query again and look at its performance. If performance does not improve, the next step is to [find the index that Spanner used for the query](#find-index). If you did not drop an applicable index, then index selection did not cause query performance to regress. Look for other changes to your data or usage patterns that might have affected performance.
 
 ### Find the index used for a query
 
 To find out what index Spanner is using to process a query, view
 the [query execution plan](/spanner/docs/query-execution-plans) in the Google Cloud Dedicated console:
 
-- 
+- Go to the Spanner **Instances** page in the Google Cloud Dedicated console. [Go to the Instances page](https://console.cloud.berlin-build0.goog/spanner/instances)
 
-Go to the Spanner **Instances** page in the
-Google Cloud Dedicated console.
+- Click the name of the instance you want to query.
 
-[Go to the Instances page](https://console.cloud.berlin-build0.goog/spanner/instances) 
+- In the navigation menu, select the database you want to query, and then click search **Spanner Studio**.
 
-- 
+- Enter the query to test.
 
-Click the name of the instance you want to query.
-
-- 
-
-In the navigation menu, select the database you want to query, and then click
-search **Spanner Studio**.
-
-- 
-
-Enter the query to test.
-
-- 
-
-In the **Run query** menu, select **Explanation only**.
-Spanner displays the query plan.
+- In the **Run query** menu, select **Explanation only**. Spanner displays the query plan.
 
 Look for at least one of the following operators in the query plan:
 
@@ -334,16 +130,12 @@ The following sections explain the meaning of each operator.
 The [*table scan*](/spanner/docs/query-execution-operators#scan) operator indicates that Spanner
 did not use a secondary index:
 
-
-
 For example, suppose that the `Albums` table does not have any secondary
 indexes, and you run the following query:
 
-
 ```
-SELECT AlbumTitle FROM Albums WHERE STARTS_WITH ( AlbumTitle , "Now" ); 
+SELECT AlbumTitle FROM Albums WHERE STARTS_WITH(AlbumTitle, "Now");
 ```
-
 
 Because there are no indexes to use, the query plan includes a table scan
 operator.
@@ -353,23 +145,17 @@ operator.
 The [*index scan*](/spanner/docs/query-execution-operators#scan) operator indicates that Spanner
 used a secondary index when it processed the query:
 
-
-
 For example, suppose you add an index to the `Albums` table:
 
-
 ```
-CREATE INDEX AlbumsByAlbumTitle ON Albums ( AlbumTitle ); 
+CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle);
 ```
-
 
 Then you run the following query:
 
-
 ```
-SELECT AlbumTitle FROM Albums WHERE STARTS_WITH ( AlbumTitle , "Now" ); 
+SELECT AlbumTitle FROM Albums WHERE STARTS_WITH(AlbumTitle, "Now");
 ```
-
 
 The `AlbumsByAlbumTitle` index contains `AlbumTitle`, which is the only column
 that the query selects. As a result, the query plan includes an index scan
@@ -390,23 +176,17 @@ the following inputs:
 
 - A table scan operator for the table that owns the index
 
-
-
 For example, suppose you add an index to the `Albums` table:
 
-
 ```
-CREATE INDEX AlbumsByAlbumTitle ON Albums ( AlbumTitle ); 
+CREATE INDEX AlbumsByAlbumTitle ON Albums(AlbumTitle);
 ```
-
 
 Then you run the following query:
 
-
 ```
-SELECT * FROM Albums WHERE STARTS_WITH ( AlbumTitle , "Now" ); 
+SELECT * FROM Albums WHERE STARTS_WITH(AlbumTitle, "Now");
 ```
-
 
 The `AlbumsByAlbumTitle` index contains `AlbumTitle`, but the query selects all
 of the columns in the table, not just `AlbumTitle`. As a result, the query plan
@@ -417,8 +197,7 @@ includes a distributed cross apply operator, with an index scan of
 
 After you find the index that Spanner used for your query, try
 running your query with a different index, or by scanning the base table instead
-of using an index. To specify the index, [add a `FORCE_INDEX` directive to the
-query](/spanner/docs/secondary-indexes#index-directive).
+of using an index. To specify the index, [add a `FORCE_INDEX` directive to the query](/spanner/docs/secondary-indexes#index-directive).
 
 If you find a faster version of the query, update your application to use the
 faster version.
@@ -427,26 +206,15 @@ faster version.
 
 Use these guidelines to decide what index to test for the query:
 
-- 
+- If your query meets any of these criteria, try using the base table instead of a secondary index:
 
-If your query meets any of these criteria, try using the base table instead
-of a secondary index:
+  - The query checks for equality with a prefix of the base table's [primary key](/spanner/docs/schema-and-data-model#primary_keys) (for example, `SELECT * FROM Albums WHERE SingerId = 1`).
 
-- The query checks for equality with a prefix of the base table's [primary
-key](/spanner/docs/schema-and-data-model#primary_keys) (for example, `SELECT * FROM Albums WHERE SingerId =
-1`).
+  - A large number of rows satisfy the query predicates (for example, `SELECT * FROM Albums WHERE AlbumTitle != "There Is No Album With This Title"`).
 
-- A large number of rows satisfy the query predicates (for example,
-`SELECT * FROM Albums WHERE AlbumTitle != "There Is No Album With This
-Title"`).
+  - The query uses a base table that contains only a few hundred rows.
 
-- The query uses a base table that contains only a few hundred rows.
-
-- 
-
-If the query contains a very selective predicate (for example,
-`REGEXP_CONTAINS`, `STARTS_WITH`, ` `, `>=`, or `!=`), try using
-an index that includes the same columns that you use in the predicate.
+- If the query contains a very selective predicate (for example, `REGEXP_CONTAINS`, `STARTS_WITH`, `<`, `<=`, `>`, `>=`, or `!=`), try using an index that includes the same columns that you use in the predicate.
 
 #### Test the updated query
 
@@ -463,34 +231,13 @@ queries you run most frequently.
 
 To test the updated query in the Google Cloud Dedicated console, follow these steps:
 
-- 
+- Go to the Spanner **Instances** page in the Google Cloud Dedicated console. [Go to the Instances page](https://console.cloud.berlin-build0.goog/spanner/instances)
 
-Go to the Spanner **Instances** page in the
-Google Cloud Dedicated console.
+- Click the name of the instance you want to query.
 
-[Go to the Instances page](https://console.cloud.berlin-build0.goog/spanner/instances) 
+- In the navigation menu, click the database you want to query, and then click search **Spanner Studio**.
 
-- 
-
-Click the name of the instance you want to query.
-
-- 
-
-In the navigation menu, click the database you want to query, and then click
-search **Spanner Studio**.
-
-- 
-
-Enter the query to test, including the `FORCE_INDEX` directive, and click
-**Run query**.
-
-The Google Cloud Dedicated console opens the **Results table** tab, then shows the
-query results, including how long it took for the Spanner
-service to process the query.
-
-This metric does not include other sources of latency, such as the time it
-took for the Google Cloud Dedicated console to interpret and display the query
-results.
+- Enter the query to test, including the `FORCE_INDEX` directive, and click **Run query**. The Google Cloud Dedicated console opens the **Results table** tab, then shows the query results, including how long it took for the Spanner service to process the query. This metric does not include other sources of latency, such as the time it took for the Google Cloud Dedicated console to interpret and display the query results.
 
 ## Query throttling
 
@@ -516,10 +263,8 @@ query execution. In the **Query summary** pane, check the **Server queue delay**
 metric; if the metric isn't present, then no server delay occurred.
 
 This delay can indicate that the servers executing the query are overloaded.
-To verify whether a hotspot exists, see [Find hotspots in your
-database](/spanner/docs/find-hotspots-in-database). To troubleshoot hotspots,
-see [Troubleshoot hotspots using hot split
-statistics](/spanner/docs/introspection/hot-split-statistics#troubleshoot_hotspots_using_hot_split_statistics).
+To verify whether a hotspot exists, see [Find hotspots in your database](/spanner/docs/find-hotspots-in-database). To troubleshoot hotspots,
+see [Troubleshoot hotspots using hot split statistics](/spanner/docs/introspection/hot-split-statistics#troubleshoot_hotspots_using_hot_split_statistics).
 
 ## Recently changed data
 
@@ -533,8 +278,6 @@ If the package is stale or missing, then run
 [`ANALYZE`](/spanner/docs/query-optimizer/overview#construct-statistics-package)
 to make sure that optimizer statistics are up to date.
 
-
-
 For more information, see [Statistics packages](/spanner/docs/query-optimizer/overview#statistics-packages).
 
 ### Changes in table contents
@@ -542,16 +285,11 @@ For more information, see [Statistics packages](/spanner/docs/query-optimizer/ov
 Query performance depends on the data that the query processes. The best way to
 address a query performance issue depends on how the data changed:
 
-- **Skew in value distribution**: the statistics package captures this skew,
-but the query optimizer can only use this information when you use literal
-values in the query.
+- **Skew in value distribution**: the statistics package captures this skew, but the query optimizer can only use this information when you use literal values in the query.
 
-- **Large change in row count**: evaluate whether the predicates sufficiently
-filter the rows as the table grows in size.
+- **Large change in row count**: evaluate whether the predicates sufficiently filter the rows as the table grows in size.
 
-- **Skew in value size**: skew in the size of values is problematic in
-conjunction with expensive scalar predicates (for example, performing a
-`LIKE` predicate on a `STRING` value that contains large strings).
+- **Skew in value size**: skew in the size of values is problematic in conjunction with expensive scalar predicates (for example, performing a `LIKE` predicate on a `STRING` value that contains large strings).
 
 To get more insights into query execution, use the
 [REST API](/spanner/docs/getting-started/rest).

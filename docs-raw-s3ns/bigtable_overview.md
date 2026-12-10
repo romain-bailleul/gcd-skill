@@ -3,128 +3,6 @@
 Source: https://documentation.s3ns.fr/bigtable/docs/overview
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://documentation.s3ns.fr/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://documentation.s3ns.fr/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Databases
-
-](https://documentation.s3ns.fr/docs/databases)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Bigtable
-
-](https://documentation.s3ns.fr/bigtable/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://documentation.s3ns.fr/bigtable/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Bigtable overview
-
-
-
 Bigtable is a sparsely populated table that can scale to billions of
 rows and thousands of columns, enabling you to store terabytes or even petabytes
 of data. Bigtable is ideal for storing large amounts of single-keyed
@@ -132,46 +10,20 @@ data with low latency. It supports high read and write throughput at low
 latency, and it's an ideal data source for MapReduce operations.
 
 Bigtable is exposed to applications through multiple client
-libraries, including a supported extension to the [Apache HBase library for
-Java](https://hbase.apache.org/). As a result, it integrates with the existing Apache ecosystem of
+libraries, including a supported extension to the [Apache HBase library for Java](https://hbase.apache.org/). As a result, it integrates with the existing Apache ecosystem of
 open source big data software.
 
 Bigtable's powerful backend servers offer several key advantages:
 
-- **Incredible scalability.** Bigtable scales in direct
-proportion to the number of machines in your cluster. A self-managed HBase
-installation has a design bottleneck that limits the performance after a
-certain threshold is reached. Bigtable does not have this
-bottleneck, so you can scale your cluster up to handle more reads and
-writes.
+- **Incredible scalability.** Bigtable scales in direct proportion to the number of machines in your cluster. A self-managed HBase installation has a design bottleneck that limits the performance after a certain threshold is reached. Bigtable does not have this bottleneck, so you can scale your cluster up to handle more reads and writes.
 
-- **Simple administration.** Bigtable handles upgrades and
-restarts transparently, and it automatically maintains high [data
-durability](#durability). To replicate your data, add a second
-cluster to your instance, and replication starts automatically. No more
-managing replicas or regions; just design your table schemas, and
-Bigtable will handle the rest for you.
+- **Simple administration.** Bigtable handles upgrades and restarts transparently, and it automatically maintains high [data durability](#durability). To replicate your data, add a second cluster to your instance, and replication starts automatically. No more managing replicas or regions; just design your table schemas, and Bigtable will handle the rest for you.
 
-- **Cluster resizing without downtime.** You can increase the size of a
-Bigtable cluster for a few hours to handle a large load, then
-reduce the size of the cluster again—all without any downtime. After you change
-a cluster's size, it typically takes just a few minutes under load for
-Bigtable to balance performance across all of the nodes in
-your cluster.
+- **Cluster resizing without downtime.** You can increase the size of a Bigtable cluster for a few hours to handle a large load, then reduce the size of the cluster again—all without any downtime. After you change a cluster's size, it typically takes just a few minutes under load for Bigtable to balance performance across all of the nodes in your cluster.
 
-- **Autoscaling.** You can configure Bigtable to continuously
-monitor cluster CPU capacity and automatically adjust the number of nodes in
-a cluster when necessary.
+- **Autoscaling.** You can configure Bigtable to continuously monitor cluster CPU capacity and automatically adjust the number of nodes in a cluster when necessary.
 
-- **Free trial.** You can explore Bigtable features and
-capabilities at no cost for 10 days, with an option to extend the
-free trial to 90 days. Bigtable provides a
-[free trial Bigtable instance](/bigtable/docs/create-free-trial-instance)
-with up to 500 GB of SSD storage and a 1-node cluster, allowing you to test
-your application's performance by running high-volume read and write
-operations against your Bigtable tables to see how
-Bigtable handles operations with
-SSD-backed performance.
+- **Free trial.** You can explore Bigtable features and capabilities at no cost for 10 days, with an option to extend the free trial to 90 days. Bigtable provides a [free trial Bigtable instance](/bigtable/docs/create-free-trial-instance) with up to 500 GB of SSD storage and a 1-node cluster, allowing you to test your application's performance by running high-volume read and write operations against your Bigtable tables to see how Bigtable handles operations with SSD-backed performance.
 
 ## What it's good for
 
@@ -183,19 +35,15 @@ operations, stream processing/analytics, and machine-learning applications.
 You can use Bigtable to store and query all of the following types
 of data:
 
-- **Time-series data,** such as CPU and memory usage over time for multiple
-servers.
+- **Time-series data,** such as CPU and memory usage over time for multiple servers.
 
 - **Marketing data,** such as purchase histories and customer preferences.
 
-- **Financial data,** such as transaction histories, stock prices, and
-currency exchange rates.
+- **Financial data,** such as transaction histories, stock prices, and currency exchange rates.
 
-- **Internet of Things data,** such as usage reports from energy meters and
-home appliances.
+- **Internet of Things data,** such as usage reports from energy meters and home appliances.
 
-- **Graph data,** such as information about how users are connected to one
-another.
+- **Graph data,** such as information about how users are connected to one another.
 
 ## Bigtable storage model
 
@@ -214,8 +62,6 @@ that row and column has changed over time. Bigtable tables are
 sparse; if a column is not used in a particular row, it does not take up any
 space.
 
-
-
 A few things to notice in this illustration:
 
 - Columns can be unused in a row.
@@ -227,11 +73,8 @@ A few things to notice in this illustration:
 The following diagram shows a simplified version of Bigtable's
 overall resource architecture:
 
-
-
 As the diagram illustrates, all client requests go through a frontend server
-before they are sent to a Bigtable node. (In the [original
-Bigtable paper](https://research.google.com/archive/bigtable-osdi06.pdf), these nodes are called "tablet servers.") The
+before they are sent to a Bigtable node. (In the [original Bigtable paper](https://research.google.com/archive/bigtable-osdi06.pdf), these nodes are called "tablet servers.") The
 nodes are organized into a Bigtable cluster, which belongs to a
 Bigtable instance, a container for the cluster.
 
@@ -255,12 +98,9 @@ Importantly, data is never stored in Bigtable nodes themselves;
 each node has pointers to a set of tablets that are stored on Colossus. As a
 result:
 
-- Rebalancing tablets from one node to another happens quickly, because the
-actual data is not copied. Bigtable updates the
-pointers for each node.
+- Rebalancing tablets from one node to another happens quickly, because the actual data is not copied. Bigtable updates the pointers for each node.
 
-- Recovery from the failure of a Bigtable node is fast, because
-only metadata must be migrated to the replacement node.
+- Recovery from the failure of a Bigtable node is fast, because only metadata must be migrated to the replacement node.
 
 - When a Bigtable node fails, no data is lost.
 
@@ -313,8 +153,6 @@ increment operations, where the target must be a 64-bit integer encoded as an
 The following sections describe how several components of Bigtable
 affect memory and disk usage for your instance.
 
-
-
 ### Unused columns
 
 Columns that are not used in a Bigtable row don't take up any
@@ -359,8 +197,6 @@ Deletions also take up extra storage space, at least in the short term, because
 deletions are actually a specialized type of mutation. Until the table is
 compacted, a deletion uses extra storage rather than freeing up space.
 
-
-
 ### Data compression
 
 Bigtable compresses your data automatically using an intelligent
@@ -371,40 +207,17 @@ settings for your table.
 
 Data compression is distinct from table [compaction](#compactions):
 
-- 
+- **Compression** happens automatically when data is written and persisted to storage. Compression reduces the physical byte size of data blocks on disk. Storage utilization metrics and billing charges reflect this compressed size rather than uncompressed logical data size.
 
-**Compression** happens automatically when data is written and persisted to
-storage. Compression reduces the physical byte size of data blocks on disk.
-Storage utilization metrics and billing charges reflect this compressed
-size rather than uncompressed logical data size.
-
-- 
-
-**Compaction** is an asynchronous background maintenance process. Compaction
-periodically merges storage files and permanently removes deleted and
-expired data. Compaction doesn't initiate data compression; your data is
-already stored in compressed form.
+- **Compaction** is an asynchronous background maintenance process. Compaction periodically merges storage files and permanently removes deleted and expired data. Compaction doesn't initiate data compression; your data is already stored in compressed form.
 
 It is useful to know how to store data so that it can be compressed efficiently:
 
-- 
+- **Random data can't be compressed as efficiently as patterned data.** Patterned data includes text, such as the page you're reading right now.
 
-**Random data can't be compressed as efficiently as patterned data.**
-Patterned data includes text, such as the page you're reading right now.
+- **Compression works best if identical values are near each other,** either in the same row or in adjoining rows. If you arrange your row keys so that rows with identical chunks of data are next to each other, the data can be compressed efficiently.
 
-- 
-
-**Compression works best if identical values are near each other,** either
-in the same row or in adjoining rows. If you arrange your row keys so that
-rows with identical chunks of data are next to each other, the data can be
-compressed efficiently.
-
-- 
-
-**Bigtable compresses values that are up to 1 MiB in size.**
-If you store values that are larger than 1 MiB, compress them before
-writing them to Bigtable, so you can save CPU cycles, server
-memory, and network bandwidth.
+- **Bigtable compresses values that are up to 1 MiB in size.** If you store values that are larger than 1 MiB, compress them before writing them to Bigtable, so you can save CPU cycles, server memory, and network bandwidth.
 
 ## Data durability
 
@@ -447,8 +260,7 @@ Bigtable tables, is [encrypted at rest](/docs/security/encryption/default-encryp
 the same hardened key management systems that we use for our own encrypted data.
 
 If you want more control over the keys used to encrypt your
-Bigtable data at rest, you can use [customer-managed encryption
-keys (CMEK)](/bigtable/docs/cmek).
+Bigtable data at rest, you can use [customer-managed encryption keys (CMEK)](/bigtable/docs/cmek).
 
 ## Backups
 
@@ -464,27 +276,13 @@ App profile [routing policies](/bigtable/docs/replication-overview#routing-polic
 handle incoming requests from your applications. Bigtable offers
 the following types of app profiles based on the compute model used:
 
-- 
+- **Standard app profiles**: use provisioned cluster nodes to handle requests. They support the following routing policies:
 
-**Standard app profiles**: use provisioned cluster nodes to handle requests.
-They support the following routing policies:
+  - **Single-cluster routing**: sends all requests to a single cluster.
 
-- 
+  - **Multi-cluster routing to any cluster**: sends requests to the nearest available cluster in an instance, either among all clusters or a specified cluster group.
 
-**Single-cluster routing**: sends all requests to a single cluster.
-
-- 
-
-**Multi-cluster routing to any cluster**: sends requests to the nearest
-available cluster in an instance, either among all clusters or a
-specified cluster group.
-
-- 
-
-**Data Boost app profiles**: use serverless compute instead of the
-cluster's nodes to isolate high-throughput read jobs from your core
-application traffic. These profiles are restricted to a single-cluster
-routing policy.
+- **Data Boost app profiles**: use serverless compute instead of the cluster's nodes to isolate high-throughput read jobs from your core application traffic. These profiles are restricted to a single-cluster routing policy.
 
 ## Other storage and database options
 
@@ -492,11 +290,9 @@ Bigtable isn't a traditional relational database.
 
 Certain use cases might be better suited for another database option.
 
-- If you need interactive querying in an online analytical processing (OLAP)
-system, consider [BigQuery](/bigquery).
+- If you need interactive querying in an online analytical processing (OLAP) system, consider [BigQuery](/bigquery).
 
-For more information about other database options, see the [overview
-of database services](https://documentation.s3ns.fr/products/databases/).
+For more information about other database options, see the [overview of database services](https://documentation.s3ns.fr/products/databases/).
 Cloud de Confiance by S3NS also has various
 [storage options](https://documentation.s3ns.fr/products/storage).
 
@@ -504,9 +300,7 @@ Cloud de Confiance by S3NS also has various
 
 - Learn about [Bigtable differences in Cloud de Confiance versus Google Cloud](/bigtable/docs/tpc-differences).
 
-- Try a [Bigtable quickstart](/bigtable/docs/create-instance-write-data-cbt-cli) using the 
-`cbt` CLI
-, the command-line tool for Bigtable.
+- Try a [Bigtable quickstart](/bigtable/docs/create-instance-write-data-cbt-cli) using the `cbt` CLI , the command-line tool for Bigtable.
 
 - Learn about [Bigtable instances, clusters, and nodes](/bigtable/docs/instances-clusters-nodes).
 

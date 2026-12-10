@@ -3,86 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/overview/gcd-documentation
 Last updated: 2026-12-03
 
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Get started
-
-](https://berlin.devsitetest.how/docs/get-started)
-
-
-
-
-
-
-
-
-
-
-
-
-# About Google Cloud Dedicated in Germany documentation 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Just as Google Cloud Dedicated is based on the same
 technology as Google Cloud, Google Cloud Dedicated
 documentation is based on Google Cloud's documentation,
@@ -113,8 +33,7 @@ availability.
 
 If a differences page is *not* available, the versions are identical or the
 differences are covered at a higher level: for example, differences for all
-Cloud SQL database engines are covered in the core [Cloud SQL differences
-page](/sql/docs/tpc-differences).
+Cloud SQL database engines are covered in the core [Cloud SQL differences page](/sql/docs/tpc-differences).
 
 Differences pages are available for:
 
@@ -144,27 +63,27 @@ Differences pages are available for:
 
 - Networking
 
-- [Cloud Armor](/armor/docs/tpc-differences)
+  - [Cloud Armor](/armor/docs/tpc-differences)
 
-- [Cloud DNS](/dns/docs/tpc-differences)
+  - [Cloud DNS](/dns/docs/tpc-differences)
 
-- [Cloud Interconnect](/network-connectivity/docs/interconnect/tpc-differences)
+  - [Cloud Interconnect](/network-connectivity/docs/interconnect/tpc-differences)
 
-- [Cloud Load Balancing](/load-balancing/docs/tpc-differences)
+  - [Cloud Load Balancing](/load-balancing/docs/tpc-differences)
 
-- [Cloud NAT](/nat/docs/tpc-differences)
+  - [Cloud NAT](/nat/docs/tpc-differences)
 
-- [Cloud Next Generation Firewall](/firewall/docs/tpc-differences)
+  - [Cloud Next Generation Firewall](/firewall/docs/tpc-differences)
 
-- [Cloud Router](/network-connectivity/docs/router/tpc-differences)
+  - [Cloud Router](/network-connectivity/docs/router/tpc-differences)
 
-- [Cloud VPN](/network-connectivity/docs/vpn/concepts/tpc-differences)
+  - [Cloud VPN](/network-connectivity/docs/vpn/concepts/tpc-differences)
 
-- [Network Service Tiers](/network-tiers/docs/tpc-differences)
+  - [Network Service Tiers](/network-tiers/docs/tpc-differences)
 
-- [VPC Service Controls](/vpc-service-controls/docs/tpc-differences)
+  - [VPC Service Controls](/vpc-service-controls/docs/tpc-differences)
 
-- [Virtual Private Cloud](/vpc/docs/tpc-differences)
+  - [Virtual Private Cloud](/vpc/docs/tpc-differences)
 
 - [Pub/Sub](/pubsub/docs/tpc-differences)
 

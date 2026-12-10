@@ -3,161 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/authentication
 Last updated: 2026-12-07
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/authentication/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://berlin.devsitetest.how/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Google Cloud SDK
-
-](https://berlin.devsitetest.how/sdk/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Authentication
-
-](https://berlin.devsitetest.how/docs/authentication)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/sdk/docs/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Authentication for Google Cloud Dedicated in Germany APIs and services 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This document helps you understand some key authentication methods and concepts
 and where to get help with implementing or troubleshooting authentication.
 
@@ -177,180 +22,53 @@ Google APIs implement and extend the
 
 ## How to get help with authentication
 
-
-
-| 
-Action | 
-Instructions | 
-|
-
-
-| 
-
-Authenticate to a Google Cloud Dedicated service from my application using
-a high-level programming language.
-| 
-
-[Set up Application Default Credentials](/docs/authentication/provide-credentials-adc),
-and then use one of the
-[Cloud Client Libraries](/docs/authentication/client-libraries).
-| 
-|
-
-| 
-
-
-Authenticate to an application that requires an ID token.
-| 
-
-
-[Get an OpenID Connect (OIDC) ID token](/docs/authentication/get-id-token)
-and provide it with your request.
-| 
-|
-
-
-| 
-
-Try out some `gcloud` commands in my local development
-environment.
-| 
-
-[Initialize the gcloud CLI](/sdk/docs/initialize).
-| 
-|
-
-| 
-
-Try out some Google Cloud Dedicated REST API
-requests in my local development environment.
-| 
-
-Use a command-line tool such as `curl` to
-[call the REST API](/docs/authentication/rest).
-| 
-|
-
-| 
-
-Try out a code snippet included in my product documentation.
-| 
-
-[Set up ADC for a local development environment](/docs/authentication/set-up-adc-local-dev-environment),
-and install your product's client library in your local environment. The
-client library
-[finds your credentials automatically](/docs/authentication/client-libraries).
-| 
-|
-
-
+| Action | Instructions |
+| --- | --- |
+| Authenticate to a Google Cloud Dedicated service from my application using a high-level programming language. | [Set up Application Default Credentials](/docs/authentication/provide-credentials-adc), and then use one of the [Cloud Client Libraries](/docs/authentication/client-libraries). |
+| Authenticate to an application that requires an ID token. | [Get an OpenID Connect (OIDC) ID token](/docs/authentication/get-id-token) and provide it with your request. |
+| Try out some `gcloud` commands in my local development environment. | [Initialize the gcloud CLI](/sdk/docs/initialize). |
+| Try out some Google Cloud Dedicated REST API requests in my local development environment. | Use a command-line tool such as `curl` to [call the REST API](/docs/authentication/rest). |
+| Try out a code snippet included in my product documentation. | [Set up ADC for a local development environment](/docs/authentication/set-up-adc-local-dev-environment), and install your product's client library in your local environment. The client library [finds your credentials automatically](/docs/authentication/client-libraries). |
 
 ## Choose the right authentication method for your use case
 
 When you access Google Cloud Dedicated in Germany services by using the Google Cloud CLI, Cloud Client Libraries,
 tools that support
-[
-Application Default Credentials (ADC)](/docs/authentication/application-default-credentials)
+[Application Default Credentials (ADC)](/docs/authentication/application-default-credentials)
 like Terraform, or REST requests, use the following diagram to help you choose an authentication
 method:
 
-
-
 This diagram guides you through the following questions:
 
+- Are you running code in a single-user development environment, such as your own workstation, Cloud Shell, or a virtual desktop interface?
 
-- 
-Are you running code in a single-user development environment, such as your own workstation,
-Cloud Shell, or a virtual desktop interface?
+  - If yes, proceed to question 4.
 
-
-
-- If yes, proceed to question 4.
-
-- If no, proceed to question 2.
-
-
-
+  - If no, proceed to question 2.
 
 - Are you running code in Google Cloud Dedicated in Germany?
 
+  - If yes, proceed to question 3.
 
-
-- If yes, proceed to question 3.
-
-- If no, proceed to question 5.
-
-
-
+  - If no, proceed to question 5.
 
 - Are you running containers in Google Kubernetes Engine?
 
+  - If yes, use [Workload Identity Federation for GKE](/kubernetes-engine/docs/how-to/workload-identity#authenticating_to) to attach service accounts to Kubernetes pods.
 
+  - If no, [attach a service account](/iam/docs/attach-service-accounts#attaching-to-resources) to the resource.
 
-- 
-If yes, use
-[
-Workload Identity Federation for GKE](/kubernetes-engine/docs/how-to/workload-identity#authenticating_to)
-to attach service accounts to Kubernetes pods.
+- Does your use case require a service account? For example, you want to configure authentication and authorization consistently for your application across all environments.
 
+  - If no, [authenticate with user credentials](/docs/authentication/set-up-adc-local-dev-environment#local-user-cred).
 
-- 
-If no,
-[attach a service account](/iam/docs/attach-service-accounts#attaching-to-resources)
-to the resource.
+  - If yes, [impersonate a service account with user credentials](/docs/authentication/use-service-account-impersonation).
 
+- Does your workload authenticate with an external identity provider that supports [workload identity federation](/iam/docs/workload-identity-federation#providers)?
 
+  - If yes, [configure Workload Identity Federation](/iam/docs/workload-identity-federation-with-other-clouds) to let applications running on-premises or on other cloud providers use a service account.
 
-
-
-- 
-
-
-Does your use case require a service account?
-
-
-
-For example, you want to configure authentication and authorization consistently for your
-application across all environments.
-
-
-
-
-
-- 
-If no,
-[authenticate with user credentials](/docs/authentication/set-up-adc-local-dev-environment#local-user-cred).
-
-
-- 
-If yes,
-[
-impersonate a service account with user credentials](/docs/authentication/use-service-account-impersonation).
-
-
-
-
-
-- 
-Does your workload authenticate with an external identity provider that supports
-[workload identity federation](/iam/docs/workload-identity-federation#providers)?
-
-
-
-- 
-If yes,
-[
-configure Workload Identity Federation](/iam/docs/workload-identity-federation-with-other-clouds)
-to let applications running on-premises or on other cloud providers use a service account.
-
-
-- 
-If no,
-[create a service account key](/docs/authentication/set-up-adc-local-dev-environment#local-key).
-
-
-
-
+  - If no, [create a service account key](/docs/authentication/set-up-adc-local-dev-environment#local-key).
 
 ## Authorization methods for Google Cloud Dedicated services
 
@@ -393,8 +111,7 @@ Compute Engine.
 
 Your gcloud credentials are not the same as the credentials you provide to ADC using the
 gcloud CLI. For more information, see
-[
-gcloud CLI authentication configuration and ADC configuration](/docs/authentication/provide-credentials-adc#gcloud-credentials).
+[gcloud CLI authentication configuration and ADC configuration](/docs/authentication/provide-credentials-adc#gcloud-credentials).
 
 ## Terminology
 
@@ -433,51 +150,16 @@ authenticating to.
 The following types of credentials can be created in the
 Google Cloud Dedicated console:
 
+- API keys You can use API keys with APIs that accept them to access the API. API keys that are not bound to a service account provide a project, which is used for billing and quota purposes. If the API key is bound to a service account, the API key also provides the identity and authorization of the service account ([Preview](https://berlin.devsitetest.how/products#product-launch-stages)). For more information about API keys, see [API keys](/docs/authentication/api-keys). For more information about API keys that are bound to a service account, see the [Google Cloud express mode FAQ](https://berlin.devsitetest.how/resources/cloud-express-faqs).
 
-- 
-
-API keys
-
-
-
-You can use API keys with APIs that accept them to access the API. API
-keys that are not bound to a service account provide a project, which is
-used for billing and quota purposes. If the API key is bound to a service
-account, the API key also provides the identity and authorization of the
-service account ([Preview](https://berlin.devsitetest.how/products#product-launch-stages)).
-
-
-
-
-For more information about API
-keys, see [API keys](/docs/authentication/api-keys). For more
-information about API keys that are bound to a service account, see the
-[Google Cloud express mode FAQ](https://berlin.devsitetest.how/resources/cloud-express-faqs).
-
-
-
-
-
-- 
-
-Service account keys
-
-
-
-Service account keys identify a principal (the service account) and the
-project associated with the service account.
-
-
-
-
+- Service account keys Service account keys identify a principal (the service account) and the project associated with the service account.
 
 You can also create credentials by using the gcloud CLI. These
 credentials include the following types:
 
 - [Local ADC files](/docs/authentication/set-up-adc-local-dev-environment#local-user-cred)
 
-- Credential configurations used by
-[Workload Identity Federation](/iam/docs/workload-identity-federation)
+- Credential configurations used by [Workload Identity Federation](/iam/docs/workload-identity-federation)
 
 - Credential configurations used by [Workforce Identity Federation](/iam/docs/workforce-identity-federation)
 
@@ -502,18 +184,13 @@ User accounts are managed by your identity provider and federated with
 With a user account, you can authenticate to Google APIs and services in the
 following ways:
 
-- Use the gcloud CLI to
-[set up Application Default Credentials (ADC)](/docs/authentication/set-up-adc-local-dev-environment#local-user-cred).
+- Use the gcloud CLI to [set up Application Default Credentials (ADC)](/docs/authentication/set-up-adc-local-dev-environment#local-user-cred).
 
-- Use your user credentials to
-[sign in to the Google Cloud CLI](/sdk/docs/authenticate), and then use the tool to
-access Google Cloud Dedicated services.
+- Use your user credentials to [sign in to the Google Cloud CLI](/sdk/docs/authenticate), and then use the tool to access Google Cloud Dedicated services.
 
 - Use your user credentials to [impersonate a service account](/docs/authentication/use-service-account-impersonation).
 
-- Use your user credentials to
-[sign in to the Google Cloud CLI](/sdk/docs/authenticate), and then use the tool to
-[generate access tokens](/docs/authentication/rest).
+- Use your user credentials to [sign in to the Google Cloud CLI](/sdk/docs/authenticate), and then use the tool to [generate access tokens](/docs/authentication/rest).
 
 #### Service accounts
 
@@ -529,37 +206,15 @@ secure. For more information, see
 [Choose the right authentication method for your use case](#auth-decision-tree)
 on this page.
 
-- 
+- [Attach a user-managed service account to the resource](/docs/authentication/set-up-adc-attached-service-account) and [use ADC to authenticate](/docs/authentication/client-libraries). This is the recommended way to authenticate production code running on Google Cloud Dedicated.
 
-[Attach a user-managed service account to the resource](/docs/authentication/set-up-adc-attached-service-account) and
-[use ADC to authenticate](/docs/authentication/client-libraries).
+- [Use a service account to impersonate another service account](/iam/docs/create-short-lived-credentials-direct). Service account impersonation lets you temporarily grant more privileges to a service account. Granting extra privileges on a temporary basis enables that service account to perform the required access without having to permanently acquire more privilege.
 
-This is the recommended way to authenticate production code running on
-Google Cloud Dedicated.
+- Use [Workload Identity Federation](/iam/docs/workload-identity-federation) to authenticate workloads that run on-premises or on a different cloud provider.
 
-- 
+- Use the [default service account](/iam/docs/service-account-types#default). Using the default service account isn't recommended because it's highly privileged by default, which violates the [principle of least privilege](/iam/docs/using-iam-securely#least_privilege).
 
-[Use a service account to impersonate another service account](/iam/docs/create-short-lived-credentials-direct).
-
-Service account impersonation lets you temporarily grant more privileges to
-a service account. Granting extra privileges on a temporary basis enables
-that service account to perform the required access without having to
-permanently acquire more privilege.
-
-- 
-
-Use [Workload Identity Federation](/iam/docs/workload-identity-federation) to authenticate workloads that run
-on-premises or on a different cloud provider.
-
-- 
-
-Use the [default service account](/iam/docs/service-account-types#default).
-
-Using the default service account isn't recommended because it's highly privileged by default, which violates the [principle of least privilege](/iam/docs/using-iam-securely#least_privilege).
-
-- 
-
-[Use a service account key](/docs/authentication/set-up-adc-local-dev-environment#local-key).
+- [Use a service account key](/docs/authentication/set-up-adc-local-dev-environment#local-key).
 
 For an overview of ways to configure workload identities, including service
 accounts, for Google Cloud Dedicated in Germany,
@@ -602,8 +257,6 @@ Google Cloud Dedicated services.
 
 ## What's next
 
-- Learn more about how Google Cloud Dedicated services
-[use IAM to control access to Google Cloud Dedicated resources](/iam/docs/overview).
+- Learn more about how Google Cloud Dedicated services [use IAM to control access to Google Cloud Dedicated resources](/iam/docs/overview).
 
-- Understand [how Application Default Credentials works](/docs/authentication/application-default-credentials), and
-[how you can set it up for a variety of development environments](/docs/authentication/provide-credentials-adc).
+- Understand [how Application Default Credentials works](/docs/authentication/application-default-credentials), and [how you can set it up for a variety of development environments](/docs/authentication/provide-credentials-adc).

@@ -3,142 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/terraform/getting-support
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/terraform/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Developer tools
-
-](https://berlin.devsitetest.how/docs/costs-usage)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Terraform on Google Cloud
-
-](https://berlin.devsitetest.how/docs/terraform)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Resources
-
-](https://berlin.devsitetest.how/docs/terraform/resources)
-
-
-
-
-
-
-
-
-
-
-
-
-# Get support for Terraform issues 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 The Terraform provider for Google Cloud Dedicated in Germany is jointly developed by
 HashiCorp and Google. The core Terraform CLI is developed by HashiCorp.
 
@@ -156,7 +20,7 @@ supported by HashiCorp.
 If you're not sure whether you have a paid technical support package, check your
 Cloud Support console:
 
-[Go to Support](https://console.cloud.berlin-build0.goog/support) 
+[Go to Support](https://console.cloud.berlin-build0.goog/support)
 
 ## Open an issue on GitHub
 
@@ -165,14 +29,11 @@ you can open the following types of issues:
 
 - Provider-related issues
 
-- 
+- Module and sample-related issues in the following GitHub repository collections:
 
-Module and sample-related issues in the following GitHub repository
-collections:
+  - [Terraform modules for Google Cloud](https://github.com/terraform-google-modules)
 
-- [Terraform modules for Google Cloud](https://github.com/terraform-google-modules)
-
-- [Google Community](https://github.com/googlecloudplatform)
+  - [Google Community](https://github.com/googlecloudplatform)
 
 ## Check the Hashicorp community portal and get troubleshooting advice
 

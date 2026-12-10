@@ -3,122 +3,6 @@
 Source: https://berlin.devsitetest.how/docs/quotas/quota-adjuster
 Last updated: 2026-12-03
 
-Some or all of the information on this page might not apply to Google Cloud Dedicated. See [Differences from Google Cloud](/docs/quotas/tpc-differences) for more details.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- 
-
-
-
-
-
-[
-
-Home
-
-](https://berlin.devsitetest.how/)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Documentation
-
-](https://berlin.devsitetest.how/docs)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Cloud Quotas
-
-](https://berlin.devsitetest.how/docs/quotas)
-
-
-
-
-
-
-- 
-
-
-
-
-
-
-
-
-[
-
-Guides
-
-](https://berlin.devsitetest.how/docs/quotas/overview)
-
-
-
-
-
-
-
-
-
-
-
-
-# Use the quota adjuster 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 This document describes how to adjust
 quotas by using the quota adjuster system.
 
@@ -135,12 +19,9 @@ adjustments.
 When you [enable the quota adjuster](#enable), it monitors all
 applicable quotas and applies the following logic:
 
-- Quota adjuster checks if the peak usage has approached the quota
-value
-during a specified duration.
+- Quota adjuster checks if the peak usage has approached the quota value during a specified duration.
 
-- If so, the quota adjuster attempts to increase the quota
-value (typically around 10-20%).
+- If so, the quota adjuster attempts to increase the quota value (typically around 10-20%).
 
 If it's possible to increase the quota value, the increase is approved and
 the value adjusted. You can still manually request increases to quota
@@ -161,15 +42,9 @@ initiated by the quota adjuster.
 
 The quota adjuster has the following limitations:
 
-- Quota adjuster settings at the folder and organization level aren't
-available in the Google Cloud Dedicated console. To access quota adjuster
-settings at the folder or organization level, use the [Cloud Quotas API](/docs/quotas/reference/rest)
-([Preview](https://berlin.devsitetest.how/products#product-launch-stages)) or the
-[Google Cloud CLI Cloud Quotas commands](/sdk/gcloud/reference/beta/quotas)
-(available at the `beta` [release level](/sdk/gcloud#release_levels)).
+- Quota adjuster settings at the folder and organization level aren't available in the Google Cloud Dedicated console. To access quota adjuster settings at the folder or organization level, use the [Cloud Quotas API](/docs/quotas/reference/rest) ([Preview](https://berlin.devsitetest.how/products#product-launch-stages)) or the [Google Cloud CLI Cloud Quotas commands](/sdk/gcloud/reference/beta/quotas) (available at the `beta` [release level](/sdk/gcloud#release_levels)).
 
-- The quota adjuster isn't available for all quotas. To learn
-more, see [Availability](#availability) in this document.
+- The quota adjuster isn't available for all quotas. To learn more, see [Availability](#availability) in this document.
 
 ## Availability
 
@@ -201,985 +76,199 @@ quota adjuster.
 
 The following table lists quotas supported by the quota adjuster.
 
-
-
-
-
-
-
-| 
-Service | 
-Quotas | 
-|
-
-
-
-| 
-Artifact Registry API | 
-Requests per project in the Asia multi-region per minute | 
-|
-
-| 
-Artifact Registry API | 
-Requests per project in the Europe multi-region per minute | 
-|
-
-| 
-Artifact Registry API | 
-Requests per project in the US multi-region per minute | 
-|
-
-| 
-Artifact Registry API | 
-Requests per project per region per minute per region | 
-|
-
-| 
-Cloud Build API | 
-Build and Operation Get requests per minute | 
-|
-
-| 
-Cloud Build API | 
-Build and Operation Get requests per minute per user | 
-|
-
-| 
-Cloud Build API | 
-Concurrent Build CPUs (Regional Default Pool) | 
-|
-
-| 
-Cloud Build API | 
-Concurrent Builds (Non-regional Default Pool) | 
-|
-
-| 
-Cloud Key Management Service API | 
-HSM cryptographic usage | 
-|
-
-| 
-Cloud Key Management Service API | 
-Read usage | 
-|
-
-| 
-Cloud Key Management Service API | 
-Software cryptographic usage | 
-|
-
-| 
-Cloud Key Management Service API | 
-Write usage | 
-|
-
-| 
-Cloud Logging API | 
-Log write bytes per minute per region | 
-|
-
-| 
-Cloud Monitoring API | 
-Time series ingestion requests | 
-|
-
-| 
-Cloud Monitoring API | 
-Time series queries | 
-|
-
-| 
-Cloud Resource Manager API | 
-Read requests per minute | 
-|
-
-| 
-Cloud Run Admin API | 
-Job run requests per minute per region | 
-|
-
-| 
-Cloud Run Admin API | 
-Read requests per minute per region | 
-|
-
-| 
-Cloud Run Admin API | 
-Total CPU allocation, in milli vCPU, per project per region | 
-|
-
-| 
-Cloud Run Admin API | 
-Write requests per minute per region | 
-|
-
-| 
-Cloud Trace API | 
-Write requests (free) per minute | 
-|
-
-| 
-Compute Engine API | 
-Affinity groups | 
-|
-
-| 
-Compute Engine API | 
-Backend buckets | 
-|
-
-| 
-Compute Engine API | 
-C2 CPUs | 
-|
-
-| 
-Compute Engine API | 
-C2D CPUs | 
-|
-
-| 
-Compute Engine API | 
-C3 CPUs | 
-|
-
-| 
-Compute Engine API | 
-Commitments | 
-|
-
-| 
-Compute Engine API | 
-Committed A2 CPUs | 
-|
-
-| 
-Compute Engine API | 
-Committed CPUs | 
-|
-
-| 
-Compute Engine API | 
-Committed licenses | 
-|
-
-| 
-Compute Engine API | 
-Committed local SSD disk reserved (GB) | 
-|
-
-| 
-Compute Engine API | 
-Committed M3 CPUs | 
-|
-
-| 
-Compute Engine API | 
-Committed Memory Optimized CPUs | 
-|
-
-| 
-Compute Engine API | 
-Committed N2 CPUs | 
-|
-
-| 
-Compute Engine API | 
-Committed N2D CPUs | 
-|
-
-| 
-Compute Engine API | 
-Committed T2D CPUs | 
-|
-
-| 
-Compute Engine API | 
-CPUs | 
-|
-
-| 
-Compute Engine API | 
-CPUs per VM family | 
-|
-
-| 
-Compute Engine API | 
-Shared VPC service projects per host project | 
-|
-
-| 
-Compute Engine API | 
-Dynamic routes per region per peering group | 
-|
-
-| 
-Compute Engine API | 
-External passthrough Network Load Balancer backend services | 
-|
-
-| 
-Compute Engine API | 
-External passthrough Network Load Balancer forwarding rules | 
-|
-
-| 
-Compute Engine API | 
-External protocol forwarding rules | 
-|
-
-| 
-Compute Engine API | 
-External VPN gateways | 
-|
-
-| 
-Compute Engine API | 
-Firewall rules | 
-|
-
-| 
-Compute Engine API | 
-Forwarding rules | 
-|
-
-| 
-Compute Engine API | 
-Global external managed backend services | 
-|
-
-| 
-Compute Engine API | 
-Global internal managed backend buckets | 
-|
-
-| 
-Compute Engine API | 
-Global internal managed backend services | 
-|
-
-| 
-Compute Engine API | 
-Global SSL policies | 
-|
-
-| 
-Compute Engine API | 
-Global External Managed Forwarding Rules | 
-|
-
-| 
-Compute Engine API | 
-Global external proxy LB backend services | 
-|
-
-| 
-Compute Engine API | 
-Global internal traffic director backend services | 
-|
-
-| 
-Compute Engine API | 
-GPU count per GPU family | 
-|
-
-| 
-Compute Engine API | 
-GPUs (all regions) | 
-|
-
-| 
-Compute Engine API | 
-Health checks | 
-|
-
-| 
-Compute Engine API | 
-Images | 
-|
-
-| 
-Compute Engine API | 
-Interconnect Attachment Groups | 
-|
-
-| 
-Compute Engine API | 
-Interconnect attachments | 
-|
-
-| 
-Compute Engine API | 
-Interconnect attachments per Interconnect | 
-|
-
-| 
-Compute Engine API | 
-Interconnect attachments total Mbps | 
-|
-
-| 
-Compute Engine API | 
-Interconnect Groups | 
-|
-
-| 
-Compute Engine API | 
-Interconnects | 
-|
-
-| 
-Compute Engine API | 
-In-use IP addresses | 
-|
-
-| 
-Compute Engine API | 
-In-use regional external IPv4 addresses | 
-|
-
-| 
-Compute Engine API | 
-In-use snapshot schedules | 
-|
-
-| 
-Compute Engine API | 
-Instance groups | 
-|
-
-| 
-Compute Engine API | 
-Instance templates | 
-|
-
-| 
-Compute Engine API | 
-Instances Per peering group | 
-|
-
-| 
-Compute Engine API | 
-Instances per VPC Network | 
-|
-
-| 
-Compute Engine API | 
-Internal protocol forwarding rules per peering group | 
-|
-
-| 
-Compute Engine API | 
-Internal protocol forwarding rules per VPC network | 
-|
-
-| 
-Compute Engine API | 
-Internal IP addresses | 
-|
-
-| 
-Compute Engine API | 
-Internal passthrough Network Load Balancer backend services | 
-|
-
-| 
-Compute Engine API | 
-Internal passthrough Network Load Balancer forwarding rules per peering group | 
-|
-
-| 
-Compute Engine API | 
-Internal passthrough Network Load Balancer forwarding rules per VPC network | 
-|
-
-| 
-Compute Engine API | 
-IP Aliases per peering group | 
-|
-
-| 
-Compute Engine API | 
-IP Aliases per VPC Network | 
-|
-
-| 
-Compute Engine API | 
-Local SSD disk per VM family (GB) | 
-|
-
-| 
-Compute Engine API | 
-M1 CPUs | 
-|
-
-| 
-Compute Engine API | 
-M2 CPUs | 
-|
-
-| 
-Compute Engine API | 
-M3 CPUs | 
-|
-
-| 
-Compute Engine API | 
-Managed instance groups | 
-|
-
-| 
-Compute Engine API | 
-N2 CPUs | 
-|
-
-| 
-Compute Engine API | 
-N2D CPUs | 
-|
-
-| 
-Compute Engine API | 
-Network Attachments | 
-|
-
-| 
-Compute Engine API | 
-Network endpoint groups | 
-|
-
-| 
-Compute Engine API | 
-Network firewall policies | 
-|
-
-| 
-Compute Engine API | 
-Network load balancing security policies | 
-|
-
-| 
-Compute Engine API | 
-Network load balancing security policy rules | 
-|
-
-| 
-Compute Engine API | 
-Network load balancing security policy rule attributes | 
-|
-
-| 
-Compute Engine API | 
-Networks | 
-|
-
-| 
-Compute Engine API | 
-NVIDIA A2 CPUs | 
-|
-
-| 
-Compute Engine API | 
-Peerings per VPC network | 
-|
-
-| 
-Compute Engine API | 
-Packet mirrorings | 
-|
-
-| 
-Compute Engine API | 
-Persistent Disk IOPS | 
-|
-
-| 
-Compute Engine API | 
-Persistent Disk SSD (GB) | 
-|
-
-| 
-Compute Engine API | 
-Persistent Disk Standard (GB) | 
-|
-
-| 
-Compute Engine API | 
-Preemptible CPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible Local SSD (GB) | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA A100 80GB GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA A100 GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA H100 GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA H100 MEGA GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA K80 GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA L4 GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA L4 Virtual Workstation GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA P4 GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA P4 Virtual Workstation GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA T4 GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA T4 Virtual Workstation GPUs | 
-|
-
-| 
-Compute Engine API | 
-Preemptible NVIDIA V100 GPUs | 
-|
-
-| 
-Compute Engine API | 
-Public advertised prefixes | 
-|
-
-| 
-Compute Engine API | 
-PSC ILB Consumer Forwarding Rules per Producer VPC Network | 
-|
-
-| 
-Compute Engine API | 
-PSC Internal LB Forwarding Rules | 
-|
-
-| 
-Compute Engine API | 
-Regional external managed backend services | 
-|
-
-| 
-Compute Engine API | 
-Regional External Managed Forwarding Rules per region per VPC Network | 
-|
-
-| 
-Compute Engine API | 
-Regional Instance templates | 
-|
-
-| 
-Compute Engine API | 
-Regional Internal Managed Load Balancer Forwarding Rules per region per VPC Network | 
-|
-
-| 
-Compute Engine API | 
-Regional internal managed backend services | 
-|
-
-| 
-Compute Engine API | 
-Regional internal traffic director backend services | 
-|
-
-| 
-Compute Engine API | 
-Regional managed instance groups | 
-|
-
-| 
-Compute Engine API | 
-Regional Network Firewall Policies | 
-|
-
-| 
-Compute Engine API | 
-Regional security policies | 
-|
-
-| 
-Compute Engine API | 
-Regional security policy rules | 
-|
-
-| 
-Compute Engine API | 
-Regional security policy rules with an advanced match condition | 
-|
-
-| 
-Compute Engine API | 
-Regional SSL policies | 
-|
-
-| 
-Compute Engine API | 
-Regional Target TCP proxies | 
-|
-
-| 
-Compute Engine API | 
-Routers | 
-|
-
-| 
-Compute Engine API | 
-Rule attributes per global network firewall policy | 
-|
-
-| 
-Compute Engine API | 
-Rule attributes per regional network firewall policy | 
-|
-
-| 
-Compute Engine API | 
-Security policies | 
-|
-
-| 
-Compute Engine API | 
-Security policy rules | 
-|
-
-| 
-Compute Engine API | 
-Security policy rules language rules | 
-|
-
-| 
-Compute Engine API | 
-Service Attachments | 
-|
-
-| 
-Compute Engine API | 
-Snapshots | 
-|
-
-| 
-Compute Engine API | 
-SSL certificates | 
-|
-
-| 
-Compute Engine API | 
-Static BYOIP IP addresses | 
-|
-
-| 
-Compute Engine API | 
-Static IP addresses | 
-|
-
-| 
-Compute Engine API | 
-Static global internal IPv4 addresses | 
-|
-
-| 
-Compute Engine API | 
-Static routes per network | 
-|
-
-| 
-Compute Engine API | 
-Static routes per peering group | 
-|
-
-| 
-Compute Engine API | 
-Subnet ranges Per peering group | 
-|
-
-| 
-Compute Engine API | 
-Subnetwork ranges per VPC Network | 
-|
-
-| 
-Compute Engine API | 
-T2A CPUs | 
-|
-
-| 
-Compute Engine API | 
-T2D CPUs | 
-|
-
-| 
-Compute Engine API | 
-Target HTTP proxies | 
-|
-
-| 
-Compute Engine API | 
-Target HTTPS proxies | 
-|
-
-| 
-Compute Engine API | 
-Target SSL proxies | 
-|
-
-| 
-Compute Engine API | 
-Target TCP proxies | 
-|
-
-| 
-Compute Engine API | 
-Target instances | 
-|
-
-| 
-Compute Engine API | 
-Target pools | 
-|
-
-| 
-Compute Engine API | 
-Target VPN gateways | 
-|
-
-| 
-Compute Engine API | 
-Total Local SSD disk reserved (GB) | 
-|
-
-| 
-Compute Engine API | 
-Traffic director forwarding rules | 
-|
-
-| 
-Compute Engine API | 
-Unique Cloud Router dynamic route prefixes from other region per region per VPC Network | 
-|
-
-| 
-Compute Engine API | 
-Unique Cloud Router dynamic route prefixes from own region per region per VPC Network | 
-|
-
-| 
-Compute Engine API | 
-URL maps | 
-|
-
-| 
-Compute Engine API | 
-VM instances | 
-|
-
-| 
-Compute Engine API | 
-VPN gateways | 
-|
-
-| 
-Compute Engine API | 
-VPN tunnels | 
-|
-
-| 
-Connect gateway API | 
-Gateway Connection Requests per minute | 
-|
-
-| 
-Dataproc API | 
-Data Compute Units per project per region | 
-|
-
-| 
-Dialogflow API | 
-All other requests per minute | 
-|
-
-| 
-Filestore API | 
-Backups per region | 
-|
-
-| 
-Filestore API | 
-Basic HDD (Standard) capacity (GB) per region | 
-|
-
-| 
-Filestore API | 
-Basic SSD (Premium) capacity (GB) per region | 
-|
-
-| 
-Filestore API | 
-Zonal & Regional 1-10 TiB (Enterprise) capacity (GB) per region | 
-|
-
-| 
-Filestore API | 
-Zonal & Regional 10-100 TiB (High Scale) capacity (GB) per region | 
-|
-
-| 
-Google Cloud Dedicated in Germany Memorystore for Redis API | 
-Total Redis capacity (GB) per region | 
-|
-
-| 
-Google Cloud Dedicated Memorystore for Redis API | 
-Total Redis Cluster units per project per region | 
-|
-
-| 
-Google Sheets API | 
-Read requests per minute per project | 
-|
-
-| 
-Google Sheets API | 
-Read requests per minute per user | 
-|
-
-| 
-Google Sheets API | 
-Write requests per minute per project | 
-|
-
-| 
-Google Sheets API | 
-Write requests per minute per user | 
-|
-
-| 
-Memorystore API | 
-Total Memorystore units per project per region | 
-|
-
-| 
-Remote Build Execution | 
-Number of reserved N2 CPUs (per region) | 
-|
-
-| 
-Transcoder API | 
-Batch concurrent job count | 
-|
-
-| 
-Transcoder API | 
-Batch pending job count | 
-|
-
-| 
-Transcoder API | 
-Concurrent job count | 
-|
-
-| 
-Transcoder API | 
-Dubbing job count | 
-|
-
-| 
-Transcoder API | 
-Get requests | 
-|
-
-| 
-Transcoder API | 
-List requests | 
-|
-
-| 
-Transcoder API | 
-Mutation requests | 
-|
-
-| 
-Vertex AI API | 
-Custom model serving CPUs per region | 
-|
-
-| 
-Vertex AI API | 
-Custom model serving Nvidia T4 GPUs per region | 
-|
-
-| 
-Vertex AI API | 
-Custom model training Nvidia T4 GPUs per region | 
-|
-
-| 
-Vertex AI API | 
-Generate content requests per minute per project per base model | 
-|
-
-| 
-Vertex AI API | 
-
-
-Regional online prediction requests per minute per project per base model
-
-
-
-Note: To see the full list of available dimensions, expand this entry in the Google Cloud Dedicated console.
-
-| 
-|
-
-| 
-Vertex AI API | 
-Resource management (CRUD) requests per minute per region | 
-|
-
-| 
-Vertex AI API | 
-Restricted image training TPU V3 pod cores per region | 
-|
-
-
-
-
+| Service | Quotas |
+| --- | --- |
+| Artifact Registry API | Requests per project in the Asia multi-region per minute |
+| Artifact Registry API | Requests per project in the Europe multi-region per minute |
+| Artifact Registry API | Requests per project in the US multi-region per minute |
+| Artifact Registry API | Requests per project per region per minute per region |
+| Cloud Build API | Build and Operation Get requests per minute |
+| Cloud Build API | Build and Operation Get requests per minute per user |
+| Cloud Build API | Concurrent Build CPUs (Regional Default Pool) |
+| Cloud Build API | Concurrent Builds (Non-regional Default Pool) |
+| Cloud Key Management Service API | HSM cryptographic usage |
+| Cloud Key Management Service API | Read usage |
+| Cloud Key Management Service API | Software cryptographic usage |
+| Cloud Key Management Service API | Write usage |
+| Cloud Logging API | Log write bytes per minute per region |
+| Cloud Monitoring API | Time series ingestion requests |
+| Cloud Monitoring API | Time series queries |
+| Cloud Resource Manager API | Read requests per minute |
+| Cloud Run Admin API | Job run requests per minute per region |
+| Cloud Run Admin API | Read requests per minute per region |
+| Cloud Run Admin API | Total CPU allocation, in milli vCPU, per project per region |
+| Cloud Run Admin API | Write requests per minute per region |
+| Cloud Trace API | Write requests (free) per minute |
+| Compute Engine API | Affinity groups |
+| Compute Engine API | Backend buckets |
+| Compute Engine API | C2 CPUs |
+| Compute Engine API | C2D CPUs |
+| Compute Engine API | C3 CPUs |
+| Compute Engine API | Commitments |
+| Compute Engine API | Committed A2 CPUs |
+| Compute Engine API | Committed CPUs |
+| Compute Engine API | Committed licenses |
+| Compute Engine API | Committed local SSD disk reserved (GB) |
+| Compute Engine API | Committed M3 CPUs |
+| Compute Engine API | Committed Memory Optimized CPUs |
+| Compute Engine API | Committed N2 CPUs |
+| Compute Engine API | Committed N2D CPUs |
+| Compute Engine API | Committed T2D CPUs |
+| Compute Engine API | CPUs |
+| Compute Engine API | CPUs per VM family |
+| Compute Engine API | Shared VPC service projects per host project |
+| Compute Engine API | Dynamic routes per region per peering group |
+| Compute Engine API | External passthrough Network Load Balancer backend services |
+| Compute Engine API | External passthrough Network Load Balancer forwarding rules |
+| Compute Engine API | External protocol forwarding rules |
+| Compute Engine API | External VPN gateways |
+| Compute Engine API | Firewall rules |
+| Compute Engine API | Forwarding rules |
+| Compute Engine API | Global external managed backend services |
+| Compute Engine API | Global internal managed backend buckets |
+| Compute Engine API | Global internal managed backend services |
+| Compute Engine API | Global SSL policies |
+| Compute Engine API | Global External Managed Forwarding Rules |
+| Compute Engine API | Global external proxy LB backend services |
+| Compute Engine API | Global internal traffic director backend services |
+| Compute Engine API | GPU count per GPU family |
+| Compute Engine API | GPUs (all regions) |
+| Compute Engine API | Health checks |
+| Compute Engine API | Images |
+| Compute Engine API | Interconnect Attachment Groups |
+| Compute Engine API | Interconnect attachments |
+| Compute Engine API | Interconnect attachments per Interconnect |
+| Compute Engine API | Interconnect attachments total Mbps |
+| Compute Engine API | Interconnect Groups |
+| Compute Engine API | Interconnects |
+| Compute Engine API | In-use IP addresses |
+| Compute Engine API | In-use regional external IPv4 addresses |
+| Compute Engine API | In-use snapshot schedules |
+| Compute Engine API | Instance groups |
+| Compute Engine API | Instance templates |
+| Compute Engine API | Instances Per peering group |
+| Compute Engine API | Instances per VPC Network |
+| Compute Engine API | Internal protocol forwarding rules per peering group |
+| Compute Engine API | Internal protocol forwarding rules per VPC network |
+| Compute Engine API | Internal IP addresses |
+| Compute Engine API | Internal passthrough Network Load Balancer backend services |
+| Compute Engine API | Internal passthrough Network Load Balancer forwarding rules per peering group |
+| Compute Engine API | Internal passthrough Network Load Balancer forwarding rules per VPC network |
+| Compute Engine API | IP Aliases per peering group |
+| Compute Engine API | IP Aliases per VPC Network |
+| Compute Engine API | Local SSD disk per VM family (GB) |
+| Compute Engine API | M1 CPUs |
+| Compute Engine API | M2 CPUs |
+| Compute Engine API | M3 CPUs |
+| Compute Engine API | Managed instance groups |
+| Compute Engine API | N2 CPUs |
+| Compute Engine API | N2D CPUs |
+| Compute Engine API | Network Attachments |
+| Compute Engine API | Network endpoint groups |
+| Compute Engine API | Network firewall policies |
+| Compute Engine API | Network load balancing security policies |
+| Compute Engine API | Network load balancing security policy rules |
+| Compute Engine API | Network load balancing security policy rule attributes |
+| Compute Engine API | Networks |
+| Compute Engine API | NVIDIA A2 CPUs |
+| Compute Engine API | Peerings per VPC network |
+| Compute Engine API | Packet mirrorings |
+| Compute Engine API | Persistent Disk IOPS |
+| Compute Engine API | Persistent Disk SSD (GB) |
+| Compute Engine API | Persistent Disk Standard (GB) |
+| Compute Engine API | Preemptible CPUs |
+| Compute Engine API | Preemptible Local SSD (GB) |
+| Compute Engine API | Preemptible NVIDIA A100 80GB GPUs |
+| Compute Engine API | Preemptible NVIDIA A100 GPUs |
+| Compute Engine API | Preemptible NVIDIA H100 GPUs |
+| Compute Engine API | Preemptible NVIDIA H100 MEGA GPUs |
+| Compute Engine API | Preemptible NVIDIA K80 GPUs |
+| Compute Engine API | Preemptible NVIDIA L4 GPUs |
+| Compute Engine API | Preemptible NVIDIA L4 Virtual Workstation GPUs |
+| Compute Engine API | Preemptible NVIDIA P4 GPUs |
+| Compute Engine API | Preemptible NVIDIA P4 Virtual Workstation GPUs |
+| Compute Engine API | Preemptible NVIDIA T4 GPUs |
+| Compute Engine API | Preemptible NVIDIA T4 Virtual Workstation GPUs |
+| Compute Engine API | Preemptible NVIDIA V100 GPUs |
+| Compute Engine API | Public advertised prefixes |
+| Compute Engine API | PSC ILB Consumer Forwarding Rules per Producer VPC Network |
+| Compute Engine API | PSC Internal LB Forwarding Rules |
+| Compute Engine API | Regional external managed backend services |
+| Compute Engine API | Regional External Managed Forwarding Rules per region per VPC Network |
+| Compute Engine API | Regional Instance templates |
+| Compute Engine API | Regional Internal Managed Load Balancer Forwarding Rules per region per VPC Network |
+| Compute Engine API | Regional internal managed backend services |
+| Compute Engine API | Regional internal traffic director backend services |
+| Compute Engine API | Regional managed instance groups |
+| Compute Engine API | Regional Network Firewall Policies |
+| Compute Engine API | Regional security policies |
+| Compute Engine API | Regional security policy rules |
+| Compute Engine API | Regional security policy rules with an advanced match condition |
+| Compute Engine API | Regional SSL policies |
+| Compute Engine API | Regional Target TCP proxies |
+| Compute Engine API | Routers |
+| Compute Engine API | Rule attributes per global network firewall policy |
+| Compute Engine API | Rule attributes per regional network firewall policy |
+| Compute Engine API | Security policies |
+| Compute Engine API | Security policy rules |
+| Compute Engine API | Security policy rules language rules |
+| Compute Engine API | Service Attachments |
+| Compute Engine API | Snapshots |
+| Compute Engine API | SSL certificates |
+| Compute Engine API | Static BYOIP IP addresses |
+| Compute Engine API | Static IP addresses |
+| Compute Engine API | Static global internal IPv4 addresses |
+| Compute Engine API | Static routes per network |
+| Compute Engine API | Static routes per peering group |
+| Compute Engine API | Subnet ranges Per peering group |
+| Compute Engine API | Subnetwork ranges per VPC Network |
+| Compute Engine API | T2A CPUs |
+| Compute Engine API | T2D CPUs |
+| Compute Engine API | Target HTTP proxies |
+| Compute Engine API | Target HTTPS proxies |
+| Compute Engine API | Target SSL proxies |
+| Compute Engine API | Target TCP proxies |
+| Compute Engine API | Target instances |
+| Compute Engine API | Target pools |
+| Compute Engine API | Target VPN gateways |
+| Compute Engine API | Total Local SSD disk reserved (GB) |
+| Compute Engine API | Traffic director forwarding rules |
+| Compute Engine API | Unique Cloud Router dynamic route prefixes from other region per region per VPC Network |
+| Compute Engine API | Unique Cloud Router dynamic route prefixes from own region per region per VPC Network |
+| Compute Engine API | URL maps |
+| Compute Engine API | VM instances |
+| Compute Engine API | VPN gateways |
+| Compute Engine API | VPN tunnels |
+| Connect gateway API | Gateway Connection Requests per minute |
+| Dataproc API | Data Compute Units per project per region |
+| Dialogflow API | All other requests per minute |
+| Filestore API | Backups per region |
+| Filestore API | Basic HDD (Standard) capacity (GB) per region |
+| Filestore API | Basic SSD (Premium) capacity (GB) per region |
+| Filestore API | Zonal & Regional 1-10 TiB (Enterprise) capacity (GB) per region |
+| Filestore API | Zonal & Regional 10-100 TiB (High Scale) capacity (GB) per region |
+| Google Cloud Dedicated in Germany Memorystore for Redis API | Total Redis capacity (GB) per region |
+| Google Cloud Dedicated Memorystore for Redis API | Total Redis Cluster units per project per region |
+| Google Sheets API | Read requests per minute per project |
+| Google Sheets API | Read requests per minute per user |
+| Google Sheets API | Write requests per minute per project |
+| Google Sheets API | Write requests per minute per user |
+| Memorystore API | Total Memorystore units per project per region |
+| Remote Build Execution | Number of reserved N2 CPUs (per region) |
+| Transcoder API | Batch concurrent job count |
+| Transcoder API | Batch pending job count |
+| Transcoder API | Concurrent job count |
+| Transcoder API | Dubbing job count |
+| Transcoder API | Get requests |
+| Transcoder API | List requests |
+| Transcoder API | Mutation requests |
+| Vertex AI API | Custom model serving CPUs per region |
+| Vertex AI API | Custom model serving Nvidia T4 GPUs per region |
+| Vertex AI API | Custom model training Nvidia T4 GPUs per region |
+| Vertex AI API | Generate content requests per minute per project per base model |
+| Vertex AI API | Regional online prediction requests per minute per project per base model Note: To see the full list of available dimensions, expand this entry in the Google Cloud Dedicated console. |
+| Vertex AI API | Resource management (CRUD) requests per minute per region |
+| Vertex AI API | Restricted image training TPU V3 pod cores per region |
 
 ## Enable the quota adjuster
 
@@ -1193,14 +282,9 @@ Identity and Access Management permissions:
 To enable the quota adjuster, select the appropriate tab and
 follow the instructions:
 
-
-
 ### Console
 
-- In the Google Cloud Dedicated console, go to the
-**IAM & Admin  > Quotas & System Limits** page:
-
-[Go to Quotas & System Limits](https://console.cloud.berlin-build0.goog/iam-admin/quotas)
+- In the Google Cloud Dedicated console, go to the **IAM & Admin > Quotas & System Limits** page: [Go to Quotas & System Limits](https://console.cloud.berlin-build0.goog/iam-admin/quotas)
 
 - Click the **Configurations** tab.
 
@@ -1213,140 +297,87 @@ requests when resource use approaches its quota value.
 To enable the quota adjuster per folder or per organization,
 use the REST API or gcloud CLI.
 
-
 ### REST
 
-- 
-
-Make an HTTP request to update quota adjuster settings:
-
+- Make an HTTP request to update quota adjuster settings:
 
 ```
-PATCH https://cloudquotas.googleapis.com/v1/ RESOURCE_CONTAINER / ID /locations/global/quotaAdjusterSettings
+PATCH https://cloudquotas.googleapis.com/v1/RESOURCE_CONTAINER/ID/locations/global/quotaAdjusterSettings
 ```
 
-
-- 
-
-In the request body, specify the quota adjuster settings
-resource container and set the `enablement` field to `ENABLED`.
-You can also specify an ETag, but doing so is optional:
-
+- In the request body, specify the quota adjuster settings resource container and set the `enablement` field to `ENABLED`. You can also specify an ETag, but doing so is optional:
 
 ```
 {
-name: RESOURCE_CONTAINER / ID /locations/global/quotaAdjusterSettings
-enablement: ENABLED
-etag: OPTIONAL_ETAG 
+  name: RESOURCE_CONTAINER/ID/locations/global/quotaAdjusterSettings
+  enablement: ENABLED
+  etag: OPTIONAL_ETAG
 }
 ```
 
-
 Replace the following:
 
-- 
+  - `RESOURCE_CONTAINER`: the type of resource container; `projects`, `folders`, or `organizations`.
 
-` RESOURCE_CONTAINER `: the type of
-resource container; `projects`, `folders`, or `organizations`.
+  - `ID`: the ID or number of the project, folder, or organization for which you want to enable the quota adjuster.
 
-- 
-
-` ID `: the ID or number of the project,
-folder, or organization for which you want to enable the
-quota adjuster.
-
-- 
-
-` OPTIONAL_ETAG `: an optional ETag string for the
-quota adjuster settings.
+  - `OPTIONAL_ETAG`: an optional ETag string for the quota adjuster settings.
 
 This updates the enablement status to `enabled`.
 
-
-
 ### gcloud
 
-- 
-
-Authenticate using the gcloud CLI:
-
+- Authenticate using the gcloud CLI:
 
 ```
 gcloud auth login
 ```
 
-
-- 
-
-To enable quota adjuster settings, use the
-[`gcloud quotas adjuster settings update` command](/sdk/gcloud/reference/quotas/adjuster/settings/update).
+- To enable quota adjuster settings, use the [`gcloud quotas adjuster settings update` command](/sdk/gcloud/reference/quotas/adjuster/settings/update).
 
 ### Enable quota adjuster on a project
 
 To specify a *project*, use the `--project` flag:
 
-
 ```
-gcloud quotas adjuster settings update --project= PROJECT_ID_OR_NUMBER --enablement=enabled
+gcloud quotas adjuster settings update --project=PROJECT_ID_OR_NUMBER --enablement=enabled
 ```
 
-
-Replace ` PROJECT_ID_OR_NUMBER ` with the project ID
-or project number of the
-project for which you want to enable the quota adjuster.
+Replace `PROJECT_ID_OR_NUMBER` with the project ID or project number of the project for which you want to enable the quota adjuster.
 
 ### Enable quota adjuster on a folder
 
 To specify a *folder*, use the `--folder` flag:
 
-
 ```
-gcloud quotas adjuster settings update --folder= FOLDER_ID --enablement=enabled
+gcloud quotas adjuster settings update --folder=FOLDER_ID --enablement=enabled
 ```
 
-
-Replace ` FOLDER_ID ` with the folder ID of the
-folder for which you want to enable the quota adjuster.
+Replace `FOLDER_ID` with the folder ID of the folder for which you want to enable the quota adjuster.
 
 ### Enable quota adjuster on an organization
 
 To specify an *organization*, use the `--organization` flag:
 
-
 ```
-gcloud quotas adjuster settings update --organization= ORGANIZATION_ID --enablement=enabled
-```
-
-
-Replace ` ORGANIZATION_ID ` with the organization ID of the
-organization for which you want to enable the quota adjuster.
-
-- 
-
-Verify the enablement status:
-
-
-```
-gcloud quotas adjuster settings describe -- RESOURCE_CONTAINER_TYPE = ID 
+gcloud quotas adjuster settings update --organization=ORGANIZATION_ID --enablement=enabled
 ```
 
+Replace `ORGANIZATION_ID` with the organization ID of the organization for which you want to enable the quota adjuster.
+
+- Verify the enablement status:
+
+```
+gcloud quotas adjuster settings describe --RESOURCE_CONTAINER_TYPE=ID
+```
 
 Replace the following:
 
-- 
+  - `RESOURCE_CONTAINER_TYPE`: The type of resource container: `project`, `folder`, or `organization`.
 
-` RESOURCE_CONTAINER_TYPE `: The type of
-resource container: `project`, `folder`, or `organization`.
+  - `ID`: The ID of the project, folder, or organization for which you want to see the enablement status.
 
-- 
-
-` ID `: The ID of the project, folder, or organization for which you want to see the enablement status.
-
-As long as you have the required permissions, this returns the status
-as `enabled`.
-
-
-
+As long as you have the required permissions, this returns the status as `enabled`.
 
 ## View quota adjustment requests
 
@@ -1361,28 +392,19 @@ IAM permissions:
 
 To view quota adjustment requests issued by the quota adjuster:
 
-- In the Google Cloud Dedicated console, go to the
-**IAM & Admin  > Quotas & System Limits** page:
+- In the Google Cloud Dedicated console, go to the **IAM & Admin > Quotas & System Limits** page: [Go to Quotas & System Limits](https://console.cloud.berlin-build0.goog/iam-admin/quotas)
 
-[Go to Quotas & System Limits](https://console.cloud.berlin-build0.goog/iam-admin/quotas)
-
-- Click the **Increase Requests** tab. The **Increase Requests** view shows
-increase requests for your project, including both manually requested
-increases and requests issued by the quota adjuster.
+- Click the **Increase Requests** tab. The **Increase Requests** view shows increase requests for your project, including both manually requested increases and requests issued by the quota adjuster.
 
 - Click the **Filter** field.
 
-- Select **Type** from the menu, and enter `Auto`. This filters for requests
-made by the quota adjuster.
+- Select **Type** from the menu, and enter `Auto`. This filters for requests made by the quota adjuster.
 
 ## Set up quota adjuster alerts
 
 To receive alerts from the quota adjuster:
 
-- In the Google Cloud Dedicated console, go to the
-**IAM & Admin  > Quotas & System Limits** page:
-
-[Go to Quotas & System Limits](https://console.cloud.berlin-build0.goog/iam-admin/quotas)
+- In the Google Cloud Dedicated console, go to the **IAM & Admin > Quotas & System Limits** page: [Go to Quotas & System Limits](https://console.cloud.berlin-build0.goog/iam-admin/quotas)
 
 - Click the **Configurations** tab.
 
@@ -1390,22 +412,13 @@ To receive alerts from the quota adjuster:
 
 - Choose one or both of the alert templates:
 
-- **All adjustments by Quota Adjuster** sends an alert
-every time the
-quota adjuster issues a quota adjustment request for the
-project.
+  - **All adjustments by Quota Adjuster** sends an alert every time the quota adjuster issues a quota adjustment request for the project.
 
-- **Quota Adjuster errors and failures** sends alerts only when the
-quota adjuster attempts to increase a quota value and is
-unable to do so.
+  - **Quota Adjuster errors and failures** sends alerts only when the quota adjuster attempts to increase a quota value and is unable to do so.
 
-- Optional: Adjust the default values for the minimum amount of
-time between alerts and the incident autoclose duration by clicking
-**Show Options**.
+- Optional: Adjust the default values for the minimum amount of time between alerts and the incident autoclose duration by clicking **Show Options**.
 
-- Select the **Notification Channel** to receive alerts. To adjust your
-notification channel settings or create a new notification channel, click
-**Manage Notification Channels**.
+- Select the **Notification Channel** to receive alerts. To adjust your notification channel settings or create a new notification channel, click **Manage Notification Channels**.
 
 - Click **Create**.
 
@@ -1414,29 +427,17 @@ notification channel settings or create a new notification channel, click
 You can edit or delete quota adjuster alerts in the
 Google Cloud Dedicated console:
 
-- 
+- Go to the **Policies** page in the Cloud Monitoring console. [Go to Policies](https://console.cloud.berlin-build0.goog/monitoring/alerting/policies)
 
-Go to the **Policies** page in the Cloud Monitoring console.
+- Search for your quota adjuster alert policy. quota adjuster alert policies have the following names:
 
-[Go to Policies](https://console.cloud.berlin-build0.goog/monitoring/alerting/policies)
+  - `Quota adjuster errors and failures`
 
-- 
+  - `All adjustments by quota adjuster`
 
-Search for your quota adjuster alert policy.
-quota adjuster alert policies have the following names:
+- In the row showing your quota adjuster alert policy, click more_vert **View more**.
 
-- `Quota adjuster errors and failures`
-
-- `All adjustments by quota adjuster`
-
-- 
-
-In the row showing your quota adjuster alert policy, click
-more_vert **View more**.
-
-- 
-
-Click **Edit** or **Delete**.
+- Click **Edit** or **Delete**.
 
 ## Disable the quota adjuster
 
@@ -1450,14 +451,9 @@ IAM permissions:
 To disable the quota adjuster, select the appropriate tab and
 follow the instructions:
 
-
-
 ### Console
 
-- In the Google Cloud Dedicated console, go to the
-**IAM & Admin  > Quotas & System Limits** page:
-
-[Go to Quotas & System Limits](https://console.cloud.berlin-build0.goog/iam-admin/quotas)
+- In the Google Cloud Dedicated console, go to the **IAM & Admin > Quotas & System Limits** page: [Go to Quotas & System Limits](https://console.cloud.berlin-build0.goog/iam-admin/quotas)
 
 - Click the **Configurations** tab.
 
@@ -1469,141 +465,87 @@ adjuster no longer monitors your usage or issues quota adjustment requests.
 To disable the quota adjuster per folder or per organization,
 use the REST API or gcloud CLI.
 
-
 ### REST
 
-- 
-
-Make an HTTP request to update quota adjuster settings:
-
+- Make an HTTP request to update quota adjuster settings:
 
 ```
-PATCH https://cloudquotas.googleapis.com/v1/ RESOURCE_CONTAINER / ID /locations/global/quotaAdjusterSettings
+PATCH https://cloudquotas.googleapis.com/v1/RESOURCE_CONTAINER/ID/locations/global/quotaAdjusterSettings
 ```
 
-
-- 
-
-In the request body, specify the quota adjuster settings
-resource container and set the `enablement` field to `DISABLED`.
-You can also specify an ETag, but doing so is optional:
-
+- In the request body, specify the quota adjuster settings resource container and set the `enablement` field to `DISABLED`. You can also specify an ETag, but doing so is optional:
 
 ```
 {
-name: RESOURCE_CONTAINER / ID /locations/global/quotaAdjusterSettings
-enablement: DISABLED
-etag: OPTIONAL_ETAG 
+  name: RESOURCE_CONTAINER/ID/locations/global/quotaAdjusterSettings
+  enablement: DISABLED
+  etag: OPTIONAL_ETAG
 }
 ```
 
-
 Replace the following:
 
-- 
+  - `RESOURCE_CONTAINER`: the type of resource container; `projects`, `folders`, or `organizations`.
 
-` RESOURCE_CONTAINER `: the type of
-resource container; `projects`, `folders`, or `organizations`.
+  - `ID`: the ID or number of the project, folder, or organization for which you want to disable the quota adjuster.
 
-- 
-
-` ID `: the ID or number of the project,
-folder, or organization for which you want to disable the
-quota adjuster.
-
-- 
-
-` OPTIONAL_ETAG `: an optional ETag string for the
-quota adjuster settings.
+  - `OPTIONAL_ETAG`: an optional ETag string for the quota adjuster settings.
 
 This updates the enablement status to `disabled`.
 
-
-
 ### gcloud
 
-- 
-
-Authenticate to the gcloud CLI:
-
+- Authenticate to the gcloud CLI:
 
 ```
 gcloud auth login
 ```
 
-
-- 
-
-To disable quota adjuster settings, use the
-[`gcloud quotas adjuster settings update` command](/sdk/gcloud/reference/quotas/adjuster/settings/update).
+- To disable quota adjuster settings, use the [`gcloud quotas adjuster settings update` command](/sdk/gcloud/reference/quotas/adjuster/settings/update).
 
 ### Disable quota adjuster on a project
 
 To specify a *project*, use the `--project` flag:
 
-
 ```
-gcloud quotas adjuster settings update --project= PROJECT_ID_OR_NUMBER --enablement=disabled
+gcloud quotas adjuster settings update --project=PROJECT_ID_OR_NUMBER --enablement=disabled
 ```
 
-
-Replace ` PROJECT_ID_OR_NUMBER ` with the project ID
-or project number of the
-project for which you want to disable the quota adjuster.
+Replace `PROJECT_ID_OR_NUMBER` with the project ID or project number of the project for which you want to disable the quota adjuster.
 
 ### Disable quota adjuster on a folder
 
 To specify a *folder*, use the `--folder` flag:
 
-
 ```
-gcloud quotas adjuster settings update --folder= FOLDER_ID --enablement=disabled
+gcloud quotas adjuster settings update --folder=FOLDER_ID --enablement=disabled
 ```
 
-
-Replace ` FOLDER_ID ` with the folder ID of the
-folder for which you want to disable the quota adjuster.
+Replace `FOLDER_ID` with the folder ID of the folder for which you want to disable the quota adjuster.
 
 ### Disable quota adjuster on an organization
 
 To specify an *organization*, use the `--organization` flag:
 
-
 ```
-gcloud quotas adjuster settings update --organization= ORGANIZATION_ID --enablement=disabled
-```
-
-
-Replace ` ORGANIZATION_ID ` with the organization ID of the
-organization for which you want to disable the quota adjuster.
-
-- 
-
-Verify the enablement status:
-
-
-```
-gcloud quotas adjuster settings describe -- RESOURCE_CONTAINER_TYPE = ID 
+gcloud quotas adjuster settings update --organization=ORGANIZATION_ID --enablement=disabled
 ```
 
+Replace `ORGANIZATION_ID` with the organization ID of the organization for which you want to disable the quota adjuster.
+
+- Verify the enablement status:
+
+```
+gcloud quotas adjuster settings describe --RESOURCE_CONTAINER_TYPE=ID
+```
 
 Replace the following:
 
-- 
+  - `RESOURCE_CONTAINER_TYPE`: The type of resource container: `project`, `folder`, or `organization`.
 
-` RESOURCE_CONTAINER_TYPE `: The type of
-resource container: `project`, `folder`, or `organization`.
+  - `ID`: The ID of the project, folder, or organization for which you want to see the enablement status.
 
-- 
-
-` ID `: The ID of the project, folder, or
-organization for which you want to see the enablement status.
-
-As long as you have the required permissions, this returns the status
-as `disabled`.
-
-
-
+As long as you have the required permissions, this returns the status as `disabled`.
 
 ## Troubleshoot quota increase denials
 
