@@ -1,7 +1,7 @@
 # Monitoring instances and quota
 
 Source: https://documentation.s3ns.fr/filestore/docs/monitoring-instances
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page shows you how to monitor your Filestore instances and set up
 alerts for low disk space and low backups quota.

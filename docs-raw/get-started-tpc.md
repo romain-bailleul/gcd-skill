@@ -1,7 +1,7 @@
 # Get started with Google Cloud Dedicated
 
 Source: https://berlin.devsitetest.how/docs/get-started-tpc
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Before you or your organization's users can start working with
 Google Cloud Dedicated, you must complete some key

@@ -1,7 +1,7 @@
 # Bigtable overview
 
 Source: https://documentation.s3ns.fr/bigtable/docs/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-11
 
 Bigtable is a sparsely populated table that can scale to billions of
 rows and thousands of columns, enabling you to store terabytes or even petabytes

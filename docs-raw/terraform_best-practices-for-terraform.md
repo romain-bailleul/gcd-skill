@@ -1,7 +1,7 @@
 # Best practices for general style and structure
 
 Source: https://berlin.devsitetest.how/docs/terraform/best-practices-for-terraform
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document provides basic style and structure recommendations for your
 Terraform configurations. These recommendations apply to reusable Terraform

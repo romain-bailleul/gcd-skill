@@ -1,7 +1,7 @@
 # Service account credentials
 
 Source: https://berlin.devsitetest.how/iam/docs/service-account-creds
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 Like any principal, a service account can authenticate itself to Google, obtain
 an OAuth 2.0 access token, and call Google APIs. However, this process works

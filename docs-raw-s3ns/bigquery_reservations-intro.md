@@ -1,7 +1,7 @@
 # Introduction to workload management
 
 Source: https://documentation.s3ns.fr/bigquery/docs/reservations-intro
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 BigQuery workload management lets you allocate and manage compute
 resources available for data analysis and processing, and also lets you specify how

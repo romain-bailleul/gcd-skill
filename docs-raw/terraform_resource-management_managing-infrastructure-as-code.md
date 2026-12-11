@@ -1,7 +1,7 @@
 # Managing infrastructure as code with Terraform, Cloud Build, and GitOps
 
 Source: https://berlin.devsitetest.how/docs/terraform/resource-management/managing-infrastructure-as-code
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This tutorial explains how to manage infrastructure as code with
 [Terraform](https://berlin.devsitetest.how/docs/terraform)

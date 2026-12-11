@@ -1,7 +1,7 @@
 # Cloud Billing release notes
 
 Source: https://documentation.s3ns.fr/billing/docs/release-notes
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page documents production updates to Cloud Billing. You can
 periodically check this page for announcements about new or updated features,

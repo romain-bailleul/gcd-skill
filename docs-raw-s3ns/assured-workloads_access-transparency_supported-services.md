@@ -1,7 +1,7 @@
 # Supported services
 
 Source: https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/supported-services
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This document lists the Cloud de Confiance by S3NS services that write Access Transparency logs.
 Access Transparency is enabled by default for every Cloud de Confiance

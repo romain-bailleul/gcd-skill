@@ -1,7 +1,7 @@
 # Learn about Cloud Billing
 
 Source: https://documentation.s3ns.fr/docs/get-started/learn-about-billing
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Cloud Billing is a collection of services and tools that helps you track,
 understand, pay for, and optimize your costs on Cloud de Confiance by S3NS and

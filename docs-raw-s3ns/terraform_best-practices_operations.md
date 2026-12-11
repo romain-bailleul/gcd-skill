@@ -1,7 +1,7 @@
 # Best practices for Terraform operations
 
 Source: https://documentation.s3ns.fr/docs/terraform/best-practices/operations
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document provides guidelines and recommendations for Terraform operations.
 

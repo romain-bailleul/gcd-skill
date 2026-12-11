@@ -1,7 +1,7 @@
 # Build and test Java applications
 
 Source: https://berlin.devsitetest.how/build/docs/building/build-java
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 You can build and test Java applications across your continuous integration
 pipelines by using Cloud Build. You can configure builds, store built

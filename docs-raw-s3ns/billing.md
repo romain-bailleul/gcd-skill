@@ -1,7 +1,7 @@
 # Cloud Billing documentation
 
 Source: https://documentation.s3ns.fr/billing/docs
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 [Read product documentation](https://documentation.s3ns.fr/billing/docs/concepts)
 

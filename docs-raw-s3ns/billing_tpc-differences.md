@@ -1,7 +1,7 @@
 # Cloud Billing in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/billing/docs/tpc-differences
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Cloud Billing is a collection of tools that help you track and understand
 your Cloud de Confiance by S3NS spending, pay your bill, and optimize your costs.

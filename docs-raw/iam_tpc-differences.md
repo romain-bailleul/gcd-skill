@@ -1,7 +1,7 @@
 # IAM in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/iam/docs/tpc-differences
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 Identity and Access Management (IAM) is a tool to manage fine-grained authorization for Google Cloud Dedicated in Germany.
 It lets you control *who* can do *what* on *which resources*.

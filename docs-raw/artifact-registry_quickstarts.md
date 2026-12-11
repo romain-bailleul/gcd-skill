@@ -1,7 +1,7 @@
 # Quickstart: Store Docker container images in Artifact Registry
 
 Source: https://berlin.devsitetest.how/artifact-registry/docs/quickstarts
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 # Store Docker container images in Artifact Registry
 

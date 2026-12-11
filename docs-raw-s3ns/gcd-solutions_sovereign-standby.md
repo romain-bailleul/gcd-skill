@@ -1,7 +1,7 @@
 # "Sovereign standby" with multiple universes
 
 Source: https://documentation.s3ns.fr/docs/gcd-solutions/sovereign-standby
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 In today's cloud environment, large regulated organizations can face
 multi-layered risks to operational continuity: severe technical outages,

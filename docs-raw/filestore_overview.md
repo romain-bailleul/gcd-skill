@@ -1,7 +1,7 @@
 # Filestore overview
 
 Source: https://berlin.devsitetest.how/filestore/docs/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Filestore instances are fully managed file servers on Google Cloud Dedicated in Germany that
 can be connected to a number of client types:

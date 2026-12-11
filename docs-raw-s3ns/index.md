@@ -1,7 +1,7 @@
 # Cloud de Confiance Documentation
 
 Source: https://documentation.s3ns.fr/docs
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 ### Cloud de Confiance Documentation
 

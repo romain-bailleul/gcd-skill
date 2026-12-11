@@ -1,7 +1,7 @@
 # Overview of Cloud Build
 
 Source: https://documentation.s3ns.fr/build/docs/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Build is a service that executes your builds on Cloud de Confiance by S3NS.
 

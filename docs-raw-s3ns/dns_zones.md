@@ -1,7 +1,7 @@
 # Create, modify, and delete zones
 
 Source: https://documentation.s3ns.fr/dns/docs/zones
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page provides directions for creating, updating, listing, and deleting
 Cloud DNS managed zones. Before you use this page, familiarize yourself with

@@ -1,7 +1,7 @@
 # Set up highly resilient environments
 
 Source: https://documentation.s3ns.fr/composer/docs/composer-3/set-up-highly-resilient-environments
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page describes how to set up highly resilient (Highly Available)
 Managed Airflow environments.

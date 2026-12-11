@@ -1,7 +1,7 @@
 # Managed Service for Apache Airflow version list
 
 Source: https://berlin.devsitetest.how/composer/docs/composer-versions
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page describes the released versions of Managed Airflow images.
 

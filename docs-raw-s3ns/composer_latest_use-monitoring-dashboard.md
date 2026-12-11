@@ -1,7 +1,7 @@
 # Use the monitoring dashboard
 
 Source: https://documentation.s3ns.fr/composer/docs/latest/use-monitoring-dashboard
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page describes how to access and use the monitoring dashboard for a
 Managed Airflow environment.

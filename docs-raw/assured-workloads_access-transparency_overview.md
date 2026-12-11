@@ -1,7 +1,7 @@
 # Overview of Access Transparency
 
 Source: https://berlin.devsitetest.how/assured-workloads/access-transparency/docs/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page provides an overview of Access Transparency, which is a part of
 S3NS's long-term commitment to transparency, user trust, and customer

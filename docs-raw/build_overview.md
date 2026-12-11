@@ -1,7 +1,7 @@
 # Overview of Cloud Build
 
 Source: https://berlin.devsitetest.how/build/docs/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Build is a service that executes your builds on Google Cloud Dedicated in Germany.
 

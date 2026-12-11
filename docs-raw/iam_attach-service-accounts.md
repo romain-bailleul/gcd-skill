@@ -1,7 +1,7 @@
 # Attach service accounts to resources
 
 Source: https://berlin.devsitetest.how/iam/docs/attach-service-accounts
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 For some Google Cloud Dedicated resources, you can specify a user-managed service account that the
 resource uses as its default identity. This process is known as *attaching* the service

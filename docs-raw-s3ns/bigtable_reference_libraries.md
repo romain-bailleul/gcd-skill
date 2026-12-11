@@ -1,7 +1,7 @@
 # Bigtable client libraries
 
 Source: https://documentation.s3ns.fr/bigtable/docs/reference/libraries
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page shows how to get started with the Cloud Client Libraries for the
 Cloud Bigtable API. Client libraries make it easier to access

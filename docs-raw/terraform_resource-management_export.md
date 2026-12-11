@@ -1,7 +1,7 @@
 # Export your Google Cloud Dedicated in Germany resources to Terraform format
 
 Source: https://berlin.devsitetest.how/docs/terraform/resource-management/export
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 You've deployed resources in Google Cloud Dedicated, and now need to manage your
 infrastructure as code (IaC) with Terraform. Google provides a tool that you

@@ -1,7 +1,7 @@
 # Key differences between Cloud de Confiance and Google Cloud
 
 Source: https://documentation.s3ns.fr/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud de Confiance by S3NS is a local, isolated cloud based on
 Google Cloud, with its own subset of Google Cloud

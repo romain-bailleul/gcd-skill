@@ -1,7 +1,7 @@
 # Quickstart: Build and push a Docker image with Cloud Build
 
 Source: https://berlin.devsitetest.how/build/docs/build-push-docker-image
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 # Build and push a Docker image with Cloud Build
 

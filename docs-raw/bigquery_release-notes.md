@@ -1,7 +1,7 @@
 # BigQuery release notes
 
 Source: https://berlin.devsitetest.how/bigquery/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page documents production updates to BigQuery. We recommend
 that BigQuery developers periodically check this list for any

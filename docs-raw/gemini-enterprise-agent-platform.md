@@ -1,7 +1,7 @@
 # Gemini platform
 
 Source: https://berlin.devsitetest.how/gemini-enterprise-agent-platform
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 # Discover and deploy open models with the Gemini platform
 

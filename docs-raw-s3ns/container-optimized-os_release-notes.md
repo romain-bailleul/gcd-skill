@@ -1,7 +1,7 @@
 # Container-Optimized OS release notes
 
 Source: https://documentation.s3ns.fr/container-optimized-os/docs/release-notes
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 The following table provides a summary of Container-Optimized OS releases available on
 Compute Engine:

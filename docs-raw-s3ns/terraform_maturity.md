@@ -1,7 +1,7 @@
 # Terraform on Cloud de Confiance maturity model
 
 Source: https://documentation.s3ns.fr/docs/terraform/maturity
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page explains the maturity model for Terraform on Cloud de Confiance.
 This model provides best practices, recommendations, and learning materials that

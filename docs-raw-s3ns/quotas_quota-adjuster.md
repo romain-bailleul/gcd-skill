@@ -1,7 +1,7 @@
 # Use the quota adjuster
 
 Source: https://documentation.s3ns.fr/docs/quotas/quota-adjuster
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document describes how to adjust
 quotas by using the quota adjuster system.

@@ -1,7 +1,7 @@
 # Identity and Access Management documentation
 
 Source: https://berlin.devsitetest.how/iam/docs
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 [Read product documentation](https://berlin.devsitetest.how/iam/docs/overview)
 

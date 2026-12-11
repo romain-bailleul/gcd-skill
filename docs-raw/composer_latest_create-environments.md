@@ -1,7 +1,7 @@
 # Create Managed Service for Apache Airflow environments
 
 Source: https://berlin.devsitetest.how/composer/docs/latest/create-environments
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page explains how to create a Managed Airflow environment.
 

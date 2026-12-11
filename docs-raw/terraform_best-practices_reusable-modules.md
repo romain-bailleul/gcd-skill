@@ -1,7 +1,7 @@
 # Best practices for reusable modules
 
 Source: https://berlin.devsitetest.how/docs/terraform/best-practices/reusable-modules
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document provides guidelines and recommendations to consider when using
 reusable Terraform modules.

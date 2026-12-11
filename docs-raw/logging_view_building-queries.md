@@ -1,7 +1,7 @@
 # Build and save queries by using the Logging query language
 
 Source: https://berlin.devsitetest.how/logging/docs/view/building-queries
-Last updated: 2026-12-04
+Last updated: 2026-12-11
 
 This document describes how to retrieve and analyze logs when you use the
 Logs Explorer by writing queries in the query-editor field and by

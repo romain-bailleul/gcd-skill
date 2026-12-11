@@ -1,7 +1,7 @@
 # Quota permissions
 
 Source: https://documentation.s3ns.fr/docs/quotas/permissions
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The predefined
 [Identity and Access Management (IAM)](/iam/docs/overview)

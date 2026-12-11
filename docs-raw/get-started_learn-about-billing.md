@@ -1,7 +1,7 @@
 # Learn about Cloud Billing
 
 Source: https://berlin.devsitetest.how/docs/get-started/learn-about-billing
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Cloud Billing is a collection of services and tools that helps you track,
 understand, pay for, and optimize your costs on Google Cloud Dedicated in Germany and

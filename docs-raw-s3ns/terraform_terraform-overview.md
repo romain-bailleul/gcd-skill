@@ -1,7 +1,7 @@
 # Overview of Terraform on Cloud de Confiance
 
 Source: https://documentation.s3ns.fr/docs/terraform/terraform-overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Hashicorp Terraform is an Infrastructure as code (IaC) tool that lets you
 provision and manage cloud infrastructure. Terraform provides plugins called

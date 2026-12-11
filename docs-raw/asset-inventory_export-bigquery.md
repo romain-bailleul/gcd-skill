@@ -1,7 +1,7 @@
 # Export asset metadata to BigQuery
 
 Source: https://berlin.devsitetest.how/asset-inventory/docs/export-bigquery
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This document shows you how to export an asset snapshot from your organization,
 folder, or project to a [BigQuery](/bigquery/what-is-bigquery) table,

@@ -1,7 +1,7 @@
 # Mounting file shares on Compute Engine clients
 
 Source: https://berlin.devsitetest.how/filestore/docs/mounting-fileshares
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page shows you how to mount a Filestore file share on a
 Compute Engine virtual machine (VM) instance that's in the same Google Cloud Dedicated in Germany

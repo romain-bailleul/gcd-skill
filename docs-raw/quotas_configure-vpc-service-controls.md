@@ -1,7 +1,7 @@
 # Configure VPC Service Controls for Cloud Quotas
 
 Source: https://berlin.devsitetest.how/docs/quotas/configure-vpc-service-controls
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Google Cloud Dedicated in Germany Virtual Private Cloud (VPC) Service Controls lets you set up a
 secure perimeter to guard against data exfiltration. Configure

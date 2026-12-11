@@ -1,7 +1,7 @@
 # Managed Airflow in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/composer/docs/tpc-differences
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 Managed Airflow is a fully managed workflow orchestration service,
 enabling you to create, schedule, monitor, and manage workflow pipelines that

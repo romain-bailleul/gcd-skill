@@ -1,7 +1,7 @@
 # Terraform blueprints and modules for Google Cloud Dedicated
 
 Source: https://berlin.devsitetest.how/docs/terraform/blueprints/terraform-blueprints
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Blueprints and modules help you automate provisioning and managing
 Google Cloud Dedicated resources at scale.

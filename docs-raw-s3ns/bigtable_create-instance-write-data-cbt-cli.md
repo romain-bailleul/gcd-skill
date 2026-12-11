@@ -1,7 +1,7 @@
 # Quickstart: Create an instance and write data with the cbt CLI
 
 Source: https://documentation.s3ns.fr/bigtable/docs/create-instance-write-data-cbt-cli
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 # Create an instance and write data with the cbt CLI
 

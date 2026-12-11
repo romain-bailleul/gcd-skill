@@ -1,7 +1,7 @@
 # Filestore in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/filestore/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Filestore is a scalable, high-performance file storage service for Google Cloud Dedicated in Germany. Filestore instances are fully managed NFS file servers on Google Cloud Dedicated in Germany for use with applications running on Compute Engine virtual machine (VM) instances, Google Kubernetes Engine clusters, external datastores such as Google Cloud VMware Engine, or on-premises machines.
 

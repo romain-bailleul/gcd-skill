@@ -1,7 +1,7 @@
 # Google Cloud Dedicated in Germany overview
 
 Source: https://berlin.devsitetest.how/docs/overview/tpc-overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Google Cloud Dedicated in Germany is a cloud platform based in Berlin, Germany
 that provides the benefits of Google's cloud technology and services, while

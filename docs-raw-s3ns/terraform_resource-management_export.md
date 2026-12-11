@@ -1,7 +1,7 @@
 # Export your Cloud de Confiance by S3NS resources to Terraform format
 
 Source: https://documentation.s3ns.fr/docs/terraform/resource-management/export
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 You've deployed resources in Cloud de Confiance, and now need to manage your
 infrastructure as code (IaC) with Terraform. Google provides a tool that you

@@ -1,7 +1,7 @@
 # Quotas and limits
 
 Source: https://berlin.devsitetest.how/api-keys/docs/quotas
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Calls to API Keys are subject to the following quotas:
 

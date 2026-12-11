@@ -1,7 +1,7 @@
 # Cloud de Confiance by S3NS overview
 
 Source: https://documentation.s3ns.fr/docs/overview/tpc-overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud de Confiance by S3NS is a cloud platform based in France
 that provides the benefits of Google's cloud technology and services, while

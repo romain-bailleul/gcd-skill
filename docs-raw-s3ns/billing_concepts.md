@@ -1,7 +1,7 @@
 # Cloud Billing overview
 
 Source: https://documentation.s3ns.fr/billing/docs/concepts
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Cloud Billing is a collection of tools that help you track and
 understand your Cloud de Confiance spending, pay your bill, and control and

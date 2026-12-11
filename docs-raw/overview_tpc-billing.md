@@ -1,7 +1,7 @@
 # Google Cloud Dedicated billing and pricing
 
 Source: https://berlin.devsitetest.how/docs/overview/tpc-billing
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Pricing and billing information for Google Cloud Dedicated in Germany will be provided after this preview.
 

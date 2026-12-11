@@ -1,7 +1,7 @@
 # Best practices when working with Cloud de Confiance resources
 
 Source: https://documentation.s3ns.fr/docs/terraform/best-practices/working-with-resources
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Best practices for provisioning Cloud de Confiance resources with Terraform, are
 integrated into the [Cloud Foundation Toolkit](/foundation-toolkit) modules that

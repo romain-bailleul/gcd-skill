@@ -1,7 +1,7 @@
 # Filestore in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/filestore/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Filestore is a scalable, high-performance file storage service for Cloud de Confiance by S3NS. Filestore instances are fully managed NFS file servers on Cloud de Confiance by S3NS for use with applications running on Compute Engine virtual machine (VM) instances, Google Kubernetes Engine clusters, external datastores such as Google Cloud VMware Engine, or on-premises machines.
 

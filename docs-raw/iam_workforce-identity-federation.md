@@ -1,7 +1,7 @@
 # Workforce Identity Federation
 
 Source: https://berlin.devsitetest.how/iam/docs/workforce-identity-federation
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 With Workforce Identity Federation, users in your external IdP
 can use single sign-on (SSO) to access Google Cloud Dedicated in Germany resources.

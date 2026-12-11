@@ -1,7 +1,7 @@
 # Basic setup with the Fabric FAST toolkit
 
 Source: https://berlin.devsitetest.how/docs/get-started-tpc/set-up-organization/basic-setup
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes how to use the [Fabric FAST](https://github.com/GoogleCloudPlatform/cloud-foundation-fabric/tree/master/fast) Terraform framework to set up a new
 "starter" organization. While you can always manually create projects, folders,

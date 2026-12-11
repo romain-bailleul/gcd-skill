@@ -1,7 +1,7 @@
 # Set up API access
 
 Source: https://berlin.devsitetest.how/docs/get-started/access-apis
-Last updated: 2026-12-08
+Last updated: 2026-12-11
 
 Google Cloud Dedicated APIs help you programmatically access Google Cloud Dedicated
 services from the command line, through automated scripts, or in your own

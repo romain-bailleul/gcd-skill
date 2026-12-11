@@ -1,7 +1,7 @@
 # Import your Google Cloud Dedicated in Germany resources into Terraform state
 
 Source: https://berlin.devsitetest.how/docs/terraform/resource-management/import
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Terraform can import existing infrastructure. This allows you to take resources
 you've created by some other means and bring them under Terraform management.

@@ -1,7 +1,7 @@
 # About SSH connections
 
 Source: https://berlin.devsitetest.how/compute/docs/instances/ssh
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Compute Engine uses key-based SSH authentication to establish connections to
 Linux virtual machine (VM) instances and additionally supports

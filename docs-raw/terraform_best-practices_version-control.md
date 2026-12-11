@@ -1,7 +1,7 @@
 # Best practices for version control
 
 Source: https://berlin.devsitetest.how/docs/terraform/best-practices/version-control
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document provides version control best practices to consider when using
 Terraform for Google Cloud Dedicated.

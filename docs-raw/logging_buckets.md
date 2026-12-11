@@ -1,7 +1,7 @@
 # Configure log buckets
 
 Source: https://berlin.devsitetest.how/logging/docs/buckets
-Last updated: 2026-12-04
+Last updated: 2026-12-11
 
 You can create, view, and manage Cloud Logging buckets to store and centralize
 your log data using the Google Cloud Dedicated console, [Google Cloud CLI](/sdk/docs),

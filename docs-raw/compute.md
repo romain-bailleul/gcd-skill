@@ -1,7 +1,7 @@
 # Compute Engine documentation
 
 Source: https://berlin.devsitetest.how/compute/docs
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 [Read product documentation](https://berlin.devsitetest.how/compute/docs/overview)
 

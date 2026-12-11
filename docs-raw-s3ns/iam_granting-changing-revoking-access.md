@@ -1,7 +1,7 @@
 # Manage access to projects, folders, and organizations
 
 Source: https://documentation.s3ns.fr/iam/docs/granting-changing-revoking-access
-Last updated: 2026-12-08
+Last updated: 2026-12-11
 
 This page describes how to grant, change, and revoke access to projects,
 folders, and organizations. When you grant access to projects, folders, and
@@ -478,7 +478,7 @@ organization, do the following:
 
 - In the Cloud de Confiance console, activate Cloud Shell. [Activate Cloud Shell](https://console.cloud.s3nscloud.fr/?cloudshell=true) At the bottom of the Cloud de Confiance console, a [Cloud Shell](/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-- The `add-iam-policy-binding` command lets you quickly grant a role to a principal. Before using any of the command data below, make the following replacements:
+- The `add-iam-policy-binding` command lets you quickly grant a role to a principal. Before using any of the command data, make the following replacements:
 
   - `RESOURCE_TYPE`: The resource type that you want to manage access to. Use `projects`, `resource-manager folders`, or `organizations`.
 
@@ -638,7 +638,7 @@ The
 
 command gets a project's, folder's, or organization's allow policy.
 
-Before using any of the command data below,
+Before using any of the command data,
 make the following replacements:
 
 - `RESOURCE_TYPE`: The type of the resource that you want to get the allow policy for. Valid values are `projects`, `resource-manager folders`, or `organizations`.
@@ -1629,7 +1629,7 @@ The
 
 command sets the policy in the request as the new allow policy for the project, folder, or organization.
 
-Before using any of the command data below,
+Before using any of the command data,
 make the following replacements:
 
 - `RESOURCE_TYPE`: The type of the resource that you want to set the allow policy for. Valid values are `projects`, `resource-manager folders`, or `organizations`.

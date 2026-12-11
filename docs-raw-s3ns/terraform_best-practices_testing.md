@@ -1,7 +1,7 @@
 # Best practices for testing
 
 Source: https://documentation.s3ns.fr/docs/terraform/best-practices/testing
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document provides guidelines and recommendations for testing
 Terraform for Cloud de Confiance modules and configurations.

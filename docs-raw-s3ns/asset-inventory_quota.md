@@ -1,7 +1,7 @@
 # Quotas and limits
 
 Source: https://documentation.s3ns.fr/asset-inventory/docs/quota
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 ## Project quota
 

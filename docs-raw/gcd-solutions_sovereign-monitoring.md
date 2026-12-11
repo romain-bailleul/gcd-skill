@@ -1,7 +1,7 @@
 # Open-source software (OSS)-based monitoring
 
 Source: https://berlin.devsitetest.how/docs/gcd-solutions/sovereign-monitoring
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Regulated industries like finance and healthcare need to monitor critical
 infrastructure while keeping data strictly within regional boundaries.

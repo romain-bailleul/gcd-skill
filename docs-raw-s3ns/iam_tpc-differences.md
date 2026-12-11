@@ -1,7 +1,7 @@
 # IAM in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/iam/docs/tpc-differences
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 Identity and Access Management (IAM) is a tool to manage fine-grained authorization for Cloud de Confiance by S3NS.
 It lets you control *who* can do *what* on *which resources*.

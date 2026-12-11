@@ -1,7 +1,7 @@
 # Create custom query quotas
 
 Source: https://berlin.devsitetest.how/bigquery/docs/custom-quotas
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This document describes how to set or modify custom query quotas to control costs.
 To learn how BigQuery analysts can estimate and control costs,

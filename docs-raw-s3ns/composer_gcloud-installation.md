@@ -1,7 +1,7 @@
 # Using Google Cloud CLI with Managed Airflow
 
 Source: https://documentation.s3ns.fr/composer/docs/gcloud-installation
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page describes how to get started using Google Cloud CLI with
 Managed Service for Apache Airflow environments.

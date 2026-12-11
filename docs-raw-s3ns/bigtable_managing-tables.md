@@ -1,7 +1,7 @@
 # Create and manage tables
 
 Source: https://documentation.s3ns.fr/bigtable/docs/managing-tables
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Bigtable tables let you organize and store large-scale data for
 low-latency application workloads. You can create and manage these tables using

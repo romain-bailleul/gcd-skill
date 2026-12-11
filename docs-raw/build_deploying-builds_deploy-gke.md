@@ -1,7 +1,7 @@
 # Deploying to GKE
 
 Source: https://berlin.devsitetest.how/build/docs/deploying-builds/deploy-gke
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page explains how to deploy an application to Kubernetes using
 Cloud Build.

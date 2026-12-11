@@ -1,7 +1,7 @@
 # Understanding Cloud de Confiance by S3NS APIs and Terraform
 
 Source: https://documentation.s3ns.fr/docs/terraform/understanding-apis-and-terraform
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This guide aims to clarify how Terraform interacts with Cloud de Confiance by S3NS APIs
 (while differentiating between public and private APIs), and explain key concepts

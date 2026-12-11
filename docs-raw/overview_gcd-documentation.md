@@ -1,7 +1,7 @@
 # About Google Cloud Dedicated in Germany documentation
 
 Source: https://berlin.devsitetest.how/docs/overview/gcd-documentation
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Just as Google Cloud Dedicated is based on the same
 technology as Google Cloud, Google Cloud Dedicated

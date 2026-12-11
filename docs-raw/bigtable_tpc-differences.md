@@ -1,7 +1,7 @@
 # Bigtable in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/bigtable/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-11
 
 Bigtable is a fully managed, NoSQL wide-column database service
 for large analytical and operational workloads. It offers high throughput and
@@ -35,7 +35,7 @@ A more detailed list of differences is provided in the rest of this section. If 
 | | |
 | --- | --- |
 | **Instance** | Large nodes that use the 2x nodes scaling factor are unavailable. |
-| **Storage type** | The following storage types are available: - Solid-state drives (SSD) - Hard disk drives (HDD) The choice between SSD and HDD is permanent, and every cluster in your instance must use the same type of storage. Tiered storage is unavailable. |
+| **Storage type** | The following storage types are available: - Solid-state drives (SSD) - Hard disk drives (HDD) The choice between SSD and HDD is permanent, and every cluster in your instance must use the same type of storage. Tiered storage and the in-memory tier are unavailable. |
 | **Backups** | The following types of backups are available: - Automated backups that let Bigtable create daily backups for you. - Hot backups that let you restore to production faster. - Backup copy that lets you copy a backup to a different instance is available. |
 
 ### Availability and disaster recovery

@@ -1,7 +1,7 @@
 # Manage access to resources that accept allow policies
 
 Source: https://documentation.s3ns.fr/iam/docs/manage-access-other-resources
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page describes the general process for granting, changing, and revoking
 access to resources that accept allow policies.

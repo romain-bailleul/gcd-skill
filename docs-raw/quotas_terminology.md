@@ -1,7 +1,7 @@
 # Quota and system limit terminology
 
 Source: https://berlin.devsitetest.how/docs/quotas/terminology
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Quotas and system limits restrict your use of Google Cloud Dedicated in Germany resources to
 support resource availability for all Google Cloud Dedicated in Germany users. Quotas have default

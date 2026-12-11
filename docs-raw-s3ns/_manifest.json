@@ -4,7 +4,7 @@
     "filename": "access-context-manager.md",
     "size": 1561,
     "url": "https://documentation.s3ns.fr/access-context-manager/docs",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "eaa60cb2e611fb27093f2cbfe299a3305d635adb1de198d649b84161ed7c9ce3"
   },
   "/access-context-manager/docs/create-access-level": {
@@ -12,7 +12,7 @@
     "filename": "access-context-manager_create-access-level.md",
     "size": 24144,
     "url": "https://documentation.s3ns.fr/access-context-manager/docs/create-access-level",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "7e2d5fc319ab16c1f221908f0fc618d687dfde6fae37da55e92e29b24daa5d63"
   },
   "/access-context-manager/docs/create-access-policy": {
@@ -20,7 +20,7 @@
     "filename": "access-context-manager_create-access-policy.md",
     "size": 9598,
     "url": "https://documentation.s3ns.fr/access-context-manager/docs/create-access-policy",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "14e39bd68dab0561e3ead1635384657301cb72d2791e9006a1fb9a8af683ba4c"
   },
   "/access-context-manager/docs/create-basic-access-level": {
@@ -28,7 +28,7 @@
     "filename": "access-context-manager_create-basic-access-level.md",
     "size": 24150,
     "url": "https://documentation.s3ns.fr/access-context-manager/docs/create-basic-access-level",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "7e2d5fc319ab16c1f221908f0fc618d687dfde6fae37da55e92e29b24daa5d63"
   },
   "/access-context-manager/docs/manage-access-levels": {
@@ -36,7 +36,7 @@
     "filename": "access-context-manager_manage-access-levels.md",
     "size": 17679,
     "url": "https://documentation.s3ns.fr/access-context-manager/docs/manage-access-levels",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "8ce6dfabe2a8f2c05fd3a41fdc2699e2da48195560891405ec0c60adc8cc17ef"
   },
   "/access-context-manager/docs/reference/rest": {
@@ -52,7 +52,7 @@
     "filename": "access-context-manager_release-notes.md",
     "size": 1889,
     "url": "https://documentation.s3ns.fr/access-context-manager/docs/release-notes",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "24d62ae98902f779bfcf73a5c26abb6dfc61e15cae254dae8ea1ba6b99b042bd"
   },
   "/access-context-manager/docs/tpc-differences": {
@@ -60,7 +60,7 @@
     "filename": "access-context-manager_tpc-differences.md",
     "size": 3127,
     "url": "https://documentation.s3ns.fr/access-context-manager/docs/tpc-differences",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "80313d14e67436c271cfb7af7d5db1cd877931892624348f74caff29b6bbef8b"
   },
   "/api-keys/docs": {
@@ -68,7 +68,7 @@
     "filename": "api-keys.md",
     "size": 916,
     "url": "https://documentation.s3ns.fr/api-keys/docs",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "ffb5dc3a90b6a7de5ce8692734748972828326b5640cffa0325581fd2438a536"
   },
   "/api-keys/docs/quotas": {
@@ -76,7 +76,7 @@
     "filename": "api-keys_quotas.md",
     "size": 715,
     "url": "https://documentation.s3ns.fr/api-keys/docs/quotas",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "4e4935484f378791e5473b09bcdad966589d1456bea0b88e523fa8c3b4f21e63"
   },
   "/api-keys/docs/reference/rest": {
@@ -92,7 +92,7 @@
     "filename": "api-keys_release-notes.md",
     "size": 1008,
     "url": "https://documentation.s3ns.fr/api-keys/docs/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "9bba4a6b810195971c440ec50eb42efee1f80510ac8c9aac8e9bbb31dbdf17cd"
   },
   "/armor/docs": {
@@ -100,7 +100,7 @@
     "filename": "armor.md",
     "size": 1473,
     "url": "https://documentation.s3ns.fr/armor/docs",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "6cb0da7507cb211f31ffcb9bfc251c8b2d81b4eafd4f50aab4e5b638fd0ae627"
   },
   "/armor/docs/release-notes": {
@@ -108,7 +108,7 @@
     "filename": "armor_release-notes.md",
     "size": 6253,
     "url": "https://documentation.s3ns.fr/armor/docs/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "3cfd598adbc0091acadad5ee86ed3d667a3b6c4a97ac86e2c8aa0eaf44469a14"
   },
   "/armor/docs/tpc-differences": {
@@ -116,7 +116,7 @@
     "filename": "armor_tpc-differences.md",
     "size": 3955,
     "url": "https://documentation.s3ns.fr/armor/docs/tpc-differences",
-    "last_updated": "2026-12-04",
+    "last_updated": "2026-12-10",
     "sha256": "0832962cbd47048fd141f2e3d50cde647fe3a14c051b54cce3251993ce8edf79"
   },
   "/artifact-registry/docs": {
@@ -140,7 +140,7 @@
     "filename": "artifact-registry_quickstarts.md",
     "size": 11794,
     "url": "https://documentation.s3ns.fr/artifact-registry/docs/quickstarts",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "d486752b909423df17955e4da87a1e333d99c4cb72dc4812caf35b094baa8219"
   },
   "/artifact-registry/docs/reference/rest": {
@@ -156,7 +156,7 @@
     "filename": "artifact-registry_release-notes.md",
     "size": 5836,
     "url": "https://documentation.s3ns.fr/artifact-registry/docs/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "7d515c387c6e2b3925d1734a97f434b74c8edfd1cf1dd8d48ed0f7d81adaa5c5"
   },
   "/artifact-registry/docs/tpc-differences": {
@@ -164,7 +164,7 @@
     "filename": "artifact-registry_tpc-differences.md",
     "size": 3619,
     "url": "https://documentation.s3ns.fr/artifact-registry/docs/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "5948bbf974203896c851deb6509f88d3daccf9cddd0f3cf355538502994a6809"
   },
   "/asset-inventory/docs": {
@@ -180,7 +180,7 @@
     "filename": "asset-inventory_asset-inventory-overview.md",
     "size": 10376,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/asset-inventory-overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a49ecbae95b3022222c2866e28d6713090472f9722913577354e732d607fedfc"
   },
   "/asset-inventory/docs/asset-names": {
@@ -188,7 +188,7 @@
     "filename": "asset-inventory_asset-names.md",
     "size": 50202,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/asset-names",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-10",
     "sha256": "183ea17ad4e34c0a1b9cfa9a7bb3718f0d4e6740a3052976a8fd3e71791983ea"
   },
   "/asset-inventory/docs/asset-types": {
@@ -196,7 +196,7 @@
     "filename": "asset-inventory_asset-types.md",
     "size": 49446,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/asset-types",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-10",
     "sha256": "f1d6d93bf3a2f17d94822e60b19fedf315d70bcb27bd7a9f1835ae06c06a33b2"
   },
   "/asset-inventory/docs/client-libraries": {
@@ -204,7 +204,7 @@
     "filename": "asset-inventory_client-libraries.md",
     "size": 15045,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/client-libraries",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "c6893b0da17c1615098ce3df6ac4f11f57c6f5b4efd725cf5ed9ea140b552da3"
   },
   "/asset-inventory/docs/export-bigquery": {
@@ -212,7 +212,7 @@
     "filename": "asset-inventory_export-bigquery.md",
     "size": 114705,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/export-bigquery",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "e5e9fa93e35049beaee057d4a42257be0fee444a0bddea517918222677926cea"
   },
   "/asset-inventory/docs/export-cloud-storage": {
@@ -220,7 +220,7 @@
     "filename": "asset-inventory_export-cloud-storage.md",
     "size": 29292,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/export-cloud-storage",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "c2191cd4a934f5199d19efeee0dcc7595e039ed5677581a96e5afda77efe913c"
   },
   "/asset-inventory/docs/get-asset-history": {
@@ -228,7 +228,7 @@
     "filename": "asset-inventory_get-asset-history.md",
     "size": 23566,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/get-asset-history",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "699fd0f561e5d9a8badb3581135fdf893a9c7584b63f90556479abbf534ab222"
   },
   "/asset-inventory/docs/quota": {
@@ -236,7 +236,7 @@
     "filename": "asset-inventory_quota.md",
     "size": 3104,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/quota",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "422b38a005fb7632b91eafee3cad52b4964f69c689b2bbc2fbfc96d3edc99c9c"
   },
   "/asset-inventory/docs/reference/rest": {
@@ -268,7 +268,7 @@
     "filename": "asset-inventory_roles-permissions.md",
     "size": 11652,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/roles-permissions",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "6dd9e1d6695f434594c33dea5bda25d6fa336f82e8a35c433db08ecefcbb2d9c"
   },
   "/asset-inventory/docs/search-query-syntax": {
@@ -276,7 +276,7 @@
     "filename": "asset-inventory_search-query-syntax.md",
     "size": 11508,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/search-query-syntax",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a2b993a40873818351dec4db4ceeb2159e60bfeeff2be1cf9c807a911610703e"
   },
   "/asset-inventory/docs/search-resources": {
@@ -284,7 +284,7 @@
     "filename": "asset-inventory_search-resources.md",
     "size": 45565,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/search-resources",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "d2de16c8a24e2fb1bf0f1a00c44628b47e442f6bff377919355e6e80e8e977d6"
   },
   "/asset-inventory/docs/tpc-differences": {
@@ -292,7 +292,7 @@
     "filename": "asset-inventory_tpc-differences.md",
     "size": 3598,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "277da72f440a2c20db6a9ff81016418e5761a9fee8448b39ea4078d574f7ec75"
   },
   "/asset-inventory/docs/view-assets": {
@@ -300,7 +300,7 @@
     "filename": "asset-inventory_view-assets.md",
     "size": 5398,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/view-assets",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "904f0ab2bd57ef6bea6f3896ac63f6f23b3094aa8ea2b512baf1aa90b28b0bba"
   },
   "/assured-workloads/access-transparency/docs": {
@@ -308,7 +308,7 @@
     "filename": "assured-workloads_access-transparency.md",
     "size": 1023,
     "url": "https://documentation.s3ns.fr/assured-workloads/access-transparency/docs",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "b78879d2f686fdb913ce3312c4f52b5284863144b388db0bd4fa215c093b9c41"
   },
   "/assured-workloads/access-transparency/docs/enable": {
@@ -316,7 +316,7 @@
     "filename": "assured-workloads_access-transparency_enable.md",
     "size": 1775,
     "url": "https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/enable",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "fd8bf96e14fc17342d8d1a2c253adca63b12abbdf988d040b31fba965e7fb642"
   },
   "/assured-workloads/access-transparency/docs/overview": {
@@ -324,7 +324,7 @@
     "filename": "assured-workloads_access-transparency_overview.md",
     "size": 3772,
     "url": "https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a538f0ce8305bcebf61cee4ff4e9bae427a618a89171be4b61f34cac3edc3afc"
   },
   "/assured-workloads/access-transparency/docs/privileged-access": {
@@ -332,7 +332,7 @@
     "filename": "assured-workloads_access-transparency_privileged-access.md",
     "size": 2955,
     "url": "https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/privileged-access",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "f4f4ef201d1d8ac4fa693cac9d5f5b54338dd5860351fcab3e242863650751a1"
   },
   "/assured-workloads/access-transparency/docs/reading-logs": {
@@ -340,7 +340,7 @@
     "filename": "assured-workloads_access-transparency_reading-logs.md",
     "size": 12677,
     "url": "https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/reading-logs",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "fe858f6d98718e34fe020997bdadfc03a2796a84ced636338abf5b0adef0228d"
   },
   "/assured-workloads/access-transparency/docs/release-notes": {
@@ -348,7 +348,7 @@
     "filename": "assured-workloads_access-transparency_release-notes.md",
     "size": 2483,
     "url": "https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "9b91b61f728659dfd25bce1854624d88ee1b971a1557925a70e02f9a562714e7"
   },
   "/assured-workloads/access-transparency/docs/supported-services": {
@@ -356,7 +356,7 @@
     "filename": "assured-workloads_access-transparency_supported-services.md",
     "size": 15407,
     "url": "https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/supported-services",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "735a66e023e0ae8bff145897c3159035ecdeb5621cc0ffebc7a980dcc3eadd6a"
   },
   "/bigquery/docs": {
@@ -364,7 +364,7 @@
     "filename": "bigquery.md",
     "size": 2488,
     "url": "https://documentation.s3ns.fr/bigquery/docs",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "7a2dba9837c2692381bf42b011c146c48d11f6845468194606c5536a0e3fb310"
   },
   "/bigquery/docs/bq-command-line-tool": {
@@ -372,7 +372,7 @@
     "filename": "bigquery_bq-command-line-tool.md",
     "size": 8672,
     "url": "https://documentation.s3ns.fr/bigquery/docs/bq-command-line-tool",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "fa8a88ffabd18e007e0e317da1c197962ac6c9a81d1a54a65acfeed9df58a7e2"
   },
   "/bigquery/docs/controlling-costs": {
@@ -380,7 +380,7 @@
     "filename": "bigquery_controlling-costs.md",
     "size": 45857,
     "url": "https://documentation.s3ns.fr/bigquery/docs/controlling-costs",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "b47e9fef3a3cc4657ee7d4c152eae870de0c5cf6ad191ab872a7ffd3c5dace23"
   },
   "/bigquery/docs/create-machine-learning-model": {
@@ -388,7 +388,7 @@
     "filename": "bigquery_create-machine-learning-model.md",
     "size": 36703,
     "url": "https://documentation.s3ns.fr/bigquery/docs/create-machine-learning-model",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "9d02c38badf9614c1436ff704ecca3e88b81bad1ab39d065f753ca0136d02859"
   },
   "/bigquery/docs/custom-quotas": {
@@ -396,7 +396,7 @@
     "filename": "bigquery_custom-quotas.md",
     "size": 6713,
     "url": "https://documentation.s3ns.fr/bigquery/docs/custom-quotas",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "7dd764ee39e29ef314d784147713d5a675ec0f193edfe786264b730adc042d68"
   },
   "/bigquery/docs/dataframes-quickstart": {
@@ -412,7 +412,7 @@
     "filename": "bigquery_exporting-data.md",
     "size": 66891,
     "url": "https://documentation.s3ns.fr/bigquery/docs/exporting-data",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "059aad3bbc77e819e9542b9bbd1464440c5187842040c077e017d53ada3a390b"
   },
   "/bigquery/docs/loading-data-cloud-storage-csv": {
@@ -420,7 +420,7 @@
     "filename": "bigquery_loading-data-cloud-storage-csv.md",
     "size": 104739,
     "url": "https://documentation.s3ns.fr/bigquery/docs/loading-data-cloud-storage-csv",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "60237bc216f2601208ddbf48f0ea3a345b9ba808c41794b4c169f59b1fb910af"
   },
   "/bigquery/docs/quickstarts/load-data-bq": {
@@ -428,7 +428,7 @@
     "filename": "bigquery_quickstarts_load-data-bq.md",
     "size": 8676,
     "url": "https://documentation.s3ns.fr/bigquery/docs/quickstarts/load-data-bq",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "fa8a88ffabd18e007e0e317da1c197962ac6c9a81d1a54a65acfeed9df58a7e2"
   },
   "/bigquery/docs/quickstarts/query-public-dataset-console": {
@@ -436,7 +436,7 @@
     "filename": "bigquery_quickstarts_query-public-dataset-console.md",
     "size": 8915,
     "url": "https://documentation.s3ns.fr/bigquery/docs/quickstarts/query-public-dataset-console",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-10",
     "sha256": "ec604b4ab12213c4549839c2ad76d199c015c14ab68f448afdcc8463ff17a5d1"
   },
   "/bigquery/docs/quickstarts/quickstart-client-libraries": {
@@ -444,7 +444,7 @@
     "filename": "bigquery_quickstarts_quickstart-client-libraries.md",
     "size": 35654,
     "url": "https://documentation.s3ns.fr/bigquery/docs/quickstarts/quickstart-client-libraries",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "db48ba5359c823a07ac738d9a2c6e56e2126f93f37d6b5ce633025d6373a700b"
   },
   "/bigquery/docs/release-notes": {
@@ -452,7 +452,7 @@
     "filename": "bigquery_release-notes.md",
     "size": 1148,
     "url": "https://documentation.s3ns.fr/bigquery/docs/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "defdae06ceca5760739a8dcce0ba00c113fb594e366021a15e85df50f4c99828"
   },
   "/bigquery/docs/reservations-intro": {
@@ -460,7 +460,7 @@
     "filename": "bigquery_reservations-intro.md",
     "size": 4990,
     "url": "https://documentation.s3ns.fr/bigquery/docs/reservations-intro",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a1bf72a9799a95603a14a2d5452da7c11d732d0ce1848b751a34cea555817886"
   },
   "/bigquery/docs/tables": {
@@ -468,7 +468,7 @@
     "filename": "bigquery_tables.md",
     "size": 141296,
     "url": "https://documentation.s3ns.fr/bigquery/docs/tables",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "38e5286b4971566a761f0a9ca2f101b380f25b8c2497db52b3f93bda50a550bc"
   },
   "/bigquery/docs/tpc-differences": {
@@ -476,7 +476,7 @@
     "filename": "bigquery_tpc-differences.md",
     "size": 5344,
     "url": "https://documentation.s3ns.fr/bigquery/docs/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "e5abeb16eef82dc3cbe22eb01ff0430c1d3b3a9215205db91e4cf7bce6cc70e9"
   },
   "/bigquery/docs/troubleshoot-quotas": {
@@ -484,7 +484,7 @@
     "filename": "bigquery_troubleshoot-quotas.md",
     "size": 83911,
     "url": "https://documentation.s3ns.fr/bigquery/docs/troubleshoot-quotas",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "b1761210e5196aee7b25877d9c9d47d22c675979f0b13b718e35013323ae6f3e"
   },
   "/bigtable/docs": {
@@ -500,7 +500,7 @@
     "filename": "bigtable_cbt-overview.md",
     "size": 2541,
     "url": "https://documentation.s3ns.fr/bigtable/docs/cbt-overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "5f005d6bc20915d971ba1436f168b8a5ba607fc21083110b89f9a827013822bd"
   },
   "/bigtable/docs/cbt-reference": {
@@ -508,7 +508,7 @@
     "filename": "bigtable_cbt-reference.md",
     "size": 20613,
     "url": "https://documentation.s3ns.fr/bigtable/docs/cbt-reference",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "cdd93c0b2bf947799bc25915c6940b2e7aff7fe90177cb84d236239c35928799"
   },
   "/bigtable/docs/create-instance-write-data-cbt-cli": {
@@ -516,7 +516,7 @@
     "filename": "bigtable_create-instance-write-data-cbt-cli.md",
     "size": 7364,
     "url": "https://documentation.s3ns.fr/bigtable/docs/create-instance-write-data-cbt-cli",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "4a3e1ed19a19111913732239941ae89183a9620fc044645c6af5bf22dba2fb0d"
   },
   "/bigtable/docs/create-update-counters": {
@@ -524,7 +524,7 @@
     "filename": "bigtable_create-update-counters.md",
     "size": 13779,
     "url": "https://documentation.s3ns.fr/bigtable/docs/create-update-counters",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "f929443954e4b6125fcdef8c05ad799e31f27bc4dd9db9b6306758d3779af201"
   },
   "/bigtable/docs/managing-backups": {
@@ -532,7 +532,7 @@
     "filename": "bigtable_managing-backups.md",
     "size": 51898,
     "url": "https://documentation.s3ns.fr/bigtable/docs/managing-backups",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "637c09ad2c46f8a79870894df58670fd6ca6aa4c8887c52e8e0aa7675b674201"
   },
   "/bigtable/docs/managing-tables": {
@@ -540,7 +540,7 @@
     "filename": "bigtable_managing-tables.md",
     "size": 39682,
     "url": "https://documentation.s3ns.fr/bigtable/docs/managing-tables",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "999f4b37e43a0131eebfc1767b01f955231141ef9e99bebcd2bda25dedf7e6f9"
   },
   "/bigtable/docs/overview": {
@@ -548,7 +548,7 @@
     "filename": "bigtable_overview.md",
     "size": 17000,
     "url": "https://documentation.s3ns.fr/bigtable/docs/overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-11",
     "sha256": "6d1bd70833b7e22ebfcad5594c52961692e2530f9b56b58778eeb32876f6d254"
   },
   "/bigtable/docs/reference/libraries": {
@@ -556,7 +556,7 @@
     "filename": "bigtable_reference_libraries.md",
     "size": 25961,
     "url": "https://documentation.s3ns.fr/bigtable/docs/reference/libraries",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "c749ce30ca5ef2a4475fd937638767fa8523a0f419476d8c07138b1de8fc8b2f"
   },
   "/bigtable/docs/reference/service-apis-overview": {
@@ -564,7 +564,7 @@
     "filename": "bigtable_reference_service-apis-overview.md",
     "size": 3200,
     "url": "https://documentation.s3ns.fr/bigtable/docs/reference/service-apis-overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "d20a13b12bac317353b04357e909c0fe5037b046c91d1e667b388d0aa9251ea5"
   },
   "/bigtable/docs/reference/sql/googlesql-reference-overview": {
@@ -572,7 +572,7 @@
     "filename": "bigtable_reference_sql_googlesql-reference-overview.md",
     "size": 1530,
     "url": "https://documentation.s3ns.fr/bigtable/docs/reference/sql/googlesql-reference-overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "805a9a712b80913c6c1e70596a9ab96b166f8c4d7ccabf6067c2e3d6fa9ef987"
   },
   "/bigtable/docs/release-notes": {
@@ -580,7 +580,7 @@
     "filename": "bigtable_release-notes.md",
     "size": 9757,
     "url": "https://documentation.s3ns.fr/bigtable/docs/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "163dead8a302d34d235c91a6421c5f03ae506f9fb60f4e0c769afd1b467725e6"
   },
   "/bigtable/docs/schema-design": {
@@ -588,23 +588,23 @@
     "filename": "bigtable_schema-design.md",
     "size": 26410,
     "url": "https://documentation.s3ns.fr/bigtable/docs/schema-design",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a794a313694748b0026402f9a6bca4a94ce9c4110c3094b2cac4badb173b1c5f"
   },
   "/bigtable/docs/tpc-differences": {
     "title": "Bigtable in Cloud de Confiance versus Google Cloud",
     "filename": "bigtable_tpc-differences.md",
-    "size": 5626,
+    "size": 5650,
     "url": "https://documentation.s3ns.fr/bigtable/docs/tpc-differences",
-    "last_updated": "2026-12-03",
-    "sha256": "1049c95749de9246447251b51dfcf4fc20e6d5c11900cda0bc7d44690b5cd1fa"
+    "last_updated": "2026-12-11",
+    "sha256": "d8c85a7421a94be8ff442c24cd5ba10db830793cbb8beab08fcc1fe3f52fe008"
   },
   "/billing/docs": {
     "title": "Cloud Billing documentation",
     "filename": "billing.md",
     "size": 1183,
     "url": "https://documentation.s3ns.fr/billing/docs",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "996835d0af7a64eda1f6db97705744e12509ccebe4a88f0fd87634ca1a5f7d42"
   },
   "/billing/docs/apis": {
@@ -620,7 +620,7 @@
     "filename": "billing_concepts.md",
     "size": 8294,
     "url": "https://documentation.s3ns.fr/billing/docs/concepts",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "40f226e585aacf42216f06b26432e65e66fb5d48f52829abc2272e80ee91e479"
   },
   "/billing/docs/how-to/billing-access": {
@@ -628,7 +628,7 @@
     "filename": "billing_how-to_billing-access.md",
     "size": 25366,
     "url": "https://documentation.s3ns.fr/billing/docs/how-to/billing-access",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "2eab7f582f1a6c074f0b94897ea208a330ad1ac34b3a09768f5f4e12483ad02c"
   },
   "/billing/docs/how-to/view-linked": {
@@ -636,7 +636,7 @@
     "filename": "billing_how-to_view-linked.md",
     "size": 4479,
     "url": "https://documentation.s3ns.fr/billing/docs/how-to/view-linked",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "b12a462516b86bab5c451b8614be2c3b96f7e17f464518c4653aad8a5e74a6a7"
   },
   "/billing/docs/release-notes": {
@@ -644,7 +644,7 @@
     "filename": "billing_release-notes.md",
     "size": 11667,
     "url": "https://documentation.s3ns.fr/billing/docs/release-notes",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "f164c333716ad5ed6139c53f5b812ecdcab71713a2eaf11c9538c7bd885bdc89"
   },
   "/billing/docs/tpc-differences": {
@@ -652,7 +652,7 @@
     "filename": "billing_tpc-differences.md",
     "size": 5217,
     "url": "https://documentation.s3ns.fr/billing/docs/tpc-differences",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "ed2269da5f900bddc32fd5fa28dd3ba5289ee72311629394b6fd7bf6fdc2659b"
   },
   "/build/docs": {
@@ -668,7 +668,7 @@
     "filename": "build_automate-builds.md",
     "size": 10853,
     "url": "https://documentation.s3ns.fr/build/docs/automate-builds",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "4f5abfc237965c87491374c8708700b393236c435b94a3442de587e7e62265e1"
   },
   "/build/docs/build-push-docker-image": {
@@ -676,7 +676,7 @@
     "filename": "build_build-push-docker-image.md",
     "size": 10293,
     "url": "https://documentation.s3ns.fr/build/docs/build-push-docker-image",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a9f586a2c6b7740223893e8469ea64d6d0f013bcd1d78863a932c39f5140ac92"
   },
   "/build/docs/building/build-containers": {
@@ -684,7 +684,7 @@
     "filename": "build_building_build-containers.md",
     "size": 20381,
     "url": "https://documentation.s3ns.fr/build/docs/building/build-containers",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "b148f7890a3e917a7599565aa1e772a1765c66a53c9adc524e5a194d2c7692e2"
   },
   "/build/docs/building/build-java": {
@@ -692,7 +692,7 @@
     "filename": "build_building_build-java.md",
     "size": 5904,
     "url": "https://documentation.s3ns.fr/build/docs/building/build-java",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-10",
     "sha256": "9851e403f0ecaaf979ee258add163013f6d98fa1339f862dc8138987079d1107"
   },
   "/build/docs/building/build-nodejs": {
@@ -700,7 +700,7 @@
     "filename": "build_building_build-nodejs.md",
     "size": 8896,
     "url": "https://documentation.s3ns.fr/build/docs/building/build-nodejs",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-10",
     "sha256": "2097c4fbc138586b728eb959ad3888a841dd8921d3af9d9411f58c358509f911"
   },
   "/build/docs/configuring-builds/build-test-deploy-artifacts": {
@@ -708,7 +708,7 @@
     "filename": "build_configuring-builds_build-test-deploy-artifacts.md",
     "size": 9177,
     "url": "https://documentation.s3ns.fr/build/docs/configuring-builds/build-test-deploy-artifacts",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "3cfbb3dcd93a6c50bb8784057d5a5ee2b1d0de25192b47a9f3ae67fa47340d8a"
   },
   "/build/docs/configuring-builds/create-basic-configuration": {
@@ -716,7 +716,7 @@
     "filename": "build_configuring-builds_create-basic-configuration.md",
     "size": 12641,
     "url": "https://documentation.s3ns.fr/build/docs/configuring-builds/create-basic-configuration",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "8186a65a59f0516281118585ac53001854e1d34e91fdd3d5816e98a836bf8234"
   },
   "/build/docs/deploy-containerized-application-cloud-run": {
@@ -724,7 +724,7 @@
     "filename": "build_deploy-containerized-application-cloud-run.md",
     "size": 6703,
     "url": "https://documentation.s3ns.fr/build/docs/deploy-containerized-application-cloud-run",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "8fc0f3d23d727dfd59956b41cac3e1f319611f144270d19c1199bad57bbcbb78"
   },
   "/build/docs/deploying-builds/deploy-cloud-run": {
@@ -732,7 +732,7 @@
     "filename": "build_deploying-builds_deploy-cloud-run.md",
     "size": 9164,
     "url": "https://documentation.s3ns.fr/build/docs/deploying-builds/deploy-cloud-run",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "3cfbb3dcd93a6c50bb8784057d5a5ee2b1d0de25192b47a9f3ae67fa47340d8a"
   },
   "/build/docs/deploying-builds/deploy-gke": {
@@ -740,7 +740,7 @@
     "filename": "build_deploying-builds_deploy-gke.md",
     "size": 10450,
     "url": "https://documentation.s3ns.fr/build/docs/deploying-builds/deploy-gke",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "2cb4e1b0e3aa6cd2638cb25285ce28eb4c2a327d92ecc7d6eb321fcb0f21199e"
   },
   "/build/docs/overview": {
@@ -748,7 +748,7 @@
     "filename": "build_overview.md",
     "size": 7574,
     "url": "https://documentation.s3ns.fr/build/docs/overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "0f005cadea1a8b19a0a71217f4ae9fa5b00824c2bca9d0ee69ef0b8353661136"
   },
   "/build/docs/release-notes": {
@@ -756,7 +756,7 @@
     "filename": "build_release-notes.md",
     "size": 4265,
     "url": "https://documentation.s3ns.fr/build/docs/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "9cc65e38761064110dc27db907c2acbb9e122264cc830b8ad215cae5285dc7d3"
   },
   "/build/docs/tpc-differences": {
@@ -764,7 +764,7 @@
     "filename": "build_tpc-differences.md",
     "size": 5003,
     "url": "https://documentation.s3ns.fr/build/docs/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "6959ed7500c7f466b6b5535e9ece01d7801252cb1850bdda55cae39140943e9e"
   },
   "/composer/docs": {
@@ -780,7 +780,7 @@
     "filename": "composer_airflow-configurations.md",
     "size": 114364,
     "url": "https://documentation.s3ns.fr/composer/docs/airflow-configurations",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "720b7839dd04fa1b6a335da8d155ced33e815b7c7dda952d9c0e7ba416fefa0a"
   },
   "/composer/docs/composer-3/composer-overview": {
@@ -788,7 +788,7 @@
     "filename": "composer_composer-3_composer-overview.md",
     "size": 12298,
     "url": "https://documentation.s3ns.fr/composer/docs/composer-3/composer-overview",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "42741c8ceeaa0e2257f4368e12e1b09dc5d6e9c4f7e3e16121be9a8a440974ec"
   },
   "/composer/docs/composer-3/set-up-highly-resilient-environments": {
@@ -796,7 +796,7 @@
     "filename": "composer_composer-3_set-up-highly-resilient-environments.md",
     "size": 9549,
     "url": "https://documentation.s3ns.fr/composer/docs/composer-3/set-up-highly-resilient-environments",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "dec1d4e330f6bb3022247046f11c8be810d38186e5b4aa6fa6f476c4fea42ed1"
   },
   "/composer/docs/composer-3/specify-maintenance-windows": {
@@ -804,7 +804,7 @@
     "filename": "composer_composer-3_specify-maintenance-windows.md",
     "size": 11848,
     "url": "https://documentation.s3ns.fr/composer/docs/composer-3/specify-maintenance-windows",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "b74d6ab5a6f01276a1d79aa5ee122d6bcdcce19f10104552a5a054fe7d545a23"
   },
   "/composer/docs/composer-versions": {
@@ -812,7 +812,7 @@
     "filename": "composer_composer-versions.md",
     "size": 1424009,
     "url": "https://documentation.s3ns.fr/composer/docs/composer-versions",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "31086c2bcd4ed2f36dfc50151f3d3fea512360d9b038dabbb0688d8e1b7933e4"
   },
   "/composer/docs/gcloud-installation": {
@@ -820,7 +820,7 @@
     "filename": "composer_gcloud-installation.md",
     "size": 2230,
     "url": "https://documentation.s3ns.fr/composer/docs/gcloud-installation",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "c2b54bc8ae5fcc9184fe0dd964cb671e13ee60ee7eefe19afd5b7add7960b79c"
   },
   "/composer/docs/latest/composer-overview": {
@@ -828,7 +828,7 @@
     "filename": "composer_latest_composer-overview.md",
     "size": 12294,
     "url": "https://documentation.s3ns.fr/composer/docs/latest/composer-overview",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "42741c8ceeaa0e2257f4368e12e1b09dc5d6e9c4f7e3e16121be9a8a440974ec"
   },
   "/composer/docs/latest/create-environments": {
@@ -836,7 +836,7 @@
     "filename": "composer_latest_create-environments.md",
     "size": 72841,
     "url": "https://documentation.s3ns.fr/composer/docs/latest/create-environments",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "9c6a3f7394288644d2e4cebece62655e5609a15b0f3523b39d3f4e6db3e9098d"
   },
   "/composer/docs/latest/manage-dags": {
@@ -844,7 +844,7 @@
     "filename": "composer_latest_manage-dags.md",
     "size": 9824,
     "url": "https://documentation.s3ns.fr/composer/docs/latest/manage-dags",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "2f352bfb00d326bc523f37f6ed2f1b93a3b7eed0f9fdf112b2107df930beb6c2"
   },
   "/composer/docs/latest/run-apache-airflow-dag": {
@@ -852,7 +852,7 @@
     "filename": "composer_latest_run-apache-airflow-dag.md",
     "size": 10996,
     "url": "https://documentation.s3ns.fr/composer/docs/latest/run-apache-airflow-dag",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "82c551f170c79a3801bd8fb16753d60c96b9a46937c0dd893ca0d895e5663d27"
   },
   "/composer/docs/latest/save-load-snapshots": {
@@ -860,7 +860,7 @@
     "filename": "composer_latest_save-load-snapshots.md",
     "size": 17107,
     "url": "https://documentation.s3ns.fr/composer/docs/latest/save-load-snapshots",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "c4b8a6f856657c471052ab5cca001aa6052bc99f0a75e9e67ff5d14fa29416d6"
   },
   "/composer/docs/latest/schedule-and-trigger-dags": {
@@ -868,7 +868,7 @@
     "filename": "composer_latest_schedule-and-trigger-dags.md",
     "size": 14037,
     "url": "https://documentation.s3ns.fr/composer/docs/latest/schedule-and-trigger-dags",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "5c32c5fecf994f3b84ae5df1a7c0c86fcde9d33b41296d86f4150995954cfd40"
   },
   "/composer/docs/latest/use-monitoring-dashboard": {
@@ -876,7 +876,7 @@
     "filename": "composer_latest_use-monitoring-dashboard.md",
     "size": 15798,
     "url": "https://documentation.s3ns.fr/composer/docs/latest/use-monitoring-dashboard",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "5e8e06af0353c2148a3543671e3fd090c2dc15a685dea1777b8c5a4bf6d0b1f8"
   },
   "/composer/docs/latest/view-dags": {
@@ -884,7 +884,7 @@
     "filename": "composer_latest_view-dags.md",
     "size": 8717,
     "url": "https://documentation.s3ns.fr/composer/docs/latest/view-dags",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "d10f7d7e0e9da5227b31c78cd6d96445513b37f39763244630c69c75fb7897ff"
   },
   "/composer/docs/reference/rest": {
@@ -900,7 +900,7 @@
     "filename": "composer_release-notes.md",
     "size": 62643,
     "url": "https://documentation.s3ns.fr/composer/docs/release-notes",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "d3e9dcc0ba09f77eec4f8fca1edffc9227d1175c0aaee156c623c0d016d9c08d"
   },
   "/composer/docs/tpc-differences": {
@@ -908,7 +908,7 @@
     "filename": "composer_tpc-differences.md",
     "size": 4502,
     "url": "https://documentation.s3ns.fr/composer/docs/tpc-differences",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "7feec19a1be5c666e60b2b662a93bf634623e4791868add5896cd9f7372fc577"
   },
   "/compute/docs": {
@@ -916,7 +916,7 @@
     "filename": "compute.md",
     "size": 1846,
     "url": "https://documentation.s3ns.fr/compute/docs",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "6168f8ac70a67299e6d75aedad98015007c8358c3a12ef2601b88e954891a208"
   },
   "/compute/docs/disks/hyperdisks": {
@@ -924,23 +924,23 @@
     "filename": "compute_disks_hyperdisks.md",
     "size": 31358,
     "url": "https://documentation.s3ns.fr/compute/docs/disks/hyperdisks",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-11",
     "sha256": "d5eebdb5c06d7a7b735ca1daa7b2ee57f0b63201467bddf383ba7b7df6ff1af1"
   },
   "/compute/docs/gpus": {
     "title": "GPU machine types",
     "filename": "compute_gpus.md",
-    "size": 44534,
+    "size": 44543,
     "url": "https://documentation.s3ns.fr/compute/docs/gpus",
-    "last_updated": "2026-12-09",
-    "sha256": "07e6ec5d8b48f346cb960ba58138d11f79afb2af2a53e6f7bd237b9fb10b717b"
+    "last_updated": "2026-12-11",
+    "sha256": "f05e0e1da10f94f379339a8263458152e8cbfaaf905fc09f1f1375a4792f7164"
   },
   "/compute/docs/instances/create-start-instance": {
     "title": "Create and start a Compute Engine instance",
     "filename": "compute_instances_create-start-instance.md",
     "size": 21154,
     "url": "https://documentation.s3ns.fr/compute/docs/instances/create-start-instance",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "62be86bf627796953ae195cd0b6c836185f23d5d080b99d9c5c63ff1df0e9f54"
   },
   "/compute/docs/instances/ssh": {
@@ -948,7 +948,7 @@
     "filename": "compute_instances_ssh.md",
     "size": 4616,
     "url": "https://documentation.s3ns.fr/compute/docs/instances/ssh",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "495b9808497c799eb345cce708ad973e100e3ed13a6fe8ca7e0d19be10b56d64"
   },
   "/compute/docs/reference/rest/v1": {
@@ -964,7 +964,7 @@
     "filename": "compute_release-notes.md",
     "size": 32937,
     "url": "https://documentation.s3ns.fr/compute/docs/release-notes",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "12ff084f250ea3d605ab6db21a964842c59b8da97c96cf01eaa2a679d5314489"
   },
   "/compute/docs/tpc-differences": {
@@ -972,7 +972,7 @@
     "filename": "compute_tpc-differences.md",
     "size": 13515,
     "url": "https://documentation.s3ns.fr/compute/docs/tpc-differences",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "6a712676d7ed3fb2e294ad54fa4f953133807c6d63df645a6f6a0405d7091c72"
   },
   "/compute/shielded-vm/docs": {
@@ -980,7 +980,7 @@
     "filename": "compute_shielded-vm.md",
     "size": 977,
     "url": "https://documentation.s3ns.fr/compute/shielded-vm/docs",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "3b46f4494c29b151533f29bf97f8dd222770f55f7140fe64ce928f666e152e92"
   },
   "/compute/shielded-vm/docs/automating-responses-integrity-failures": {
@@ -988,7 +988,7 @@
     "filename": "compute_shielded-vm_automating-responses-integrity-failures.md",
     "size": 19482,
     "url": "https://documentation.s3ns.fr/compute/shielded-vm/docs/automating-responses-integrity-failures",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "6cf54a6cc6e7795a5ccf246e309762bd2895a60360e64de3cc2156027ca87e13"
   },
   "/compute/shielded-vm/docs/quickstart": {
@@ -996,7 +996,7 @@
     "filename": "compute_shielded-vm_quickstart.md",
     "size": 2368,
     "url": "https://documentation.s3ns.fr/compute/shielded-vm/docs/quickstart",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "8076737304162423d5a035b4809d92ef0d9c4d0cdadf597cca3c1ea3694bfe7a"
   },
   "/compute/shielded-vm/docs/shielded-vm": {
@@ -1004,7 +1004,7 @@
     "filename": "compute_shielded-vm_shielded-vm.md",
     "size": 31979,
     "url": "https://documentation.s3ns.fr/compute/shielded-vm/docs/shielded-vm",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "b8ebce301ddfb7f3a528434a8f9d33cd6ebff3ed6cf703e1dd1ef950fe5ae203"
   },
   "/container-optimized-os/docs": {
@@ -1012,7 +1012,7 @@
     "filename": "container-optimized-os.md",
     "size": 2505,
     "url": "https://documentation.s3ns.fr/container-optimized-os/docs",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "4d20618654aefe7577b9732a27e7302b7ccd7132f24e7e2a42618327e44427de"
   },
   "/container-optimized-os/docs/release-notes": {
@@ -1020,7 +1020,7 @@
     "filename": "container-optimized-os_release-notes.md",
     "size": 10815,
     "url": "https://documentation.s3ns.fr/container-optimized-os/docs/release-notes",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "f5c85ac7b4dfc1f0941de4d772dbbb7b6f97a62126178a3a4c8fa4a698fca407"
   },
   "/container-optimized-os/docs/tpc-differences": {
@@ -1028,7 +1028,7 @@
     "filename": "container-optimized-os_tpc-differences.md",
     "size": 6245,
     "url": "https://documentation.s3ns.fr/container-optimized-os/docs/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "5d899fa6d6044ade12ef73ef679a052845efb122d06c09336fae607caf9e7dc8"
   },
   "/dns/docs": {
@@ -1036,7 +1036,7 @@
     "filename": "dns.md",
     "size": 1315,
     "url": "https://documentation.s3ns.fr/dns/docs",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "0910515e2882e0fa726bc11e917dd92b771c68db590178d790a8fe41d07a6b4e"
   },
   "/dns/docs/overview": {
@@ -1044,7 +1044,7 @@
     "filename": "dns_overview.md",
     "size": 10566,
     "url": "https://documentation.s3ns.fr/dns/docs/overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "cd77f09341c073b6272f2eaab6990f209b6b4a6856278c54fc5738a881678287"
   },
   "/dns/docs/policies": {
@@ -1052,7 +1052,7 @@
     "filename": "dns_policies.md",
     "size": 16539,
     "url": "https://documentation.s3ns.fr/dns/docs/policies",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "4ee25232bfbbec3de3bd0932082bb9e679881d0fb97ca9f05e23c0af32887164"
   },
   "/dns/docs/records": {
@@ -1060,7 +1060,7 @@
     "filename": "dns_records.md",
     "size": 24154,
     "url": "https://documentation.s3ns.fr/dns/docs/records",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "6af3edbae06699705d044de65a0739fb619f4b972ebfaefc4695c1fe3d028a90"
   },
   "/dns/docs/release-notes": {
@@ -1068,7 +1068,7 @@
     "filename": "dns_release-notes.md",
     "size": 1620,
     "url": "https://documentation.s3ns.fr/dns/docs/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "50a4e1d7a148dbe78449bd3d1c13a860abf515d6ce58fb5a7f4fabe1ef5db9bc"
   },
   "/dns/docs/set-up-dns-records-domain-name": {
@@ -1076,7 +1076,7 @@
     "filename": "dns_set-up-dns-records-domain-name.md",
     "size": 8145,
     "url": "https://documentation.s3ns.fr/dns/docs/set-up-dns-records-domain-name",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "c10ff65c31821f8b9d334dd52ec26923605dcd48e3d390b7709f61066ef482dc"
   },
   "/dns/docs/tpc-differences": {
@@ -1084,7 +1084,7 @@
     "filename": "dns_tpc-differences.md",
     "size": 3350,
     "url": "https://documentation.s3ns.fr/dns/docs/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "240607f71875b8f92945059c5a6cb55c5439bbf9aa65e2706571bf459933643b"
   },
   "/dns/docs/zones": {
@@ -1092,7 +1092,7 @@
     "filename": "dns_zones.md",
     "size": 12270,
     "url": "https://documentation.s3ns.fr/dns/docs/zones",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "bdff07effa91583e110cdac90af4159ef9aded2f3161ff07a9974b1d7371e807"
   },
   "/docs": {
@@ -1100,7 +1100,7 @@
     "filename": "index.md",
     "size": 4670,
     "url": "https://documentation.s3ns.fr/docs",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "689a5be832576c3095d00c9df96b328f0f5bbe539caaa4c5d5ac1ca501d69860"
   },
   "/docs/access-resources": {
@@ -1108,7 +1108,7 @@
     "filename": "access-resources.md",
     "size": 1767,
     "url": "https://documentation.s3ns.fr/docs/access-resources",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a84cac37aa1e0de794e29e7d72044f60453b6fba72df8a0086e14174a35e62a0"
   },
   "/docs/ai-ml": {
@@ -1116,7 +1116,7 @@
     "filename": "ai-ml.md",
     "size": 4053,
     "url": "https://documentation.s3ns.fr/docs/ai-ml",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "dcb1ff119177978979cc04e112877ac5335535d56d21be15e0ec8b69585546f8"
   },
   "/docs/application-development": {
@@ -1124,7 +1124,7 @@
     "filename": "application-development.md",
     "size": 2516,
     "url": "https://documentation.s3ns.fr/docs/application-development",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "f886c32669572f53dda7aaca79e93bc204d40f111c858a1254faa0e3960d9ffd"
   },
   "/docs/application-hosting": {
@@ -1132,7 +1132,7 @@
     "filename": "application-hosting.md",
     "size": 1228,
     "url": "https://documentation.s3ns.fr/docs/application-hosting",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a5664478e8b8fdabbebd73458c3d6fa3414d03ebd4624aba9aba0be50bf14292"
   },
   "/docs/authentication": {
@@ -1140,7 +1140,7 @@
     "filename": "authentication.md",
     "size": 14751,
     "url": "https://documentation.s3ns.fr/docs/authentication",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "785557b1a2342ffb12010c3cb9638a395b70076aec18ceb2a53f9ad5ddbe1035"
   },
   "/docs/authentication/api-keys": {
@@ -1148,7 +1148,7 @@
     "filename": "authentication_api-keys.md",
     "size": 84689,
     "url": "https://documentation.s3ns.fr/docs/authentication/api-keys",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "181673d215e34cfddec74adae245cad33be419671ea857401c06f5e1f7bd5cb3"
   },
   "/docs/authentication/api-keys-best-practices": {
@@ -1156,7 +1156,7 @@
     "filename": "authentication_api-keys-best-practices.md",
     "size": 3613,
     "url": "https://documentation.s3ns.fr/docs/authentication/api-keys-best-practices",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "62495e2b18ff35e50b2d2a968396c8c0ce14dbcae7726bf3ef181791cf6eb675"
   },
   "/docs/authentication/api-keys-use": {
@@ -1164,7 +1164,7 @@
     "filename": "authentication_api-keys-use.md",
     "size": 6326,
     "url": "https://documentation.s3ns.fr/docs/authentication/api-keys-use",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "7aa877cc89921274ade19adc22d18e39ed0c7bd0e072c1c5d68d1c92b8c8e3fc"
   },
   "/docs/authentication/application-default-credentials": {
@@ -1172,7 +1172,7 @@
     "filename": "authentication_application-default-credentials.md",
     "size": 5849,
     "url": "https://documentation.s3ns.fr/docs/authentication/application-default-credentials",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "dd6afaf94cfc30cf717c1a89e70b44875cc78d7658ba36ef4adc1d4b522b2293"
   },
   "/docs/authentication/client-libraries": {
@@ -1180,7 +1180,7 @@
     "filename": "authentication_client-libraries.md",
     "size": 16046,
     "url": "https://documentation.s3ns.fr/docs/authentication/client-libraries",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "3a265da70da8ca5e84a740c8b2949a66cc3ee4f520a2f35e946fd10e02726eb5"
   },
   "/docs/authentication/external/externally-sourced-credentials": {
@@ -1188,7 +1188,7 @@
     "filename": "authentication_external_externally-sourced-credentials.md",
     "size": 16069,
     "url": "https://documentation.s3ns.fr/docs/authentication/external/externally-sourced-credentials",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "3a265da70da8ca5e84a740c8b2949a66cc3ee4f520a2f35e946fd10e02726eb5"
   },
   "/docs/authentication/get-id-token": {
@@ -1196,7 +1196,7 @@
     "filename": "authentication_get-id-token.md",
     "size": 14034,
     "url": "https://documentation.s3ns.fr/docs/authentication/get-id-token",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "3e3ba070e6abd0596c1be9a887f68c42aacca1d9f213068503b30b7da1a2f8db"
   },
   "/docs/authentication/mfa-requirement": {
@@ -1204,7 +1204,7 @@
     "filename": "authentication_mfa-requirement.md",
     "size": 14667,
     "url": "https://documentation.s3ns.fr/docs/authentication/mfa-requirement",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "6793b014fe4e5f68c6a52465da06cd63ac9230d1fb0eadffa9972abc675bef7e"
   },
   "/docs/authentication/provide-credentials-adc": {
@@ -1212,7 +1212,7 @@
     "filename": "authentication_provide-credentials-adc.md",
     "size": 2045,
     "url": "https://documentation.s3ns.fr/docs/authentication/provide-credentials-adc",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "50748eb6eb78789571dbed636717f392315ca175b4002e74059f0293274dc01f"
   },
   "/docs/authentication/reauthentication": {
@@ -1220,7 +1220,7 @@
     "filename": "authentication_reauthentication.md",
     "size": 2989,
     "url": "https://documentation.s3ns.fr/docs/authentication/reauthentication",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "185f8c161375dc4c8f4160af598b3bbbdaaca9ea6fd89249b3d79e9406489053"
   },
   "/docs/authentication/rest": {
@@ -1228,7 +1228,7 @@
     "filename": "authentication_rest.md",
     "size": 14787,
     "url": "https://documentation.s3ns.fr/docs/authentication/rest",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "bbb299b3416d3b6d0e28918a04679dce9da81dcb2670ff38c09e2f82347fbadf"
   },
   "/docs/authentication/set-up-adc-attached-service-account": {
@@ -1236,7 +1236,7 @@
     "filename": "authentication_set-up-adc-attached-service-account.md",
     "size": 3422,
     "url": "https://documentation.s3ns.fr/docs/authentication/set-up-adc-attached-service-account",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "ca03f93cd6cecbeafe72987996074765e3aeb75e4ab427ca1796f207244460b8"
   },
   "/docs/authentication/set-up-adc-cloud-dev-environment": {
@@ -1244,7 +1244,7 @@
     "filename": "authentication_set-up-adc-cloud-dev-environment.md",
     "size": 1349,
     "url": "https://documentation.s3ns.fr/docs/authentication/set-up-adc-cloud-dev-environment",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "fc6543141b37bf7504fe4b0e66bca5379ecc418e089e1adb6709392b9f7707d9"
   },
   "/docs/authentication/set-up-adc-containerized-environment": {
@@ -1252,7 +1252,7 @@
     "filename": "authentication_set-up-adc-containerized-environment.md",
     "size": 1426,
     "url": "https://documentation.s3ns.fr/docs/authentication/set-up-adc-containerized-environment",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "2aaacf30b6b95f3f86944f03448ec5f3715bd8fbd015edb4241344cf941bb2e1"
   },
   "/docs/authentication/set-up-adc-local-dev-environment": {
@@ -1260,7 +1260,7 @@
     "filename": "authentication_set-up-adc-local-dev-environment.md",
     "size": 5984,
     "url": "https://documentation.s3ns.fr/docs/authentication/set-up-adc-local-dev-environment",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "96f4298bec16915b6efa1c8d83582f30e209962b58acaa2e5925bdd5853aaa5f"
   },
   "/docs/authentication/set-up-adc-on-premises": {
@@ -1268,7 +1268,7 @@
     "filename": "authentication_set-up-adc-on-premises.md",
     "size": 2770,
     "url": "https://documentation.s3ns.fr/docs/authentication/set-up-adc-on-premises",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "3f8fad7c1d7ccee67fe2c0f5193f6cb65d707a384170484705aabe0e62461353"
   },
   "/docs/authentication/token-types": {
@@ -1276,7 +1276,7 @@
     "filename": "authentication_token-types.md",
     "size": 29591,
     "url": "https://documentation.s3ns.fr/docs/authentication/token-types",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "b50f58d9cfdf87d2433896c963b8af5a63d1429532407578b4f5b144b44dc3ed"
   },
   "/docs/authentication/tokens": {
@@ -1284,7 +1284,7 @@
     "filename": "authentication_tokens.md",
     "size": 4430,
     "url": "https://documentation.s3ns.fr/docs/authentication/tokens",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "cc7d58e93db3eeb70ca63c919206681b1ca2537fce855ff0466ae83cb7d79b14"
   },
   "/docs/authentication/troubleshoot-adc": {
@@ -1292,7 +1292,7 @@
     "filename": "authentication_troubleshoot-adc.md",
     "size": 6774,
     "url": "https://documentation.s3ns.fr/docs/authentication/troubleshoot-adc",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "2a7f27ac313bec681dd87ed299046d8f21a6bda187960276625a6bafdcf491bc"
   },
   "/docs/authentication/use-service-account-impersonation": {
@@ -1300,7 +1300,7 @@
     "filename": "authentication_use-service-account-impersonation.md",
     "size": 7134,
     "url": "https://documentation.s3ns.fr/docs/authentication/use-service-account-impersonation",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "80009a53398970979a35cd19a1eb97cc585c8e67f392ca9d4db18c49637227ae"
   },
   "/docs/compute-area": {
@@ -1308,7 +1308,7 @@
     "filename": "compute-area.md",
     "size": 2218,
     "url": "https://documentation.s3ns.fr/docs/compute-area",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "648bf82a9e8b7605902571d149d029f622664794960e81c2cc868c3c91760f09"
   },
   "/docs/data": {
@@ -1316,7 +1316,7 @@
     "filename": "data.md",
     "size": 2445,
     "url": "https://documentation.s3ns.fr/docs/data",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "bd862ac6ff8335fbd749b5e83f8e068213420f1dfe2683981cfacc526df184fa"
   },
   "/docs/databases": {
@@ -1324,7 +1324,7 @@
     "filename": "databases.md",
     "size": 1184,
     "url": "https://documentation.s3ns.fr/docs/databases",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "761adf42bf80a87b952853dbc19feb7e74d645f96d95b8c58110915512490d74"
   },
   "/docs/devtools": {
@@ -1332,7 +1332,7 @@
     "filename": "devtools.md",
     "size": 2904,
     "url": "https://documentation.s3ns.fr/docs/devtools",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "04a25dd595e24c82cb70d52c6049ce4e000e947e8643c2381e933c577cf423dd"
   },
   "/docs/discovery": {
@@ -1396,7 +1396,7 @@
     "filename": "gcd-solutions_health-insurance.md",
     "size": 3735,
     "url": "https://documentation.s3ns.fr/docs/gcd-solutions/health-insurance",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "dddabffc1e1bd6c1e41bd1a4cb501ec76e5184c38f28345224b7dd6a67f9ee34"
   },
   "/docs/gcd-solutions/overview": {
@@ -1404,7 +1404,7 @@
     "filename": "gcd-solutions_overview.md",
     "size": 4179,
     "url": "https://documentation.s3ns.fr/docs/gcd-solutions/overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "d12da0003c50ca5194d64e04281dc10c92b81cc629a62a994e2c6b83a34fc4d4"
   },
   "/docs/gcd-solutions/sovereign-monitoring": {
@@ -1412,7 +1412,7 @@
     "filename": "gcd-solutions_sovereign-monitoring.md",
     "size": 6859,
     "url": "https://documentation.s3ns.fr/docs/gcd-solutions/sovereign-monitoring",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "ab75ee3bc7eba5632e2dd8ac968764da3d0dcf1199a916220d92144de9905067"
   },
   "/docs/gcd-solutions/sovereign-standby": {
@@ -1420,7 +1420,7 @@
     "filename": "gcd-solutions_sovereign-standby.md",
     "size": 5913,
     "url": "https://documentation.s3ns.fr/docs/gcd-solutions/sovereign-standby",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "91ef5bf43f9c5556487db36a11c21468c460c0024b99e84ed01544b85b1e345f"
   },
   "/docs/gcd-solutions/tax-enforcement": {
@@ -1428,7 +1428,7 @@
     "filename": "gcd-solutions_tax-enforcement.md",
     "size": 3877,
     "url": "https://documentation.s3ns.fr/docs/gcd-solutions/tax-enforcement",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "50f131cb9342c01542e5c87c3a602e0a027d39118d14fe9a1f4b2c2574ce1ba7"
   },
   "/docs/get-started": {
@@ -1444,7 +1444,7 @@
     "filename": "get-started-tpc.md",
     "size": 3098,
     "url": "https://documentation.s3ns.fr/docs/get-started-tpc",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "e4f95cdc05c0f350a66b0048ca31831ec5cac01fde41682646eb557e40443be7"
   },
   "/docs/get-started-tpc/regions-and-zones": {
@@ -1452,7 +1452,7 @@
     "filename": "get-started-tpc_regions-and-zones.md",
     "size": 2764,
     "url": "https://documentation.s3ns.fr/docs/get-started-tpc/regions-and-zones",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a3eda9d4b8be864a1d215eb08af57788edb0714c0ee8bdee79cc1901821efa65"
   },
   "/docs/get-started-tpc/set-up-identity-provider": {
@@ -1460,7 +1460,7 @@
     "filename": "get-started-tpc_set-up-identity-provider.md",
     "size": 8274,
     "url": "https://documentation.s3ns.fr/docs/get-started-tpc/set-up-identity-provider",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "fe7566dea77e1393776a5f5d383c9e04ad1c7f3fffc66ec023661d9c940afbc9"
   },
   "/docs/get-started-tpc/set-up-organization": {
@@ -1468,7 +1468,7 @@
     "filename": "get-started-tpc_set-up-organization.md",
     "size": 7004,
     "url": "https://documentation.s3ns.fr/docs/get-started-tpc/set-up-organization",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "ffb0e68fd495d716bfb8298478e33d2d53f86b0ce3d49357c173d7e2c87ebdc7"
   },
   "/docs/get-started-tpc/set-up-organization/basic-setup": {
@@ -1476,7 +1476,7 @@
     "filename": "get-started-tpc_set-up-organization_basic-setup.md",
     "size": 12263,
     "url": "https://documentation.s3ns.fr/docs/get-started-tpc/set-up-organization/basic-setup",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "383f0bcf88679d07dee4dd753d354af5eebeb962ea3f99e7fc2e57966b680249"
   },
   "/docs/get-started-tpc/set-up-organization/enterprise-setup": {
@@ -1484,7 +1484,7 @@
     "filename": "get-started-tpc_set-up-organization_enterprise-setup.md",
     "size": 10421,
     "url": "https://documentation.s3ns.fr/docs/get-started-tpc/set-up-organization/enterprise-setup",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "ea29b5305e81c5652a82fd0cb8afb02086a8ae04ccb57cf532a297e9b5e3e5d3"
   },
   "/docs/get-started-tpc/set-up-organization/minimal-setup": {
@@ -1492,7 +1492,7 @@
     "filename": "get-started-tpc_set-up-organization_minimal-setup.md",
     "size": 2308,
     "url": "https://documentation.s3ns.fr/docs/get-started-tpc/set-up-organization/minimal-setup",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "dc28775acf1fc1eb3fcc6c83f59f4deb8ed5522cb579c202ef0b935517619934"
   },
   "/docs/get-started-tpc/setup-gcloud": {
@@ -1500,15 +1500,15 @@
     "filename": "get-started-tpc_setup-gcloud.md",
     "size": 3964,
     "url": "https://documentation.s3ns.fr/docs/get-started-tpc/setup-gcloud",
-    "last_updated": "2026-12-08",
-    "sha256": "e7479b00e35b95297a23affa75ddb5550d6dc2f89a93a0bfc8715d7942b9228b"
+    "last_updated": "2026-12-11",
+    "sha256": "50ff4747d10b089a7c59d6f7752efd49c50a25f10553dc8a533af002ba46376a"
   },
   "/docs/get-started-tpc/suggested-tutorials": {
     "title": "Suggested tutorials",
     "filename": "get-started-tpc_suggested-tutorials.md",
     "size": 4168,
     "url": "https://documentation.s3ns.fr/docs/get-started-tpc/suggested-tutorials",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "9dcc861d185c49d56069d22bdeec1850b4ecd8dd431de4bda581476898b8c2cf"
   },
   "/docs/get-started-tpc/use-client-libraries": {
@@ -1516,7 +1516,7 @@
     "filename": "get-started-tpc_use-client-libraries.md",
     "size": 3041,
     "url": "https://documentation.s3ns.fr/docs/get-started-tpc/use-client-libraries",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "c59acf4a87bef0c99199bd7d86da7142e986eb0bf6a117d610ab430efdcfc1c5"
   },
   "/docs/get-started/access-apis": {
@@ -1524,7 +1524,7 @@
     "filename": "get-started_access-apis.md",
     "size": 2874,
     "url": "https://documentation.s3ns.fr/docs/get-started/access-apis",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-11",
     "sha256": "5df03ade39a59ccb75e313e2827b46309c8db09c34e9038af93edafeb16f84d7"
   },
   "/docs/get-started/authentication": {
@@ -1532,7 +1532,7 @@
     "filename": "get-started_authentication.md",
     "size": 8043,
     "url": "https://documentation.s3ns.fr/docs/get-started/authentication",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "e631b08e144fabdfa3d47636770076f48f6257356f312d2d8caf9af30535d84c"
   },
   "/docs/get-started/authorization-access-control": {
@@ -1540,7 +1540,7 @@
     "filename": "get-started_authorization-access-control.md",
     "size": 4747,
     "url": "https://documentation.s3ns.fr/docs/get-started/authorization-access-control",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "9fc3d099ab67d9c859c1f853072c319a8bb2e1521982ad92a40a2df42b559f06"
   },
   "/docs/get-started/developer-environment": {
@@ -1548,39 +1548,31 @@
     "filename": "get-started_developer-environment.md",
     "size": 5923,
     "url": "https://documentation.s3ns.fr/docs/get-started/developer-environment",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-11",
     "sha256": "5d475bf368d1c41655133264c5b3272ed15046c8d40b908758471236503edb97"
   },
   "/docs/get-started/interact-with-resources": {
     "title": "Ways to interact with Cloud de Confiance by S3NS",
     "filename": "get-started_interact-with-resources.md",
-    "size": 9535,
+    "size": 2666,
     "url": "https://documentation.s3ns.fr/docs/get-started/interact-with-resources",
-    "last_updated": "2026-12-03",
-    "sha256": "98e84f7442d1fe23e00ad0603f9494ddb7c541759950331fe96989210a2951f1"
+    "last_updated": "2026-12-10",
+    "sha256": "f6df5b18df6edf85fb07b0caced26f221b739171202945a26eca75b34a10e78f"
   },
   "/docs/get-started/learn-about-billing": {
     "title": "Learn about Cloud Billing",
     "filename": "get-started_learn-about-billing.md",
     "size": 7064,
     "url": "https://documentation.s3ns.fr/docs/get-started/learn-about-billing",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "e57002f5034e5f836cb8ab1b731254fbe507489a2d554b913dcc86dd95201eac"
-  },
-  "/docs/get-started/required-domains": {
-    "title": "Allow access to Cloud de Confiance by S3NS domains",
-    "filename": "get-started_required-domains.md",
-    "size": 2174,
-    "url": "https://documentation.s3ns.fr/docs/get-started/required-domains",
-    "last_updated": "2026-12-03",
-    "sha256": "4856564cbfa914002f8a12435598b9c33b26bee5a5797347adea5a7f068f127c"
   },
   "/docs/iac": {
     "title": "Infrastructure as code",
     "filename": "iac.md",
     "size": 1860,
     "url": "https://documentation.s3ns.fr/docs/iac",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "dbefeedb5caeb631900ea16edd338c2d0b6a040cc13a2a8cc2b70711653c61b8"
   },
   "/docs/networking": {
@@ -1588,7 +1580,7 @@
     "filename": "networking.md",
     "size": 4905,
     "url": "https://documentation.s3ns.fr/docs/networking",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "8cc146260450e304ab7fda44f23bf557ba34af9decee03e4466189aa976e124f"
   },
   "/docs/observability": {
@@ -1596,7 +1588,7 @@
     "filename": "observability.md",
     "size": 1631,
     "url": "https://documentation.s3ns.fr/docs/observability",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "d9c673ef319991133701d32204429604e00c237fa63e6b41c03e1d6fc30ec28e"
   },
   "/docs/overview/cloud-platform-services": {
@@ -1612,7 +1604,7 @@
     "filename": "overview_gcd-documentation.md",
     "size": 3586,
     "url": "https://documentation.s3ns.fr/docs/overview/gcd-documentation",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "d667e1d829cc5c7e96cdc8b72ff9628ae54b1b6fe7a07e0377af6fd4d9b4737e"
   },
   "/docs/overview/tpc-billing": {
@@ -1620,7 +1612,7 @@
     "filename": "overview_tpc-billing.md",
     "size": 1121,
     "url": "https://documentation.s3ns.fr/docs/overview/tpc-billing",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a3de8ad8aad36686e41bea9ece88644d70c2422470334202d1fff6341468baf8"
   },
   "/docs/overview/tpc-key-differences": {
@@ -1628,7 +1620,7 @@
     "filename": "overview_tpc-key-differences.md",
     "size": 20151,
     "url": "https://documentation.s3ns.fr/docs/overview/tpc-key-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "df4b1178f9eb31d66ff8a5d6d1918a9b26ad09ed7acc7177e9a75bf60a46ac09"
   },
   "/docs/overview/tpc-overview": {
@@ -1636,7 +1628,7 @@
     "filename": "overview_tpc-overview.md",
     "size": 9409,
     "url": "https://documentation.s3ns.fr/docs/overview/tpc-overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "3041d96bb28cc597c5f5df553525ae46e6683f70aefc350c19957b8139909b34"
   },
   "/docs/product-list": {
@@ -1652,7 +1644,7 @@
     "filename": "quotas.md",
     "size": 994,
     "url": "https://documentation.s3ns.fr/docs/quotas",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "4765136a63a4577cce465466aed1b8092198df98e3d646668824dfbbdc212f7b"
   },
   "/docs/quotas/api-overview": {
@@ -1660,7 +1652,7 @@
     "filename": "quotas_api-overview.md",
     "size": 14789,
     "url": "https://documentation.s3ns.fr/docs/quotas/api-overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "deaad534a7dfa19e40620faac892e8674b86626e93d359e7cb5f89dac1267828"
   },
   "/docs/quotas/apis": {
@@ -1676,7 +1668,7 @@
     "filename": "quotas_audit-logging.md",
     "size": 12430,
     "url": "https://documentation.s3ns.fr/docs/quotas/audit-logging",
-    "last_updated": "2026-12-04",
+    "last_updated": "2026-12-10",
     "sha256": "eca0066c185a5385f9576e78f9cc55449667e05cf864d3c8fc8b27676dfcc340"
   },
   "/docs/quotas/configure-dimensions": {
@@ -1692,7 +1684,7 @@
     "filename": "quotas_configure-vpc-service-controls.md",
     "size": 2879,
     "url": "https://documentation.s3ns.fr/docs/quotas/configure-vpc-service-controls",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "78c671efb37ba52854928b1e2efed81148b96bda19ed719d38c2418881a434c1"
   },
   "/docs/quotas/custom-constraints": {
@@ -1700,7 +1692,7 @@
     "filename": "quotas_custom-constraints.md",
     "size": 22718,
     "url": "https://documentation.s3ns.fr/docs/quotas/custom-constraints",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "e0ff1ef69a985e260c47451d332f8702ea91ba3b9a7643f2cc6557e885b5dccf"
   },
   "/docs/quotas/development-environment": {
@@ -1708,7 +1700,7 @@
     "filename": "quotas_development-environment.md",
     "size": 1993,
     "url": "https://documentation.s3ns.fr/docs/quotas/development-environment",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "39882dd75c291c0e28ff54d1edefbc0d69afc4731f1a15d49d6df731174e0542"
   },
   "/docs/quotas/gcloud-cli-examples": {
@@ -1716,7 +1708,7 @@
     "filename": "quotas_gcloud-cli-examples.md",
     "size": 21082,
     "url": "https://documentation.s3ns.fr/docs/quotas/gcloud-cli-examples",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "920851d4c57cf6772c51a3f1e5f9d35175b842e9e773003a50a2125f730bfaf3"
   },
   "/docs/quotas/help/request_increase": {
@@ -1724,7 +1716,7 @@
     "filename": "quotas_help_request_increase.md",
     "size": 23187,
     "url": "https://documentation.s3ns.fr/docs/quotas/help/request_increase",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "sha256": "176e59e950a8933c6a8e1700a3f77933bba588b825af2448bc80e7052b5e6528"
   },
   "/docs/quotas/implement-common-use-cases": {
@@ -1732,7 +1724,7 @@
     "filename": "quotas_implement-common-use-cases.md",
     "size": 22792,
     "url": "https://documentation.s3ns.fr/docs/quotas/implement-common-use-cases",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "de8b77e4bfa0a55bedbc16263e8340281bc3d416bd6d841a640ddc39ac758f46"
   },
   "/docs/quotas/known-issues": {
@@ -1740,7 +1732,7 @@
     "filename": "quotas_known-issues.md",
     "size": 5113,
     "url": "https://documentation.s3ns.fr/docs/quotas/known-issues",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "7bd9a5ef803c16757aa188b92aafccd41ebf2620aca004d7451b9efca4cdf3cf"
   },
   "/docs/quotas/monitor": {
@@ -1748,7 +1740,7 @@
     "filename": "quotas_monitor.md",
     "size": 12761,
     "url": "https://documentation.s3ns.fr/docs/quotas/monitor",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "020c0dab4a0e77ab77d754802006090fc77fef658539fe3150f82e6a0571d005"
   },
   "/docs/quotas/overview": {
@@ -1764,7 +1756,7 @@
     "filename": "quotas_permissions.md",
     "size": 3521,
     "url": "https://documentation.s3ns.fr/docs/quotas/permissions",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "c1db9105b2227ea3424e1946b2fe6a5f4b47ddbffc069a9ee5c6e69a4a6b0280"
   },
   "/docs/quotas/quota-adjuster": {
@@ -1772,7 +1764,7 @@
     "filename": "quotas_quota-adjuster.md",
     "size": 24184,
     "url": "https://documentation.s3ns.fr/docs/quotas/quota-adjuster",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "41f0a9996ed74ce2a005aa340d193f71344b047f683594f64165eed1b29ebfd2"
   },
   "/docs/quotas/quota-project": {
@@ -1780,7 +1772,7 @@
     "filename": "quotas_quota-project.md",
     "size": 6004,
     "url": "https://documentation.s3ns.fr/docs/quotas/quota-project",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "ffcc5f94f0bf291ec8e6c56973aed96f0b1f2840b534d5eef117dca8457930b3"
   },
   "/docs/quotas/quotas": {
@@ -1794,10 +1786,10 @@
   "/docs/quotas/reference/libraries": {
     "title": "Cloud Quotas client libraries",
     "filename": "quotas_reference_libraries.md",
-    "size": 78475,
+    "size": 78480,
     "url": "https://documentation.s3ns.fr/docs/quotas/reference/libraries",
-    "last_updated": "2026-12-08",
-    "sha256": "32b2270f85f5d44292637d58c7f1d94860b4be2f25dc1d6e300d384bb7db88a9"
+    "last_updated": "2026-12-10",
+    "sha256": "3df64c2ac67694467a933d00d14aab1f36bbe7dc4e6fdcb1ffa20626d3fa7662"
   },
   "/docs/quotas/reference/rest": {
     "title": "Cloud Quotas API",
@@ -1812,7 +1804,7 @@
     "filename": "quotas_release-notes.md",
     "size": 1496,
     "url": "https://documentation.s3ns.fr/docs/quotas/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "64a453825b3ea93427dad0633019990207bcdf66be81a123d6dc7b2b529b1dae"
   },
   "/docs/quotas/set-quota-project": {
@@ -1820,7 +1812,7 @@
     "filename": "quotas_set-quota-project.md",
     "size": 8683,
     "url": "https://documentation.s3ns.fr/docs/quotas/set-quota-project",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "9f9e2c42b41e4dc8aabf6a579bce07fd521dacd58b0c37b4a2441555ba088fcb"
   },
   "/docs/quotas/set-up-quota-alerts": {
@@ -1828,7 +1820,7 @@
     "filename": "quotas_set-up-quota-alerts.md",
     "size": 12773,
     "url": "https://documentation.s3ns.fr/docs/quotas/set-up-quota-alerts",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "020c0dab4a0e77ab77d754802006090fc77fef658539fe3150f82e6a0571d005"
   },
   "/docs/quotas/terminology": {
@@ -1836,7 +1828,7 @@
     "filename": "quotas_terminology.md",
     "size": 3377,
     "url": "https://documentation.s3ns.fr/docs/quotas/terminology",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "2dc4613d0e20e84e8778b6c9f2ff18e1343b89ce1bef1060e31c36aa15c11773"
   },
   "/docs/quotas/terraform-support-for-cloud-quotas": {
@@ -1844,7 +1836,7 @@
     "filename": "quotas_terraform-support-for-cloud-quotas.md",
     "size": 3146,
     "url": "https://documentation.s3ns.fr/docs/quotas/terraform-support-for-cloud-quotas",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a2b18148baa303b8489858104cf9a6e7a0da9213c45a37c037c2a97678887559"
   },
   "/docs/quotas/tpc-differences": {
@@ -1852,7 +1844,7 @@
     "filename": "quotas_tpc-differences.md",
     "size": 2940,
     "url": "https://documentation.s3ns.fr/docs/quotas/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "ef4e2b365b200f56f64cf78340f155911869e5604ee0e72451d165cce106ae8c"
   },
   "/docs/quotas/troubleshoot": {
@@ -1860,7 +1852,7 @@
     "filename": "quotas_troubleshoot.md",
     "size": 15800,
     "url": "https://documentation.s3ns.fr/docs/quotas/troubleshoot",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "e86e17ffc95c83a33fd6ea7f2cccf192a48401686239418171eb952937c07a30"
   },
   "/docs/quotas/view-manage": {
@@ -1868,7 +1860,7 @@
     "filename": "quotas_view-manage.md",
     "size": 23177,
     "url": "https://documentation.s3ns.fr/docs/quotas/view-manage",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "sha256": "176e59e950a8933c6a8e1700a3f77933bba588b825af2448bc80e7052b5e6528"
   },
   "/docs/quotas/view-ongoing-rollouts": {
@@ -1876,7 +1868,7 @@
     "filename": "quotas_view-ongoing-rollouts.md",
     "size": 6345,
     "url": "https://documentation.s3ns.fr/docs/quotas/view-ongoing-rollouts",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "5d319819290d9affa4d1586e3e6087014f069d4d007864164a6aae62e710fa51"
   },
   "/docs/security": {
@@ -1884,7 +1876,7 @@
     "filename": "security.md",
     "size": 2483,
     "url": "https://documentation.s3ns.fr/docs/security",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "66b9339d185648666efca75f1a5ec997e8931ff21caa1ff96ff8d1ed4b67ade6"
   },
   "/docs/storage": {
@@ -1892,7 +1884,7 @@
     "filename": "docs_storage.md",
     "size": 768,
     "url": "https://documentation.s3ns.fr/docs/storage",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "63534ca431ea79118eaee9f70b24ebc42af0dca3d571ebab30ca6bbde8a7b087"
   },
   "/docs/terraform": {
@@ -1900,7 +1892,7 @@
     "filename": "terraform.md",
     "size": 1410,
     "url": "https://documentation.s3ns.fr/docs/terraform",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "94fb995c3e0bf3e10b9d936a0035e3afe53cc2e9cb68f7660073a750c606285a"
   },
   "/docs/terraform/api": {
@@ -1916,7 +1908,7 @@
     "filename": "terraform_authentication.md",
     "size": 8244,
     "url": "https://documentation.s3ns.fr/docs/terraform/authentication",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "f3e1368bb8f62e0939c3e7d09911f6ae72e3d1d9c730da59d19e87096eb89595"
   },
   "/docs/terraform/basic-commands": {
@@ -1924,7 +1916,7 @@
     "filename": "terraform_basic-commands.md",
     "size": 3459,
     "url": "https://documentation.s3ns.fr/docs/terraform/basic-commands",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "84dc1c09e06229e03f80c25e126b9d0f7a9db53d2943f8d87bcc2413c6065de8"
   },
   "/docs/terraform/best-practices-for-terraform": {
@@ -1932,7 +1924,7 @@
     "filename": "terraform_best-practices-for-terraform.md",
     "size": 10865,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices-for-terraform",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "63ba221b33062272ad3ca13931b88de57a7729eef2b04c44b00ad8809c9205f0"
   },
   "/docs/terraform/best-practices/cross-config-communication": {
@@ -1940,7 +1932,7 @@
     "filename": "terraform_best-practices_cross-config-communication.md",
     "size": 2051,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices/cross-config-communication",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "2a176676a89a9c723952c3daa7c1d49e7212bada20d5cf24a621c4a047526ae9"
   },
   "/docs/terraform/best-practices/dependency-management": {
@@ -1948,7 +1940,7 @@
     "filename": "terraform_best-practices_dependency-management.md",
     "size": 7600,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices/dependency-management",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "35b052f995404286070ed218b7e9cf3810a28eadddb971bda4c07456b7781687"
   },
   "/docs/terraform/best-practices/general-style-structure": {
@@ -1956,7 +1948,7 @@
     "filename": "terraform_best-practices_general-style-structure.md",
     "size": 10875,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices/general-style-structure",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "63ba221b33062272ad3ca13931b88de57a7729eef2b04c44b00ad8809c9205f0"
   },
   "/docs/terraform/best-practices/operations": {
@@ -1964,7 +1956,7 @@
     "filename": "terraform_best-practices_operations.md",
     "size": 4156,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices/operations",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "e03edb40f4fbdbde4ed77811ac35ebc1fa1cdc4c8b3ae2aa7ca3e50ff019869c"
   },
   "/docs/terraform/best-practices/reusable-modules": {
@@ -1972,7 +1964,7 @@
     "filename": "terraform_best-practices_reusable-modules.md",
     "size": 4888,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices/reusable-modules",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "856b1ff1ae429a27ab054cc46d8f9e020940c1292f4e7556143543f55126af18"
   },
   "/docs/terraform/best-practices/root-modules": {
@@ -1980,7 +1972,7 @@
     "filename": "terraform_best-practices_root-modules.md",
     "size": 7129,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices/root-modules",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "43e7bcec20975141df3ac916a031be776cfa88b131480d7d12b9a4cd055619d1"
   },
   "/docs/terraform/best-practices/security": {
@@ -1988,7 +1980,7 @@
     "filename": "terraform_best-practices_security.md",
     "size": 3904,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices/security",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "eb0ad9d7c2ac317930da9b31c4b8329db647b61714bdfc6045f5d415dd8f3e50"
   },
   "/docs/terraform/best-practices/testing": {
@@ -1996,7 +1988,7 @@
     "filename": "terraform_best-practices_testing.md",
     "size": 6201,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices/testing",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "1434fb0e63ebf5c3c1782051c807d20bbafcb9fc244fc9ea3a4901fdd17452ed"
   },
   "/docs/terraform/best-practices/version-control": {
@@ -2004,7 +1996,7 @@
     "filename": "terraform_best-practices_version-control.md",
     "size": 5120,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices/version-control",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "92b374de4c009d14ac1ca1a5e1f9e88738c21a6426c655d313d3a426919ee76b"
   },
   "/docs/terraform/best-practices/working-with-resources": {
@@ -2012,7 +2004,7 @@
     "filename": "terraform_best-practices_working-with-resources.md",
     "size": 2872,
     "url": "https://documentation.s3ns.fr/docs/terraform/best-practices/working-with-resources",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "2e7de1a3648530628d952e4b54c84b2b4b56a40e212b937edba6ef087b9d9e75"
   },
   "/docs/terraform/blueprints/terraform-blueprints": {
@@ -2020,7 +2012,7 @@
     "filename": "terraform_blueprints_terraform-blueprints.md",
     "size": 15492,
     "url": "https://documentation.s3ns.fr/docs/terraform/blueprints/terraform-blueprints",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "b97261c124225ae74bcffe15ec80548384ac0567db9a325a56a1cebab3fd319d"
   },
   "/docs/terraform/create-vm-instance": {
@@ -2028,7 +2020,7 @@
     "filename": "terraform_create-vm-instance.md",
     "size": 7745,
     "url": "https://documentation.s3ns.fr/docs/terraform/create-vm-instance",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "11bf0b5eb31d45340569c07c547d92cf634eaebe70a6ef50ea5a27a648233b98"
   },
   "/docs/terraform/deploy-flask-web-server": {
@@ -2036,7 +2028,7 @@
     "filename": "terraform_deploy-flask-web-server.md",
     "size": 10995,
     "url": "https://documentation.s3ns.fr/docs/terraform/deploy-flask-web-server",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "30587afa2c639a251a964bcd279ab365b638cd07f6b91c81d3f61b0fffccabdd"
   },
   "/docs/terraform/get-started-with-terraform": {
@@ -2044,7 +2036,7 @@
     "filename": "terraform_get-started-with-terraform.md",
     "size": 7753,
     "url": "https://documentation.s3ns.fr/docs/terraform/get-started-with-terraform",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "11bf0b5eb31d45340569c07c547d92cf634eaebe70a6ef50ea5a27a648233b98"
   },
   "/docs/terraform/getting-support": {
@@ -2052,7 +2044,7 @@
     "filename": "terraform_getting-support.md",
     "size": 3067,
     "url": "https://documentation.s3ns.fr/docs/terraform/getting-support",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "92c0a7595260bce8169318492c4b6eaff57785d87b21c0e7c4cec341f4b249dd"
   },
   "/docs/terraform/iac-overview": {
@@ -2060,7 +2052,7 @@
     "filename": "terraform_iac-overview.md",
     "size": 6634,
     "url": "https://documentation.s3ns.fr/docs/terraform/iac-overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "0bc6359f1958ee09cb6aa691865d791989c8a9820c6d308d3099aec7095c2803"
   },
   "/docs/terraform/install-configure-terraform": {
@@ -2068,7 +2060,7 @@
     "filename": "terraform_install-configure-terraform.md",
     "size": 4072,
     "url": "https://documentation.s3ns.fr/docs/terraform/install-configure-terraform",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "e6e99a0d64c5a004c3041eb3d05e97e5d5d369a9e98c14494e563d8a32089405"
   },
   "/docs/terraform/maturity": {
@@ -2076,7 +2068,7 @@
     "filename": "terraform_maturity.md",
     "size": 8097,
     "url": "https://documentation.s3ns.fr/docs/terraform/maturity",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "cf5c7bade189882379ad0d3e6c1a5ae725ee3315789fbc5460d020b4225fb6c0"
   },
   "/docs/terraform/release-notes": {
@@ -2084,7 +2076,7 @@
     "filename": "terraform_release-notes.md",
     "size": 1504,
     "url": "https://documentation.s3ns.fr/docs/terraform/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "6314874a636db974e6ddcf10f31f81e5446b3d2a070bbc9b9954ced01a4d7c4f"
   },
   "/docs/terraform/resource-management/export": {
@@ -2092,7 +2084,7 @@
     "filename": "terraform_resource-management_export.md",
     "size": 7643,
     "url": "https://documentation.s3ns.fr/docs/terraform/resource-management/export",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "0e4df48f353f98cb29b7a1a9470141eb6fbc52279d2ce4316efd9513ee83c9f9"
   },
   "/docs/terraform/resource-management/import": {
@@ -2100,7 +2092,7 @@
     "filename": "terraform_resource-management_import.md",
     "size": 7386,
     "url": "https://documentation.s3ns.fr/docs/terraform/resource-management/import",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "e798a807353506b20daa3365c07e1eff047da1af5bcdf0430cb0eb4331f13ff7"
   },
   "/docs/terraform/resource-management/managing-infrastructure-as-code": {
@@ -2108,7 +2100,7 @@
     "filename": "terraform_resource-management_managing-infrastructure-as-code.md",
     "size": 27757,
     "url": "https://documentation.s3ns.fr/docs/terraform/resource-management/managing-infrastructure-as-code",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "121fe2b6873fc4541d70cb9ba8bf56ea632faa5f405f1bc1a456dda674679399"
   },
   "/docs/terraform/resource-management/store-state": {
@@ -2116,7 +2108,7 @@
     "filename": "terraform_resource-management_store-state.md",
     "size": 10979,
     "url": "https://documentation.s3ns.fr/docs/terraform/resource-management/store-state",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "4fbfab231bfe188e9f271dcfa88fb6fbdd3841b74c069aaf33ea5f23a5099bbe"
   },
   "/docs/terraform/resources": {
@@ -2132,7 +2124,7 @@
     "filename": "terraform_terraform-overview.md",
     "size": 5151,
     "url": "https://documentation.s3ns.fr/docs/terraform/terraform-overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "6dea37f0e471c25e305229e10e96d5b8ec1e937b7ef56b874598581c9c2d1f81"
   },
   "/docs/terraform/tpc-differences": {
@@ -2140,7 +2132,7 @@
     "filename": "terraform_tpc-differences.md",
     "size": 3533,
     "url": "https://documentation.s3ns.fr/docs/terraform/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "95a3f0dc0964781323006383cc42f89cb226545fc2a5470bffe0154a39a65ed1"
   },
   "/docs/terraform/understanding-apis-and-terraform": {
@@ -2148,7 +2140,7 @@
     "filename": "terraform_understanding-apis-and-terraform.md",
     "size": 6370,
     "url": "https://documentation.s3ns.fr/docs/terraform/understanding-apis-and-terraform",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "70686d31323e42ba789e919eed3ed93b214f7b0ce656a895ee8129cb96c861d1"
   },
   "/docs/tpc-differences": {
@@ -2156,7 +2148,7 @@
     "filename": "tpc-differences.md",
     "size": 20138,
     "url": "https://documentation.s3ns.fr/docs/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "df4b1178f9eb31d66ff8a5d6d1918a9b26ad09ed7acc7177e9a75bf60a46ac09"
   },
   "/filestore/docs": {
@@ -2172,7 +2164,7 @@
     "filename": "filestore_configuring-firewall.md",
     "size": 7917,
     "url": "https://documentation.s3ns.fr/filestore/docs/configuring-firewall",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "1d9cfbd95b8017e6a18778b856a1e9d115a943be56edf17c8dd2271fe38b3b54"
   },
   "/filestore/docs/copying-data": {
@@ -2180,7 +2172,7 @@
     "filename": "filestore_copying-data.md",
     "size": 9245,
     "url": "https://documentation.s3ns.fr/filestore/docs/copying-data",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "e97c0309a2238c579830cecddef8fb69b7e79ecc2e965546d2c9f0bdba40a80d"
   },
   "/filestore/docs/create-instance-console": {
@@ -2188,7 +2180,7 @@
     "filename": "filestore_create-instance-console.md",
     "size": 8948,
     "url": "https://documentation.s3ns.fr/filestore/docs/create-instance-console",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "02e8c419e319cfdfd8cce9c8404b03d929fc0ac4de85a1e76a23b185230b9b76"
   },
   "/filestore/docs/create-instance-gcloud": {
@@ -2196,7 +2188,7 @@
     "filename": "filestore_create-instance-gcloud.md",
     "size": 11801,
     "url": "https://documentation.s3ns.fr/filestore/docs/create-instance-gcloud",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "b70de5a0da1c4a2ab0fa1571cad94fa3bda30fe0d9bd3bf3f67322e42922eef3"
   },
   "/filestore/docs/creating-instances": {
@@ -2204,7 +2196,7 @@
     "filename": "filestore_creating-instances.md",
     "size": 34843,
     "url": "https://documentation.s3ns.fr/filestore/docs/creating-instances",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "5ac2522425d2c3504b6ddf8c40c50c9210ca0c89052649c73598a808dcc1824d"
   },
   "/filestore/docs/csi-driver": {
@@ -2212,7 +2204,7 @@
     "filename": "filestore_csi-driver.md",
     "size": 33931,
     "url": "https://documentation.s3ns.fr/filestore/docs/csi-driver",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "dfdc7693c44d89608df974f9708156a11c8582f317308598cb41ced54d101a5d"
   },
   "/filestore/docs/getting-instance-information": {
@@ -2220,7 +2212,7 @@
     "filename": "filestore_getting-instance-information.md",
     "size": 7773,
     "url": "https://documentation.s3ns.fr/filestore/docs/getting-instance-information",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "81f1232e30c773a74704af206e68b951562fe7abe763ef8cde027f462afa90c8"
   },
   "/filestore/docs/known-issues": {
@@ -2228,7 +2220,7 @@
     "filename": "filestore_known-issues.md",
     "size": 4581,
     "url": "https://documentation.s3ns.fr/filestore/docs/known-issues",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "7401def70f0d9fcdb4f68aaa041df145b3ac4b4b05a477432cd24c986e973236"
   },
   "/filestore/docs/monitoring-instances": {
@@ -2236,7 +2228,7 @@
     "filename": "filestore_monitoring-instances.md",
     "size": 12010,
     "url": "https://documentation.s3ns.fr/filestore/docs/monitoring-instances",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "a44756334c4cc44cf383c27c5ef983e11b5d95caeb5119c08974f9a07b8c8804"
   },
   "/filestore/docs/mounting-fileshares": {
@@ -2244,7 +2236,7 @@
     "filename": "filestore_mounting-fileshares.md",
     "size": 23690,
     "url": "https://documentation.s3ns.fr/filestore/docs/mounting-fileshares",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "4652d2cbe1b245a96b2809c2f421f6998e555390098d1036fa2128b8dbff0882"
   },
   "/filestore/docs/overview": {
@@ -2252,7 +2244,7 @@
     "filename": "filestore_overview.md",
     "size": 9008,
     "url": "https://documentation.s3ns.fr/filestore/docs/overview",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "91a06490b755286c1ed170f68ced04cae71b34457e6b2a830f78334755358e44"
   },
   "/filestore/docs/reference/rest": {
@@ -2276,7 +2268,7 @@
     "filename": "filestore_tpc-differences.md",
     "size": 3372,
     "url": "https://documentation.s3ns.fr/filestore/docs/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "016bde4db13fe653b649ff2b53616f357a2481c7bebd33882bb25e3d38bbb6df"
   },
   "/filestore/docs/troubleshooting": {
@@ -2284,7 +2276,7 @@
     "filename": "filestore_troubleshooting.md",
     "size": 3603,
     "url": "https://documentation.s3ns.fr/filestore/docs/troubleshooting",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "ab574cd715087b70ef6c06ffe06e83ca6127d956aaeff6ab97cce5bbcce34579"
   },
   "/firewall/docs": {
@@ -2292,7 +2284,7 @@
     "filename": "firewall.md",
     "size": 1702,
     "url": "https://documentation.s3ns.fr/firewall/docs",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "3cfa27d56dafbb420e1417a952551d67c69012bd8f81ac29b474b29a99809f61"
   },
   "/firewall/docs/release-notes": {
@@ -2300,7 +2292,7 @@
     "filename": "firewall_release-notes.md",
     "size": 6308,
     "url": "https://documentation.s3ns.fr/firewall/docs/release-notes",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "abf41a9dff00dfccef3a63bb4d922fbc2952ae3d8d4ef5d1a558618ecce09606"
   },
   "/firewall/docs/tpc-differences": {
@@ -2308,7 +2300,7 @@
     "filename": "firewall_tpc-differences.md",
     "size": 3630,
     "url": "https://documentation.s3ns.fr/firewall/docs/tpc-differences",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "76974a7841fb94bef5810e0611de16129eb9f11139eb20faa7e75869f2c22b63"
   },
   "/gemini-enterprise-agent-platform": {
@@ -2316,7 +2308,7 @@
     "filename": "gemini-enterprise-agent-platform.md",
     "size": 855,
     "url": "https://documentation.s3ns.fr/gemini-enterprise-agent-platform",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-10",
     "sha256": "e5f221cbb41d5473d27617affc88e22b9e1ce71d8df6e73115ca397b3034f7d2"
   },
   "/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction": {
@@ -2324,7 +2316,7 @@
     "filename": "gemini-enterprise-agent-platform_machine-learning_model-registry_introduction.md",
     "size": 2439,
     "url": "https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "sha256": "af3e90e685da02a7fd3d2d84ceddc592b1d9013a5731185f51fc669838a66c7f"
   },
   "/gemini-enterprise-agent-platform/machine-learning/predictions": {
@@ -2332,7 +2324,7 @@
     "filename": "gemini-enterprise-agent-platform_machine-learning_predictions.md",
     "size": 2954,
     "url": "https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/predictions",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "sha256": "3d562112c7c5a08729c14f603e9ed1fcfb0e7e9498b518f11246874655cfd62a"
   },
   "/gemini-enterprise-agent-platform/models/model-garden/explore-models": {
@@ -2340,7 +2332,7 @@
     "filename": "gemini-enterprise-agent-platform_models_model-garden_explore-models.md",
     "size": 4563,
     "url": "https://documentation.s3ns.fr/gemini-enterprise-agent-platform/models/model-garden/explore-models",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "sha256": "ec28e9a21e8655aa48f1580d9328f3a77295b0d5041450f900e87428d09d5006"
   },
   "/gemini-enterprise-agent-platform/overview": {
@@ -2348,7 +2340,7 @@
     "filename": "gemini-enterprise-agent-platform_overview.md",
     "size": 754,
     "url": "https://documentation.s3ns.fr/gemini-enterprise-agent-platform/overview",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "sha256": "b586e9cb6199ce2a39f59a6dc526f6ed75990c92492243f162b04682d10d152c"
   },
   "/gemini-enterprise-agent-platform/tpc-differences": {
@@ -2356,7 +2348,7 @@
     "filename": "gemini-enterprise-agent-platform_tpc-differences.md",
     "size": 6767,
     "url": "https://documentation.s3ns.fr/gemini-enterprise-agent-platform/tpc-differences",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-10",
     "sha256": "8de7d4075b994cbe1ee0dc7fc003b64ba0b3b793886dbe2441a622b84561f449"
   },
   "/gemini/platform/tpc-differences": {
@@ -2364,7 +2356,7 @@
     "filename": "gemini_platform_tpc-differences.md",
     "size": 6750,
     "url": "https://documentation.s3ns.fr/gemini/platform/tpc-differences",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-10",
     "sha256": "8de7d4075b994cbe1ee0dc7fc003b64ba0b3b793886dbe2441a622b84561f449"
   },
   "/iam/docs": {
@@ -2372,7 +2364,7 @@
     "filename": "iam.md",
     "size": 2356,
     "url": "https://documentation.s3ns.fr/iam/docs",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "6a1bba7429e407f7b6e3878df6469f8f4c88484e2e56aef93db10837673f57ea"
   },
   "/iam/docs/attach-service-accounts": {
@@ -2380,7 +2372,7 @@
     "filename": "iam_attach-service-accounts.md",
     "size": 19458,
     "url": "https://documentation.s3ns.fr/iam/docs/attach-service-accounts",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "9c703f62166319bacbc3f950aa54525a3673b31c3bdf1afe4b466984ee2bdf5e"
   },
   "/iam/docs/configuring-temporary-access": {
@@ -2388,7 +2380,7 @@
     "filename": "iam_configuring-temporary-access.md",
     "size": 27153,
     "url": "https://documentation.s3ns.fr/iam/docs/configuring-temporary-access",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "61a93e2ea48680e8d6795332db49c6c6d3d257468cbbfef57cfcc29051d24b68"
   },
   "/iam/docs/creating-custom-roles": {
@@ -2396,7 +2388,7 @@
     "filename": "iam_creating-custom-roles.md",
     "size": 117843,
     "url": "https://documentation.s3ns.fr/iam/docs/creating-custom-roles",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "79e13d8c03b2b38610bbfd672fc692aea9eca97f331a0c7cc69a5adb46d45685"
   },
   "/iam/docs/grant-role-console": {
@@ -2404,23 +2396,23 @@
     "filename": "iam_grant-role-console.md",
     "size": 6296,
     "url": "https://documentation.s3ns.fr/iam/docs/grant-role-console",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "ea7098d756c2405580bf674fb90d6203d15e2d9f35a4e6456dea5ec802396b1a"
   },
   "/iam/docs/granting-changing-revoking-access": {
     "title": "Manage access to projects, folders, and organizations",
     "filename": "iam_granting-changing-revoking-access.md",
-    "size": 71433,
+    "size": 71415,
     "url": "https://documentation.s3ns.fr/iam/docs/granting-changing-revoking-access",
-    "last_updated": "2026-12-08",
-    "sha256": "766839aaef4d5c97d176701a37e5e08e030e8bec136c1579f3d3f5e083813b8d"
+    "last_updated": "2026-12-11",
+    "sha256": "3b33606630c91293b9d2ca567aa28a48397a19b467786f782291da9f83a91baa"
   },
   "/iam/docs/manage-access-other-resources": {
     "title": "Manage access to resources that accept allow policies",
     "filename": "iam_manage-access-other-resources.md",
     "size": 24796,
     "url": "https://documentation.s3ns.fr/iam/docs/manage-access-other-resources",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "91f0d656b1a07d4dbc525dad243432b568afa154195eb5c0afe6dfa91671ceec"
   },
   "/iam/docs/permissions-change-log": {
@@ -2428,7 +2420,7 @@
     "filename": "iam_permissions-change-log.md",
     "size": 2290700,
     "url": "https://documentation.s3ns.fr/iam/docs/permissions-change-log",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "0db9e0a66eb9ce9574ea98fa6903974171ea28e4e6846d54ee7266ae543594b7"
   },
   "/iam/docs/reference/rest": {
@@ -2444,7 +2436,7 @@
     "filename": "iam_release-notes.md",
     "size": 5177,
     "url": "https://documentation.s3ns.fr/iam/docs/release-notes",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "9d76e59b3fd4856cef313a38bbb84ea9cab58985e73e13e0caf49777ef4d41d4"
   },
   "/iam/docs/roles-overview": {
@@ -2452,7 +2444,7 @@
     "filename": "iam_roles-overview.md",
     "size": 21488,
     "url": "https://documentation.s3ns.fr/iam/docs/roles-overview",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "681b6f9a400fd800ecd274097a7a6b4bb3011876701920570c6224a24704f90d"
   },
   "/iam/docs/service-account-creds": {
@@ -2460,7 +2452,7 @@
     "filename": "iam_service-account-creds.md",
     "size": 12890,
     "url": "https://documentation.s3ns.fr/iam/docs/service-account-creds",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "0f21a329b7bb259e3e7edd1711cf23d7d59fb118a3a8e7f02872f937e8b61519"
   },
   "/iam/docs/service-accounts-create": {
@@ -2468,7 +2460,7 @@
     "filename": "iam_service-accounts-create.md",
     "size": 23039,
     "url": "https://documentation.s3ns.fr/iam/docs/service-accounts-create",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "9466f50394df7c03adb5707af3a2c9835d6a96e7cbe466690eae8204f791e5d6"
   },
   "/iam/docs/service-agents": {
@@ -2476,7 +2468,7 @@
     "filename": "iam_service-agents.md",
     "size": 104503,
     "url": "https://documentation.s3ns.fr/iam/docs/service-agents",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "e02ed0fa376cfb50ed366279c590caf8d83dab7c24aef6a67833aefdeb9e7dc6"
   },
   "/iam/docs/tpc-differences": {
@@ -2484,7 +2476,7 @@
     "filename": "iam_tpc-differences.md",
     "size": 5235,
     "url": "https://documentation.s3ns.fr/iam/docs/tpc-differences",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "fbefd40670b860c00b63bb4f2a83a661f45d02a7154d7a4ee96e35b17dc53ab8"
   },
   "/iam/docs/workforce-identity-federation": {
@@ -2492,7 +2484,7 @@
     "filename": "iam_workforce-identity-federation.md",
     "size": 24848,
     "url": "https://documentation.s3ns.fr/iam/docs/workforce-identity-federation",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "76a587fecd13a183f4f4abc2b2db78e21053866f7740262105780c7293542da0"
   },
   "/iam/docs/workload-identity-federation": {
@@ -2500,7 +2492,7 @@
     "filename": "iam_workload-identity-federation.md",
     "size": 13260,
     "url": "https://documentation.s3ns.fr/iam/docs/workload-identity-federation",
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-10",
     "sha256": "b47d9672663088e81ad9a1de1724c4e2891ff5f98fd5bf6248066170df1e3bbc"
   },
   "/iam/docs/write-policy-client-libraries": {
@@ -2634,10 +2626,10 @@
   "/kubernetes-engine/docs/release-notes": {
     "title": "GKE release notes",
     "filename": "kubernetes-engine_release-notes.md",
-    "size": 1569905,
+    "size": 1591644,
     "url": "https://documentation.s3ns.fr/kubernetes-engine/docs/release-notes",
-    "last_updated": "2026-12-09",
-    "sha256": "12a91675ae9a2f3340ff34ba6750f495ea4fe9187b6b798781736628d361d06a"
+    "last_updated": "2026-12-10",
+    "sha256": "cf66ddaa4f40709da652302f146467ed2a6f37d62490793b1cee9cac0aba7a27"
   },
   "/kubernetes-engine/docs/tpc-differences": {
     "title": "GKE in Cloud de Confiance versus Google Cloud",
@@ -2684,7 +2676,7 @@
     "filename": "logging_audit.md",
     "size": 19268,
     "url": "https://documentation.s3ns.fr/logging/docs/audit",
-    "last_updated": "2026-12-04",
+    "last_updated": "2026-12-11",
     "sha256": "fae754cd1dfbab777986b97c78c3b1ec4415a7202e94722ff39ebfabb4d4a5cf"
   },
   "/logging/docs/buckets": {
@@ -2692,7 +2684,7 @@
     "filename": "logging_buckets.md",
     "size": 24697,
     "url": "https://documentation.s3ns.fr/logging/docs/buckets",
-    "last_updated": "2026-12-04",
+    "last_updated": "2026-12-11",
     "sha256": "1b5b558cbbd4e201f9ac6e4bfeae4e4f77133e00294a9c9d7676b4ecee8bbdca"
   },
   "/logging/docs/reference/libraries": {
@@ -2700,7 +2692,7 @@
     "filename": "logging_reference_libraries.md",
     "size": 20089,
     "url": "https://documentation.s3ns.fr/logging/docs/reference/libraries",
-    "last_updated": "2026-12-05",
+    "last_updated": "2026-12-11",
     "sha256": "012669b8dbfec3ddec8883c5bb8d92af8480c0bf522ea31fd90846f8ebabc6c7"
   },
   "/logging/docs/reference/v2/rest": {
@@ -2732,7 +2724,7 @@
     "filename": "logging_view_building-queries.md",
     "size": 22076,
     "url": "https://documentation.s3ns.fr/logging/docs/view/building-queries",
-    "last_updated": "2026-12-04",
+    "last_updated": "2026-12-11",
     "sha256": "ccd3b4f961b1264bf257efb6dd5c8c102ce8072ee547ae8bb9e27b623a8d43c6"
   },
   "/logging/docs/view/logs-viewer-interface": {
@@ -2740,7 +2732,7 @@
     "filename": "logging_view_logs-viewer-interface.md",
     "size": 38587,
     "url": "https://documentation.s3ns.fr/logging/docs/view/logs-viewer-interface",
-    "last_updated": "2026-12-04",
+    "last_updated": "2026-12-11",
     "sha256": "5b0e4a9824b258265d66c32167cbbedc2a0752f1c2c2e23d3d533b0462f119d6"
   },
   "/logging/docs/write-query-log-entries-gcloud": {
@@ -2748,7 +2740,7 @@
     "filename": "logging_write-query-log-entries-gcloud.md",
     "size": 10877,
     "url": "https://documentation.s3ns.fr/logging/docs/write-query-log-entries-gcloud",
-    "last_updated": "2026-12-04",
+    "last_updated": "2026-12-11",
     "sha256": "71b6d745ab6daf413e7408de9298a655c4bd78dd2e56202e7c1b200a76ceae9b"
   },
   "/managed-spark/docs": {
@@ -3044,7 +3036,7 @@
     "filename": "pubsub_access-control.md",
     "size": 80379,
     "url": "https://documentation.s3ns.fr/pubsub/docs/access-control",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-10",
     "sha256": "88b3c733690a372b151b885e17ccf5e4bfe87f780e6f518d647a6e36f8b1dc1c"
   },
   "/pubsub/docs/create-topic": {
@@ -3122,10 +3114,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 201215,
+    "size": 241770,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-10",
-    "sha256": "37118ac53e911ce929afaa88872916f8a005d20500165d526e377e54f123db65"
+    "last_updated": "2026-12-11",
+    "sha256": "838597015b462717bdbdb2aad95b7c8c8b56fa6368e6a1b1b816d153d4683708"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3308,7 +3300,7 @@
     "filename": "run_reference_iam_roles.md",
     "size": 46847,
     "url": "https://documentation.s3ns.fr/run/docs/reference/iam/roles",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "daa85d99d2241a3fca28a2e3ddd5060a1e47026f5961a3c8474477bfc52d5b10"
   },
   "/run/docs/release-notes": {
@@ -3340,7 +3332,7 @@
     "filename": "sdk.md",
     "size": 1339,
     "url": "https://documentation.s3ns.fr/sdk/docs",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-11",
     "sha256": "1318ac64a0173351623746d032dfc0cb0f03c4a7f070925139da4b41db50d0b9"
   },
   "/sdk/docs/release-notes": {
@@ -3364,7 +3356,7 @@
     "filename": "secret-manager_access-control.md",
     "size": 8497,
     "url": "https://documentation.s3ns.fr/secret-manager/docs/access-control",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-10",
     "sha256": "9b370bdd60a5b71db0aad4bc9b1b9ba96246aacd333f46381e3e6969cc1f286d"
   },
   "/secret-manager/docs/add-secret-version": {
@@ -3732,7 +3724,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {
@@ -3938,10 +3930,10 @@
   "/vpc/docs/release-notes": {
     "title": "VPC release notes",
     "filename": "vpc_release-notes.md",
-    "size": 22814,
+    "size": 23196,
     "url": "https://documentation.s3ns.fr/vpc/docs/release-notes",
-    "last_updated": "2026-12-03",
-    "sha256": "32e4bd9d5b1ac665dcff25b74f4bebefd5ce46d5e4685dbdc56fd9a490819c15"
+    "last_updated": "2026-12-10",
+    "sha256": "3ecaeb8050ad63c67bd89b7ec8486332ba27905ee72df7f459656d49cde85edf"
   },
   "/vpc/docs/shared-vpc": {
     "title": "Shared VPC",

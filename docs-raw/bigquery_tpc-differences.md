@@ -1,7 +1,7 @@
 # BigQuery in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/bigquery/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 BigQuery is a fully managed, serverless data warehouse that enables scalable analysis over petabytes of data. BigQuery provides features such as built-in machine learning, geospatial analysis, and business intelligence.
 This page describes the differences between the

@@ -1,7 +1,7 @@
 # Managed Service for Apache Airflow release notes
 
 Source: https://documentation.s3ns.fr/composer/docs/release-notes
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 These release notes apply to the Managed Service for Apache Airflow service. Announcements
 and information about new or updated features, bug fixes and deprecated

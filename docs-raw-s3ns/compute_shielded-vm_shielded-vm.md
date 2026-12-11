@@ -1,7 +1,7 @@
 # Shielded VM overview
 
 Source: https://documentation.s3ns.fr/compute/shielded-vm/docs/shielded-vm
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page discusses key concepts and terminology for Shielded VM. To
 get started using Shielded VM, try the [quickstart](/compute/shielded-vm/docs/quickstart) or

@@ -1,7 +1,7 @@
 # Cloud Quotas client libraries
 
 Source: https://documentation.s3ns.fr/docs/quotas/reference/libraries
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page shows how to get started with the Cloud Client Libraries for the
 Cloud Quotas API. Client libraries make it easier to access
@@ -1533,7 +1533,7 @@ public class SyncGetQuotaInfo {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
       GetQuotaInfoRequest request =
           GetQuotaInfoRequest.newBuilder()

@@ -1,7 +1,7 @@
 # Understanding Google Cloud Dedicated in Germany APIs and Terraform
 
 Source: https://berlin.devsitetest.how/docs/terraform/understanding-apis-and-terraform
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This guide aims to clarify how Terraform interacts with Google Cloud Dedicated in Germany APIs
 (while differentiating between public and private APIs), and explain key concepts

@@ -1,7 +1,7 @@
 # Attach service accounts to resources
 
 Source: https://documentation.s3ns.fr/iam/docs/attach-service-accounts
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 For some Cloud de Confiance resources, you can specify a user-managed service account that the
 resource uses as its default identity. This process is known as *attaching* the service

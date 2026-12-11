@@ -1,7 +1,7 @@
 # Infrastructure as Code on Google Cloud Dedicated
 
 Source: https://berlin.devsitetest.how/docs/terraform/iac-overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Infrastructure as Code (IaC) is the process of provisioning and managing software
 application infrastructure using *code* instead of graphical user interfaces or

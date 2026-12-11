@@ -1,7 +1,7 @@
 # Authentication for Google Cloud Dedicated in Germany APIs and services
 
 Source: https://berlin.devsitetest.how/docs/authentication
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This document helps you understand some key authentication methods and concepts
 and where to get help with implementing or troubleshooting authentication.

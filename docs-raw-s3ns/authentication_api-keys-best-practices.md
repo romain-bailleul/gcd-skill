@@ -1,7 +1,7 @@
 # Best practices for managing API keys
 
 Source: https://documentation.s3ns.fr/docs/authentication/api-keys-best-practices
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 When you use API keys in your applications, ensure that they are kept secure
 during both storage and transmission. Publicly exposing your API keys can lead

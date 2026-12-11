@@ -1,7 +1,7 @@
 # Regions and zones in Google Cloud Dedicated
 
 Source: https://berlin.devsitetest.how/docs/get-started-tpc/regions-and-zones
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 In both Google Cloud and
 Google Cloud Dedicated in Germany, regions and zones are logical

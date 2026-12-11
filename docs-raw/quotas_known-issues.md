@@ -1,7 +1,7 @@
 # Known issues
 
 Source: https://berlin.devsitetest.how/docs/quotas/known-issues
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The following are known issues within Cloud Quotas.
 

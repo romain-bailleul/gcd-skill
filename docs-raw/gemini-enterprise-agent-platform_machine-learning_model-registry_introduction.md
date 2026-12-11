@@ -1,7 +1,7 @@
 # Introduction to Model Registry
 
 Source: https://berlin.devsitetest.how/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 Model Registry on Gemini Enterprise Agent Platform is a central repository where you can manage
 the lifecycle of your ML models.

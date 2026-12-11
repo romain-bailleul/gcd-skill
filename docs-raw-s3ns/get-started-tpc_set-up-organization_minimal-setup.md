@@ -1,7 +1,7 @@
 # Minimal setup
 
 Source: https://documentation.s3ns.fr/docs/get-started-tpc/set-up-organization/minimal-setup
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 When you first onboard to Cloud de Confiance, you
 are provided with a new empty

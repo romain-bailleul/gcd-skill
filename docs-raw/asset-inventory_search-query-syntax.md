@@ -1,7 +1,7 @@
 # Search query syntax
 
 Source: https://berlin.devsitetest.how/asset-inventory/docs/search-query-syntax
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 When searching for assets, you can filter the search results by specifying a
 query made up of an asset metadata field, an operator, and a value.

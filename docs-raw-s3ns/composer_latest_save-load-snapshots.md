@@ -1,7 +1,7 @@
 # Save and load environment snapshots
 
 Source: https://documentation.s3ns.fr/composer/docs/latest/save-load-snapshots
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page explains how to save and load the state of your environment using
 environment snapshots.

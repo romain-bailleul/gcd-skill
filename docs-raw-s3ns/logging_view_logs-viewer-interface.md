@@ -1,7 +1,7 @@
 # View and analyze log entries
 
 Source: https://documentation.s3ns.fr/logging/docs/view/logs-viewer-interface
-Last updated: 2026-12-04
+Last updated: 2026-12-11
 
 This document provides you with an overview of the Logs Explorer in the
 Cloud de Confiance console, which you can use to retrieve, view, and analyze log entries

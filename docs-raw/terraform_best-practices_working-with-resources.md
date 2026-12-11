@@ -1,7 +1,7 @@
 # Best practices when working with Google Cloud Dedicated resources
 
 Source: https://berlin.devsitetest.how/docs/terraform/best-practices/working-with-resources
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Best practices for provisioning Google Cloud Dedicated resources with Terraform, are
 integrated into the [Cloud Foundation Toolkit](/foundation-toolkit) modules that

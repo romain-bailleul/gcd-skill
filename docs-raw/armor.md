@@ -1,7 +1,7 @@
 # Google Cloud Armor documentation
 
 Source: https://berlin.devsitetest.how/armor/docs
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Read product documentation](https://berlin.devsitetest.how/armor/docs/cloud-armor-overview)
 

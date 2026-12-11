@@ -1,7 +1,7 @@
 # Use client libraries in Cloud de Confiance
 
 Source: https://documentation.s3ns.fr/docs/get-started-tpc/use-client-libraries
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud de Confiance provides a range of client
 libraries in many languages, such as Go, Java, and C++, that you can use to

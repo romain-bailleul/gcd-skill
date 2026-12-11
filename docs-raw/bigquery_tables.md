@@ -1,7 +1,7 @@
 # Create and use tables
 
 Source: https://berlin.devsitetest.how/bigquery/docs/tables
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Standard tables let you store data in BigQuery storage, where you can
 query it, control who can access it, and audit its history. This document

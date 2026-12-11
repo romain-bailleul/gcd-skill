@@ -1,7 +1,7 @@
 # Service APIs overview
 
 Source: https://berlin.devsitetest.how/bigtable/docs/reference/service-apis-overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Bigtable provides REST/HTTP and [gRPC](https://grpc.io) interfaces.
 

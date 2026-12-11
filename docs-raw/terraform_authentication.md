@@ -1,7 +1,7 @@
 # Authentication for Terraform
 
 Source: https://berlin.devsitetest.how/docs/terraform/authentication
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document describes how to authenticate to Google Cloud Dedicated in Germany when using
 Terraform.

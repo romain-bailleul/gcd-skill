@@ -1,7 +1,7 @@
 # Build and test Node.js applications
 
 Source: https://documentation.s3ns.fr/build/docs/building/build-nodejs
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 This page explains how to use Cloud Build to build and test `Node.js`
 applications, store built artifacts in an npm repository in Artifact Registry, and

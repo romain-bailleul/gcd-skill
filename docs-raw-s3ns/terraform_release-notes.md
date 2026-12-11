@@ -1,7 +1,7 @@
 # Terraform on Google Cloud release notes
 
 Source: https://documentation.s3ns.fr/docs/terraform/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page contains the release notes for Terraform on Google Cloud documentation updates.
 

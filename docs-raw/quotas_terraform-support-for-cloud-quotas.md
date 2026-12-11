@@ -1,7 +1,7 @@
 # Terraform support for Cloud Quotas
 
 Source: https://berlin.devsitetest.how/docs/quotas/terraform-support-for-cloud-quotas
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Terraform](https://www.terraform.io/)
 is an Infrastructure as code (IaC) tool that you can use to provision resources

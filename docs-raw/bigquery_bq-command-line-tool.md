@@ -1,7 +1,7 @@
 # Use the bq tool
 
 Source: https://berlin.devsitetest.how/bigquery/docs/bq-command-line-tool
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 In this tutorial, you learn how to use `bq`, the Python-based command-line
 interface (CLI) tool for BigQuery to create a dataset, load sample

@@ -1,7 +1,7 @@
 # Cloud Build in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/build/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Build is a service that executes your builds on Cloud de Confiance by S3NS, using
 source code from a variety of repositories or Cloud Storage, to produce

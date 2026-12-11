@@ -1,7 +1,7 @@
 # Query a public dataset with the BigQuery client libraries
 
 Source: https://documentation.s3ns.fr/bigquery/docs/quickstarts/quickstart-client-libraries
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 BigQuery client libraries provide programmatic access to data
 warehousing services so that you can run queries and process datasets in your

@@ -1,7 +1,7 @@
 # Configure firewall rules
 
 Source: https://berlin.devsitetest.how/filestore/docs/configuring-firewall
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page explains when you must configure firewall rules to enable NFS file
 locking.

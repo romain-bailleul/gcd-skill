@@ -1,7 +1,7 @@
 # Access Context Manager in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/access-context-manager/docs/tpc-differences
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Access Context Manager helps you secure access to your Google Cloud Dedicated in Germany resources based on the
 context of the request. You can define access levels based on attributes like

@@ -1,7 +1,7 @@
 # IAM permissions change log
 
 Source: https://berlin.devsitetest.how/iam/docs/permissions-change-log
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page describes changes to the public Identity and Access Management (IAM) permissions
 for all Generally Available (GA) and Preview services on Google Cloud Dedicated in Germany. This

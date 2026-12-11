@@ -1,7 +1,7 @@
 # Use API keys to access APIs
 
 Source: https://berlin.devsitetest.how/docs/authentication/api-keys-use
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page describes how to use API keys to access Google Cloud Dedicated in Germany APIs
 and services that accept API keys.

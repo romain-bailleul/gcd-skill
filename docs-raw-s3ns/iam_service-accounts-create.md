@@ -1,7 +1,7 @@
 # Create service accounts
 
 Source: https://documentation.s3ns.fr/iam/docs/service-accounts-create
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page explains how to create service accounts using the
 Identity and Access Management (IAM) API, the Cloud de Confiance console, and the `gcloud` command-

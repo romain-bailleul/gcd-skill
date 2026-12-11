@@ -1,7 +1,7 @@
 # Authentication for Terraform
 
 Source: https://documentation.s3ns.fr/docs/terraform/authentication
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document describes how to authenticate to Cloud de Confiance by S3NS when using
 Terraform.

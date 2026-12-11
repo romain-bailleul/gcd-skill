@@ -1,7 +1,7 @@
 # Deploying to Cloud Run using Cloud Build
 
 Source: https://documentation.s3ns.fr/build/docs/deploying-builds/deploy-cloud-run
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page explains how to automatically deploy Cloud Run services using
 Cloud Build. If you're new to

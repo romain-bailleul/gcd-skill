@@ -1,7 +1,7 @@
 # View projects linked to Cloud Billing accounts
 
 Source: https://documentation.s3ns.fr/billing/docs/how-to/view-linked
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 A Cloud Billing account defines who pays for a given set of
 resources, and it can be linked to one or more projects. Project usage is

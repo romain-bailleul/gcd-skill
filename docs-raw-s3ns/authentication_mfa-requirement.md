@@ -1,7 +1,7 @@
 # 2-step verification requirement for Cloud de Confiance by S3NS
 
 Source: https://documentation.s3ns.fr/docs/authentication/mfa-requirement
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 Cloud de Confiance by S3NS strives to provide its customers with the strongest security
 possible. We prioritize protecting your identity, to help keep your account and

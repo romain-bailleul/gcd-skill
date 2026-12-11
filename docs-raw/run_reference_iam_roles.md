@@ -1,7 +1,7 @@
 # Cloud Run IAM roles
 
 Source: https://berlin.devsitetest.how/run/docs/reference/iam/roles
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page lists the [Identity and Access Management (IAM)](/iam) predefined roles for
 accessing Cloud Run resources.

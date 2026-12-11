@@ -1,7 +1,7 @@
 # Manage access levels
 
 Source: https://documentation.s3ns.fr/access-context-manager/docs/manage-access-levels
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page describes how to manage existing access levels. You can:
 

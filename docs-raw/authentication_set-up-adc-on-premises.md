@@ -1,7 +1,7 @@
 # Set up ADC for on-premises or another cloud provider
 
 Source: https://berlin.devsitetest.how/docs/authentication/set-up-adc-on-premises
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 If you are running your application outside of Google Cloud Dedicated, you need to
 provide credentials that are recognized by Google Cloud Dedicated to

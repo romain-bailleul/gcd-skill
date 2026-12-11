@@ -1,7 +1,7 @@
 # Quickstart: Grant roles in the Google Cloud Dedicated console
 
 Source: https://berlin.devsitetest.how/iam/docs/grant-role-console
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 # Grant an IAM role by using the Google Cloud Dedicated console
 

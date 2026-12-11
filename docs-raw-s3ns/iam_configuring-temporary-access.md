@@ -1,7 +1,7 @@
 # Configure temporary access
 
 Source: https://documentation.s3ns.fr/iam/docs/configuring-temporary-access
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This topic describes how to set temporary (expiring) access to Cloud de Confiance by S3NS
 resources using conditional role bindings in your allow policies. By using the

@@ -1,7 +1,7 @@
 # Authorization and access control
 
 Source: https://documentation.s3ns.fr/docs/get-started/authorization-access-control
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Identity and Access Management (IAM) is a tool that lets you control who can do what in
 your Cloud de Confiance by S3NS environment.

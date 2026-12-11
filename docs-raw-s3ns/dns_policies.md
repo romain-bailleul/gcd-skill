@@ -1,7 +1,7 @@
 # Configure DNS server policies
 
 Source: https://documentation.s3ns.fr/dns/docs/policies
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes how to configure DNS server policies and
 use them with Virtual Private Cloud (VPC) networks. Before you use this page,

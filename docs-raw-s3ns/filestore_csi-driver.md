@@ -1,7 +1,7 @@
 # Access Filestore instances with the Filestore CSI driver
 
 Source: https://documentation.s3ns.fr/filestore/docs/csi-driver
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The Filestore CSI driver is the primary way for you to use [Filestore instances](/filestore/docs/overview) with Google Kubernetes Engine (GKE).
 The Filestore CSI driver provides a fully-managed

@@ -1,7 +1,7 @@
 # Blocked and limited Airflow configuration options
 
 Source: https://documentation.s3ns.fr/composer/docs/airflow-configurations
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page lists Airflow
 [configuration options](https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html) that are blocked or limited in

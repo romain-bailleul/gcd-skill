@@ -1,7 +1,7 @@
 # Configure VPC Service Controls for Cloud Quotas
 
 Source: https://documentation.s3ns.fr/docs/quotas/configure-vpc-service-controls
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud de Confiance by S3NS Virtual Private Cloud (VPC) Service Controls lets you set up a
 secure perimeter to guard against data exfiltration. Configure

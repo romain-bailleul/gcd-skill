@@ -1,7 +1,7 @@
 # Artifact Registry in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/artifact-registry/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Artifact Registry lets you centrally store artifacts and build
 dependencies as part of an integrated Google Cloud Dedicated in Germany experience.

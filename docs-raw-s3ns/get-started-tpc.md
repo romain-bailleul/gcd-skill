@@ -1,7 +1,7 @@
 # Get started with Cloud de Confiance
 
 Source: https://documentation.s3ns.fr/docs/get-started-tpc
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Before you or your organization's users can start working with
 Cloud de Confiance, you must complete some key

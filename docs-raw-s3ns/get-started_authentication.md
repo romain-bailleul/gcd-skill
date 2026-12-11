@@ -1,7 +1,7 @@
 # Authentication basics
 
 Source: https://documentation.s3ns.fr/docs/get-started/authentication
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Before you can interact with Cloud de Confiance by S3NS APIs and services, you need to prove
 that you are who you say you are. This process of proving your identity is known

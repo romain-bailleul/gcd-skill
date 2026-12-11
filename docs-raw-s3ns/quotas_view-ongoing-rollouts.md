@@ -1,7 +1,7 @@
 # View ongoing rollouts
 
 Source: https://documentation.s3ns.fr/docs/quotas/view-ongoing-rollouts
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Quotas lets you view quota value rollouts that are in progress.
 This section explains how to view these rollouts from the Cloud de Confiance console

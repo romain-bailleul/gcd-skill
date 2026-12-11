@@ -1,7 +1,7 @@
 # View DAGs, DAG runs, and tasks
 
 Source: https://documentation.s3ns.fr/composer/docs/latest/view-dags
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page explains how to get information about DAGs in your environment.
 

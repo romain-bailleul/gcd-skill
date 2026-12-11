@@ -1,7 +1,7 @@
 # About Cloud de Confiance by S3NS documentation
 
 Source: https://documentation.s3ns.fr/docs/overview/gcd-documentation
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Just as Cloud de Confiance is based on the same
 technology as Google Cloud, Cloud de Confiance

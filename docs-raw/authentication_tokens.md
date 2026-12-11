@@ -1,7 +1,7 @@
 # Tokens overview
 
 Source: https://berlin.devsitetest.how/docs/authentication/tokens
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This document and the [Token types](/docs/authentication/token-types) document
 cover the multiple tokens used by Google Cloud Dedicated in Germany for authentication and

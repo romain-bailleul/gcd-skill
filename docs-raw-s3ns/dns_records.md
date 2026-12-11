@@ -1,7 +1,7 @@
 # Add, update, and delete records
 
 Source: https://documentation.s3ns.fr/dns/docs/records
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes how to add, update, change, and delete resource record sets.
 

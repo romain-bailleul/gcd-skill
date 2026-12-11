@@ -1,7 +1,7 @@
 # Supported services
 
 Source: https://berlin.devsitetest.how/assured-workloads/access-transparency/docs/supported-services
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This document lists the Google Cloud Dedicated in Germany services that write Access Transparency logs.
 Access Transparency is enabled by default for every Google Cloud Dedicated

@@ -1,7 +1,7 @@
 # Quota and system limit terminology
 
 Source: https://documentation.s3ns.fr/docs/quotas/terminology
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Quotas and system limits restrict your use of Cloud de Confiance by S3NS resources to
 support resource availability for all Cloud de Confiance by S3NS users. Quotas have default

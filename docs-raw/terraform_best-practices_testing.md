@@ -1,7 +1,7 @@
 # Best practices for testing
 
 Source: https://berlin.devsitetest.how/docs/terraform/best-practices/testing
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document provides guidelines and recommendations for testing
 Terraform for Google Cloud Dedicated modules and configurations.

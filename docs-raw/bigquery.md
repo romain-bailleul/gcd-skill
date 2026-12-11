@@ -1,7 +1,7 @@
 # BigQuery documentation
 
 Source: https://berlin.devsitetest.how/bigquery/docs
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Read product documentation](https://berlin.devsitetest.how/bigquery/docs/introduction)
 

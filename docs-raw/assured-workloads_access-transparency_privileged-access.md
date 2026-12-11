@@ -1,7 +1,7 @@
 # Privileged access at Google Cloud Dedicated in Germany
 
 Source: https://berlin.devsitetest.how/assured-workloads/access-transparency/docs/privileged-access
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Google Cloud Dedicated in Germany systems are built with a focus on protecting your content
 using controls and monitoring. Your content stored on Google Cloud Dedicated in Germany

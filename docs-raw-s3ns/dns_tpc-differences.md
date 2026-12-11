@@ -1,7 +1,7 @@
 # Cloud DNS in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/dns/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud DNS is a high-performance, resilient, global Domain Name System (DNS) service that publishes your domain names to the global DNS in a cost-effective way.
 This page describes the differences between the

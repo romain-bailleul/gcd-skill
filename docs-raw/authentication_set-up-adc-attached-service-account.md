@@ -1,7 +1,7 @@
 # Set up ADC for a resource with an attached service account
 
 Source: https://berlin.devsitetest.how/docs/authentication/set-up-adc-attached-service-account
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 Some Google Cloud Dedicated services—such as Compute Engine, App Engine, and
 Cloud Run functions—support attaching a

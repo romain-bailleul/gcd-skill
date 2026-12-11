@@ -1,7 +1,7 @@
 # Roles and permissions
 
 Source: https://documentation.s3ns.fr/asset-inventory/docs/roles-permissions
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Asset Inventory uses [Identity and Access Management](/iam/docs) (IAM) for access
 control. Every Cloud Asset Inventory API method requires the caller to have the necessary

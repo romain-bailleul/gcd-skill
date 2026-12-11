@@ -1,7 +1,7 @@
 # Use custom organization policies
 
 Source: https://documentation.s3ns.fr/docs/quotas/custom-constraints
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page shows you how to use Organization Policy Service custom constraints to restrict
 specific operations on the following Cloud de Confiance by S3NS resources:

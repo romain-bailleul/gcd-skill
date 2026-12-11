@@ -1,7 +1,7 @@
 # Build container images
 
 Source: https://berlin.devsitetest.how/build/docs/building/build-containers
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes how to configure Cloud Build to build and store
 Docker images. If you're new to Cloud Build, read the

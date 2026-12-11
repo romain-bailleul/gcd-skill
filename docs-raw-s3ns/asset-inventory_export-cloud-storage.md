@@ -1,7 +1,7 @@
 # Export asset metadata to Cloud Storage
 
 Source: https://documentation.s3ns.fr/asset-inventory/docs/export-cloud-storage
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This document shows you how to export the asset metadata of your organization,
 folder, or project to a [Cloud Storage bucket](/storage/docs/buckets).

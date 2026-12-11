@@ -1,7 +1,7 @@
 # Access Context Manager in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/access-context-manager/docs/tpc-differences
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Access Context Manager helps you secure access to your Cloud de Confiance by S3NS resources based on the
 context of the request. You can define access levels based on attributes like

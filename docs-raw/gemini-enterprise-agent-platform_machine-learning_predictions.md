@@ -1,7 +1,7 @@
 # Overview of getting inferences on Gemini platform
 
 Source: https://berlin.devsitetest.how/gemini-enterprise-agent-platform/machine-learning/predictions
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 An inference is the output of a trained machine learning model. This page
 provides an overview of the workflow for getting inferences from your models on

@@ -1,7 +1,7 @@
 # Load CSV data from Cloud Storage
 
 Source: https://berlin.devsitetest.how/bigquery/docs/loading-data-cloud-storage-csv
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 BigQuery lets you load CSV data from Cloud Storage into a new
 table or partition, or append to or overwrite an existing table or partition.

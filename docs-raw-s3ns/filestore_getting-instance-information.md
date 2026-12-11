@@ -1,7 +1,7 @@
 # Get instance information
 
 Source: https://documentation.s3ns.fr/filestore/docs/getting-instance-information
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page shows you how to get information about Filestore
 instances.

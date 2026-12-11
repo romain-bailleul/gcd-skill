@@ -1,7 +1,7 @@
 # Authenticate with REST
 
 Source: https://documentation.s3ns.fr/docs/authentication/rest
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page describes how to authenticate when you make a REST request to a Google
 API.

@@ -1,7 +1,7 @@
 # 2-step verification requirement for Google Cloud Dedicated in Germany
 
 Source: https://berlin.devsitetest.how/docs/authentication/mfa-requirement
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 Google Cloud Dedicated in Germany strives to provide its customers with the strongest security
 possible. We prioritize protecting your identity, to help keep your account and

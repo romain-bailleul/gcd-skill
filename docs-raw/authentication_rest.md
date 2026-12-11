@@ -1,7 +1,7 @@
 # Authenticate with REST
 
 Source: https://berlin.devsitetest.how/docs/authentication/rest
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page describes how to authenticate when you make a REST request to a Google
 API.

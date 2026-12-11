@@ -1,7 +1,7 @@
 # Access control with Identity and Access Management
 
 Source: https://berlin.devsitetest.how/pubsub/docs/access-control
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This document describes the access control options available to you in Pub/Sub.
 

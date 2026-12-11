@@ -1,7 +1,7 @@
 # Specify maintenance windows
 
 Source: https://berlin.devsitetest.how/composer/docs/composer-3/specify-maintenance-windows
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page explains how to define maintenance windows for your environments.
 

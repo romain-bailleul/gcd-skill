@@ -1,7 +1,7 @@
 # Access control with IAM
 
 Source: https://berlin.devsitetest.how/secret-manager/docs/access-control
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes the Identity and Access Management (IAM) roles you can use to
 configure Secret Manager. Roles limit a principal's ability to

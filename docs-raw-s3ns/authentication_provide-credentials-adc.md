@@ -1,7 +1,7 @@
 # Set up Application Default Credentials
 
 Source: https://documentation.s3ns.fr/docs/authentication/provide-credentials-adc
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 How you set up Application Default Credentials (ADC) for use by Cloud Client Libraries,
 Google API Client Libraries, and the REST and RPC APIs depends on the environment

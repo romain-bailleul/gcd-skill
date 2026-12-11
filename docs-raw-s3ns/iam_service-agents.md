@@ -1,7 +1,7 @@
 # Service agents
 
 Source: https://documentation.s3ns.fr/iam/docs/service-agents
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Some Cloud de Confiance by S3NS services have [*service agents*](/iam/docs/service-account-types#service-agents) that allow
 the service to access your resources. If an API requires a service agent, then

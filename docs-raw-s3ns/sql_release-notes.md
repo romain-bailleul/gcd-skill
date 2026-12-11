@@ -1,7 +1,7 @@
 # Cloud SQL release notes
 
 Source: https://documentation.s3ns.fr/sql/docs/release-notes
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 You can see the latest product updates for all of Cloud de Confiance by S3NS on the
 [Cloud de Confiance](/release-notes) page, browse and filter all release notes in the

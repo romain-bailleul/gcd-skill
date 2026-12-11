@@ -1,7 +1,7 @@
 # Set up an identity provider
 
 Source: https://documentation.s3ns.fr/docs/get-started-tpc/set-up-identity-provider
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 An important first step in setting up Cloud de Confiance by S3NS is
 setting up an identity provider (IdP), so that members of your organization can

@@ -1,7 +1,7 @@
 # Tokens overview
 
 Source: https://documentation.s3ns.fr/docs/authentication/tokens
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This document and the [Token types](/docs/authentication/token-types) document
 cover the multiple tokens used by Cloud de Confiance by S3NS for authentication and

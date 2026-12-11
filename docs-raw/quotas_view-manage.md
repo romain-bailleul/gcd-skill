@@ -1,7 +1,7 @@
 # View and manage quotas
 
 Source: https://berlin.devsitetest.how/docs/quotas/view-manage
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 This document describes how you can view quota values in the
 Google Cloud Dedicated console. You can also manage quotas from the

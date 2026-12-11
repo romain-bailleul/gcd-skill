@@ -1,7 +1,7 @@
 # Terraform blueprints and modules for Cloud de Confiance
 
 Source: https://documentation.s3ns.fr/docs/terraform/blueprints/terraform-blueprints
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Blueprints and modules help you automate provisioning and managing
 Cloud de Confiance resources at scale.

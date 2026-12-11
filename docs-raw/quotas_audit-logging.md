@@ -1,7 +1,7 @@
 # Cloud Quotas audit logging
 
 Source: https://berlin.devsitetest.how/docs/quotas/audit-logging
-Last updated: 2026-12-04
+Last updated: 2026-12-10
 
 Cloud Audit Logs for Cloud Quotas let you track administrative and
 data-access operations on your resources to help you monitor access and

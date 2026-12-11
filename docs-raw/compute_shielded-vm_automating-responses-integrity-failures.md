@@ -1,7 +1,7 @@
 # Automating responses to integrity validation failures
 
 Source: https://berlin.devsitetest.how/compute/shielded-vm/docs/automating-responses-integrity-failures
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Learn how to use a Cloud Run functions trigger to automatically act on
 [Shielded VM integrity monitoring](/compute/shielded-vm/docs/integrity-monitoring)

@@ -1,7 +1,7 @@
 # Quickstart: Set up DNS records for a domain name with Cloud DNS
 
 Source: https://berlin.devsitetest.how/dns/docs/set-up-dns-records-domain-name
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page explains how to set up a Cloud DNS managed zone and a resource
 record for your domain name. It guides you through an example of creating a

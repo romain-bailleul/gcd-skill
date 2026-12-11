@@ -1,7 +1,7 @@
 # Try BigQuery using the sandbox
 
 Source: https://berlin.devsitetest.how/bigquery/docs/quickstarts/query-public-dataset-console
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 The BigQuery sandbox lets you explore limited BigQuery capabilities
 at no cost to confirm whether BigQuery fits your needs. The

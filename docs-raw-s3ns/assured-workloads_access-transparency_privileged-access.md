@@ -1,7 +1,7 @@
 # Privileged access at Cloud de Confiance by S3NS
 
 Source: https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/privileged-access
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud de Confiance by S3NS systems are built with a focus on protecting your content
 using controls and monitoring. Your content stored on Cloud de Confiance by S3NS

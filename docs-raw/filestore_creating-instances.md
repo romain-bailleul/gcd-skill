@@ -1,7 +1,7 @@
 # Create an instance
 
 Source: https://berlin.devsitetest.how/filestore/docs/creating-instances
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page shows you how to create a Filestore instance by using either
 the Google Cloud Dedicated console or the Google Cloud CLI.

@@ -1,7 +1,7 @@
 # Verify that Access Transparency is enabled
 
 Source: https://berlin.devsitetest.how/assured-workloads/access-transparency/docs/enable
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Access Transparency is a default security control for every Google Cloud Dedicated in Germany
 organization, so you don't need to enable it. You can confirm its status for

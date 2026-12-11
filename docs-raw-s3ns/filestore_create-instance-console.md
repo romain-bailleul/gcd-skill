@@ -1,7 +1,7 @@
 # Quickstart: Create a Filestore instance using the Cloud de Confiance console
 
 Source: https://documentation.s3ns.fr/filestore/docs/create-instance-console
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 # Create a Filestore instance using the Cloud de Confiance console
 

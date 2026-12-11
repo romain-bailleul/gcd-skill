@@ -1,7 +1,7 @@
 # Copy data to or from instances
 
 Source: https://documentation.s3ns.fr/filestore/docs/copying-data
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page shows you how to copy data from:
 

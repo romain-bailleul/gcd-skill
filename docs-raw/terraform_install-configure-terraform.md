@@ -1,7 +1,7 @@
 # Install Terraform
 
 Source: https://berlin.devsitetest.how/docs/terraform/install-configure-terraform
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes the steps to install Terraform for
 Google Cloud Dedicated in [Cloud Shell](/shell/docs) and in a local shell.

@@ -1,7 +1,7 @@
 # Regions and zones in Cloud de Confiance
 
 Source: https://documentation.s3ns.fr/docs/get-started-tpc/regions-and-zones
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 In both Google Cloud and
 Cloud de Confiance by S3NS, regions and zones are logical

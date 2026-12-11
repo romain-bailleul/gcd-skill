@@ -1,7 +1,7 @@
 # Cloud NGFW in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/firewall/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Next Generation Firewall (Cloud NGFW) is a fully distributed firewall service with
 advanced protection capabilities, micro-segmentation, and pervasive coverage

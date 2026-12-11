@@ -1,7 +1,7 @@
 # GPU machine types
 
 Source: https://documentation.s3ns.fr/compute/docs/gpus
-Last updated: 2026-12-09
+Last updated: 2026-12-11
 
 This document outlines the NVIDIA GPU models that you can use to
 accelerate machine learning (ML), data processing, and graphics-intensive
@@ -251,7 +251,7 @@ To use [NVIDIA H100 SXM GPUs](https://www.nvidia.com/en-us/data-center/h100/), y
 
 | Machine type | vCPU count | Instance memory (GB) | Attached Local SSD (GiB) | Physical NIC count | Maximum network bandwidth (Gbps) | NVIDIA H100 GPU count | GPU memory (GB HBM3) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `a3-edgegpu-8g` | 208 | 1,872 | 6,000 | 5 | 600 (`asia-south1` and `northamerica-northeast2`) or 400 (all other [A3 Edge regions](/compute/docs/gpus/gpu-regions-zones#view-using-table)) | 8 | 640 |
+| `a3-edgegpu-8g` | 208 | 1,872 | 6,000 | 5 | 800 (`asia-south1` and `northamerica-northeast2`) or 400 (all other [A3 Edge regions](/compute/docs/regions-zones/gpu-regions-zones#view-using-table)) | 8 | 640 |
 
 #### A3 Mega, High, and Edge machine type notes
 

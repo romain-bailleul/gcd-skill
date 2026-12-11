@@ -1,7 +1,7 @@
 # VPC release notes
 
 Source: https://berlin.devsitetest.how/vpc/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page contains release notes for features and updates to
 Virtual Private Cloud (VPC) networking in Google Cloud Dedicated in Germany.
@@ -15,6 +15,15 @@ or programmatically access release notes in
 To get the latest product updates delivered to you, add the URL of this page to your
 [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://berlin.devsitetest.how/feeds/vpc-release-notes.xml) directly.
+
+## December 10, 2026
+
+Feature
+
+**General Availability**: Service producers can enable [VPC-scoped DNS resolution](/vpc/docs/about-private-service-connect-interfaces#dns) for Private
+Service Connect interfaces. Producer workloads can resolve records in Cloud DNS
+private zones that are visible to the consumer's VPC network and reach internal
+resources by using their domain names.
 
 ## December 01, 2026
 

@@ -1,7 +1,7 @@
 # Set up API access
 
 Source: https://documentation.s3ns.fr/docs/get-started/access-apis
-Last updated: 2026-12-08
+Last updated: 2026-12-11
 
 Cloud de Confiance APIs help you programmatically access Cloud de Confiance
 services from the command line, through automated scripts, or in your own

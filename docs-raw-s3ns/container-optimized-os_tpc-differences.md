@@ -1,7 +1,7 @@
 # Container-Optimized OS in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/container-optimized-os/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Container-Optimized OS (COS) is an operating system image for your Compute Engine VMs that is optimized for running Docker containers. With Container-Optimized OS, you can bring up your Docker containers on Cloud de Confiance quickly, efficiently, and securely.
 This page describes the differences between the

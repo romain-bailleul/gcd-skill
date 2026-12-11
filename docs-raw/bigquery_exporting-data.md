@@ -1,7 +1,7 @@
 # Export table data to Cloud Storage
 
 Source: https://berlin.devsitetest.how/bigquery/docs/exporting-data
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 You can export BigQuery table data to Cloud Storage in CSV,
 JSON, Avro, or Parquet format for backup, archival, or processing in other

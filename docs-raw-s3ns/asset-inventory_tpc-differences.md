@@ -1,7 +1,7 @@
 # Cloud Asset Inventory in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/asset-inventory/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Asset Inventory is a global metadata inventory service that lets you view, search,
 export, monitor, and analyze your Cloud de Confiance by S3NS

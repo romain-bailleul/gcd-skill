@@ -1,7 +1,7 @@
 # Asset types
 
 Source: https://documentation.s3ns.fr/asset-inventory/docs/asset-types
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 This document lists the supported asset types in Cloud Asset Inventory. These
 include [resource types](#resource-types) and

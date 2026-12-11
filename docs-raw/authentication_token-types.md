@@ -1,7 +1,7 @@
 # Token types
 
 Source: https://berlin.devsitetest.how/docs/authentication/token-types
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 Google Cloud Dedicated in Germany uses multiple types of tokens for authentication. You can
 categorize these types of tokens by their purpose and parties they're exchanged

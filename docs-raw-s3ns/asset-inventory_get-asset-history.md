@@ -1,7 +1,7 @@
 # Get asset histories
 
 Source: https://documentation.s3ns.fr/asset-inventory/docs/get-asset-history
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 You can retrieve up to 35 days of create, update, and delete history for your
 assets in Cloud de Confiance by S3NS projects or organizations. Assets that haven't changed in

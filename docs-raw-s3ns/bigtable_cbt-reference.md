@@ -1,7 +1,7 @@
 # cbt CLI reference
 
 Source: https://documentation.s3ns.fr/bigtable/docs/cbt-reference
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The `cbt` CLI is a command-line interface that lets you interact with Bigtable.
 See the [cbt CLI overview](https://documentation.s3ns.fr/bigtable/docs/cbt-overview) to learn how to install the `cbt` CLI.

@@ -1,7 +1,7 @@
 # Cloud Audit Logs overview
 
 Source: https://berlin.devsitetest.how/logging/docs/audit
-Last updated: 2026-12-04
+Last updated: 2026-12-11
 
 Google Cloud Dedicated in Germany services write audit logs that record administrative activities
 and resource access. You can use Cloud Audit Logs to answer

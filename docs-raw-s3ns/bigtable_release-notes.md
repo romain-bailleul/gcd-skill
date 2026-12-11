@@ -1,7 +1,7 @@
 # Bigtable release notes
 
 Source: https://documentation.s3ns.fr/bigtable/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page documents production updates to Bigtable. You can periodically
 check this page for announcements about new or updated features, bug fixes,

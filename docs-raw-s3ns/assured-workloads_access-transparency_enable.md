@@ -1,7 +1,7 @@
 # Verify that Access Transparency is enabled
 
 Source: https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/enable
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Access Transparency is a default security control for every Cloud de Confiance by S3NS
 organization, so you don't need to enable it. You can confirm its status for

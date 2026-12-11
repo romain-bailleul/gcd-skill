@@ -1,7 +1,7 @@
 # Workload Identity Federation
 
 Source: https://berlin.devsitetest.how/iam/docs/workload-identity-federation
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 Workload Identity Federation lets you grant on-premises or multicloud workloads
 access to Google Cloud Dedicated in Germany resources by using federated identities instead of

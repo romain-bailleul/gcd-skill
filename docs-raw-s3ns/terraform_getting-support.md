@@ -1,7 +1,7 @@
 # Get support for Terraform issues
 
 Source: https://documentation.s3ns.fr/docs/terraform/getting-support
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The Terraform provider for Cloud de Confiance by S3NS is jointly developed by
 HashiCorp and Google. The core Terraform CLI is developed by HashiCorp.

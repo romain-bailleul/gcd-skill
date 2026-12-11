@@ -1,7 +1,7 @@
 # Quickstart: Deploy a containerized application to Cloud Run
 
 Source: https://documentation.s3ns.fr/build/docs/deploy-containerized-application-cloud-run
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 # Deploy a containerized application to Cloud Run using Cloud Build
 

@@ -1,7 +1,7 @@
 # Cloud DNS overview
 
 Source: https://documentation.s3ns.fr/dns/docs/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page provides an overview of Cloud DNS features and capabilities.
 Cloud DNS is a high-performance, resilient, global Domain Name System

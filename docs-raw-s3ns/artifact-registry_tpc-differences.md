@@ -1,7 +1,7 @@
 # Artifact Registry in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/artifact-registry/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Artifact Registry lets you centrally store artifacts and build
 dependencies as part of an integrated Cloud de Confiance by S3NS experience.

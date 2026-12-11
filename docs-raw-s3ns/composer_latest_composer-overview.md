@@ -1,7 +1,7 @@
 # Managed Airflow overview
 
 Source: https://documentation.s3ns.fr/composer/docs/latest/composer-overview
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page provides a brief introduction to Airflow and DAGs, and describes the
 features and capabilities of Managed Airflow.

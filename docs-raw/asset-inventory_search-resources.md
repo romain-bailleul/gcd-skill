@@ -1,7 +1,7 @@
 # Search for resources
 
 Source: https://berlin.devsitetest.how/asset-inventory/docs/search-resources
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 You can search for resources in a project, folder, or organization, and filter
 the returned results using a query.

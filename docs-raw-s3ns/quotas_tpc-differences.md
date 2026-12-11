@@ -1,7 +1,7 @@
 # Cloud Quotas in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/docs/quotas/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Quotas provides tools so you can view your usage of cloud
 resources, create usage alerts, and even

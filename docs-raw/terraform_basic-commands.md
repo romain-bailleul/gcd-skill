@@ -1,7 +1,7 @@
 # Basic Terraform commands
 
 Source: https://berlin.devsitetest.how/docs/terraform/basic-commands
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 To apply your Terraform configuration in a Google Cloud Dedicated project, complete the steps in the
 following sections.

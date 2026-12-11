@@ -1,7 +1,7 @@
 # Deploy a basic Flask web server by using Terraform
 
 Source: https://berlin.devsitetest.how/docs/terraform/deploy-flask-web-server
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 In this tutorial, you learn how to get started with Terraform by using Terraform
 to create a basic web server on Compute Engine.

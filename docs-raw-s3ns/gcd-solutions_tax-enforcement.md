@@ -1,7 +1,7 @@
 # Tax anomaly detection with BigQuery ML and Gemma
 
 Source: https://documentation.s3ns.fr/docs/gcd-solutions/tax-enforcement
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 In the public financial sector, the
 ability to detect fraud while keeping data strictly in-country can be a

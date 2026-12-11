@@ -1,7 +1,7 @@
 # Cloud Armor in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/armor/docs/tpc-differences
-Last updated: 2026-12-04
+Last updated: 2026-12-10
 
 Google Cloud Armor helps you protect your Google Cloud Dedicated in Germany
 deployments from multiple types of threats, including

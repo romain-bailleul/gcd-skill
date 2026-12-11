@@ -1,7 +1,7 @@
 # Get support for Terraform issues
 
 Source: https://berlin.devsitetest.how/docs/terraform/getting-support
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The Terraform provider for Google Cloud Dedicated in Germany is jointly developed by
 HashiCorp and Google. The core Terraform CLI is developed by HashiCorp.

@@ -1,7 +1,7 @@
 # Compute Engine in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/compute/docs/tpc-differences
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Compute Engine is a customizable compute service for creating and running
 virtual machines. Compute Engine offers scale, performance, and value that

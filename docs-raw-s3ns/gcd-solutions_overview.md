@@ -1,7 +1,7 @@
 # Solutions for Cloud de Confiance
 
 Source: https://documentation.s3ns.fr/docs/gcd-solutions/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 To help you understand how you can build and run workloads that use the
 sovereign capabilities of Cloud de Confiance, we

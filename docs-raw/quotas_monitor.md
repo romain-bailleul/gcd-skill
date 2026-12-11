@@ -1,7 +1,7 @@
 # Set up quota alerts and monitoring
 
 Source: https://berlin.devsitetest.how/docs/quotas/monitor
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 You can set up usage alerts and monitoring for your quotas. The
 Cloud Quotas dashboard is integrated with

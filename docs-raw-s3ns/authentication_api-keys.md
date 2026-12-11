@@ -1,7 +1,7 @@
 # Manage API keys
 
 Source: https://documentation.s3ns.fr/docs/authentication/api-keys
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page describes how to create, edit, and restrict API keys. For information
 about how to use API keys to access Google APIs, see

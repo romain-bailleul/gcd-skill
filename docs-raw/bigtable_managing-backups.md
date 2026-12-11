@@ -1,7 +1,7 @@
 # Manage backups
 
 Source: https://berlin.devsitetest.how/bigtable/docs/managing-backups
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Bigtable backups help you protect your tables against accidental data
 loss, corruption, or disaster scenarios. You can create, copy, restore, and

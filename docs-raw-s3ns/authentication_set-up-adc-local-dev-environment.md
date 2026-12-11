@@ -1,7 +1,7 @@
 # Set up ADC for a local development environment
 
 Source: https://documentation.s3ns.fr/docs/authentication/set-up-adc-local-dev-environment
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 You can provide either [your user credentials](#local-user-cred) or
 [service account credentials](#service-account) to ADC in a local development

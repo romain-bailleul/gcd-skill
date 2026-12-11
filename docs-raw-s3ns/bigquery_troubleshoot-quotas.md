@@ -1,7 +1,7 @@
 # Troubleshoot quota and limit errors
 
 Source: https://documentation.s3ns.fr/bigquery/docs/troubleshoot-quotas
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 BigQuery has various [quotas and limits](/bigquery/quotas)
 that limit the rate and volume of different requests and operations. They exist

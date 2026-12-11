@@ -1,7 +1,7 @@
 # Creating a basic access level
 
 Source: https://documentation.s3ns.fr/access-context-manager/docs/create-basic-access-level
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page describes generally how to create basic access levels. To create
 custom access levels and use **Advanced Mode** in the Cloud de Confiance console, see

@@ -1,7 +1,7 @@
 # Best practices on dependency management
 
 Source: https://berlin.devsitetest.how/docs/terraform/best-practices/dependency-management
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document provides recommendations for expressing dependencies between
 resources in your Terraform configuration.

@@ -1,7 +1,7 @@
 # View and manage quotas
 
 Source: https://documentation.s3ns.fr/docs/quotas/view-manage
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 This document describes how you can view quota values in the
 Cloud de Confiance console. You can also manage quotas from the

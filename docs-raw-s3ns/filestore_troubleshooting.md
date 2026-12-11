@@ -1,7 +1,7 @@
 # Troubleshoot slow performance
 
 Source: https://documentation.s3ns.fr/filestore/docs/troubleshooting
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page provides troubleshooting information to help address slow performance
 issues you might encounter while using Filestore.

@@ -1,7 +1,7 @@
 # Cloud Billing access control and permissions
 
 Source: https://berlin.devsitetest.how/billing/docs/how-to/billing-access
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This document describes roles and access permissions for Cloud Billing
 accounts.

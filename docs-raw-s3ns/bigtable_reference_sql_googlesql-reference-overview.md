@@ -1,7 +1,7 @@
 # GoogleSQL for Bigtable reference
 
 Source: https://documentation.s3ns.fr/bigtable/docs/reference/sql/googlesql-reference-overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 GoogleSQL for Bigtable is an ANSI compliant [Structured Query Language (SQL)](https://en.wikipedia.org/wiki/SQL) that lets you run **query
 statements** (also known as Data Query Language (DQL) statements) on

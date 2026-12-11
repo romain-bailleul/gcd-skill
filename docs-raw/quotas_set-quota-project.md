@@ -1,7 +1,7 @@
 # Set the quota project
 
 Source: https://berlin.devsitetest.how/docs/quotas/set-quota-project
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document describes how to set a quota project for your
 [client-based APIs.](/docs/quotas/quota-project#project-client-based)

@@ -1,7 +1,7 @@
 # Create an ML model in BigQuery ML by using SQL
 
 Source: https://berlin.devsitetest.how/bigquery/docs/create-machine-learning-model
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 # Create a machine learning model in BigQuery ML by using SQL
 

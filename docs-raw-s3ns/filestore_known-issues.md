@@ -1,7 +1,7 @@
 # Known issues
 
 Source: https://documentation.s3ns.fr/filestore/docs/known-issues
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Filestore has the following known issues.
 

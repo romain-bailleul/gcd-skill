@@ -1,7 +1,7 @@
 # Workforce Identity Federation
 
 Source: https://documentation.s3ns.fr/iam/docs/workforce-identity-federation
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 With Workforce Identity Federation, users in your external IdP
 can use single sign-on (SSO) to access Cloud de Confiance by S3NS resources.

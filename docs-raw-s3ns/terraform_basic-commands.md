@@ -1,7 +1,7 @@
 # Basic Terraform commands
 
 Source: https://documentation.s3ns.fr/docs/terraform/basic-commands
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 To apply your Terraform configuration in a Cloud de Confiance project, complete the steps in the
 following sections.

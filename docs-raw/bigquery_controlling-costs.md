@@ -1,7 +1,7 @@
 # Estimate and control costs
 
 Source: https://berlin.devsitetest.how/bigquery/docs/controlling-costs
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page describes best practices for estimating and controlling costs in BigQuery.
 

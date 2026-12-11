@@ -1,7 +1,7 @@
 # Enterprise setup with the Fabric FAST toolkit
 
 Source: https://documentation.s3ns.fr/docs/get-started-tpc/set-up-organization/enterprise-setup
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page introduces you to Fabric FAST and how to use it to configure a
 production-ready organization in

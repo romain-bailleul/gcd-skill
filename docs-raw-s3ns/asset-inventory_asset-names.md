@@ -1,7 +1,7 @@
 # Asset names
 
 Source: https://documentation.s3ns.fr/asset-inventory/docs/asset-names
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 These asset names belong to the [asset types](/asset-inventory/docs/asset-types)
 supported by Cloud Asset Inventory. They use the

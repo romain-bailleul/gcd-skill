@@ -1,7 +1,7 @@
 # Use service account impersonation
 
 Source: https://berlin.devsitetest.how/docs/authentication/use-service-account-impersonation
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 When the principal you are using doesn't have the permissions you need to
 accomplish your task, or you want to use a service account in a development

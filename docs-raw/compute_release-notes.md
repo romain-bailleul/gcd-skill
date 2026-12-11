@@ -1,7 +1,7 @@
 # Compute Engine release notes
 
 Source: https://berlin.devsitetest.how/compute/docs/release-notes
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page contains the latest release notes for features and updates to the
 Compute Engine service.

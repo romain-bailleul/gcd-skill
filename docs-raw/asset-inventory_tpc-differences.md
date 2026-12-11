@@ -1,7 +1,7 @@
 # Cloud Asset Inventory in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/asset-inventory/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Asset Inventory is a global metadata inventory service that lets you view, search,
 export, monitor, and analyze your Google Cloud Dedicated in Germany

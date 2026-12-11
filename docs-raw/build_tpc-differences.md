@@ -1,7 +1,7 @@
 # Cloud Build in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/build/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Build is a service that executes your builds on Google Cloud Dedicated in Germany, using
 source code from a variety of repositories or Cloud Storage, to produce

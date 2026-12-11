@@ -1,7 +1,7 @@
 # Google Cloud Hyperdisk overview
 
 Source: https://berlin.devsitetest.how/compute/docs/disks/hyperdisks
-Last updated: 2026-12-09
+Last updated: 2026-12-11
 
 This document describes the features of Google Cloud Hyperdisk.
 Hyperdisk is the fastest and most efficient durable disk for

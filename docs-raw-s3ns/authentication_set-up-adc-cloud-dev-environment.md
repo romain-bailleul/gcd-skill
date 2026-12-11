@@ -1,7 +1,7 @@
 # Set up ADC for a cloud-based development environment
 
 Source: https://documentation.s3ns.fr/docs/authentication/set-up-adc-cloud-dev-environment
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 When you use a Cloud de Confiance cloud-based development environment such as
 Cloud Code, the tool uses the credentials you provided when

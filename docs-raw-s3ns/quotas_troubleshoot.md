@@ -1,7 +1,7 @@
 # Troubleshoot quota errors
 
 Source: https://documentation.s3ns.fr/docs/quotas/troubleshoot
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 You might receive quota errors for a number of reasons, such as exceeding quota
 values or not setting the quota on a project correctly. If you want to be

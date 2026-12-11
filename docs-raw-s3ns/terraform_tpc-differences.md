@@ -1,7 +1,7 @@
 # Terraform in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/docs/terraform/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 HashiCorp Terraform is an Infrastructure as code (IaC) tool that lets you
 provision and manage cloud infrastructure.

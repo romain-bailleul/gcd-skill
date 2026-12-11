@@ -10,43 +10,43 @@ All products share these platform-wide constraints:
 - **No Cloud Shell:** Install `gcloud` and CLI tools locally or on a sovereign cloud VM.
 
 <!-- AUTO-SYNC:TPC-DIFFERENCES-INDEX:START -->
-> **Auto-synced coverage:** 43 product-specific `tpc-differences` guides tracked across Berlin (`docs-raw/`) and S3NS (`docs-raw-s3ns/`), latest upstream update `2026-12-10`.
+> **Auto-synced coverage:** 43 product-specific `tpc-differences` guides tracked across Berlin (`docs-raw/`) and S3NS (`docs-raw-s3ns/`), latest upstream update `2026-12-11`.
 
 <details>
 <summary>Tracked <code>tpc-differences</code> inventory (43 guides)</summary>
 
 | Product | S3NS SecNumCloud 3.2 | Differences File | Last Updated | Digest |
 |---|---|---|---|---|
-| Access Context Manager | Qualifié SecNumCloud 3.2 | `access-context-manager_tpc-differences.md` | 2026-12-08 | `74571076b2` |
-| Agent Platform (Gemini Enterprise Agent Platform) | Qualification en cours | `gemini-enterprise-agent-platform_tpc-differences.md` | 2026-12-09 | `9fea7cea27` |
-| Artifact Registry | Qualifié SecNumCloud 3.2 | `artifact-registry_tpc-differences.md` | 2026-12-03 | `60a9f34f99` |
-| BigQuery | Qualifié SecNumCloud 3.2 | `bigquery_tpc-differences.md` | 2026-12-03 | `2ac276aa4e` |
-| Bigtable | Qualification en cours | `bigtable_tpc-differences.md` | 2026-12-03 | `3a25ec0ce7` |
-| Cloud Armor | Qualifié SecNumCloud 3.2 | `armor_tpc-differences.md` | 2026-12-04 | `5a62e9796d` |
-| Cloud Asset Inventory | — | `asset-inventory_tpc-differences.md` | 2026-12-03 | `8b17425588` |
-| Cloud Billing | — | `billing_tpc-differences.md` | 2026-12-08 | `029ee126c9` |
-| Cloud Build | — | `build_tpc-differences.md` | 2026-12-03 | `09e8f7d817` |
-| Cloud DNS | Qualifié SecNumCloud 3.2 | `dns_tpc-differences.md` | 2026-12-03 | `fbb94d9e80` |
+| Access Context Manager | Qualifié SecNumCloud 3.2 | `access-context-manager_tpc-differences.md` | 2026-12-10 | `74571076b2` |
+| Agent Platform (Gemini Enterprise Agent Platform) | Qualification en cours | `gemini-enterprise-agent-platform_tpc-differences.md` | 2026-12-10 | `9fea7cea27` |
+| Artifact Registry | Qualifié SecNumCloud 3.2 | `artifact-registry_tpc-differences.md` | 2026-12-10 | `60a9f34f99` |
+| BigQuery | Qualifié SecNumCloud 3.2 | `bigquery_tpc-differences.md` | 2026-12-10 | `2ac276aa4e` |
+| Bigtable | Qualification en cours | `bigtable_tpc-differences.md` | 2026-12-11 | `79c1013f35` |
+| Cloud Armor | Qualifié SecNumCloud 3.2 | `armor_tpc-differences.md` | 2026-12-10 | `5a62e9796d` |
+| Cloud Asset Inventory | — | `asset-inventory_tpc-differences.md` | 2026-12-10 | `8b17425588` |
+| Cloud Billing | — | `billing_tpc-differences.md` | 2026-12-10 | `029ee126c9` |
+| Cloud Build | — | `build_tpc-differences.md` | 2026-12-10 | `09e8f7d817` |
+| Cloud DNS | Qualifié SecNumCloud 3.2 | `dns_tpc-differences.md` | 2026-12-10 | `fbb94d9e80` |
 | Cloud Interconnect | Qualifié SecNumCloud 3.2 | `network-connectivity_interconnect_tpc-differences.md` | 2026-12-03 | `e8eefa543b` |
 | Cloud KMS | Qualifié SecNumCloud 3.2 | `kms_tpc-differences.md` | 2026-12-03 | `407d108d82` |
 | Cloud Load Balancing | Qualifié SecNumCloud 3.2 | `load-balancing_tpc-differences.md` | 2026-12-03 | `0216e3ed10` |
 | Cloud Logging | Qualifié SecNumCloud 3.2 | `logging_tpc-differences.md` | 2026-12-04 | `3c7ede3f89` |
 | Cloud Monitoring | Qualifié SecNumCloud 3.2 | `monitoring_tpc-differences.md` | 2026-12-04 | `64c4c68e30` |
 | Cloud NAT | Qualifié SecNumCloud 3.2 | `nat_tpc-differences.md` | 2026-12-03 | `355f0cd2d2` |
-| Cloud NGFW | Qualifié SecNumCloud 3.2 | `firewall_tpc-differences.md` | 2026-12-03 | `b038ad3e50` |
-| Cloud Quotas | Qualification en cours | `quotas_tpc-differences.md` | 2026-12-03 | `8ab8f5aa35` |
+| Cloud NGFW | Qualifié SecNumCloud 3.2 | `firewall_tpc-differences.md` | 2026-12-10 | `b038ad3e50` |
+| Cloud Quotas | Qualification en cours | `quotas_tpc-differences.md` | 2026-12-10 | `8ab8f5aa35` |
 | Cloud Router | Qualifié SecNumCloud 3.2 | `network-connectivity_router_tpc-differences.md` | 2026-12-03 | `539f8b73c2` |
 | Cloud Run | Qualification en cours | `run_tpc-differences.md` | 2026-12-03 | `9511deeb57` |
 | Cloud SQL | Qualifié SecNumCloud 3.2 | `sql_tpc-differences.md` | 2026-12-07 | `04e0837d24` |
 | Cloud Storage | Qualifié SecNumCloud 3.2 | `storage_tpc-differences.md` | 2026-12-03 | `f5a3d260b4` |
 | Cloud VPN | Qualifié SecNumCloud 3.2 | `network-connectivity_vpn_tpc-differences.md` | 2026-12-03 | `09d1827aa5` |
-| Compute Engine | Qualifié SecNumCloud 3.2 | `compute_tpc-differences.md` | 2026-12-08 | `5b98a1f545` |
-| Container-Optimized OS | Qualifié SecNumCloud 3.2 | `container-optimized-os_tpc-differences.md` | 2026-12-03 | `e4ae3ed663` |
-| Filestore | Qualification en cours | `filestore_tpc-differences.md` | 2026-12-03 | `63ca06de02` |
-| Gemini platform | — | `gemini_platform_tpc-differences.md` | 2026-12-09 | `9fea7cea27` |
+| Compute Engine | Qualifié SecNumCloud 3.2 | `compute_tpc-differences.md` | 2026-12-10 | `5b98a1f545` |
+| Container-Optimized OS | Qualifié SecNumCloud 3.2 | `container-optimized-os_tpc-differences.md` | 2026-12-10 | `e4ae3ed663` |
+| Filestore | Qualification en cours | `filestore_tpc-differences.md` | 2026-12-10 | `63ca06de02` |
+| Gemini platform | — | `gemini_platform_tpc-differences.md` | 2026-12-10 | `9fea7cea27` |
 | Google Kubernetes Engine (GKE) | Qualifié SecNumCloud 3.2 | `kubernetes-engine_tpc-differences.md` | 2026-12-03 | `bbde6a0890` |
-| IAM | Qualifié SecNumCloud 3.2 | `iam_tpc-differences.md` | 2026-12-07 | `b8139f9fcd` |
-| Managed Airflow (Cloud Composer 3) | Qualification en cours | `composer_tpc-differences.md` | 2026-12-07 | `1030e2162c` |
+| IAM | Qualifié SecNumCloud 3.2 | `iam_tpc-differences.md` | 2026-12-10 | `b8139f9fcd` |
+| Managed Airflow (Cloud Composer 3) | Qualification en cours | `composer_tpc-differences.md` | 2026-12-10 | `1030e2162c` |
 | Managed Service for Apache Spark (Dataproc) | Qualification en cours | `managed-spark_tpc-differences.md` | 2026-12-10 | `0ff12753c7` |
 | NCC | — | `network-connectivity_network-connectivity-center_tpc-differences.md` | 2026-12-10 | `dc5de9e5c4` |
 | Network Service Tiers | Qualifié SecNumCloud 3.2 | `network-tiers_tpc-differences.md` | 2026-12-03 | `2dbc42433d` |
@@ -57,7 +57,7 @@ All products share these platform-wide constraints:
 | Service Usage | Qualifié SecNumCloud 3.2 | `service-usage_tpc-differences.md` | 2026-12-03 | `c466abb91d` |
 | Spanner | — | `spanner_tpc-differences.md` | 2026-12-03 | `ce5a61820a` |
 | Storage Transfer Service | Qualification en cours | `storage-transfer_tpc-differences.md` | 2026-12-03 | `80ee70db02` |
-| Terraform | — | `terraform_tpc-differences.md` | 2026-12-03 | `12838c2907` |
+| Terraform | — | `terraform_tpc-differences.md` | 2026-12-10 | `12838c2907` |
 | VPC | Qualifié SecNumCloud 3.2 | `vpc_tpc-differences.md` | 2026-12-03 | `232329b4f9` |
 | VPC Service Controls | Qualifié SecNumCloud 3.2 | `vpc-service-controls_tpc-differences.md` | 2026-12-08 | `0b791747d7` |
 
@@ -219,14 +219,14 @@ All products share these platform-wide constraints:
 - CMEK, VPC Service Controls, IAM, Authorized views, Change streams, and Audit logging.
 
 <!-- AUTO-SYNC:UPSTREAM-DIFFS:bigtable:START -->
-**Latest upstream documentation updates (`2026-12-03`):**
+**Latest upstream documentation updates (`2026-12-11`):**
 - Multi-region replication is unavailable.
 - Cross-region backup and restore is unavailable.
 - Knowledge Catalog is unavailable.
 - Querying data with Google SQL is unavailable.
 - Querying data that resides in Bigtable through BigQuery federation is unavailable. A more detailed list of differences is provided in the rest of this section. If you are already familiar with Google Cloud, we recommend that you review these differences carefully, particularly before designing an application to run on Cloud de Confiance. We also recommend reviewing the [general differences between Cloud de Confiance and Google Cloud](https://documentation.s3ns.fr/docs/overview/tpc-key-differences). If you would like to use a particular Bigtable feature that isn't currently available in Cloud de Confiance, contact [Cloud de Confiance support](https://support.s3ns.fr). To be notified when new features roll out in Cloud de Confiance, subscribe to the [release notes](https://documentation.s3ns.fr/release-notes). Unless otherwise specified, features that are in preview are not available in Cloud de Confiance.
 - **Compute and storage — Instance:** Large nodes that use the 2x nodes scaling factor are unavailable.
-- **Compute and storage — Storage type:** The following storage types are available: - Solid-state drives (SSD) - Hard disk drives (HDD) The choice between SSD and HDD is permanent, and every cluster in your instance must use the same type of storage. Tiered storage is unavailable.
+- **Compute and storage — Storage type:** The following storage types are available: - Solid-state drives (SSD) - Hard disk drives (HDD) The choice between SSD and HDD is permanent, and every cluster in your instance must use the same type of storage. Tiered storage and the in-memory tier are unavailable.
 - **Compute and storage — Backups:** The following types of backups are available: - Automated backups that let Bigtable create daily backups for you. - Hot backups that let you restore to production faster. - Backup copy that lets you copy a backup to a different instance is available.
 - **Availability and disaster recovery — Regions and zones:** Bigtable clusters deploy in a single region. Multi-region features and cross-region failover are unavailable. Deployment across multiple zones for resiliency is available.
 - **Availability and disaster recovery — Replication:** Cross-region replication for Bigtable instances is unavailable. You can configure replication within the single available region across multiple zones. For disaster recovery, multi-cluster application profiles are available to enable automatic failover.

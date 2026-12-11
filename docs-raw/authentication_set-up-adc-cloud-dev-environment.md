@@ -1,7 +1,7 @@
 # Set up ADC for a cloud-based development environment
 
 Source: https://berlin.devsitetest.how/docs/authentication/set-up-adc-cloud-dev-environment
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 When you use a Google Cloud Dedicated cloud-based development environment such as
 Cloud Code, the tool uses the credentials you provided when

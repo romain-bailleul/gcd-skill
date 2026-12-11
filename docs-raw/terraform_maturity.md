@@ -1,7 +1,7 @@
 # Terraform on Google Cloud Dedicated maturity model
 
 Source: https://berlin.devsitetest.how/docs/terraform/maturity
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page explains the maturity model for Terraform on Google Cloud Dedicated.
 This model provides best practices, recommendations, and learning materials that

@@ -1,7 +1,7 @@
 # Access Transparency release notes
 
 Source: https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document lists production updates to Access Transparency. We recommend
 that Access Transparency developers periodically check this list for any

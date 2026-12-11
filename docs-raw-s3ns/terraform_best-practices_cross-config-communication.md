@@ -1,7 +1,7 @@
 # Best practices for cross-configuration communication
 
 Source: https://documentation.s3ns.fr/docs/terraform/best-practices/cross-config-communication
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page provides guidelines and recommendations for
 cross-configuration communication when using Terraform for Cloud de Confiance.

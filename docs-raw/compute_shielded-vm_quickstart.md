@@ -1,7 +1,7 @@
 # Quickstart: Enable Shielded VM options
 
 Source: https://berlin.devsitetest.how/compute/shielded-vm/docs/quickstart
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Learn how to enable Shielded VM options by using the Google Cloud Dedicated console.
 

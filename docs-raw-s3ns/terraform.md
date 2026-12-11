@@ -1,7 +1,7 @@
 # Terraform on Google Cloud documentation
 
 Source: https://documentation.s3ns.fr/docs/terraform
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Read product documentation](https://documentation.s3ns.fr/docs/terraform/terraform-overview)
 

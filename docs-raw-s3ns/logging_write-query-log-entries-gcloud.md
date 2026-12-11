@@ -1,7 +1,7 @@
 # Quickstart: Write and query log entries with the gcloud CLI
 
 Source: https://documentation.s3ns.fr/logging/docs/write-query-log-entries-gcloud
-Last updated: 2026-12-04
+Last updated: 2026-12-11
 
 # Write and query log entries with the gcloud CLI
 

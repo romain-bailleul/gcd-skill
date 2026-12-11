@@ -1,7 +1,7 @@
 # Create a build configuration file
 
 Source: https://documentation.s3ns.fr/build/docs/configuring-builds/create-basic-configuration
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes how to create a build configuration file that you can
 use to start a build on Cloud Build.

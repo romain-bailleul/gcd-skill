@@ -1,7 +1,7 @@
 # Understanding and using Access Transparency logs
 
 Source: https://berlin.devsitetest.how/assured-workloads/access-transparency/docs/reading-logs
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Access Transparency logs record the actions that S3NS personnel take when
 they access your content. You can view these logs in the Google Cloud Dedicated console, set

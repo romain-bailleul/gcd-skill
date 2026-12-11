@@ -1,7 +1,7 @@
 # Implement common use cases
 
 Source: https://berlin.devsitetest.how/docs/quotas/implement-common-use-cases
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document describes how to implement common use cases using the
 Cloud Quotas API.

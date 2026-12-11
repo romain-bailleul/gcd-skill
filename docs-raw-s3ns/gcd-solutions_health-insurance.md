@@ -1,7 +1,7 @@
 # Health insurance risk analysis with BigQuery ML and Gemma
 
 Source: https://documentation.s3ns.fr/docs/gcd-solutions/health-insurance
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 In highly regulated environments such as the healthcare and insurance sectors,
 providers often need to perform tasks like analyzing health risks and verifying customer claims, while keeping

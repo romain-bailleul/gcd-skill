@@ -1,7 +1,7 @@
 # View your assets
 
 Source: https://documentation.s3ns.fr/asset-inventory/docs/view-assets
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document shows you how to view your assets using Cloud Asset Inventory and the
 Google Cloud CLI in Cloud Shell.

@@ -1,7 +1,7 @@
 # Get support
 
 Source: https://berlin.devsitetest.how/docs/overview/gcd-support
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Learn how to create support cases for
 Google Cloud Dedicated in Germany during the private preview. For the

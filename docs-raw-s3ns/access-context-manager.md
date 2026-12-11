@@ -1,7 +1,7 @@
 # Access Context Manager documentation
 
 Source: https://documentation.s3ns.fr/access-context-manager/docs
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 [Read product documentation](https://documentation.s3ns.fr/access-context-manager/docs/overview)
 

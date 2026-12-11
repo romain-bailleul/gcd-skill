@@ -1,7 +1,7 @@
 # Create service accounts
 
 Source: https://berlin.devsitetest.how/iam/docs/service-accounts-create
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 This page explains how to create service accounts using the
 Identity and Access Management (IAM) API, the Google Cloud Dedicated console, and the `gcloud` command-

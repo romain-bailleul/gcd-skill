@@ -1,7 +1,7 @@
 # Set up ADC for on-premises or another cloud provider
 
 Source: https://documentation.s3ns.fr/docs/authentication/set-up-adc-on-premises
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 If you are running your application outside of Cloud de Confiance, you need to
 provide credentials that are recognized by Cloud de Confiance to

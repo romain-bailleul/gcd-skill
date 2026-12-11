@@ -1,7 +1,7 @@
 # Best practices for security
 
 Source: https://documentation.s3ns.fr/docs/terraform/best-practices/security
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document provides guidelines and recommendations for securely using
 Terraform for Cloud de Confiance. Terraform requires sensitive access to your

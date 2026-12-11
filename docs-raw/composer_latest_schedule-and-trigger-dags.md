@@ -1,7 +1,7 @@
 # Schedule and trigger Airflow DAGs
 
 Source: https://berlin.devsitetest.how/composer/docs/latest/schedule-and-trigger-dags
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 This page explains how scheduling and DAG triggering works in Airflow, how to
 define a schedule for a DAG, and how to trigger a DAG manually or pause it.

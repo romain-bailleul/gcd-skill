@@ -1,7 +1,7 @@
 # Create and start a Compute Engine instance
 
 Source: https://berlin.devsitetest.how/compute/docs/instances/create-start-instance
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Compute Engine lets you create and run
 [instances](/compute/docs/instances) on Google infrastructure.

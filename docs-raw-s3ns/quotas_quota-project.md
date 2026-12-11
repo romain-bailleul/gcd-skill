@@ -1,7 +1,7 @@
 # Quota project overview
 
 Source: https://documentation.s3ns.fr/docs/quotas/quota-project
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document describes the *quota project* and how the quota project is
 determined. Make sure that your quota project is set correctly to help avoid

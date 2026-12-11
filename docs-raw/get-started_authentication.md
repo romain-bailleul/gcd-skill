@@ -1,7 +1,7 @@
 # Authentication basics
 
 Source: https://berlin.devsitetest.how/docs/get-started/authentication
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Before you can interact with Google Cloud Dedicated in Germany APIs and services, you need to prove
 that you are who you say you are. This process of proving your identity is known

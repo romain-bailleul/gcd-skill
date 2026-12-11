@@ -1,7 +1,7 @@
 # Cloud SQL release notes
 
 Source: https://berlin.devsitetest.how/sql/docs/release-notes
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 You can see the latest product updates for all of Google Cloud Dedicated in Germany on the
 [Google Cloud Dedicated](/release-notes) page, browse and filter all release notes in the

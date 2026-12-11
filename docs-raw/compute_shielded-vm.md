@@ -1,7 +1,7 @@
 # Shielded VM documentation
 
 Source: https://berlin.devsitetest.how/compute/shielded-vm/docs
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 [Read product documentation](https://berlin.devsitetest.how/compute/shielded-vm/docs/shielded-vm)
 

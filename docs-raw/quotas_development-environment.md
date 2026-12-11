@@ -1,7 +1,7 @@
 # Set up the Cloud Quotas API
 
 Source: https://berlin.devsitetest.how/docs/quotas/development-environment
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 To use the Cloud Quotas API, you must first enable it for your
 Google Cloud Dedicated project. This document describes how to enable the Cloud Quotas API.

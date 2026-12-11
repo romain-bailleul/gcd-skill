@@ -1,7 +1,7 @@
 # Use client libraries in Google Cloud Dedicated
 
 Source: https://berlin.devsitetest.how/docs/get-started-tpc/use-client-libraries
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Google Cloud Dedicated provides a range of client
 libraries in many languages, such as Go, Java, and C++, that you can use to

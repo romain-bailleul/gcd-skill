@@ -1,7 +1,7 @@
 # Token types
 
 Source: https://documentation.s3ns.fr/docs/authentication/token-types
-Last updated: 2026-12-07
+Last updated: 2026-12-10
 
 Cloud de Confiance by S3NS uses multiple types of tokens for authentication. You can
 categorize these types of tokens by their purpose and parties they're exchanged
