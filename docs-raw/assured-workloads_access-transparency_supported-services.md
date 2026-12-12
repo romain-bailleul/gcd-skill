@@ -1,7 +1,7 @@
 # Supported services
 
 Source: https://berlin.devsitetest.how/assured-workloads/access-transparency/docs/supported-services
-Last updated: 2026-12-10
+Last updated: 2026-12-12
 
 This document lists the Google Cloud Dedicated in Germany services that write Access Transparency logs.
 Access Transparency is enabled by default for every Google Cloud Dedicated
@@ -26,6 +26,7 @@ Access Transparency supports the following Google Cloud Dedicated in Germany ser
 | [Agent Platform Feature Store](/gemini-enterprise-agent-platform/machine-learning/featurestore) | GA | None |
 | [Agent Runtime on Gemini Enterprise Agent Platform](/agent-builder/agent-engine/overview) | GA | None |
 | [Agent Search](/generative-ai-app-builder/docs) | GA | Access to your data in Gemini Enterprise Agent Platform by S3NS personnel isn't always logged. See [Limitations of Access Transparency in Agent Platform](/gemini-enterprise-agent-platform/machine-learning/general/access-transparency#limitations) for more information. |
+| [AI Protection](/security-command-center/docs/ai-protection-overview) | GA | Access Transparency supports AI Protection in the Security Command Center Enterprise tier. |
 | [AlloyDB for PostgreSQL](/alloydb) | GA | None |
 | [Anti Money Laundering AI](/financial-services/anti-money-laundering/docs) | GA | None |
 | [Apigee](/apigee) | GA | The following Apigee features are not supported by Access Transparency: - Apigee portal - Features in the Preview launch stage Additionally, Apigee Hybrid customers must [upgrade to the latest version](/apigee/docs/hybrid/supported-platforms#release-history) to get full Access Transparency support. |

@@ -1,7 +1,7 @@
 # Gemini platform
 
 Source: https://documentation.s3ns.fr/gemini-enterprise-agent-platform
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 # Discover and deploy open models with the Gemini platform
 

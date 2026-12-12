@@ -354,10 +354,10 @@
   "/assured-workloads/access-transparency/docs/supported-services": {
     "title": "Supported services",
     "filename": "assured-workloads_access-transparency_supported-services.md",
-    "size": 15407,
+    "size": 15579,
     "url": "https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/supported-services",
-    "last_updated": "2026-12-10",
-    "sha256": "735a66e023e0ae8bff145897c3159035ecdeb5621cc0ffebc7a980dcc3eadd6a"
+    "last_updated": "2026-12-12",
+    "sha256": "801475502819efab79673903217686403fed8276fd2d40b4fe13ad27dc41cb9b"
   },
   "/bigquery/docs": {
     "title": "BigQuery documentation",
@@ -2308,7 +2308,7 @@
     "filename": "gemini-enterprise-agent-platform.md",
     "size": 855,
     "url": "https://documentation.s3ns.fr/gemini-enterprise-agent-platform",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "sha256": "e5f221cbb41d5473d27617affc88e22b9e1ce71d8df6e73115ca397b3034f7d2"
   },
   "/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction": {
@@ -2346,18 +2346,18 @@
   "/gemini-enterprise-agent-platform/tpc-differences": {
     "title": "Gemini platform in Cloud de Confiance versus Google Cloud",
     "filename": "gemini-enterprise-agent-platform_tpc-differences.md",
-    "size": 6767,
+    "size": 6665,
     "url": "https://documentation.s3ns.fr/gemini-enterprise-agent-platform/tpc-differences",
-    "last_updated": "2026-12-10",
-    "sha256": "8de7d4075b994cbe1ee0dc7fc003b64ba0b3b793886dbe2441a622b84561f449"
+    "last_updated": "2026-12-11",
+    "sha256": "bac5c4a42f015e42ff267457ccbe2de0195c61eb6dea8b904264b78ec85b2f6b"
   },
   "/gemini/platform/tpc-differences": {
     "title": "Gemini platform in Cloud de Confiance versus Google Cloud",
     "filename": "gemini_platform_tpc-differences.md",
-    "size": 6750,
+    "size": 6648,
     "url": "https://documentation.s3ns.fr/gemini/platform/tpc-differences",
-    "last_updated": "2026-12-10",
-    "sha256": "8de7d4075b994cbe1ee0dc7fc003b64ba0b3b793886dbe2441a622b84561f449"
+    "last_updated": "2026-12-11",
+    "sha256": "bac5c4a42f015e42ff267457ccbe2de0195c61eb6dea8b904264b78ec85b2f6b"
   },
   "/iam/docs": {
     "title": "Identity and Access Management documentation",
@@ -2372,7 +2372,7 @@
     "filename": "iam_attach-service-accounts.md",
     "size": 19458,
     "url": "https://documentation.s3ns.fr/iam/docs/attach-service-accounts",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-11",
     "sha256": "9c703f62166319bacbc3f950aa54525a3673b31c3bdf1afe4b466984ee2bdf5e"
   },
   "/iam/docs/configuring-temporary-access": {
@@ -3114,10 +3114,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 241770,
+    "size": 243074,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-11",
-    "sha256": "838597015b462717bdbdb2aad95b7c8c8b56fa6368e6a1b1b816d153d4683708"
+    "last_updated": "2026-12-12",
+    "sha256": "7cc54180957c261881e7e455ec8e81e7e099cd7bd1cb7442a621293074fa9b33"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3724,7 +3724,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-11",
+    "last_updated": "2026-12-12",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {
@@ -3930,10 +3930,10 @@
   "/vpc/docs/release-notes": {
     "title": "VPC release notes",
     "filename": "vpc_release-notes.md",
-    "size": 23196,
+    "size": 23653,
     "url": "https://documentation.s3ns.fr/vpc/docs/release-notes",
     "last_updated": "2026-12-10",
-    "sha256": "3ecaeb8050ad63c67bd89b7ec8486332ba27905ee72df7f459656d49cde85edf"
+    "sha256": "07756c45b4c5c7e601f1b179642bf652481424b230e6eb06564edc0212554366"
   },
   "/vpc/docs/shared-vpc": {
     "title": "Shared VPC",
@@ -3946,10 +3946,10 @@
   "/vpc/docs/tpc-differences": {
     "title": "VPC in Cloud de Confiance versus Google Cloud",
     "filename": "vpc_tpc-differences.md",
-    "size": 5541,
+    "size": 5572,
     "url": "https://documentation.s3ns.fr/vpc/docs/tpc-differences",
-    "last_updated": "2026-12-03",
-    "sha256": "4f0cab7066f6bbef73ea5750759dd6a3dbdea1f849c55b3137b6df7928553e61"
+    "last_updated": "2026-12-12",
+    "sha256": "85b63597d0a786c6ca4cfda250b8680ac071d3500584aedb66872349fda80721"
   },
   "/vpc/docs/vpc-peering": {
     "title": "VPC Network Peering",

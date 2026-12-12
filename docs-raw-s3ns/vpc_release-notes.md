@@ -16,6 +16,15 @@ To get the latest product updates delivered to you, add the URL of this page to 
 [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://documentation.s3ns.fr/feeds/vpc-release-notes.xml) directly.
 
+## December 11, 2026
+
+Feature
+
+**General Availability**: You can use [Private Service Connect propagated connections](/vpc/docs/about-propagated-connections) with [endpoints that access published services](/vpc/docs/about-accessing-vpc-hosted-services-endpoints).
+With propagated connections, consumer VPC spokes connected to the same Network
+Connectivity Center hub can privately access published services through
+endpoints in another consumer VPC spoke.
+
 ## December 10, 2026
 
 Feature

@@ -1,7 +1,7 @@
 # VPC in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/vpc/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-12
 
 Virtual Private Cloud (VPC) provides networking functionality to
 [Compute Engine virtual machine (VM) instances](/compute/docs/instances) and
@@ -41,7 +41,7 @@ Google Cloud Dedicated.
 | **IP addresses** | Global external IPv4 addresses aren't available. |
 | **Network Service Tiers** | Only Premium Tier is available. |
 | **Routing** | Policy-based routes aren't available. |
-| **Private Service Connect** | - Automatic DNS configuration isn't available for endpoints that have published service targets. - Endpoints with regional Google API targets aren't available. - Backends with global or regional Google API targets aren't available. - Service connection policies and service connectivity automation aren't available. - Connection propagation for Private Service Connect endpoints isn't available. - Cross-regional failover for published services, including Composite Health, isn't available. |
+| **Private Service Connect** | - Automatic DNS configuration isn't available for endpoints that have published service targets. - Endpoints with regional Google API targets aren't available. - Backends with global or regional Google API targets aren't available. - Service connection policies and service connectivity automation aren't available. - Connection propagation isn't available for Private Service Connect endpoints with global Google API targets. - Cross-regional failover for published services, including Composite Health, isn't available. |
 | **Private Google Access** | The IP addresses for Private Google Access are different: - `private.apis-berlin-build0.goog` VIP (equivalent to `private.googleapis.com`): - IPv4: `34.3.152.0/30` - IPv6: `2607:1c0:9302::/64` - `restricted.apis-berlin-build0.goog` VIP (equivalent to `restricted.googleapis.com`): - IPv4: `34.3.152.4/30` - IPv6: `2607:1c0:9302:1::/64` Use these IP addresses when you [configure DNS](/vpc/docs/configure-private-google-access#dns-config-other-domains). Use the appropriate Google Cloud Dedicated domain in your DNS configuration— for example, `apis-berlin-build0.goog`. Don't use the `googleapis.com` domain. |
 | **Private services access** | Not available |
 | **Bring your own IP address** | - Only v2 prefixes are available in Google Cloud Dedicated. - BYOIP IPv6 sub-prefixes in subnet creation mode aren't available in Google Cloud Dedicated. |

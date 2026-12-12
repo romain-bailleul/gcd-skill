@@ -10,7 +10,7 @@ All products share these platform-wide constraints:
 - **No Cloud Shell:** Install `gcloud` and CLI tools locally or on a sovereign cloud VM.
 
 <!-- AUTO-SYNC:TPC-DIFFERENCES-INDEX:START -->
-> **Auto-synced coverage:** 43 product-specific `tpc-differences` guides tracked across Berlin (`docs-raw/`) and S3NS (`docs-raw-s3ns/`), latest upstream update `2026-12-11`.
+> **Auto-synced coverage:** 43 product-specific `tpc-differences` guides tracked across Berlin (`docs-raw/`) and S3NS (`docs-raw-s3ns/`), latest upstream update `2026-12-12`.
 
 <details>
 <summary>Tracked <code>tpc-differences</code> inventory (43 guides)</summary>
@@ -18,7 +18,7 @@ All products share these platform-wide constraints:
 | Product | S3NS SecNumCloud 3.2 | Differences File | Last Updated | Digest |
 |---|---|---|---|---|
 | Access Context Manager | Qualifié SecNumCloud 3.2 | `access-context-manager_tpc-differences.md` | 2026-12-10 | `74571076b2` |
-| Agent Platform (Gemini Enterprise Agent Platform) | Qualification en cours | `gemini-enterprise-agent-platform_tpc-differences.md` | 2026-12-10 | `9fea7cea27` |
+| Agent Platform (Gemini Enterprise Agent Platform) | Qualification en cours | `gemini-enterprise-agent-platform_tpc-differences.md` | 2026-12-11 | `becbcc7107` |
 | Artifact Registry | Qualifié SecNumCloud 3.2 | `artifact-registry_tpc-differences.md` | 2026-12-10 | `60a9f34f99` |
 | BigQuery | Qualifié SecNumCloud 3.2 | `bigquery_tpc-differences.md` | 2026-12-10 | `2ac276aa4e` |
 | Bigtable | Qualification en cours | `bigtable_tpc-differences.md` | 2026-12-11 | `79c1013f35` |
@@ -43,7 +43,7 @@ All products share these platform-wide constraints:
 | Compute Engine | Qualifié SecNumCloud 3.2 | `compute_tpc-differences.md` | 2026-12-10 | `5b98a1f545` |
 | Container-Optimized OS | Qualifié SecNumCloud 3.2 | `container-optimized-os_tpc-differences.md` | 2026-12-10 | `e4ae3ed663` |
 | Filestore | Qualification en cours | `filestore_tpc-differences.md` | 2026-12-10 | `63ca06de02` |
-| Gemini platform | — | `gemini_platform_tpc-differences.md` | 2026-12-10 | `9fea7cea27` |
+| Gemini platform | — | `gemini_platform_tpc-differences.md` | 2026-12-11 | `becbcc7107` |
 | Google Kubernetes Engine (GKE) | Qualifié SecNumCloud 3.2 | `kubernetes-engine_tpc-differences.md` | 2026-12-03 | `bbde6a0890` |
 | IAM | Qualifié SecNumCloud 3.2 | `iam_tpc-differences.md` | 2026-12-10 | `b8139f9fcd` |
 | Managed Airflow (Cloud Composer 3) | Qualification en cours | `composer_tpc-differences.md` | 2026-12-10 | `1030e2162c` |
@@ -58,7 +58,7 @@ All products share these platform-wide constraints:
 | Spanner | — | `spanner_tpc-differences.md` | 2026-12-03 | `ce5a61820a` |
 | Storage Transfer Service | Qualification en cours | `storage-transfer_tpc-differences.md` | 2026-12-03 | `80ee70db02` |
 | Terraform | — | `terraform_tpc-differences.md` | 2026-12-10 | `12838c2907` |
-| VPC | Qualifié SecNumCloud 3.2 | `vpc_tpc-differences.md` | 2026-12-03 | `232329b4f9` |
+| VPC | Qualifié SecNumCloud 3.2 | `vpc_tpc-differences.md` | 2026-12-12 | `663bb55b8a` |
 | VPC Service Controls | Qualifié SecNumCloud 3.2 | `vpc-service-controls_tpc-differences.md` | 2026-12-08 | `0b791747d7` |
 
 </details>
@@ -91,23 +91,23 @@ All products share these platform-wide constraints:
 - **SDKs and tools:** Vertex AI SDK and Google Gen AI SDK are **unavailable**. Use the console, `gcloud`, or REST API calls against the regional endpoint.
 
 <!-- AUTO-SYNC:UPSTREAM-DIFFS:gemini-enterprise-agent-platform:START -->
-**Latest upstream documentation updates (`2026-12-09`):**
-- Only [Model Garden](https://documentation.s3ns.fr/gemini-enterprise-agent-platform/models/model-garden/explore-models), [Model Registry on Gemini Enterprise Agent Platform](https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction), and [Online inference (predictions)](https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/predictions) are available in Cloud de Confiance. Other components and features of Gemini platform are unavailable.
-- The Agent Platform SDK (Vertex AI SDK) and Google Gen AI SDK are unavailable. Supported interfaces are the Cloud de Confiance console, the Google Cloud CLI (`gcloud` CLI), and the REST API.
+**Latest upstream documentation updates (`2026-12-11`):**
+- Only the [model garden](https://documentation.s3ns.fr/gemini/platform/models/model-garden), the [model registry](https://documentation.s3ns.fr/gemini/platform/machine-learning/model-registry/introduction), and [Online inference (predictions)](https://documentation.s3ns.fr/gemini/platform/machine-learning/predictions) are available in Cloud de Confiance. Other components and features of the Gemini platform are unavailable.
+- The Gemini platform SDK and the Google Gen AI SDK are unavailable. Supported interfaces are the Cloud de Confiance console, the Google Cloud CLI (`gcloud` CLI), and the REST API.
 - Open first-party and third-party models (such as Gemma and Mistral) are available. Gemini and other proprietary models are unavailable.
 - Only self-deploy options are available in Cloud de Confiance.
-- **Workflows and tools — SDK and client interfaces:** The Agent Platform SDK (Vertex AI SDK) and Google Gen AI SDK are unavailable in Cloud de Confiance. Supported interfaces are the Cloud de Confiance console, the gcloud CLI (`gcloud` CLI), and the REST API.
-- **Workflows and tools — Unavailable components:** The following components of Gemini platform are unavailable in Cloud de Confiance: all components other than Model Garden, Model Registry, and Online inference. | #### Model Garden | Functionality and options differences
+- **Workflows and tools — SDK and client interfaces:** The Gemini platform SDK and the Google Gen AI SDK are unavailable in Cloud de Confiance. Supported interfaces are the Cloud de Confiance console, the gcloud CLI (`gcloud` CLI), and the REST API.
+- **Workflows and tools — Unavailable components:** The following components of the Gemini platform are unavailable in Cloud de Confiance: all components other than the model garden, the model registry, and Online inference. | #### Model garden | Functionality and options differences
 - **Workflows and tools — Features not available in the console interface:** The following areas are not available in the main console interface: - Explore Generative AI - Fast Deployment - Deployment with custom weights - Foundational Models section (including Gemini models) - Fine-tunable Models section
 - **Workflows and tools — Model availability:** Gemini models and third-party proprietary models are unavailable. Gemma and select third-party open-source models are available.
-- **Workflows and tools — Model deployment and actions:** The following actions are unavailable: - Model fine-tuning - Opening a model notebook - Model evaluation - "Try it Out" (Agent Studio feature) - One-click deployment of external models directly from Hugging Face Hub
+- **Workflows and tools — Model deployment and actions:** The following actions are unavailable: - Model fine-tuning - Opening a model notebook - Model evaluation - "Try it Out" (a studio feature) - One-click deployment of external models directly from Hugging Face Hub
 - **Workflows and tools — Model deployment options:** Only self-deploy options are available. Model-as-a-Service is unavailable.
-- **Workflows and tools — Deployment targets:** Deploying models from Model Garden to Google Kubernetes Engine (GKE) is unavailable (only deployment to an Gemini platform endpoint is supported). | #### Model Registry | Functionality differences
-- **Workflows and tools — Unavailable registry actions:** The following actions are unavailable in Model Registry in Cloud de Confiance: - Create a new model - Train a new model version - Register BigQuery ML models in Model Registry - Batch inference - Evaluate - Data lineage - Deploy a model for batch inference - Export model versions (`ExportModel`) to Cloud Storage
+- **Workflows and tools — Deployment targets:** Deploying models from the model garden to Google Kubernetes Engine (GKE) is unavailable (only deployment to a Gemini platform endpoint is supported). | #### Model registry | Functionality differences
+- **Workflows and tools — Unavailable registry actions:** The following actions are unavailable in the model registry in Cloud de Confiance: - Create a new model - Train a new model version - Register BigQuery ML models in the model registry - Batch inference - Evaluate - Data lineage - Deploy a model for batch inference - Export model versions (`ExportModel`) to Cloud Storage
 - **Workflows and tools — Model details page and actions:** Testing models is unavailable on the model details page. | #### Online inference (Predictions) | Functionality differences
 - **Workflows and tools — Inference features:** Only synchronous `Predict` and `RawPredict` prediction methods are available. The following inference features and prediction methods are unavailable in Cloud de Confiance: - Streaming prediction methods (`StreamRawPredict`, `ServerStreamingPredict`, `StreamingPredict`, and `StreamGenerateContent`) - Specialized prediction methods (`ChatCompletions`, `DirectPredict`, `CountTokens`, and `EmbedContent`) - Explanation requests (`Explain`) - Invoke requests - Batch prediction (batch prediction API endpoints are omitted or disabled)
 - **Workflows and tools — Endpoint access:** Only standard-access regional endpoints are available (Private Service Connect and private peering endpoints are unavailable).
-- **Integrations — BigQuery ML integration:** You can't register BigQuery ML models in Model Registry in Cloud de Confiance.
+- **Integrations — BigQuery ML integration:** You can't register BigQuery ML models in the model registry in Cloud de Confiance.
 - **API surface — API endpoint restrictions:** Only allowed control plane methods (for endpoints, models, and deployments) and data plane methods (for serving predictions) are available. Specifically, only synchronous `Predict` and `RawPredict` prediction methods are available. Streaming prediction methods (`StreamRawPredict`, `ServerStreamingPredict`, `StreamingPredict`, and `StreamGenerateContent`), specialized prediction methods (`ChatCompletions`, `DirectPredict`, `CountTokens`, and `EmbedContent`), and other methods (such as `Explain`, `GenerateContent`, and `ExportModel`) are unavailable.
 <!-- AUTO-SYNC:UPSTREAM-DIFFS:gemini-enterprise-agent-platform:END -->
 
@@ -708,26 +708,26 @@ All other series (N2, E2, T2A, etc.), AMD, and Arm-based types are unavailable. 
 <!-- AUTO-GENERATED-PRODUCT:gemini_platform:START -->
 
 **Key differences:**
-- Only [Model Garden](https://documentation.s3ns.fr/gemini-enterprise-agent-platform/models/model-garden/explore-models), [Model Registry on Gemini Enterprise Agent Platform](https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction), and [Online inference (predictions)](https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/predictions) are available in Cloud de Confiance. Other components and features of Gemini platform are unavailable.
-- The Agent Platform SDK (Vertex AI SDK) and Google Gen AI SDK are unavailable. Supported interfaces are the Cloud de Confiance console, the Google Cloud CLI (`gcloud` CLI), and the REST API.
+- Only the [model garden](https://documentation.s3ns.fr/gemini/platform/models/model-garden), the [model registry](https://documentation.s3ns.fr/gemini/platform/machine-learning/model-registry/introduction), and [Online inference (predictions)](https://documentation.s3ns.fr/gemini/platform/machine-learning/predictions) are available in Cloud de Confiance. Other components and features of the Gemini platform are unavailable.
+- The Gemini platform SDK and the Google Gen AI SDK are unavailable. Supported interfaces are the Cloud de Confiance console, the Google Cloud CLI (`gcloud` CLI), and the REST API.
 - Open first-party and third-party models (such as Gemma and Mistral) are available. Gemini and other proprietary models are unavailable.
 - Only self-deploy options are available in Cloud de Confiance.
 
 **Workflows and tools:**
-- **SDK and client interfaces:** The Agent Platform SDK (Vertex AI SDK) and Google Gen AI SDK are unavailable in Cloud de Confiance. Supported interfaces are the Cloud de Confiance console, the gcloud CLI (`gcloud` CLI), and the REST API.
-- **Unavailable components:** The following components of Gemini platform are unavailable in Cloud de Confiance: all components other than Model Garden, Model Registry, and Online inference. | #### Model Garden | Functionality and options differences
+- **SDK and client interfaces:** The Gemini platform SDK and the Google Gen AI SDK are unavailable in Cloud de Confiance. Supported interfaces are the Cloud de Confiance console, the gcloud CLI (`gcloud` CLI), and the REST API.
+- **Unavailable components:** The following components of the Gemini platform are unavailable in Cloud de Confiance: all components other than the model garden, the model registry, and Online inference. | #### Model garden | Functionality and options differences
 - **Features not available in the console interface:** The following areas are not available in the main console interface: - Explore Generative AI - Fast Deployment - Deployment with custom weights - Foundational Models section (including Gemini models) - Fine-tunable Models section
 - **Model availability:** Gemini models and third-party proprietary models are unavailable. Gemma and select third-party open-source models are available.
-- **Model deployment and actions:** The following actions are unavailable: - Model fine-tuning - Opening a model notebook - Model evaluation - "Try it Out" (Agent Studio feature) - One-click deployment of external models directly from Hugging Face Hub
+- **Model deployment and actions:** The following actions are unavailable: - Model fine-tuning - Opening a model notebook - Model evaluation - "Try it Out" (a studio feature) - One-click deployment of external models directly from Hugging Face Hub
 - **Model deployment options:** Only self-deploy options are available. Model-as-a-Service is unavailable.
-- **Deployment targets:** Deploying models from Model Garden to Google Kubernetes Engine (GKE) is unavailable (only deployment to an Gemini platform endpoint is supported). | #### Model Registry | Functionality differences
-- **Unavailable registry actions:** The following actions are unavailable in Model Registry in Cloud de Confiance: - Create a new model - Train a new model version - Register BigQuery ML models in Model Registry - Batch inference - Evaluate - Data lineage - Deploy a model for batch inference - Export model versions (`ExportModel`) to Cloud Storage
+- **Deployment targets:** Deploying models from the model garden to Google Kubernetes Engine (GKE) is unavailable (only deployment to a Gemini platform endpoint is supported). | #### Model registry | Functionality differences
+- **Unavailable registry actions:** The following actions are unavailable in the model registry in Cloud de Confiance: - Create a new model - Train a new model version - Register BigQuery ML models in the model registry - Batch inference - Evaluate - Data lineage - Deploy a model for batch inference - Export model versions (`ExportModel`) to Cloud Storage
 - **Model details page and actions:** Testing models is unavailable on the model details page. | #### Online inference (Predictions) | Functionality differences
 - **Inference features:** Only synchronous `Predict` and `RawPredict` prediction methods are available. The following inference features and prediction methods are unavailable in Cloud de Confiance: - Streaming prediction methods (`StreamRawPredict`, `ServerStreamingPredict`, `StreamingPredict`, and `StreamGenerateContent`) - Specialized prediction methods (`ChatCompletions`, `DirectPredict`, `CountTokens`, and `EmbedContent`) - Explanation requests (`Explain`) - Invoke requests - Batch prediction (batch prediction API endpoints are omitted or disabled)
 - **Endpoint access:** Only standard-access regional endpoints are available (Private Service Connect and private peering endpoints are unavailable).
 
 **Integrations:**
-- **BigQuery ML integration:** You can't register BigQuery ML models in Model Registry in Cloud de Confiance.
+- **BigQuery ML integration:** You can't register BigQuery ML models in the model registry in Cloud de Confiance.
 
 **API surface:**
 - **API endpoint restrictions:** Only allowed control plane methods (for endpoints, models, and deployments) and data plane methods (for serving predictions) are available. Specifically, only synchronous `Predict` and `RawPredict` prediction methods are available. Streaming prediction methods (`StreamRawPredict`, `ServerStreamingPredict`, `StreamingPredict`, and `StreamGenerateContent`), specialized prediction methods (`ChatCompletions`, `DirectPredict`, `CountTokens`, and `EmbedContent`), and other methods (such as `Explain`, `GenerateContent`, and `ExportModel`) are unavailable.
@@ -1195,13 +1195,13 @@ Features in preview are not available.
   - Network Connectivity Center VPC spokes
 
 <!-- AUTO-SYNC:UPSTREAM-DIFFS:vpc:START -->
-**Latest upstream documentation updates (`2026-12-03`):**
+**Latest upstream documentation updates (`2026-12-12`):**
 - **Network — VPC networks:** - Because there's only one region in Cloud de Confiance, auto mode networks contain only one subnet. - There is no default network created when you create a project. Some guides assume that you have a default network. If you need a default network you can [manually create an equivalent auto mode network called `default`](https://documentation.s3ns.fr/vpc/docs/create-modify-vpc-networks#create-default-network).
 - **Network — Legacy networks:** Not available
 - **Network — IP addresses:** Global external IPv4 addresses aren't available.
 - **Network — Network Service Tiers:** Only Premium Tier is available.
 - **Network — Routing:** Policy-based routes aren't available.
-- **Network — Private Service Connect:** - Automatic DNS configuration isn't available for endpoints that have published service targets. - Endpoints with regional Google API targets aren't available. - Backends with global or regional Google API targets aren't available. - Service connection policies and service connectivity automation aren't available. - Connection propagation for Private Service Connect endpoints isn't available. - Cross-regional failover for published services, including Composite Health, isn't available.
+- **Network — Private Service Connect:** - Automatic DNS configuration isn't available for endpoints that have published service targets. - Endpoints with regional Google API targets aren't available. - Backends with global or regional Google API targets aren't available. - Service connection policies and service connectivity automation aren't available. - Connection propagation isn't available for Private Service Connect endpoints with global Google API targets. - Cross-regional failover for published services, including Composite Health, isn't available.
 - **Network — Private Google Access:** The IP addresses for Private Google Access are different: - `private.s3nsapis.fr` VIP (equivalent to `private.googleapis.com`): - IPv4: `177.222.88.0/30` - IPv6: `2a13:7500:8302::/64` - `restricted.s3nsapis.fr` VIP (equivalent to `restricted.googleapis.com`): - IPv4: `177.222.88.4/30` - IPv6: `2a13:7500:8302:1::/64` Use these IP addresses when you [configure DNS](https://documentation.s3ns.fr/vpc/docs/configure-private-google-access#dns-config-other-domains). Use the appropriate Cloud de Confiance domain in your DNS configuration— for example, `s3nsapis.fr`. Don't use the `googleapis.com` domain.
 - **Network — Private services access:** Not available
 - **Network — Bring your own IP address:** - Only v2 prefixes are available in Cloud de Confiance. - BYOIP IPv6 sub-prefixes in subnet creation mode aren't available in Cloud de Confiance.
