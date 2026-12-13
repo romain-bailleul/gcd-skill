@@ -1,7 +1,7 @@
 # Managed Service for Apache Spark documentation
 
 Source: https://documentation.s3ns.fr/managed-spark/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-13
 
 [Read product documentation](https://documentation.s3ns.fr/managed-spark/docs/overview/key-concepts)
 

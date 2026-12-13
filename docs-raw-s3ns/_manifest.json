@@ -2748,7 +2748,7 @@
     "filename": "managed-spark.md",
     "size": 2517,
     "url": "https://documentation.s3ns.fr/managed-spark/docs",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-13",
     "sha256": "32382d760e1f524678c89da58ee974962bee32222792e1b4b679e7b735915b70"
   },
   "/managed-spark/docs/gcloud-installation": {
@@ -2756,7 +2756,7 @@
     "filename": "managed-spark_gcloud-installation.md",
     "size": 762,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/gcloud-installation",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-13",
     "sha256": "34aa39901586494c3bb300e4c1589451eea5ac1094f37c7bfab0ff4061c5a6a9"
   },
   "/managed-spark/docs/guides/images": {
@@ -2764,7 +2764,7 @@
     "filename": "managed-spark_guides_images.md",
     "size": 22899,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/guides/images",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-13",
     "sha256": "a94e976847e25d07bb66273fcbd46d2f161d181312496d11b61c4c31d58b01f4"
   },
   "/managed-spark/docs/quickstarts/update-cluster-console": {
@@ -2772,7 +2772,7 @@
     "filename": "managed-spark_quickstarts_update-cluster-console.md",
     "size": 7960,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/quickstarts/update-cluster-console",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-13",
     "sha256": "6f6b7b32a3ffcd56f01aa35d9adf1824694c6120af15a4b5853b73072f68d048"
   },
   "/managed-spark/docs/reference/libraries": {
@@ -2780,7 +2780,7 @@
     "filename": "managed-spark_reference_libraries.md",
     "size": 17177,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/reference/libraries",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-13",
     "sha256": "9b7fb58ced563e59b63ff2cbb041795bc6cb838dffd405736a6db2aab1c99c5b"
   },
   "/managed-spark/docs/release-notes": {
@@ -2788,7 +2788,7 @@
     "filename": "managed-spark_release-notes.md",
     "size": 1591,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/release-notes",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-13",
     "sha256": "3ed03fbd934f57aa881bb22566c0493ea39a26a3da28fb8898aeee412f1baeb6"
   },
   "/managed-spark/docs/support/diagnose-command": {
@@ -2796,7 +2796,7 @@
     "filename": "managed-spark_support_diagnose-command.md",
     "size": 15208,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/support/diagnose-command",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-13",
     "sha256": "6264328a2e79a0ae04a4d14e1d6c77059beb6f837b8c3a1e74e7fece333eb737"
   },
   "/managed-spark/docs/tpc-differences": {
@@ -2804,7 +2804,7 @@
     "filename": "managed-spark_tpc-differences.md",
     "size": 6303,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/tpc-differences",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-13",
     "sha256": "09b2da10d768a18f4f9507a67604720a38eceb0e10edf0eb8048b1cd89cb8141"
   },
   "/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example": {
@@ -2812,7 +2812,7 @@
     "filename": "managed-spark_tutorials_bigquery-connector-mapreduce-example.md",
     "size": 21312,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-13",
     "sha256": "3aae5e0214eccddc8a71b4f9be2c6cd3f049cf3df21592627b6ef999d3ad4c5d"
   },
   "/managed-spark/docs/tutorials/gcs-connector-spark-tutorial": {
@@ -3116,7 +3116,7 @@
     "filename": "release-notes.md",
     "size": 243074,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-12",
+    "last_updated": "2026-12-13",
     "sha256": "7cc54180957c261881e7e455ec8e81e7e099cd7bd1cb7442a621293074fa9b33"
   },
   "/resource-manager/docs": {
@@ -3724,7 +3724,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-12",
+    "last_updated": "2026-12-13",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {

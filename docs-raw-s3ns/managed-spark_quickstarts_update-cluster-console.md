@@ -1,7 +1,7 @@
 # Quickstart: Create a cluster by using the Cloud de Confiance console
 
 Source: https://documentation.s3ns.fr/managed-spark/docs/quickstarts/update-cluster-console
-Last updated: 2026-12-10
+Last updated: 2026-12-13
 
 # Create a cluster by using the Cloud de Confiance console
 
