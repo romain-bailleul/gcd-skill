@@ -1,7 +1,7 @@
 # Insert, update, and delete data using data manipulation language (DML)
 
 Source: https://documentation.s3ns.fr/spanner/docs/dml-tasks
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes how to insert, update, and delete Spanner
 data using Data Manipulation Language (DML) statements. You can run DML

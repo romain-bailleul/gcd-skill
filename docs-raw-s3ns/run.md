@@ -1,7 +1,7 @@
 # Cloud Run documentation
 
 Source: https://documentation.s3ns.fr/run/docs
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 [Read product documentation](https://documentation.s3ns.fr/run/docs/overview/what-is-cloud-run)
 

@@ -1,7 +1,7 @@
 # General troubleshooting
 
 Source: https://berlin.devsitetest.how/pubsub/docs/troubleshooting
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Learn about troubleshooting steps that you might find helpful if you run
 into problems using Pub/Sub.

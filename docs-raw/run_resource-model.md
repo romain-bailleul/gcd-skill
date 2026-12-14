@@ -1,7 +1,7 @@
 # Deployment options and resource model
 
 Source: https://berlin.devsitetest.how/run/docs/resource-model
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 This guide describes how Cloud Run handles deployments, broken down
 into three areas:

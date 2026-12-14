@@ -1,7 +1,7 @@
 # Troubleshooting
 
 Source: https://documentation.s3ns.fr/storage/docs/troubleshooting
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 This page describes troubleshooting methods for common errors you may encounter
 while using Cloud Storage.

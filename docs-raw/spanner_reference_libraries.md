@@ -1,7 +1,7 @@
 # Spanner client libraries
 
 Source: https://berlin.devsitetest.how/spanner/docs/reference/libraries
-Last updated: 2026-12-05
+Last updated: 2026-12-10
 
 This page shows how to get started with the Cloud Client Libraries for the
 Cloud Spanner API. Client libraries make it easier to access
@@ -91,7 +91,7 @@ implementation 'com.google.cloud:google-cloud-spanner'
 If you are using [sbt](https://www.scala-sbt.org/), add the following to your dependencies:
 
 ```
-libraryDependencies += "com.google.cloud" % "google-cloud-spanner" % "6.128.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-spanner" % "6.129.0"
 ```
 
 If you're using Visual Studio Code or IntelliJ, you can add client libraries to your project using the following IDE plugins:

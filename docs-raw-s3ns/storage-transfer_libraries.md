@@ -1,7 +1,7 @@
 # Storage Transfer Service client libraries
 
 Source: https://documentation.s3ns.fr/storage-transfer/docs/libraries
-Last updated: 2026-12-05
+Last updated: 2026-12-10
 
 This page shows how to get started with the Cloud Client Libraries for the
 Google Storage Transfer API. Read more about the client

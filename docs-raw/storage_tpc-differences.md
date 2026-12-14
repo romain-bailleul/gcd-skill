@@ -1,7 +1,7 @@
 # Cloud Storage in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/storage/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 Cloud Storage is a managed service for storing unstructured data.
 This page describes the differences between the

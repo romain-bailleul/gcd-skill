@@ -1,7 +1,7 @@
 # Container runtime contract
 
 Source: https://documentation.s3ns.fr/run/docs/container-contract
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 This page lists key requirements and behaviors of containers in
 Cloud Run. The page also calls out the differences between Cloud Run

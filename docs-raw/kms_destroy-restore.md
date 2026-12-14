@@ -1,7 +1,7 @@
 # Destroy and restore key versions
 
 Source: https://berlin.devsitetest.how/kms/docs/destroy-restore
-Last updated: 2026-12-05
+Last updated: 2026-12-10
 
 This page shows you how to schedule a Cloud Key Management Service key version for permanent
 destruction. In Cloud KMS, the cryptographic key material that you use

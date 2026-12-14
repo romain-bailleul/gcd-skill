@@ -1,7 +1,7 @@
 # Create transfers
 
 Source: https://documentation.s3ns.fr/storage-transfer/docs/create-transfers
-Last updated: 2026-12-05
+Last updated: 2026-12-10
 
 This page shows you how to create and start transfer jobs.
 

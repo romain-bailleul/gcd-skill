@@ -1,7 +1,7 @@
 # Retrieve a public key
 
 Source: https://berlin.devsitetest.how/kms/docs/retrieve-public-key
-Last updated: 2026-12-05
+Last updated: 2026-12-10
 
 This page shows you how to retrieve the public key portion of an enabled
 asymmetric key version.

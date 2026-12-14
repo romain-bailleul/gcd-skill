@@ -1,7 +1,7 @@
 # Create and manage tags
 
 Source: https://documentation.s3ns.fr/resource-manager/docs/tags/tags-creating-and-managing
-Last updated: 2026-12-05
+Last updated: 2026-12-10
 
 Tags are key-value pairs that you can attach to Cloud de Confiance by S3NS
 resources. You can use tags to conditionally enforce policies based on

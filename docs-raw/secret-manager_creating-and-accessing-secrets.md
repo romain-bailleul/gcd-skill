@@ -1,7 +1,7 @@
 # Create a secret
 
 Source: https://berlin.devsitetest.how/secret-manager/docs/creating-and-accessing-secrets
-Last updated: 2026-12-05
+Last updated: 2026-12-11
 
 This page describes how to create a secret. A secret contains one or more secret versions, along
 with metadata such as labels and replication policies. The actual contents of a secret are stored
@@ -75,7 +75,7 @@ Secret Manager client libraries.
 
 ### gcloud
 
-Before using any of the command data below,
+Before using any of the command data,
 make the following replacements:
 
 - SECRET_ID: the ID of the secret.

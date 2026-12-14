@@ -1,7 +1,7 @@
 # Cloud Storage client libraries
 
 Source: https://berlin.devsitetest.how/storage/docs/reference/libraries
-Last updated: 2026-12-05
+Last updated: 2026-12-14
 
 This page shows how to get started with the Cloud Client Libraries for the
 Google Cloud Storage API. Client libraries make it easier to access
@@ -89,7 +89,7 @@ If you are using [sbt](https://www.scala-sbt.org/), add
 the following to your dependencies:
 
 ```
-libraryDependencies += "com.google.cloud" % "google-cloud-storage" % "2.79.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-storage" % "2.80.0"
 ```
 
 If you're using Visual Studio Code or IntelliJ, you can add client libraries to your

@@ -1,7 +1,7 @@
 # Publish messages to topics
 
 Source: https://documentation.s3ns.fr/pubsub/docs/publisher
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document provides information about publishing messages.
 

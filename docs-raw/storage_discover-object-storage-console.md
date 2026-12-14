@@ -1,7 +1,7 @@
 # Quickstart: Discover object storage with the Google Cloud Dedicated console
 
 Source: https://berlin.devsitetest.how/storage/docs/discover-object-storage-console
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 # Discover object storage with the Google Cloud Dedicated console
 

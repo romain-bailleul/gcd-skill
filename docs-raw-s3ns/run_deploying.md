@@ -1,7 +1,7 @@
 # Deploy container images to Cloud Run services
 
 Source: https://documentation.s3ns.fr/run/docs/deploying
-Last updated: 2026-12-05
+Last updated: 2026-12-14
 
 Cloud Run lets you run scalable containerized apps through container
 image deployments. When you deploy a container image to run a new service or a

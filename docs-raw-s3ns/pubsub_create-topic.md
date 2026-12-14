@@ -1,7 +1,7 @@
 # Create a topic
 
 Source: https://documentation.s3ns.fr/pubsub/docs/create-topic
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Within Pub/Sub, a topic is a named resource that represents
 a feed of messages. You must create a topic before you can publish or subscribe

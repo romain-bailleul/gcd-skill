@@ -1,7 +1,7 @@
 # Configure Cloud Run services
 
 Source: https://documentation.s3ns.fr/run/docs/configuring
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 This page provides an overview of configuration options for
 Cloud Run services. These configurations are listed in the order

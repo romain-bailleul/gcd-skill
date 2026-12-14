@@ -1,7 +1,7 @@
 # Upload objects from a file system
 
 Source: https://berlin.devsitetest.how/storage/docs/uploading-objects
-Last updated: 2026-12-05
+Last updated: 2026-12-14
 
 This page shows you how to upload objects to your Cloud Storage bucket from
 your local file system. An uploaded object consists of the data you want to store

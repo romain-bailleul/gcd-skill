@@ -1,7 +1,7 @@
 # Select an execution environment for services
 
 Source: https://berlin.devsitetest.how/run/docs/about-execution-environments
-Last updated: 2026-12-05
+Last updated: 2026-12-14
 
 All Cloud Run instances are sandboxed. The sandboxing technology and
 available features differs depending on the selected *execution environment*.

@@ -1,7 +1,7 @@
 # What is Cloud Run
 
 Source: https://berlin.devsitetest.how/run/docs/overview/what-is-cloud-run
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 Cloud Run is a fully managed application platform for running your code,
 function, or container on top of Google's highly scalable infrastructure.

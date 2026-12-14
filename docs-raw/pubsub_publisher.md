@@ -1,7 +1,7 @@
 # Publish messages to topics
 
 Source: https://berlin.devsitetest.how/pubsub/docs/publisher
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document provides information about publishing messages.
 

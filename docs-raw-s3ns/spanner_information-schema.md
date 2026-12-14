@@ -1,7 +1,7 @@
 # Information schema for GoogleSQL-dialect databases
 
 Source: https://documentation.s3ns.fr/spanner/docs/information-schema
-Last updated: 2026-12-09
+Last updated: 2026-12-14
 
 The information schema is a built-in schema that's common to every
 Spanner database. You can run SQL queries against tables in the
@@ -1135,6 +1135,21 @@ WHERE
   s.schema_name=''
   AND s.option_name IN ('optimizer_version',
     'optimizer_statistics_package')
+```
+
+Returns the default transaction isolation level and read lock mode for the
+database:
+
+```
+SELECT
+  s.option_name,
+  s.option_value
+FROM
+  information_schema.database_options s
+WHERE
+  s.schema_name=''
+  AND s.option_name IN ('default_transaction_isolation',
+    'default_read_lock_mode')
 ```
 
 Returns all available statistics packages:

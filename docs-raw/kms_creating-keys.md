@@ -1,7 +1,7 @@
 # Create a key
 
 Source: https://berlin.devsitetest.how/kms/docs/creating-keys
-Last updated: 2026-12-05
+Last updated: 2026-12-10
 
 This page shows how to create a key in Cloud KMS. A key can be a
 symmetric or asymmetric encryption key, an asymmetric signing key, or a MAC

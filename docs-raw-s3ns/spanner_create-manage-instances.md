@@ -1,7 +1,7 @@
 # Create and manage instances
 
 Source: https://documentation.s3ns.fr/spanner/docs/create-manage-instances
-Last updated: 2026-12-05
+Last updated: 2026-12-10
 
 This page describes how to create, list, edit, and delete Spanner
 [instances](/spanner/docs/instances).

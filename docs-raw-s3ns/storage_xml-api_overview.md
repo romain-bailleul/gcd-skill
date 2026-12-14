@@ -1,7 +1,7 @@
 # XML API overview
 
 Source: https://documentation.s3ns.fr/storage/docs/xml-api/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 This document gives an overview of the Cloud Storage XML API and is intended
 for software developers. It assumes that you are familiar with RESTful services

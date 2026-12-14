@@ -16,6 +16,14 @@ To get the latest product updates delivered to you, add the URL of this page to 
 [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://berlin.devsitetest.how/feeds/vpc-release-notes.xml) directly.
 
+## December 14, 2026
+
+Feature
+
+**General Availability**: VPC Flow Logs adds the `encryption_details` field
+to report the encryption state of traffic flows. For more information, see
+[EncryptionDetails field format](/vpc/docs/about-flow-logs-records#encryption-details).
+
 ## December 11, 2026
 
 Feature

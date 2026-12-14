@@ -1,7 +1,7 @@
 # Execute jobs on a schedule
 
 Source: https://berlin.devsitetest.how/run/docs/execute/jobs-on-schedule
-Last updated: 2026-12-08
+Last updated: 2026-12-14
 
 This page describes how to execute Cloud Run jobs on a schedule using
 crontab.

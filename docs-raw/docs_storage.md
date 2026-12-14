@@ -1,7 +1,7 @@
 # Storage
 
 Source: https://berlin.devsitetest.how/docs/storage
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 ### Storage solutions
 

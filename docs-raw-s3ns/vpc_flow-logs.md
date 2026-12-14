@@ -1,7 +1,7 @@
 # VPC Flow Logs
 
 Source: https://documentation.s3ns.fr/vpc/docs/flow-logs
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 VPC Flow Logs samples packets in your Virtual Private Cloud (VPC)
 network to generate flow logs. Flow logs are aggregated by IP connection
@@ -223,7 +223,7 @@ For more information, see
 
 - To log flows between Pods on the same Google Kubernetes Engine (GKE) node, you must enable [intranode visibility](/kubernetes-engine/docs/how-to/intranode-visibility) for the cluster.
 
-- VPC Flow Logs isn't supported for subnets with purpose `INTERNAL_HTTPS_LOAD_BALANCER` because these subnets are used as proxy-only subnets and have no VM instances or serverless endpoints.
+- For subnets, flow logs are generated only when VM instances or serverless endpoints are present. For example, proxy-only subnets (`GLOBAL_MANAGED_PROXY`, `INTERNAL_HTTPS_LOAD_BALANCER`, or `REGIONAL_MANAGED_PROXY`) don't host these resources, so no flow logs are generated for them.
 
 - VPC Flow Logs writes logs to the project of the reporting VPC network. For resources in Shared VPC networks, logs are reported in the host project.
 

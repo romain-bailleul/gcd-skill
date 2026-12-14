@@ -1,7 +1,7 @@
 # Cloud Storage JSON API overview
 
 Source: https://berlin.devsitetest.how/storage/docs/json_api
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 
 The Cloud Storage JSON API is a simple, JSON-backed interface for
 accessing and manipulating Cloud Storage projects in a programmatic way. It

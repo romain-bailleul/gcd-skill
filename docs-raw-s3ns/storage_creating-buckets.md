@@ -1,7 +1,7 @@
 # Create a bucket
 
 Source: https://documentation.s3ns.fr/storage/docs/creating-buckets
-Last updated: 2026-12-05
+Last updated: 2026-12-14
 
 This page shows you how to create a Cloud Storage [bucket](/storage/docs/buckets). If not
 otherwise specified in your request, buckets are created with a default storage

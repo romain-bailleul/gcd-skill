@@ -1,7 +1,7 @@
 # Add a secret version
 
 Source: https://documentation.s3ns.fr/secret-manager/docs/add-secret-version
-Last updated: 2026-12-05
+Last updated: 2026-12-11
 
 Secret data is immutable and most operations take place on secret versions. A
 secret version contains the actual secret data, along with [state](/secret-manager/docs/add-secret-version#states) and
@@ -49,7 +49,7 @@ To add a secret version, use one of the following methods:
 
 #### Add a secret version from the contents of a file on disk
 
-Before using any of the command data below,
+Before using any of the command data,
 make the following replacements:
 
 - SECRET_ID: the ID of the secret
@@ -99,7 +99,7 @@ Replace the following:
 
 #### Optional: Add a version from a file's contents when first creating a secret
 
-Before using any of the command data below,
+Before using any of the command data,
 make the following replacements:
 
 - SECRET_ID: the ID of the secret
