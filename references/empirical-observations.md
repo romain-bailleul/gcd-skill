@@ -215,6 +215,34 @@ S3NS API PSC endpoints works end to end when `exportPsc=true` **and**
 both enabled. Because the official `tpc-differences` pages still mark it unavailable, confirm
 support status with S3NS support before relying on it in production.
 
+## PSC backends (regional LB) work for published services and are rejected for S3NS APIs
+
+**2026-12-16, functional.** Probed on `compute.s3nsapis.fr` in `u-france-east1` across two
+isolated VPCs (no VPC peering, no NCC, no external IP or Private Google Access on the
+consumer VM):
+
+- **Published services (`ServiceAttachment`) work end to end:**
+  - **Producer VPC:** Regional L4 Internal Passthrough LB (`INTERNAL`, regional HTTP health
+    check, ingress allowed from `177.222.80.0/23` and the `PRIVATE_SERVICE_CONNECT` NAT
+    subnet) exposed via a `ServiceAttachment` (`ACCEPT_AUTOMATIC`).
+  - **Consumer VPC:** `REGIONAL_MANAGED_PROXY` subnet, regional `PRIVATE_SERVICE_CONNECT`
+    NEG targeting the `ServiceAttachment`, attached to a Regional Internal Application Load
+    Balancer (`INTERNAL_MANAGED`). Both the `ServiceAttachment.connectedEndpoints` and
+    `NEG.pscData.pscConnectionStatus` transitioned to `ACCEPTED`.
+  - **Data plane:** After ~55 s of regional Envoy LB convergence, HTTP requests from a
+    private consumer VM to the LB VIP returned `HTTP/1.1 200 OK` with the producer's body
+    and custom header plus `via: 1.1 google`, while direct requests to the producer ILB IP
+    timed out (`curl (28)`), confirming traffic traversed the PSC backend tunnel exclusively.
+- **S3NS API targets are rejected:** Creating a regional `PRIVATE_SERVICE_CONNECT` NEG with
+  `--psc-target-service=storage.s3nsapis.fr` or
+  `--psc-target-service=u-france-east1-storage.s3nsapis.fr` fails with
+  `Invalid value for field 'resource.pscTargetService'`.
+
+⇒ On S3NS, PSC backends via a regional Load Balancer (`INTERNAL_MANAGED` / regional Envoy)
+work end to end for **published services** (`ServiceAttachment`), and remain unavailable for
+**Google/S3NS API** targets (use a global PSC endpoint targeting `all-apis` or `vpc-sc`
+instead).
+
 ## Cloud Filestore: Regional 1 TiB performance flag and Instance Replication unavailable
 
 **2026-12-09, functional.** Probed on `file.s3nsapis.fr` in `u-france-east1`:
