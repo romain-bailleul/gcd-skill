@@ -81,6 +81,12 @@ public GCP to Google Cloud Dedicated (Berlin) or Cloud de Confiance by S3NS (Fra
   (`p.s3nsapis.fr.`) is not propagated automatically; configure private Cloud DNS or DNS
   peering in consumer spokes, and verify production support status with S3NS support while
   the docs remain unpatched.
+- **Private Service Connect (PSC) backends (S3NS):** Regional Load Balancers
+  (`INTERNAL_MANAGED` + regional `PRIVATE_SERVICE_CONNECT` NEG) work end to end when
+  targeting **published services** (`ServiceAttachment`) across isolated VPCs (verified
+  2026-12-16). Targeting S3NS API hostnames (`storage.s3nsapis.fr`,
+  `u-france-east1-storage.s3nsapis.fr`) in a PSC NEG is rejected by the API — use a global
+  PSC endpoint (`all-apis` / `vpc-sc`) for S3NS APIs instead.
 - **GKE is Autopilot only.** Standard mode is not available.
 - **GKE Autopilot A3 GPU `ComputeClass` requirements (S3NS):**
   - You **must** specify an explicit `-nolssd` `machineType` (`a3-highgpu-{1,2,4,8}g-nolssd` or `a3-edgegpu-8g-nolssd`) in a custom `ComputeClass`. Using `cloud.google.com/gke-accelerator: nvidia-h100-80gb` alone (or `gpu:` without `machineType`) fails to scale up (`NotTriggerScaleUp`) because Autopilot resolves to Local-SSD `a3-highgpu-*` machine types that do not exist in `u-france-east1`.
