@@ -183,6 +183,38 @@ IP, Private Google Access disabled):
 ⇒ PSC endpoints for S3NS APIs (`all-apis` and `vpc-sc`) are functional end to end, with
 automatic `p.s3nsapis.fr.` DNS registration.
 
+## NCC propagation of global S3NS API PSC endpoints works end to end
+
+**2026-12-16, functional.** Probed on `networkconnectivity.s3nsapis.fr` in `u-france-east1`
+with an A/B control-plane + data-plane test across two VPC spokes (neither subnet having
+Private Google Access, consumer VM in `vpc_b` having no external IP and no local PSC endpoint):
+
+- **Control plane:** Creating an NCC hub with `exportPsc: true` and
+  `exportPscConfig: { publishedServicesAndRegionalGoogleApis: true, globalGoogleApis: true }`
+  succeeds (`HTTP 200`, fields persisted on `GET`). Once a spoke VPC carrying a global
+  `all-apis` PSC endpoint is attached, the hub's `default` route table automatically creates
+  an `ACTIVE` `/32` route of type `PSC_GLOBAL_GAPI` pointing to the producer spoke VPC
+  (this route is visible in the NCC route table, not in `gcloud compute routes list` on
+  consumer spokes).
+- **Data plane (A/B proof):**
+  - With `globalGoogleApis: true`, HTTPS requests from the private VM in `vpc_b` targeting
+    the propagated PSC IP reached `storage.s3nsapis.fr` (`HTTP/2 400`, `x-guploader-uploadid`)
+    and `compute.s3nsapis.fr` (`HTTP 404`) with valid CA TLS verification (`SSL_VERIFY=0`).
+  - After patching the hub to `exportPscConfig.globalGoogleApis: false`, the
+    `PSC_GLOBAL_GAPI` `/32` route disappeared from the NCC route table and subsequent probes
+    from the VM in `vpc_b` immediately timed out (`curl (28)`).
+- **DNS is not propagated:** As on public Google Cloud, the automatic `p.s3nsapis.fr.`
+  Service Directory zone remains scoped to the VPC hosting the PSC endpoint; consumer spokes
+  need their own private Cloud DNS zone (or DNS peering/forwarding) mapping `*.s3nsapis.fr`
+  to the propagated PSC IP.
+
+⇒ Contrary to the current S3NS `vpc/docs/tpc-differences` (2026-12-12) and
+`network-connectivity-center/tpc-differences` (2026-12-10) pages, NCC propagation of global
+S3NS API PSC endpoints works end to end when `exportPsc=true` **and**
+`exportPscConfig.globalGoogleApis=true` (`--export-psc --export-psc-global-google-apis`) are
+both enabled. Because the official `tpc-differences` pages still mark it unavailable, confirm
+support status with S3NS support before relying on it in production.
+
 ## Cloud Filestore: Regional 1 TiB performance flag and Instance Replication unavailable
 
 **2026-12-09, functional.** Probed on `file.s3nsapis.fr` in `u-france-east1`:
