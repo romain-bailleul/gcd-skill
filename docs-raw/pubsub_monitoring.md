@@ -1,7 +1,7 @@
 # Monitor Pub/Sub in Cloud Monitoring
 
 Source: https://berlin.devsitetest.how/pubsub/docs/monitoring
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 You can use the Google Cloud Dedicated console or the
 [Cloud Monitoring API](/monitoring/api/v3) to monitor Pub/Sub.

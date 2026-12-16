@@ -1,7 +1,7 @@
 # Compare global and regional service
 
 Source: https://documentation.s3ns.fr/secret-manager/docs/secret-manager-secrets-comparison
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page explains the key differences between the global and regional service of
 Secret Manager.

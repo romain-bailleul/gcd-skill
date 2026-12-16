@@ -1,7 +1,7 @@
 # Cloud NAT documentation
 
 Source: https://documentation.s3ns.fr/nat/docs
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Read product documentation](https://documentation.s3ns.fr/nat/docs/overview)
 

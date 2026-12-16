@@ -1,7 +1,7 @@
 # Create projects
 
 Source: https://berlin.devsitetest.how/resource-manager/docs/creating-managing-projects
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Projects are the fundamental operating unit in the Google Cloud Dedicated in Germany
 resource hierarchy and let you organize, isolate, and control your cloud

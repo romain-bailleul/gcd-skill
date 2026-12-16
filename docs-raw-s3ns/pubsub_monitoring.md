@@ -1,7 +1,7 @@
 # Monitor Pub/Sub in Cloud Monitoring
 
 Source: https://documentation.s3ns.fr/pubsub/docs/monitoring
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 You can use the Cloud de Confiance console or the
 [Cloud Monitoring API](/monitoring/api/v3) to monitor Pub/Sub.

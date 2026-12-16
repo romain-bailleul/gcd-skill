@@ -1,7 +1,7 @@
 # Cloud Quotas API overview
 
 Source: https://documentation.s3ns.fr/docs/quotas/api-overview
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 The Cloud Quotas API lets you programmatically adjust project-level
 [quotas](/docs/quotas/overview)
@@ -12,7 +12,7 @@ example, you can use the Cloud Quotas API to:
 
 - **Reuse quota configurations across projects**: The Cloud Quotas API can clone your quota configurations from project to project. If there is a known set of quotas that need to be increased for every new Cloud de Confiance by S3NS project, you can use the Cloud Quotas API to automate this in the creation logic of your project. Quota adjustment requests are subject to Cloud de Confiance by S3NS approval.
 
-- **Serve customer quota requests**: If you are a SaaS provider integrated with Cloud de Confiance by S3NS, you might receive quota increase requests through a customer-facing portal other than the Cloud de Confiance console. These requests must be forwarded to Cloud de Confiance by S3NS for processing. The Cloud Quotas API can automatically forward customer requests.
+- **Serve customer quota requests**: If you are a SaaS provider integrated with Cloud de Confiance by S3NS, then you might receive quota adjustment requests through a customer-facing portal other than the Cloud de Confiance console. These requests must be forwarded to Cloud de Confiance by S3NS for processing. The Cloud Quotas API can automatically forward customer requests.
 
 - **Enable client configuration version control**: The Cloud Quotas API is declarative. You can treat quota configurations as code and store configurations in your own version controlled system for history and rollback.
 
@@ -195,7 +195,7 @@ particular quota. The current value for a particular quota is based on:
 
 - `QuotaPreference` requests made by you.
 
-- Approved quota increase requests by Cloud de Confiance by S3NS.
+- Approved quota adjustment requests by Cloud de Confiance by S3NS.
 
 - Changes to quotas initiated by Cloud de Confiance by S3NS.
 
@@ -217,8 +217,8 @@ information such as the metadata, container type, and dimensions.
 
 #### Set different quota values by region
 
-The following `QuotaInfo` resource example shows that the CPU quota for the
-project is 200 for region `us-central1` and 100 for all other regions.
+The following `QuotaInfo` resource example shows that the CPU quota value for
+the project is 200 for region `us-central1` and 100 for all other regions.
 
 ```
 {

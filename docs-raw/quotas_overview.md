@@ -1,7 +1,7 @@
 # Cloud Quotas overview
 
 Source: https://berlin.devsitetest.how/docs/quotas/overview
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 Google Cloud Dedicated in Germany uses quotas to help maintain fairness and reduce
 spikes in resource use and availability. A quota restricts how much of a

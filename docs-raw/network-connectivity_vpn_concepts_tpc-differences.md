@@ -1,7 +1,7 @@
 # Cloud VPN in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/network-connectivity/docs/vpn/concepts/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud VPN provides secure communication between private networks in
 Google Cloud Dedicated. You can use it to connect a peer network to your

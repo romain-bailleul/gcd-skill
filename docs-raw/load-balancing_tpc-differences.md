@@ -1,7 +1,7 @@
 # Cloud Load Balancing in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/load-balancing/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Load Balancing offers a comprehensive portfolio of
 application and network load balancers that let you distribute user traffic

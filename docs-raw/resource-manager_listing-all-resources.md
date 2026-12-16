@@ -1,7 +1,7 @@
 # List all projects and folders in your hierarchy
 
 Source: https://berlin.devsitetest.how/resource-manager/docs/listing-all-resources
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The Cloud Resource Manager API lets you discover and catalog every folder and project
 across your Google Cloud Dedicated in Germany

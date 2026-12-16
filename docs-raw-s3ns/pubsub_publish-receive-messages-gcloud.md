@@ -1,7 +1,7 @@
 # Quickstart: Publish and receive messages in Pub/Sub by using the gcloud CLI
 
 Source: https://documentation.s3ns.fr/pubsub/docs/publish-receive-messages-gcloud
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 # Publish and receive messages in Pub/Sub by using the gcloud CLI
 

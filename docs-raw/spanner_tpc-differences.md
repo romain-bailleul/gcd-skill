@@ -1,7 +1,7 @@
 # Spanner in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/spanner/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Spanner is a fully managed, mission-critical database service that
 brings together relational, graph, key-value, and search. It offers

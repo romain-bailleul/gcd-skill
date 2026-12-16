@@ -1,7 +1,7 @@
 # Quotas and system limits
 
 Source: https://documentation.s3ns.fr/docs/quotas/quotas
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 Cloud Quotas uses quotas and system limits to maintain fair resource
 allocation, prevent service overloads, and help you manage resource use.

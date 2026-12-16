@@ -1,7 +1,7 @@
 # Use the Cloud Storage connector with Apache Spark
 
 Source: https://berlin.devsitetest.how/managed-spark/docs/tutorials/gcs-connector-spark-tutorial
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This tutorial show you how to run example code that uses the
 [Cloud Storage connector](/managed-spark/docs/concepts/connectors/cloud-storage#clusters) with

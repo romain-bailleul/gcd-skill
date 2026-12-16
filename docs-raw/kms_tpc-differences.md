@@ -1,7 +1,7 @@
 # Cloud KMS in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/kms/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Key Management Service (Cloud KMS) lets you create and manage cryptographic keys for use
 in compatible Google Cloud Dedicated services and in your own applications.

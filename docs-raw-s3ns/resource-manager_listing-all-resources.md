@@ -1,7 +1,7 @@
 # List all projects and folders in your hierarchy
 
 Source: https://documentation.s3ns.fr/resource-manager/docs/listing-all-resources
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The Cloud Resource Manager API lets you discover and catalog every folder and project
 across your Cloud de Confiance by S3NS

@@ -1,7 +1,7 @@
 # Cloud Router documentation
 
 Source: https://documentation.s3ns.fr/network-connectivity/docs/router
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Read product documentation](https://documentation.s3ns.fr/network-connectivity/docs/router/concepts/overview)
 

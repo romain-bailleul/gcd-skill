@@ -1,7 +1,7 @@
 # Quickstart: Set up Service Usage for a development environment
 
 Source: https://berlin.devsitetest.how/service-usage/docs/set-up-development-environment
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 # Set up Service Usage for a development environment
 

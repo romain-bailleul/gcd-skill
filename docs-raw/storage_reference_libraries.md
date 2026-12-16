@@ -89,7 +89,7 @@ If you are using [sbt](https://www.scala-sbt.org/), add
 the following to your dependencies:
 
 ```
-libraryDependencies += "com.google.cloud" % "google-cloud-storage" % "2.80.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-storage" % "2.81.0"
 ```
 
 If you're using Visual Studio Code or IntelliJ, you can add client libraries to your

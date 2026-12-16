@@ -1,7 +1,7 @@
 # Pub/Sub release notes
 
 Source: https://berlin.devsitetest.how/pubsub/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page contains production updates and feature announcements for the
 Pub/Sub service. For language-specific

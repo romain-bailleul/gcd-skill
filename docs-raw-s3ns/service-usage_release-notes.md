@@ -1,7 +1,7 @@
 # Service Usage release notes
 
 Source: https://documentation.s3ns.fr/service-usage/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page details updates to Service Usage. You can periodically
 check this page for announcements about new or updated features, bug fixes,

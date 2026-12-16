@@ -1,7 +1,7 @@
 # VPC Service Controls release notes
 
 Source: https://documentation.s3ns.fr/vpc-service-controls/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page documents production updates to VPC Service Controls. You can
 periodically check this page for announcements about new or updated features,

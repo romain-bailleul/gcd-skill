@@ -1,7 +1,7 @@
 # Create and query a database in the Google Cloud Dedicated console
 
 Source: https://berlin.devsitetest.how/spanner/docs/create-query-database-console
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This quickstart is for developers and database administrators new to
 Spanner. In the Google Cloud Dedicated console, you provision an instance and create

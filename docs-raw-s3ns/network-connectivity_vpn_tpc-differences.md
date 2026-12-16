@@ -1,7 +1,7 @@
 # Cloud VPN in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/network-connectivity/docs/vpn/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud VPN provides secure communication between private networks in
 Cloud de Confiance. You can use it to connect a peer network to your

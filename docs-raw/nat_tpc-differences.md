@@ -1,7 +1,7 @@
 # Cloud NAT in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/nat/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud NAT provides network address translation (NAT) for outbound traffic
 to the internet, Virtual Private Cloud (VPC) networks, on-premises networks,

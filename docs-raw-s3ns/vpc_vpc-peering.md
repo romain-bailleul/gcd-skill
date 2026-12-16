@@ -1,7 +1,7 @@
 # VPC Network Peering
 
 Source: https://documentation.s3ns.fr/vpc/docs/vpc-peering
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud de Confiance by S3NS VPC Network Peering connects two Virtual Private Cloud (VPC)
 networks so that resources in each network can communicate with each other.

@@ -1,7 +1,7 @@
 # Network Service Tiers in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/network-tiers/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Network Service Tiers lets you optimize connectivity between systems on the
 internet and your Google Cloud Dedicated in Germany instances.

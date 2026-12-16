@@ -1,7 +1,7 @@
 # Databases
 
 Source: https://documentation.s3ns.fr/docs/databases
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 ### Non-relational databases
 

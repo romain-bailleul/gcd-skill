@@ -1,7 +1,7 @@
 # Container-Optimized OS release notes
 
 Source: https://berlin.devsitetest.how/container-optimized-os/docs/release-notes
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 The following table provides a summary of Container-Optimized OS releases available on
 Compute Engine:
@@ -10,7 +10,8 @@ Compute Engine:
 
 | OS version | Image project | x86 image family | Arm image family | Built by | End of support | Release notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| COS 138 DEV | `cos-cloud` | `cos-dev` | `cos-arm64-dev` | Google | To Be Defined | [dev](/container-optimized-os/docs/release-notes/dev) |
+| COS 139 DEV | `cos-cloud` | `cos-dev` | `cos-arm64-dev` | Google | To Be Defined | [dev](/container-optimized-os/docs/release-notes/dev) |
+| COS 138 BETA | `cos-cloud` | `cos-beta` | `cos-arm64-beta` | Google | To Be Defined | [milestone 138](/container-optimized-os/docs/release-notes/m138) |
 | COS 133 LTS | `cos-cloud` | `cos-133-lts` | `cos-arm64-133-lts` | Google | Nov 2028 | [milestone 133](/container-optimized-os/docs/release-notes/m133) |
 | COS 129 LTS | `cos-cloud` | `cos-129-lts` | `cos-arm64-129-lts` | Google | July 2028 | [milestone 129](/container-optimized-os/docs/release-notes/m129) |
 | COS 125 LTS | `cos-cloud` | `cos-125-lts` | `cos-arm64-125-lts` | Google | Feb 2028 | [milestone 125](/container-optimized-os/docs/release-notes/m125) |

@@ -1,7 +1,7 @@
 # Quickstart: Create a cluster and deploy a workload
 
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs/quickstarts/create-cluster
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 # Create a cluster and deploy a workload in the Cloud de Confiance console
 

@@ -1,7 +1,7 @@
 # Introduction to AI/ML workloads on GKE
 
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/machine-learning
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page provides a conceptual overview of Google Kubernetes Engine (GKE) for
 AI/ML workloads. GKE is a Google-managed implementation of the

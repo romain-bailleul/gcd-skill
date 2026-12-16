@@ -1,7 +1,7 @@
 # Release notes
 
 Source: https://berlin.devsitetest.how/network-connectivity/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page contains release notes for the following Network Connectivity
 products:

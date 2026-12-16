@@ -1,7 +1,7 @@
 # Quota dimensions
 
 Source: https://documentation.s3ns.fr/docs/quotas/configure-dimensions
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 Cloud Quotas dimensions represent different ways of measuring resource
 usage in Cloud de Confiance by S3NS. Dimensions are typically a region, zone, Cloud de Confiance by S3NS

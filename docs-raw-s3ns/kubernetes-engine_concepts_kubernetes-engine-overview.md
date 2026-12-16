@@ -1,7 +1,7 @@
 # GKE overview
 
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/kubernetes-engine-overview
-Last updated: 2026-12-04
+Last updated: 2026-12-10
 
 This page provides an overview of Google Kubernetes Engine (GKE). GKE
 is a managed implementation of the [Kubernetes](https://kubernetes.io) open

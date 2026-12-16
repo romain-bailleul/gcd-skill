@@ -1,7 +1,7 @@
 # Shared VPC
 
 Source: https://berlin.devsitetest.how/vpc/docs/shared-vpc
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page provides an overview of Shared VPC in Google Cloud Dedicated in Germany.
 Shared VPC allows an

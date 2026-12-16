@@ -1,7 +1,7 @@
 # Workload Identity Federation
 
 Source: https://documentation.s3ns.fr/iam/docs/workload-identity-federation
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 Workload Identity Federation lets you grant on-premises or multicloud workloads
 access to Cloud de Confiance by S3NS resources by using federated identities instead of

@@ -1,7 +1,7 @@
 # Cloud Quotas release notes
 
 Source: https://berlin.devsitetest.how/docs/quotas/release-notes
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 This document lists production updates to Cloud Quotas.
 Check this document for announcements about new or updated features, bug fixes,

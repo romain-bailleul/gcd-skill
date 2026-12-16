@@ -1,7 +1,7 @@
 # Troubleshoot query performance regressions
 
 Source: https://berlin.devsitetest.how/spanner/docs/troubleshooting-query-performance-regressions
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page explains how to detect changes in query execution speed, inspect
 query execution plans, and specify a different index for future queries if

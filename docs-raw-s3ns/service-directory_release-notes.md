@@ -1,7 +1,7 @@
 # Service Directory release notes
 
 Source: https://documentation.s3ns.fr/service-directory/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page contains release notes for features and updates to Service Directory.
 

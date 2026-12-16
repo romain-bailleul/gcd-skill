@@ -1,7 +1,7 @@
 # Cloud Quotas documentation
 
 Source: https://berlin.devsitetest.how/docs/quotas
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 [Read product documentation](https://berlin.devsitetest.how/docs/quotas/overview)
 

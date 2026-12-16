@@ -1,7 +1,7 @@
 # Monitoring release notes
 
 Source: https://berlin.devsitetest.how/monitoring/docs/release-notes
-Last updated: 2026-12-04
+Last updated: 2026-12-10
 
 This page documents production updates to Monitoring. You can
 periodically check this page for announcements about new or updated features,

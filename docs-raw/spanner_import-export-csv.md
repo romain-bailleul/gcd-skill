@@ -1,7 +1,7 @@
 # Import and export data in CSV format
 
 Source: https://berlin.devsitetest.how/spanner/docs/import-export-csv
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes how to export data from Spanner to CSV files or
 import data from CSV files into Spanner GoogleSQL-dialect databases or

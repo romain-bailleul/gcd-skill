@@ -1,7 +1,7 @@
 # Cloud Interconnect in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/network-connectivity/docs/interconnect/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Interconnect provides low-latency, high-availability connections that
 enable you to reliably transfer data between your Virtual Private Cloud (VPC)

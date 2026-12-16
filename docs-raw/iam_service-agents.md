@@ -1,7 +1,7 @@
 # Service agents
 
 Source: https://berlin.devsitetest.how/iam/docs/service-agents
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 Some Google Cloud Dedicated in Germany services have [*service agents*](/iam/docs/service-account-types#service-agents) that allow
 the service to access your resources. If an API requires a service agent, then

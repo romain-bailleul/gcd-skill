@@ -1,7 +1,7 @@
 # Data transfer options
 
 Source: https://documentation.s3ns.fr/storage-transfer/docs/transfer-options
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud de Confiance by S3NS offers multiple solutions for transferring your data to or from
 Cloud Storage, or between file systems.

@@ -1,7 +1,7 @@
 # Try BigQuery using the sandbox
 
 Source: https://documentation.s3ns.fr/bigquery/docs/quickstarts/query-public-dataset-console
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 The BigQuery sandbox lets you explore limited BigQuery capabilities
 at no cost to confirm whether BigQuery fits your needs. The
@@ -98,9 +98,9 @@ launched in September 2013.
 
 - In the Cloud de Confiance console, go to **BigQuery Studio**. [Go to BigQuery Studio](https://console.cloud.s3nscloud.fr/bigquery)
 
-- In the left pane, click database **Data Explorer**: If you don't see the left pane, click last_page **Expand left pane** to open the pane.
+- In the left pane, click explore **Explorer**: If you don't see the left pane, click last_page **Expand left pane** to open the pane.
 
-- In the **Data** pane, click **addAdd data**.
+- In the **Explorer** pane, click **addAdd data**.
 
 - On the **Add data** page, click **Public Datasets**.
 

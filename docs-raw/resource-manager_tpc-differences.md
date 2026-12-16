@@ -1,7 +1,7 @@
 # Resource Manager in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/resource-manager/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Resource Manager provides a hierarchical way to organize Google Cloud Dedicated in Germany
 resources, such as projects, folders, and organizations. Resource Manager

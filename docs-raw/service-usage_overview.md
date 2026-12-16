@@ -1,7 +1,7 @@
 # Service Usage overview
 
 Source: https://berlin.devsitetest.how/service-usage/docs/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Service Usage is an infrastructure service of Google Cloud Dedicated in Germany that lets
 you list and manage APIs and services in your Google Cloud Dedicated projects.

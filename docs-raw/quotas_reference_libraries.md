@@ -1,7 +1,7 @@
 # Cloud Quotas client libraries
 
 Source: https://berlin.devsitetest.how/docs/quotas/reference/libraries
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 This page shows how to get started with the Cloud Client Libraries for the
 Cloud Quotas API. Client libraries make it easier to access
@@ -77,7 +77,7 @@ If you are using [sbt](https://www.scala-sbt.org/), add
 the following to your dependencies:
 
 ```
-libraryDependencies += "com.google.cloud" % "google-cloud-cloudquotas" % "0.72.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-cloudquotas" % "0.73.0"
 ```
 
 For more information, see [Setting Up a Java Development Environment](/java/docs/setup).

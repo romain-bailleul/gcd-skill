@@ -1,7 +1,7 @@
 # Cloud KMS in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/kms/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Key Management Service (Cloud KMS) lets you create and manage cryptographic keys for use
 in compatible Cloud de Confiance services and in your own applications.

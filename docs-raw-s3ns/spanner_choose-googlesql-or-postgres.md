@@ -1,7 +1,7 @@
 # Choosing the Right Dialect for Your Spanner Database
 
 Source: https://documentation.s3ns.fr/spanner/docs/choose-googlesql-or-postgres
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 When creating a Spanner database, you can choose between two SQL
 dialects: GoogleSQL and PostgreSQL. Both dialects offer

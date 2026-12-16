@@ -1,7 +1,7 @@
 # Storage Transfer Service
 
 Source: https://berlin.devsitetest.how/storage-transfer/docs/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Storage Transfer Service enables seamless data movement across object and file
 storage systems, including:

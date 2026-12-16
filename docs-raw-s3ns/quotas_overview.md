@@ -1,7 +1,7 @@
 # Cloud Quotas overview
 
 Source: https://documentation.s3ns.fr/docs/quotas/overview
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 Cloud de Confiance by S3NS uses quotas to help maintain fairness and reduce
 spikes in resource use and availability. A quota restricts how much of a

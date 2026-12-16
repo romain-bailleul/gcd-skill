@@ -1,7 +1,7 @@
 # Cloud Load Balancing in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/load-balancing/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Load Balancing offers a comprehensive portfolio of
 application and network load balancers that let you distribute user traffic

@@ -1,7 +1,7 @@
 # VPC Service Controls documentation
 
 Source: https://documentation.s3ns.fr/vpc-service-controls/docs
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Read product documentation](https://documentation.s3ns.fr/vpc-service-controls/docs/overview)
 

@@ -1,7 +1,7 @@
 # Organization Policy in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/organization-policy/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The Organization Policy Service gives you centralized and programmatic control over your
 organization's cloud resources. As the organization policy administrator, you

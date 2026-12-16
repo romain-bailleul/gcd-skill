@@ -1,7 +1,7 @@
 # Authenticate with client libraries
 
 Source: https://berlin.devsitetest.how/docs/authentication/client-libraries
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 This page describes how you can use client libraries to access Google APIs.
 

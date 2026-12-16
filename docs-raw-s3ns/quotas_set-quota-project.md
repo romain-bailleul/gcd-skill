@@ -1,7 +1,7 @@
 # Set the quota project
 
 Source: https://documentation.s3ns.fr/docs/quotas/set-quota-project
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 This document describes how to set a quota project for your
 [client-based APIs.](/docs/quotas/quota-project#project-client-based)

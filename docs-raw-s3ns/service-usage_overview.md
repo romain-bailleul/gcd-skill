@@ -1,7 +1,7 @@
 # Service Usage overview
 
 Source: https://documentation.s3ns.fr/service-usage/docs/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Service Usage is an infrastructure service of Cloud de Confiance by S3NS that lets
 you list and manage APIs and services in your Cloud de Confiance projects.

@@ -1,7 +1,7 @@
 # Cloud Router in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/network-connectivity/docs/router/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Cloud Router is a distributed and fully managed offering that provides Border
 Gateway Protocol (BGP) speaker and responder capabilities. Cloud Router

@@ -1,7 +1,7 @@
 # Cloud Monitoring documentation
 
 Source: https://berlin.devsitetest.how/monitoring/docs
-Last updated: 2026-12-04
+Last updated: 2026-12-10
 
 [Read product documentation](https://berlin.devsitetest.how/monitoring/docs/monitoring-overview)
 

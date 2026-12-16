@@ -1,7 +1,7 @@
 # Logging in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/logging/docs/tpc-differences
-Last updated: 2026-12-04
+Last updated: 2026-12-10
 
 Cloud Logging is a real-time log-management system with storage, search,
 and analysis. Cloud Logging automatically collects log data from

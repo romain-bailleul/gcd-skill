@@ -1,7 +1,7 @@
 # Cloud Key Management Service documentation
 
 Source: https://documentation.s3ns.fr/kms/docs
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Read product documentation](https://documentation.s3ns.fr/kms/docs/key-management-service)
 

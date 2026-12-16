@@ -1,7 +1,7 @@
 # Cloud Router documentation
 
 Source: https://berlin.devsitetest.how/network-connectivity/docs/router
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Read product documentation](https://berlin.devsitetest.how/network-connectivity/docs/router/concepts/overview)
 

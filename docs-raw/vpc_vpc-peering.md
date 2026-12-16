@@ -1,7 +1,7 @@
 # VPC Network Peering
 
 Source: https://berlin.devsitetest.how/vpc/docs/vpc-peering
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Google Cloud Dedicated in Germany VPC Network Peering connects two Virtual Private Cloud (VPC)
 networks so that resources in each network can communicate with each other.

@@ -1,7 +1,7 @@
 # Shared VPC
 
 Source: https://documentation.s3ns.fr/vpc/docs/shared-vpc
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page provides an overview of Shared VPC in Cloud de Confiance by S3NS.
 Shared VPC allows an

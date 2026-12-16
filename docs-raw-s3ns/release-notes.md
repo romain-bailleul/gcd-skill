@@ -1,7 +1,7 @@
 # Google Cloud release notes
 
 Source: https://documentation.s3ns.fr/release-notes
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 The following release notes cover the most recent changes over the last 60 days.
 For a comprehensive list of product-specific release notes, see the
@@ -17,6 +17,16 @@ To get the latest product updates delivered to you, add the URL of this page to 
 [feed URL](https://documentation.s3ns.fr/feeds/gcp-release-notes.xml) directly.
 
 ## December 14, 2026
+
+**Google Kubernetes Engine**
+
+Feature
+
+The `reconcileConnections` field on the ServiceAttachment custom resource is
+generally available in Standard and Autopilot clusters that run GKE version
+1.36.0-gke.2459000 or later. Use this field to control whether updates to the
+Private Service Connect consumer allow and reject lists apply to existing
+connections as well as new ones. For more information, see [ServiceAttachment fields](https://documentation.s3ns.fr/kubernetes-engine/docs/how-to/internal-load-balancing-across-vpc-net#fields).
 
 **Virtual Private Cloud**
 

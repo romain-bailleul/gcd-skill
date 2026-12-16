@@ -1,7 +1,7 @@
 # Managed Service for Apache Spark documentation
 
 Source: https://berlin.devsitetest.how/managed-spark/docs
-Last updated: 2026-12-13
+Last updated: 2026-12-15
 
 [Read product documentation](https://berlin.devsitetest.how/managed-spark/docs/overview/key-concepts)
 

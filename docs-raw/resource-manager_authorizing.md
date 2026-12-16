@@ -1,7 +1,7 @@
 # Authorize requests
 
 Source: https://berlin.devsitetest.how/resource-manager/docs/authorizing
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 When your application requests private data, the request must be authorized by an authenticated user who has access to that data.
 

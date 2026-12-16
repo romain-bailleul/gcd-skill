@@ -1,7 +1,7 @@
 # Tune query performance
 
 Source: https://documentation.s3ns.fr/spanner/docs/query-tuning
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes techniques for tuning Spanner query
 performance. Before you begin tuning your queries, review the following pages,

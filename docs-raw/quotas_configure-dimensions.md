@@ -1,7 +1,7 @@
 # Quota dimensions
 
 Source: https://berlin.devsitetest.how/docs/quotas/configure-dimensions
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 Cloud Quotas dimensions represent different ways of measuring resource
 usage in Google Cloud Dedicated in Germany. Dimensions are typically a region, zone, Google Cloud Dedicated in Germany

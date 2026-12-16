@@ -1,7 +1,7 @@
 # Organization Policy overview
 
 Source: https://berlin.devsitetest.how/organization-policy/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The Organization Policy Service gives you centralized and programmatic control over your
 organization's Google Cloud Dedicated resources. As the

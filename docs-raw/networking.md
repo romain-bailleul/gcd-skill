@@ -1,7 +1,7 @@
 # Networking technologies
 
 Source: https://berlin.devsitetest.how/docs/networking
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 ### Connectivity
 

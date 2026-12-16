@@ -1,7 +1,7 @@
 # Manage access to projects, folders, and organizations
 
 Source: https://documentation.s3ns.fr/iam/docs/granting-changing-revoking-access
-Last updated: 2026-12-11
+Last updated: 2026-12-14
 
 This page describes how to grant, change, and revoke access to projects,
 folders, and organizations. When you grant access to projects, folders, and

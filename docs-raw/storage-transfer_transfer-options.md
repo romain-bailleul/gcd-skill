@@ -1,7 +1,7 @@
 # Data transfer options
 
 Source: https://berlin.devsitetest.how/storage-transfer/docs/transfer-options
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Google Cloud Dedicated in Germany offers multiple solutions for transferring your data to or from
 Cloud Storage, or between file systems.

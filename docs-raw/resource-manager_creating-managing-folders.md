@@ -1,7 +1,7 @@
 # Create folders
 
 Source: https://berlin.devsitetest.how/resource-manager/docs/creating-managing-folders
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Google Cloud Dedicated in Germany folders let you group and organize projects in a
 resource hierarchy. You can use folders to delegate administrative duties,

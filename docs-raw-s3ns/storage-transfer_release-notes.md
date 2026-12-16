@@ -1,7 +1,7 @@
 # Storage Transfer Service release notes
 
 Source: https://documentation.s3ns.fr/storage-transfer/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page documents production updates to Storage Transfer Service. We recommend
 that Storage Transfer Service developers periodically check this list for any

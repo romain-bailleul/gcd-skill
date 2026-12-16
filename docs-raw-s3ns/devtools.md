@@ -1,7 +1,7 @@
 # Cloud de Confiance SDK, languages, frameworks, and tools
 
 Source: https://documentation.s3ns.fr/docs/devtools
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 ### Google Cloud SDK, client libraries, and languages
 

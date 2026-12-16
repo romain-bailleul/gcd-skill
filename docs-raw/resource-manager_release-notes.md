@@ -1,7 +1,7 @@
 # Resource Manager release notes
 
 Source: https://berlin.devsitetest.how/resource-manager/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page documents production updates to Resource Manager. You can
 periodically check this page for announcements about new or updated features,

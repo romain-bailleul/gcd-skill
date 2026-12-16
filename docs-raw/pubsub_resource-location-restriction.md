@@ -1,7 +1,7 @@
 # Configure message storage policies
 
 Source: https://berlin.devsitetest.how/pubsub/docs/resource-location-restriction
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 If you publish messages to the [global Pub/Sub endpoint](/pubsub/docs/reference/service_apis_overview#pubsub_endpoints),
 Pub/Sub automatically stores the messages in the nearest

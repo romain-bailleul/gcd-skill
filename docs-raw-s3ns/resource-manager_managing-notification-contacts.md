@@ -1,7 +1,7 @@
 # Essential Contacts overview
 
 Source: https://documentation.s3ns.fr/resource-manager/docs/managing-notification-contacts
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 You can use Essential Contacts to establish a custom directory of
 contacts to address critical Cloud de Confiance by S3NS notifications to the appropriate teams

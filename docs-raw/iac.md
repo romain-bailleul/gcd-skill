@@ -1,7 +1,7 @@
 # Infrastructure as code
 
 Source: https://berlin.devsitetest.how/docs/iac
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 ### Provision, deploy, and manage infrastructure
 

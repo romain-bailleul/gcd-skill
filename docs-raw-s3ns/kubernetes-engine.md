@@ -1,7 +1,7 @@
 # Google Kubernetes Engine documentation
 
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Read product documentation](https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/kubernetes-engine-overview)
 

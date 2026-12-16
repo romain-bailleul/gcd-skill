@@ -1,7 +1,7 @@
 # Create and manage foreign key relationships
 
 Source: https://berlin.devsitetest.how/spanner/docs/foreign-keys/how-to
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page describes how to manage foreign key relationships in your database.
 

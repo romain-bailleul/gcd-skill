@@ -1,7 +1,7 @@
 # List services
 
 Source: https://documentation.s3ns.fr/service-usage/docs/list-services
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document describes how to list the APIs and services that are enabled or
 available in a Cloud de Confiance project, folder, or organization.

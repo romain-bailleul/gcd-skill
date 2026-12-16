@@ -1,7 +1,7 @@
 # Quota permissions
 
 Source: https://berlin.devsitetest.how/docs/quotas/permissions
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 The predefined
 [Identity and Access Management (IAM)](/iam/docs/overview)

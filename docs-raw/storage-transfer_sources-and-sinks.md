@@ -1,7 +1,7 @@
 # Sources and sinks
 
 Source: https://berlin.devsitetest.how/storage-transfer/docs/sources-and-sinks
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Storage Transfer Service supports transfers across Cloud Storage, S3-compatible
 object stores, and on-premises or cloud file systems. The following table

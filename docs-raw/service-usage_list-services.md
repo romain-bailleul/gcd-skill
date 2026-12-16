@@ -1,7 +1,7 @@
 # List services
 
 Source: https://berlin.devsitetest.how/service-usage/docs/list-services
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This document describes how to list the APIs and services that are enabled or
 available in a Google Cloud Dedicated project, folder, or organization.

@@ -1,7 +1,7 @@
 # Implement common use cases
 
 Source: https://berlin.devsitetest.how/docs/quotas/implement-common-use-cases
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 This document describes how to implement common use cases using the
 Cloud Quotas API.
@@ -152,11 +152,11 @@ PATCH projects/PROJECT_NUMBER/locations/global/quotaPreferences/compute_googleap
 
 Replace the following:
 
-  - `PROJECT_NUMBER`: The unique identifier for your project.
+  - `PROJECT_NUMBER`: the unique identifier for your project.
 
-  - `JUSTIFICATION`: An optional string that explains your request.
+  - `JUSTIFICATION`: an optional string that explains your request.
 
-  - `EMAIL`: An email address that can be used as a contact, in case Google Cloud Dedicated in Germany needs more information before additional quota can be granted.
+  - `EMAIL`: an email address that can be used as a contact, in case Google Cloud Dedicated in Germany needs more information before additional quota can be granted.
 
 - Call `GetQuotaPreference` to check the status of the quota preference change:
 
@@ -249,11 +249,11 @@ POST projects/PROJECT_NUMBER/locations/global/quotaPreferences?quotaPreferenceId
 
 Replace the following:
 
-  - `PROJECT_NUMBER`: The unique identifier for your project.
+  - `PROJECT_NUMBER`: the unique identifier for your project.
 
-  - `JUSTIFICATION`: An optional string that explains your request.
+  - `JUSTIFICATION`: an optional string that explains your request.
 
-  - `EMAIL`: An email address that can be used as a contact, in case Google Cloud Dedicated in Germany needs more information before additional quota can be granted.
+  - `EMAIL`: an email address that can be used as a contact, in case Google Cloud Dedicated in Germany needs more information before additional quota can be granted.
 
 - Confirm the new quota value with a `GetQuotaInfo` call that defines the quota ID as `V2-TPUS-per-project-region`.
 
@@ -299,11 +299,11 @@ language.
 GET projects/PROJECT_NUMBER1/locations/global/quotaPreferences
 ```
 
-PROJECT_NUMBER1 is the project number for the source project. The response contains all quota preferences for the source project.
+`PROJECT_NUMBER1` is the project number for the source project. The response contains all quota preferences for the source project.
 
 - For each quota preference in the response, call `UpdateQuotaPreference` and define the following fields:
 
-  - `name` - The updated name field is taken from the response, and the source project number (PROJECT_NUMBER1) is replaced with the destination project number (PROJECT_NUMBER2).
+  - `name` - The updated name field is taken from the response, and the source project number (`PROJECT_NUMBER1`) is replaced with the destination project number (`PROJECT_NUMBER2`).
 
   - `service`, `quotaId`, `preferredValue`, `dimensions` - These fields can be taken directly from the response as is.
 
@@ -452,11 +452,11 @@ POST projects/PROJECT_NUMBER/locations/global/quotaPreferences?quotaPreferenceId
 
 Replace the following:
 
-- `PROJECT_NUMBER`: The unique identifier for your project.
+- `PROJECT_NUMBER`: the unique identifier for your project.
 
-- `JUSTIFICATION`: An optional string that explains your request.
+- `JUSTIFICATION`: an optional string that explains your request.
 
-- `EMAIL`: An email address that can be used as a contact, in case Google Cloud Dedicated in Germany needs more information before additional quota can be granted.
+- `EMAIL`: an email address that can be used as a contact, in case Google Cloud Dedicated in Germany needs more information before additional quota can be granted.
 
 For more information, see also the descriptions of
 [Dimension precedence](/docs/quotas/configure-dimensions#dimension_precedence) and
@@ -568,11 +568,11 @@ POST projects/PROJECT_NUMBER/locations/global/quotaPreferences?quotaPreferenceId
 
 Replace the following:
 
-- `PROJECT_NUMBER`: The unique identifier for your project.
+- `PROJECT_NUMBER`: the unique identifier for your project.
 
-- `JUSTIFICATION`: An optional string that explains your request.
+- `JUSTIFICATION`: an optional string that explains your request.
 
-- `EMAIL`: An email address that can be used as a contact, in case Google Cloud Dedicated in Germany needs more information before additional quota can be granted.
+- `EMAIL`: an email address that can be used as a contact, in case Google Cloud Dedicated in Germany needs more information before additional quota can be granted.
 
 ## Update a quota preference for a service specific dimension
 

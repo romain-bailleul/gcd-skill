@@ -1,7 +1,7 @@
 # Network Service Tiers in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/network-tiers/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Network Service Tiers lets you optimize connectivity between systems on the
 internet and your Cloud de Confiance by S3NS instances.

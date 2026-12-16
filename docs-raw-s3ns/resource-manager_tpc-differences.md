@@ -1,7 +1,7 @@
 # Resource Manager in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/resource-manager/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Resource Manager provides a hierarchical way to organize Cloud de Confiance by S3NS
 resources, such as projects, folders, and organizations. Resource Manager

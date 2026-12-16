@@ -1,7 +1,7 @@
 # Cloud SQL documentation
 
 Source: https://documentation.s3ns.fr/sql/docs
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 [Read product documentation](https://documentation.s3ns.fr/sql/docs/introduction)
 

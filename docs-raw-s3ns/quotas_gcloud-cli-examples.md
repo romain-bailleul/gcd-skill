@@ -1,7 +1,7 @@
 # Manage quotas using the gcloud CLI
 
 Source: https://documentation.s3ns.fr/docs/quotas/gcloud-cli-examples
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 The following sections contain example
 [`gcloud quotas info`](/sdk/gcloud/reference/quotas/info)
@@ -80,7 +80,7 @@ Replace the following:
 
   - `PROJECT_ID_OR_NUMBER`: the project ID or project number. To find your project ID using the Cloud de Confiance console, navigate to the Resource Manager page: [Go to Resource Manager](https://console.cloud.s3nscloud.fr/cloud-resource-manager)
 
-  - `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're finding the quota ID for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
+  - `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're finding the quota ID for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, then this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
 
 - The output from the `gcloud quotas info list` command contains text similar to the following sample:
 
@@ -145,7 +145,7 @@ Replace the following:
 
 - `PROJECT_ID_OR_NUMBER`: the project ID or project number.
 
-- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're viewing quota info for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
+- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're viewing quota info for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, then this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
 
 ### View quota information for an organization
 
@@ -162,7 +162,7 @@ Replace the following:
 
 - `ORGANIZATION_ID`: the ID of your organization.
 
-- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're viewing quota info for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
+- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're viewing quota info for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, then this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
 
 ## Example gcloud quota preferences commands
 
@@ -185,9 +185,9 @@ gcloud quotas preferences list --project=PROJECT_ID_OR_NUMBER \
 
 Replace the following:
 
-- `PROJECT_ID_OR_NUMBER` : the project ID or project number.
+- `PROJECT_ID_OR_NUMBER`: the project ID or project number.
 
-- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're checking quota preferences for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
+- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're checking quota preferences for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, then this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
 
 ### Check for existing preferences with pending quota adjustments
 
@@ -201,9 +201,9 @@ gcloud quotas preferences list --project=PROJECT_ID_OR_NUMBER --reconciling-only
 
 Replace the following:
 
-- `PROJECT_ID_OR_NUMBER` : the project ID or project number.
+- `PROJECT_ID_OR_NUMBER`: the project ID or project number.
 
-- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're checking quota preferences for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
+- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're checking quota preferences for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, then this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
 
 ### Request a quota increase adjustment when a quota preference hasn't been set yet
 
@@ -234,13 +234,21 @@ Replace the following:
 
 - `PREFERRED_VALUE`: the preferred quota value.
 
-- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're requesting a quota adjustment for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
+- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're requesting a quota adjustment for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, then this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
 
 - `EMAIL`: an email address that can be used as a contact, in case Cloud de Confiance by S3NS needs more information before additional quota can be granted.
 
 - `JUSTIFICATION`: an optional string that explains your request.
 
-- `PREFERENCE_ID`: an optional preference ID; if you don't specify a preference ID, the API generates a Universally Unique Identifier (UUID) for you.
+- `PREFERENCE_ID`: an optional preference ID; if you omit `--preference-id`, then the API generates a unique identifier for you. If you specify a custom ID, then it must meet the following requirements:
+
+  - It must be unique within the project, folder, or organization where you create it.
+
+  - It must use ASCII letters, digits, underscores, or dashes—for example, `cpus_us-east1`.
+
+  - It must result in a resource name (such as `projects/12345/locations/global/quotaPreferences/cpus_us-east1`) of 200 characters or fewer.
+
+The API treats preference IDs as case sensitive, and you can't change an ID after you create the quota preference.
 
 The output looks similar to the following:
 
@@ -279,7 +287,7 @@ gcloud quotas preferences update PREFERENCE_ID --preferred-value=PREFERRED_VALUE
 
 Replace the following:
 
-- `PREFERENCE_ID`: the preference ID, which is required as the first argument when using the `gcloud quotas preferences update` command.
+- `PREFERENCE_ID`: the preference ID, which is required as the first argument when using the `gcloud quotas preferences update` command. Specify the custom identifier that you created or the API-generated unique identifier (the last segment of the `name` field).
 
 - `PREFERRED_VALUE`: the preferred quota value.
 
@@ -289,7 +297,7 @@ Replace the following:
 
 - `PROJECT_ID_OR_NUMBER`: the project ID or project number.
 
-- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're requesting a quota adjustment for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
+- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're requesting a quota adjustment for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, then this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
 
 - `EMAIL`: an email address that can be used as a contact, in case Cloud de Confiance by S3NS needs more information before additional quota can be granted.
 
@@ -308,11 +316,11 @@ gcloud quotas preferences describe PREFERENCE_ID \
 
 Replace the following:
 
-- `PREFERENCE_ID`: the preference ID, which is required as the first argument when using the `gcloud quotas preferences describe` command.
+- `PREFERENCE_ID`: the preference ID, which is required as the first argument when using the `gcloud quotas preferences describe` command. Specify the custom identifier that you created or the API-generated unique identifier (the last segment of the `name` field).
 
 - `PROJECT_ID_OR_NUMBER`: the project ID or project number.
 
-- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're viewing the quota preference for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
+- `BILLING_PROJECT_ID_OR_NUMBER`: the ID or project number of the project whose Cloud Quotas API quota you want to use for executing this command. This can be different from the project containing the service that you're viewing the quota preference for. If you already [set the billing project](/sdk/gcloud/reference#--billing-project) when setting up the gcloud CLI, then this flag is optional. Otherwise, omitting it might cause a [permission denied error](/docs/quotas/troubleshoot#gcloud_cli_errors). For more information, see [Set the quota project](/docs/quotas/set-quota-project#set-project-programmatically).
 
 The output would contain data specific to your configuration and look similar
 to the following example output:

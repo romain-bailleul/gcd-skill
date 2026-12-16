@@ -1,7 +1,7 @@
 # Secret Manager release notes
 
 Source: https://berlin.devsitetest.how/secret-manager/docs/release-notes
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page documents production updates to Secret Manager. Check this page for
 announcements about new or updated features, bug fixes, known issues, and

@@ -1,7 +1,7 @@
 # Create projects
 
 Source: https://documentation.s3ns.fr/resource-manager/docs/creating-managing-projects
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Projects are the fundamental operating unit in the Cloud de Confiance by S3NS
 resource hierarchy and let you organize, isolate, and control your cloud

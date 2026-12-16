@@ -1,7 +1,7 @@
 # VPC Service Controls in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/vpc-service-controls/docs/tpc-differences
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 VPC Service Controls secures Google Cloud Dedicated services and resources by
 defining a security perimeter around your resources. VPC Service Controls

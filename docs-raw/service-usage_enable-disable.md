@@ -1,7 +1,7 @@
 # Enable and disable services
 
 Source: https://berlin.devsitetest.how/service-usage/docs/enable-disable
-Last updated: 2026-12-03
+Last updated: 2026-12-11
 
 This page describes how to enable and disable services for a Google Cloud Dedicated project.
 You can use Service Usage to enable or disable any available
@@ -117,7 +117,7 @@ The
 
 command enables a service with the name specified for the current project.
 
-Before using any of the command data below,
+Before using any of the command data,
 make the following replacements:
 
 - `SERVICE`: the name of the service you want to enable.
@@ -334,7 +334,7 @@ The
 
 command disables a service with the name specified for the current project.
 
-Before using any of the command data below,
+Before using any of the command data,
 make the following replacements:
 
 - `SERVICE`: the name of the service you want to disable.

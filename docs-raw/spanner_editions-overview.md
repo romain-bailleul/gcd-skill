@@ -1,7 +1,7 @@
 # Spanner editions overview
 
 Source: https://berlin.devsitetest.how/spanner/docs/editions-overview
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 This page describes Spanner editions and its key features.
 

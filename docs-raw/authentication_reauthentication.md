@@ -1,7 +1,7 @@
 # Reauthentication
 
 Source: https://berlin.devsitetest.how/docs/authentication/reauthentication
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 This page describes some scenarios when you might need to authenticate again,
 even if you previously authenticated successfully.

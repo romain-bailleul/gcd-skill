@@ -1,7 +1,7 @@
 # Organization Policy overview
 
 Source: https://documentation.s3ns.fr/organization-policy/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 The Organization Policy Service gives you centralized and programmatic control over your
 organization's Cloud de Confiance resources. As the

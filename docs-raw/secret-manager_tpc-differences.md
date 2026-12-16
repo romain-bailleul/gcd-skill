@@ -1,7 +1,7 @@
 # Secret Manager in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/secret-manager/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Secret Manager is a secure and convenient storage system for API keys, passwords,
 certificates, and other sensitive data.

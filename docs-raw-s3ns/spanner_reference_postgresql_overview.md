@@ -1,7 +1,7 @@
 # The PostgreSQL language in Spanner
 
 Source: https://documentation.s3ns.fr/spanner/docs/reference/postgresql/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 This page summarizes PostgreSQL language support in Spanner.
 

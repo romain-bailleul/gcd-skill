@@ -1,7 +1,7 @@
 # Security
 
 Source: https://documentation.s3ns.fr/docs/security
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 ### Access management
 

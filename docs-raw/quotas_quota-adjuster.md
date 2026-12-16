@@ -1,7 +1,7 @@
 # Use the quota adjuster
 
 Source: https://berlin.devsitetest.how/docs/quotas/quota-adjuster
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 This document describes how to adjust
 quotas by using the quota adjuster system.

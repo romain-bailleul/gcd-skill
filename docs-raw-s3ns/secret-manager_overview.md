@@ -1,7 +1,7 @@
 # Secret Manager overview
 
 Source: https://documentation.s3ns.fr/secret-manager/docs/overview
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Secret Manager is a secrets and credential management service
 that lets you store and manage sensitive data such as API keys, usernames, passwords,

@@ -1,7 +1,7 @@
 # Set up quota alerts and monitoring
 
 Source: https://berlin.devsitetest.how/docs/quotas/monitor
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 You can set up usage alerts and monitoring for your quotas. The
 Cloud Quotas dashboard is integrated with
@@ -221,8 +221,8 @@ Replace the following:
 }
 ```
 
-In the APIs Explorer panel, you can click **Fullscreen**
-fullscreen to display an extra pane
+In the APIs Explorer panel, you can click fullscreen **Fullscreen**
+to display an extra pane
 containing code samples, JSON responses, and HTTP requests. For example, you
 can view the comparable `curl` command:
 

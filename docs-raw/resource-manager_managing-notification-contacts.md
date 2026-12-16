@@ -1,7 +1,7 @@
 # Essential Contacts overview
 
 Source: https://berlin.devsitetest.how/resource-manager/docs/managing-notification-contacts
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 You can use Essential Contacts to establish a custom directory of
 contacts to address critical Google Cloud Dedicated in Germany notifications to the appropriate teams

@@ -1,7 +1,7 @@
 # Quota project overview
 
 Source: https://documentation.s3ns.fr/docs/quotas/quota-project
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
 This document describes the *quota project* and how the quota project is
 determined. Make sure that your quota project is set correctly to help avoid
@@ -13,7 +13,7 @@ information, see [How to set the quota project](/docs/quotas/set-quota-project)
 .
 
 Note for gcloud CLI users: the *quota project* is sometimes referred
-to as the *billing project*. This is because the [`billing_project` flag](/sdk/gcloud/reference#--billing-project)
+to as the *billing project*. This is because the [`--billing-project` flag](/sdk/gcloud/reference#--billing-project)
 takes precedence over the [`billing/quota_project` property](/sdk/gcloud/reference/config/set#quota_project) in your
 gcloud CLI configuration.
 
@@ -108,4 +108,4 @@ checked for
 
   - For more information about gcloud CLI configurations, see the [`gcloud config`](/sdk/gcloud/reference/config) reference documentation
 
-  - For more information about the `--billing_project` flag, see the [Google Cloud SDK reference](/sdk/gcloud/reference#--billing-project)
+  - For more information about the `--billing-project` flag, see the [Google Cloud SDK reference](/sdk/gcloud/reference#--billing-project)

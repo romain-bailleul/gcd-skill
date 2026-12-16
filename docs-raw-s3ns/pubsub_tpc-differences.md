@@ -1,7 +1,7 @@
 # Pub/Sub in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/pubsub/docs/tpc-differences
-Last updated: 2026-12-03
+Last updated: 2026-12-10
 
 Pub/Sub is an asynchronous and scalable messaging service that
 decouples services that produce messages from services that process those
