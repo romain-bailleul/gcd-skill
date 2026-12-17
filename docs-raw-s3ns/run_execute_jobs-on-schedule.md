@@ -1,7 +1,7 @@
 # Execute jobs on a schedule
 
 Source: https://documentation.s3ns.fr/run/docs/execute/jobs-on-schedule
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 This page describes how to execute Cloud Run jobs on a schedule using
 crontab.
@@ -76,7 +76,7 @@ cd cloud-run-jobs-sched
 - Create a `Dockerfile` file and paste the following lines into it:
 
 ```
-FROM gcr.io/google.com/cloudsdktool/google-cloud-cli:536.0.1
+FROM gcr.io/google.com/cloudsdktool/google-cloud-cli:stable
 
 RUN apt-get update -y && \
 apt-get install -y python3-dev python3-pip python3-venv && \
@@ -129,9 +129,9 @@ if __name__ == "__main__":
 - Create a `requirements.txt` file and paste the following dependencies into it:
 
 ```
-Flask==3.0.3
-gunicorn==23.0.0
-Werkzeug==3.0.3
+Flask~=3.1.0
+gunicorn~=27.0.0
+Werkzeug~=3.1.0
 ```
 
 - Create a `cron` file in your directory and add a cron schedule to execute the job. For example:

@@ -1,7 +1,7 @@
 # Manage backups
 
 Source: https://documentation.s3ns.fr/bigtable/docs/managing-backups
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 Bigtable backups help you protect your tables against accidental data
 loss, corruption, or disaster scenarios. You can create, copy, restore, and
@@ -33,9 +33,9 @@ You can customize an automated backup policy in the following ways:
 
 - Select specific cluster locations where automated backup is enabled. This option is available only in Enterprise Plus edition. For more information, see the [Configure automated backup cluster locations](#automated-backup-cluster-locations) section of this document.
 
-The steps to [delete](#delete), [update](#modify),
-[copy](#copy-backup), and [restore](#restoring-backup) a backup are the same
-whether the backup is created manually or as a result of automated backup.
+In the following sections, the steps to restore, copy, update, and delete a
+backup are the same whether the backup is created manually or as a result of
+automated backup.
 
 You can extend the expiration date of a backup or backup copy. For more
 information, see [Modify a backup or backup copy](#modify).
@@ -46,7 +46,7 @@ If you plan to enable automated backup, consider the following factors:
 
 - If a table with automated backup enabled is deleted and subsequently undeleted, you need to re-enable automated backup on the recovered table.
 
-- Restoring an automated backup of a table doesn't automatically enable automated backup on the restored table. You need to manually enable automated backup.
+- Restoring an automated backup of a table doesn't automatically enable automated backup on the restored table. To enable automated backup on the restored table, configure an automated backup policy or enable automated backup during the restore operation. For more information, see the [Restore from a backup](#restoring-backup) section of this document.
 
 ### Enable automated backup
 
@@ -373,7 +373,8 @@ configure automated backup to create daily backups on clusters in specific
 locations.
 
 You can configure automated backup cluster locations when you create a table,
-enable automated backup, or update an automated backup policy.
+restore a table from a backup, enable automated backup, or
+update an automated backup policy.
 
 ### Console
 
@@ -563,7 +564,7 @@ Replace the following:
 
 The command accepts the following optional flag:
 
-  - `--async`: returns the operation ID to the terminal before the operation is complete. This is helpful if you want to [check the status](#status-backup) of the operation.
+  - `--async`: returns the operation ID to the terminal before the operation is complete. This is helpful if you want to check the [status of the operation](#status-backup).
 
 - View the list of backups to see if your backup has been created:
 
@@ -682,7 +683,7 @@ The command accepts the following optional flags:
 
   - `--hot-to-standard-time=HOT_TO_STANDARD_TIME`: the date and time when Bigtable converts the backup from a hot backup to a standard backup, formatted as a "Zulu" UTC timestamp (for example, `2024-08-02T15:01:23.045123456Z`) or as a relative duration (for example, `+P30D` for 30 days; see [`gcloud topic datetimes`](/sdk/gcloud/reference/topic/datetimes)). This value must be at least 24 hours after the backup creation time.
 
-  - `--async`: returns the operation ID to the terminal before the operation is complete. This is helpful if you want to [check the status](#status-backup) of the operation.
+  - `--async`: returns the operation ID to the terminal before the operation is complete. This is helpful if you want to check the [status of the operation](#status-backup).
 
 - View the list of backups to see if your backup has been created:
 
@@ -701,9 +702,16 @@ Replace the following:
 
 ## Restore from a backup
 
-A new table restored from a backup doesn't have automated backup enabled even if
-the source table did. If you want automated backup on the new table, you must
-enable it.
+By default, a table restored from a backup doesn't inherit deletion
+protection or the automated backup policy from the source table. During the
+restore operation, you can configure deletion protection and an automated backup
+policy on the new table, or enable them after the table is restored.
+
+If your organization enforces [custom organization policies](/bigtable/docs/custom-constraints)
+that require new tables to have deletion protection or automated backup enabled,
+you must configure those settings during the restore operation. For more
+information about how custom constraints interact with table restoration, see
+[Limitations when you restore a table](/bigtable/docs/custom-constraints#restore-table-limitations).
 
 The steps to restore from a backup are the same whether the backup is standard
 or hot. Bigtable restores a hot backup to production performance
@@ -716,17 +724,25 @@ If you need to do so, use the gcloud CLI instead.
 
 - In the Cloud de Confiance console, go to the Bigtable **Instances** page. [Open the instance list](https://console.cloud.s3nscloud.fr/bigtable/instances)
 
-- Click the instance that contains the backup you want to restore.
+- Click the instance that contains the backup that you want to restore.
 
 - In the left navigation pane, click **Backups**.
 
 - Click **Restore** for the backup that you want to restore.
 
-- Select the instance that you want to restore to. Instances that don't have enough storage for the new table are unavailable. If you don't have permission to create a table in an instance, the instance is unavailable. Mouse over the help icon for more information. If you restore from a backup that is protected by CMEK, the destination instance must be CMEK-protected as well. If you restore from a backup of a table with [microsecond timestamp granularity](/bigtable/docs/data-types#timestamp_granularity), the destination instance must be an Enterprise Plus instance. You are not able to restore to a different project using the Cloud de Confiance console. If you need to, use the gcloud CLI instead.
+- Select the instance that you want to restore to. Instances that don't have enough storage for the new table are unavailable. If you don't have permission to create a table in an instance, the instance is unavailable. If you restore from a backup that is protected by CMEK, the destination instance must be CMEK-protected as well. If you restore from a backup of a table with [microsecond timestamp granularity](/bigtable/docs/data-types#timestamp_granularity), the destination instance must be an Enterprise Plus instance.
 
-- Enter a unique ID for the table that will be created from the backup. You are not able to change this ID later.
+- Enter a unique ID for the table that is created from the backup. You can't change this ID later.
 
-- Click **Restore**. The console displays the **Tables** page filtered to show the new table. The console displays the restore status for each cluster. When the status column for all clusters shows **Ready** the table has been restored and replicated to all clusters in the instance.
+- Optional: To prevent the restored table from being deleted, select **Enable deletion protection**.
+
+- Optional: To enable daily automated backups on the restored table, select **Enable automated backup**.
+
+  - In the **Retention period** field, to specify a custom retention period, enter a value from 3 days up to 90 days.
+
+  - Enterprise Plus edition: in the **Select clusters to back up** field, to create daily backups only in specific clusters, select the cluster locations, and then click **Ok**.
+
+- Click **Restore**. The console displays the **Tables** page filtered to show the new table. The console displays the restore status for each cluster. When the status column for all clusters shows **Ready**, the table has been restored and replicated to all clusters in the instance.
 
 ### gcloud
 
@@ -749,7 +765,7 @@ Replace the following:
 
   - `CLUSTER_ID`: the permanent identifier for the cluster
 
-- View the list of tables in the destination instance, so you can choose an ID for the new table that is not already in use:
+- View the list of tables in the destination instance, so you can choose an ID for the new table that isn't already in use:
 
 ```
 gcloud bigtable instances tables list --instances=INSTANCE_ID_DESTINATION
@@ -784,7 +800,28 @@ The command accepts the following optional flags:
 
   - `--project=PROJECT_ID_DESTINATION`: the ID of the project where you want to restore to. If you don't specify this option, the backup is restored to a new table in the same instance where it was created.
 
-  - `--async`: returns the operation ID to the terminal before the operation is complete. This is helpful if you want to [check the status](#status-backup) of the operation.
+  - `--async`: returns the operation ID to the terminal before the operation is complete. This is helpful if you want to check the [status of the operation](#status-backup).
+
+  - `--deletion-protection`: enables deletion protection on the restored table. If omitted, defaults to disabled.
+
+  - `--enable-automated-backup`: enables the default automated backup policy (`retention_period=7d`, `frequency=1d`, and all clusters in the instance). Don't combine this flag with `--automated-backup-retention-period` or `--automated-backup-locations`.
+
+  - `--automated-backup-retention-period`: enables automated backup with a custom retention period from `3d` to `90 days` (for example, `15d`).
+
+  - `--automated-backup-locations`: in Enterprise Plus edition, specifies a comma-separated list of cluster locations (zones) where automated backups are created (for example, `us-central1-a,us-east1-b`). If you don't specify `--automated-backup-retention-period`, the retention period defaults to `7d`.
+
+For example, to restore a backup to a new table with deletion protection and a 15-day automated backup retention period enabled, run the following command:
+
+```
+gcloud bigtable instances tables restore \
+    --source=projects/PROJECT_ID_SOURCE/instances/INSTANCE_ID_SOURCE/clusters/CLUSTER_ID/backups/BACKUP_ID \
+    --async \
+    --destination=TABLE_ID_NEW \
+    --destination-instance=INSTANCE_ID_DESTINATION \
+    --project=PROJECT_ID_DESTINATION \
+    --deletion-protection \
+    --automated-backup-retention-period=15d
+```
 
 - View the list of tables to see if your table has been created:
 
@@ -794,7 +831,7 @@ gcloud bigtable instances tables list --instances=INSTANCE_ID_DESTINATION
 
 Replace `INSTANCE_ID_DESTINATION` with the permanent ID for the destination instance.
 
-- If the backup is not listed, check the [status of the operation](#status-backup).
+- If the table isn't listed, check the [status of the operation](#status-backup).
 
 ## Create a copy of a backup
 
@@ -901,7 +938,7 @@ Replace the following:
 
 The command accepts the following optional flag:
 
-  - `--async`: returns the operation ID to the terminal before the operation is complete. This is helpful if you want to [check the status](#status-backup) of the operation.
+  - `--async`: returns the operation ID to the terminal before the operation is complete. This is helpful if you want to check the [status of the operation](#status-backup).
 
 If a timeout message is returned, the backup might have been successful and the copy might have been created.
 

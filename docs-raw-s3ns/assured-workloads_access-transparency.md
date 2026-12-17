@@ -1,7 +1,7 @@
 # Access Transparency documentation
 
 Source: https://documentation.s3ns.fr/assured-workloads/access-transparency/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 [Read product documentation](https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/overview)
 

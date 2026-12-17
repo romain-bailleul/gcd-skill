@@ -1,7 +1,7 @@
 # Get an ID token
 
 Source: https://berlin.devsitetest.how/docs/authentication/get-id-token
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 This page describes some ways to acquire a Google-signed OpenID Connect (OIDC)
 ID token.

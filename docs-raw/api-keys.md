@@ -1,7 +1,7 @@
 # API Keys documentation
 
 Source: https://berlin.devsitetest.how/api-keys/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 [Read product documentation](https://berlin.devsitetest.how/api-keys/docs/overview)
 

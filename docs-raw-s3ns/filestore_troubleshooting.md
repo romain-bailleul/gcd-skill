@@ -1,10 +1,12 @@
 # Troubleshoot slow performance
 
 Source: https://documentation.s3ns.fr/filestore/docs/troubleshooting
-Last updated: 2026-12-10
+Last updated: 2026-12-16
 
-This page provides troubleshooting information to help address slow performance
-issues you might encounter while using Filestore.
+If your Filestore instances experience slow performance, you can
+troubleshoot and resolve common operational bottlenecks across your storage
+environment. This document helps you address issues such as client VM sizing,
+mount options, and capacity limits.
 
 ## Slow read or write performance
 

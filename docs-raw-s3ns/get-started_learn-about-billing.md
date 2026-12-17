@@ -1,11 +1,12 @@
 # Learn about Cloud Billing
 
 Source: https://documentation.s3ns.fr/docs/get-started/learn-about-billing
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 Cloud Billing is a collection of services and tools that helps you track,
 understand, pay for, and optimize your costs on Cloud de Confiance by S3NS and
-Google Maps Platform.
+Google Maps Platform. Projects in the Google Workspace Scaled Tier
+need a linked Cloud Billing account.
 
 - **Required for all services**: You must have an active Cloud Billing account linked to your Cloud de Confiance by S3NS projects to use any Cloud de Confiance by S3NS or Google Maps Platform service, including services within the [Free Tier](/free/docs/free-cloud-features#free-tier).
 
@@ -21,7 +22,7 @@ Google Maps Platform.
 
 - Google Payments profile: This is managed in the Google Payments Center and includes your payment methods (like credit cards or bank accounts), address, and tax information.
 
-- Cloud de Confiance by S3NS projects: Your resources (like virtual machines, storage, databases) are organized within projects. Each project must be linked to a Cloud Billing account to function. A single billing account can pay for many projects.
+- Cloud de Confiance by S3NS projects: Your resources (like virtual machines, storage, databases) are organized within projects. Each project must be linked to a Cloud Billing account to use Cloud de Confiance by S3NS and Google Maps Platform services. A single billing account can pay for many projects.
 
 [Learn more about resource organization and access management](/billing/docs/onboarding-checklist).
 

@@ -1,7 +1,11 @@
 # Terraform on Google Cloud documentation
 
 Source: https://documentation.s3ns.fr/docs/terraform
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Cloud de Confiance SDK, languages, frameworks, and tools
+
+# Terraform on Google Cloud documentation
 
 [Read product documentation](https://documentation.s3ns.fr/docs/terraform/terraform-overview)
 

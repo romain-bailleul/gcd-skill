@@ -1,7 +1,11 @@
 # Compute Engine documentation
 
 Source: https://documentation.s3ns.fr/compute/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Compute
+
+# Compute Engine documentation
 
 [Read product documentation](https://documentation.s3ns.fr/compute/docs/overview)
 

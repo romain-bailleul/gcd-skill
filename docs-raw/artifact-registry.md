@@ -1,7 +1,11 @@
 # Artifact Registry documentation
 
 Source: https://berlin.devsitetest.how/artifact-registry/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Application development
+
+# Artifact Registry documentation
 
 [Read product documentation](https://berlin.devsitetest.how/artifact-registry/docs/overview)
 

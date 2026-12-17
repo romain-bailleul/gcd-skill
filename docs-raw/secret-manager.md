@@ -1,7 +1,11 @@
 # Secret Manager documentation
 
 Source: https://berlin.devsitetest.how/secret-manager/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Security
+
+# Secret Manager documentation
 
 [Read product documentation](https://berlin.devsitetest.how/secret-manager/docs/overview)
 

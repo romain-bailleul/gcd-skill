@@ -1,10 +1,11 @@
 # Create and manage instances
 
 Source: https://berlin.devsitetest.how/spanner/docs/create-manage-instances
-Last updated: 2026-12-10
+Last updated: 2026-12-16
 
-This page describes how to create, list, edit, and delete Spanner
-[instances](/spanner/docs/instances).
+You can create and configure Spanner [instances](/spanner/docs/instances) to allocate
+compute capacity and manage database workloads for your applications. This
+document shows you how to create, list, edit, move, and delete instances.
 
 ## Create an instance
 

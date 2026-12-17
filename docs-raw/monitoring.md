@@ -1,7 +1,11 @@
 # Cloud Monitoring documentation
 
 Source: https://berlin.devsitetest.how/monitoring/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Observability and monitoring
+
+# Cloud Monitoring documentation
 
 [Read product documentation](https://berlin.devsitetest.how/monitoring/docs/monitoring-overview)
 

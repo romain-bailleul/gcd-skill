@@ -84,7 +84,7 @@ If you are using [sbt](https://www.scala-sbt.org/), add
 the following to your dependencies:
 
 ```
-libraryDependencies += "com.google.cloud" % "google-cloud-bigtable" % "2.90.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-bigtable" % "2.91.0"
 ```
 
 For more information, see [Setting Up a Java Development Environment](/java/docs/setup).

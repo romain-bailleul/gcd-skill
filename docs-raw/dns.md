@@ -1,7 +1,11 @@
 # Cloud DNS documentation
 
 Source: https://berlin.devsitetest.how/dns/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Networking
+
+# Cloud DNS documentation
 
 [Read product documentation](https://berlin.devsitetest.how/dns/docs/overview)
 

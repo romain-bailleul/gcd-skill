@@ -1,7 +1,7 @@
 # Container-Optimized OS from Google documentation
 
 Source: https://documentation.s3ns.fr/container-optimized-os/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 [Read product documentation](https://documentation.s3ns.fr/container-optimized-os/docs/concepts/features-and-benefits)
 

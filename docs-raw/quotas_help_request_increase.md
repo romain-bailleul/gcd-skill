@@ -1,7 +1,7 @@
 # View and manage quotas
 
 Source: https://berlin.devsitetest.how/docs/quotas/help/request_increase
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 This document describes how you can view quota values in the
 Google Cloud Dedicated console. You can also manage quotas from the
@@ -43,9 +43,13 @@ required, expand the **Required permissions** section:
 
 The following permissions are required to request quota adjustments:
 
-- `serviceusage.quotas.update`
+- Request quota adjustments in the Google Cloud Dedicated console:
 
-- `cloudquotas.quotas.update`
+  - `serviceusage.quotas.update`
+
+  - `cloudquotas.quotas.update`
+
+- Request quota adjustments using the Cloud Quotas API or gcloud CLI (`gcloud quotas`): `cloudquotas.quotas.update`
 
 You might also be able to get
 these permissions

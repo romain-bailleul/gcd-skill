@@ -1,7 +1,11 @@
 # Managed Service for Apache Airflow documentation
 
 Source: https://documentation.s3ns.fr/composer/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Data analytics
+
+# Managed Service for Apache Airflow documentation
 
 [Read product documentation](https://documentation.s3ns.fr/composer/docs/latest/composer-overview)
 

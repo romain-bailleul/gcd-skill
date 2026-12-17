@@ -1,7 +1,7 @@
 # Cloud Load Balancing in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/load-balancing/docs/tpc-differences
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 Cloud Load Balancing offers a comprehensive portfolio of
 application and network load balancers that let you distribute user traffic
@@ -67,7 +67,7 @@ Cloud de Confiance.
 | --- | --- |
 | **Cloud Armor** | See the [Cloud Armor documentation](/armor/docs/tpc-differences) to learn which Cloud Armor features are available in Cloud de Confiance by S3NS. |
 | **TLS/SSL certificates** | The following types of SSL certificates aren't available in Cloud de Confiance by S3NS: - Certificate Manager certificates and certificate maps - Compute Engine Google-managed certificates (global and regional) - Compute Engine self-managed certificates (global only) |
-| **Other security features** | The following security features aren't available in Cloud de Confiance by S3NS: - Authorization policies - Frontend and backend mTLS - Global SSL policies |
+| **Other security features** | The following security features aren't available in Cloud de Confiance by S3NS: - Authorization policies - Frontend and backend mTLS - Global SSL policies - Post-quantum key exchange in SSL policies |
 
 ### Other cross-product integrations
 

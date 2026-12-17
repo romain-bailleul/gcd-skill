@@ -1,7 +1,11 @@
 # Google Cloud SDK documentation
 
 Source: https://berlin.devsitetest.how/sdk/docs
-Last updated: 2026-12-11
+Last updated: 2026-12-17
+
+Google Cloud Dedicated SDK, languages, frameworks, and tools
+
+# Google Cloud SDK documentation
 
 [Read product documentation](https://berlin.devsitetest.how/sdk/docs/overview)
 

@@ -1,7 +1,7 @@
 # Cloud Run in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/run/docs/tpc-differences
-Last updated: 2026-12-14
+Last updated: 2026-12-17
 
 Cloud Run is a managed compute platform that lets you run
 containers directly on top of scalable infrastructure. Because
@@ -26,8 +26,6 @@ the Google Cloud version.
 Some notable differences include the following:
 
 - You must create a VPC network and specify the VPC network that you want to send traffic to. If you need to send traffic to the public internet, you must also configure Cloud NAT. If your service sends traffic to private addresses, then you do not need to configure Cloud NAT.
-
-- Deployments from source code are unavailable; you must deploy services or jobs from a [container image](/run/docs/resource-model).
 
 - Multi-region functionality is unavailable because Cloud de Confiance has only a single region.
 
@@ -64,13 +62,20 @@ Cloud de Confiance.
 | --- | --- |
 | **Regions** | Cloud de Confiance has only a [single region](/docs/get-started-tpc/regions-and-zones). Multi-region features are unavailable. |
 
+### Cost management
+
+| | |
+| --- | --- |
+| **Commitments** | Committed Use Discounts (CUD) pricing options are available. |
+
 ### Integrations
 
 | | |
 | --- | --- |
-| **Cloud Build** | The integration with Cloud Build to deploy from source code is unavailable. |
+| **Cloud Build** | The integration with Cloud Build to deploy from source code is available. |
 | **Cloud Scheduler** | The integration with Cloud Scheduler is unavailable. If you need to execute jobs on a schedule, [create a job scheduler Cloud Run service that uses cron file to schedule jobs](/run/docs/execute/jobs-on-schedule). |
 | **Eventarc** | The integration with Eventarc is unavailable. You cannot use Eventarc to trigger Cloud Run services from events. |
+| **Pub/Sub triggers** | Available. You can configure direct Pub/Sub triggers for your services. Eventarc-based triggers are unavailable. |
 | **Identity-Aware Proxy (IAP)** | Using IAP to secure your applications is unavailable. |
 
 ### Security and access control
@@ -92,8 +97,8 @@ Cloud de Confiance.
 
 | | |
 | --- | --- |
-| **Deploying from source** | Deploying from source code is unavailable. You must build a container image, push it to Artifact Registry, and deploy the image to Cloud Run. |
-| **Cloud Run functions** | Cloud Run functions are unavailable. |
+| **Deploying from source** | Deploying from source code is available. You must build a container image, push it to Artifact Registry, and deploy the image to Cloud Run. |
+| **Cloud Run functions** | Cloud Run functions are available. |
 | **Cloud Run worker pools** | Cloud Run worker pools are unavailable. |
 | **Cloud Run instances** | Cloud Run instances are unavailable. |
 

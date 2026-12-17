@@ -1,7 +1,11 @@
 # Cloud Build documentation
 
 Source: https://berlin.devsitetest.how/build/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Application development
+
+# Cloud Build documentation
 
 [Read product documentation](https://berlin.devsitetest.how/build/docs/overview)
 

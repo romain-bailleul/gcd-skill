@@ -1,7 +1,11 @@
 # Cloud Storage documentation
 
 Source: https://documentation.s3ns.fr/storage/docs
-Last updated: 2026-12-14
+Last updated: 2026-12-17
+
+Storage
+
+# Cloud Storage documentation
 
 [Read product documentation](https://documentation.s3ns.fr/storage/docs/introduction)
 

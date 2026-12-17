@@ -1,7 +1,11 @@
 # Filestore documentation
 
 Source: https://berlin.devsitetest.how/filestore/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Storage
+
+# Filestore documentation
 
 [Read product documentation](https://berlin.devsitetest.how/filestore/docs/overview)
 

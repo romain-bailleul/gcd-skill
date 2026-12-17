@@ -1,7 +1,11 @@
 # Access Context Manager documentation
 
 Source: https://berlin.devsitetest.how/access-context-manager/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Security
+
+# Access Context Manager documentation
 
 [Read product documentation](https://berlin.devsitetest.how/access-context-manager/docs/overview)
 

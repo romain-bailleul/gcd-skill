@@ -1,7 +1,7 @@
 # Deployment options and resource model
 
 Source: https://documentation.s3ns.fr/run/docs/resource-model
-Last updated: 2026-12-14
+Last updated: 2026-12-17
 
 This guide describes how Cloud Run handles deployments, broken down
 into three areas:
@@ -30,9 +30,8 @@ type:
 
 You can deploy any container image that adheres to Cloud Run's
 [container runtime contract](/run/docs/container-contract) to a
-Cloud Run
-[service](/run/docs/resource-model#services) or
-[job](/run/docs/resource-model#jobs)
+Cloud Run [service](#services) or
+[job](#jobs)
 
 ## Cloud Run resources
 

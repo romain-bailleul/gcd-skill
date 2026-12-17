@@ -1,7 +1,11 @@
 # Organization Policy Service documentation
 
 Source: https://documentation.s3ns.fr/organization-policy
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Security
+
+# Organization Policy Service documentation
 
 [Read product documentation](https://documentation.s3ns.fr/organization-policy/overview)
 

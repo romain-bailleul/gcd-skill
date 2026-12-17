@@ -1,7 +1,11 @@
 # Cloud Billing documentation
 
 Source: https://documentation.s3ns.fr/billing/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Costs and usage management
+
+# Cloud Billing documentation
 
 [Read product documentation](https://documentation.s3ns.fr/billing/docs/concepts)
 

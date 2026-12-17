@@ -1,7 +1,11 @@
 # Cloud Load Balancing documentation
 
 Source: https://documentation.s3ns.fr/load-balancing/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Networking
+
+# Cloud Load Balancing documentation
 
 [Read product documentation](https://documentation.s3ns.fr/load-balancing/docs/load-balancing-overview)
 

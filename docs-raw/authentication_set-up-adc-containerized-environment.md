@@ -1,7 +1,7 @@
 # Set up ADC for a containerized development environment
 
 Source: https://berlin.devsitetest.how/docs/authentication/set-up-adc-containerized-environment
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 Authentication for containerized applications running on Cloud Run
 or Google Kubernetes Engine is handled differently between local testing environments

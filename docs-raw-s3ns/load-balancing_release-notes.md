@@ -93,6 +93,10 @@ For more information, see the following documentation:
 
 - [IPv6 for Application Load Balancers and proxy Network Load Balancers](/load-balancing/docs/ipv6)
 
+- [Convert Application Load Balancer to IPv6](/load-balancing/docs/https/convert-applb-dualstack)
+
+- [Convert Proxy Network Load Balancer to IPv6](/load-balancing/docs/tcp/convert-proxynetlb-dualstack)
+
 - [Proxy-only subnets for Envoy-based load balancers](/load-balancing/docs/proxy-only-subnets#proxy_only_subnet_create)
 
 ## October 27, 2026
@@ -189,6 +193,10 @@ For more information, see the following documentation:
 - [Forwarding rules overview](/load-balancing/docs/forwarding-rule-concepts)
 
 - [IPv6 for Application Load Balancers and proxy Network Load Balancers](/load-balancing/docs/ipv6)
+
+- [Convert Application Load Balancer to IPv6](/load-balancing/docs/https/convert-applb-dualstack)
+
+- [Convert Proxy Network Load Balancer to IPv6](/load-balancing/docs/tcp/convert-proxynetlb-dualstack)
 
 - [Proxy-only subnets for Envoy-based load balancers](/load-balancing/docs/proxy-only-subnets#proxy_only_subnet_create)
 
@@ -318,6 +326,10 @@ You can also convert your existing single-stack load balancers from IPv4-only to
 For details, see the following pages:
 
 - [IPv6 overview](/load-balancing/docs/ipv6)
+
+- [Convert your existing Application Load Balancer to IPv6](/load-balancing/docs/https/convert-applb-dualstack)
+
+- [Convert your existing proxy Network Load Balancer to IPv6](/load-balancing/docs/tcp/convert-proxynetlb-dualstack)
 
 This feature is available in **General Availability**.
 
@@ -452,6 +464,10 @@ You can now convert the load balancers from IPv4 based deployments to dual stack
 For details, see:
 
 - [IPv6 overview](/load-balancing/docs/ipv6)
+
+- [Convert Application Load Balancer to IPv6](/load-balancing/docs/https/convert-applb-dualstack)
+
+- [Convert proxy Network Load Balancer to IPv6](/load-balancing/docs/tcp/convert-proxynetlb-dualstack)
 
 This feature is available in **Preview**.
 

@@ -1,7 +1,7 @@
 # IAM release notes
 
 Source: https://berlin.devsitetest.how/iam/docs/release-notes
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 This page documents production updates to Identity and Access Management. Check this page for
 announcements about new or updated features, bug fixes, known issues, and

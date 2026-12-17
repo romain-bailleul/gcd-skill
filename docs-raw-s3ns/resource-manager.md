@@ -1,7 +1,11 @@
 # Resource Manager documentation
 
 Source: https://documentation.s3ns.fr/resource-manager/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Security
+
+# Resource Manager documentation
 
 [Read product documentation](https://documentation.s3ns.fr/resource-manager/docs/manage-google-cloud-resources)
 

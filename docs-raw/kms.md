@@ -1,7 +1,11 @@
 # Cloud Key Management Service documentation
 
 Source: https://berlin.devsitetest.how/kms/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Security
+
+# Cloud Key Management Service documentation
 
 [Read product documentation](https://berlin.devsitetest.how/kms/docs/key-management-service)
 

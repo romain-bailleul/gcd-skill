@@ -1,7 +1,11 @@
 # Cloud NAT documentation
 
 Source: https://berlin.devsitetest.how/nat/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Networking
+
+# Cloud NAT documentation
 
 [Read product documentation](https://berlin.devsitetest.how/nat/docs/overview)
 

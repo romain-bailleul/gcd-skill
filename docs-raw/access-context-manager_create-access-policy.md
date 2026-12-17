@@ -1,10 +1,12 @@
 # Create an access policy
 
 Source: https://berlin.devsitetest.how/access-context-manager/docs/create-access-policy
-Last updated: 2026-12-10
+Last updated: 2026-12-16
 
-This page describes how to create an organization-level access policy for your
-organization and scoped policies for the folders and projects in your organization.
+To control access across your organization, folders, and projects, you can
+create Access Context Manager access policies. This document shows you how to create
+an organization-level access policy, create scoped policies for folders and
+projects, and delegate administration of scoped policies.
 
 ## Before you begin
 

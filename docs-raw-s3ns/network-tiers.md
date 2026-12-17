@@ -1,7 +1,11 @@
 # Network Service Tiers documentation
 
 Source: https://documentation.s3ns.fr/network-tiers/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Networking
+
+# Network Service Tiers documentation
 
 [Read product documentation](https://documentation.s3ns.fr/network-tiers/docs/overview)
 

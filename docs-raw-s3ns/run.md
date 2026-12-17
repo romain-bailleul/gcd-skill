@@ -1,7 +1,11 @@
 # Cloud Run documentation
 
 Source: https://documentation.s3ns.fr/run/docs
-Last updated: 2026-12-14
+Last updated: 2026-12-17
+
+Application hosting
+
+# Cloud Run documentation
 
 [Read product documentation](https://documentation.s3ns.fr/run/docs/overview/what-is-cloud-run)
 
@@ -20,6 +24,8 @@ format_list_numbered
 - [Learn about the Cloud Run container runtime contract](/run/docs/container-contract)
 
 - [Deploy container images](/run/docs/deploying)
+
+- [Deploy a function](/run/docs/deploy-functions)
 
 find_in_page
 

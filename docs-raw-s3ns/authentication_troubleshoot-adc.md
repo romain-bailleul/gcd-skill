@@ -1,7 +1,7 @@
 # Troubleshoot your ADC setup
 
 Source: https://documentation.s3ns.fr/docs/authentication/troubleshoot-adc
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 This page describes some common problems you might encounter when using
 Application Default Credentials (ADC).

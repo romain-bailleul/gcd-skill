@@ -1,7 +1,11 @@
 # Cloud Storage documentation
 
 Source: https://berlin.devsitetest.how/storage/docs
-Last updated: 2026-12-14
+Last updated: 2026-12-17
+
+Storage
+
+# Cloud Storage documentation
 
 [Read product documentation](https://berlin.devsitetest.how/storage/docs/introduction)
 

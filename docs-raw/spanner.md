@@ -1,7 +1,11 @@
 # Spanner documentation
 
 Source: https://berlin.devsitetest.how/spanner/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Databases
+
+# Spanner documentation
 
 [Read product documentation](https://berlin.devsitetest.how/spanner/docs/getting-started/set-up)
 

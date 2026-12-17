@@ -1,7 +1,11 @@
 # Secret Manager documentation
 
 Source: https://documentation.s3ns.fr/secret-manager/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Security
+
+# Secret Manager documentation
 
 [Read product documentation](https://documentation.s3ns.fr/secret-manager/docs/overview)
 

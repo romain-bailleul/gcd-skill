@@ -1,7 +1,7 @@
 # How Application Default Credentials works
 
 Source: https://berlin.devsitetest.how/docs/authentication/application-default-credentials
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 This page describes the locations where Application Default Credentials (ADC)
 looks for credentials. Understanding how ADC works can help you understand which

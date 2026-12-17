@@ -1,7 +1,11 @@
 # Cloud Build documentation
 
 Source: https://documentation.s3ns.fr/build/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Application development
+
+# Cloud Build documentation
 
 [Read product documentation](https://documentation.s3ns.fr/build/docs/overview)
 

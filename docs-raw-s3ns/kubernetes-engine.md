@@ -1,7 +1,11 @@
 # Google Kubernetes Engine documentation
 
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Application hosting
+
+# Google Kubernetes Engine documentation
 
 [Read product documentation](https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/kubernetes-engine-overview)
 

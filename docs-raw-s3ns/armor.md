@@ -1,7 +1,11 @@
 # Google Cloud Armor documentation
 
 Source: https://documentation.s3ns.fr/armor/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Networking
+
+# Google Cloud Armor documentation
 
 [Read product documentation](https://documentation.s3ns.fr/armor/docs/cloud-armor-overview)
 

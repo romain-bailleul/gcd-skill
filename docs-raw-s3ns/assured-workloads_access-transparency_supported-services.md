@@ -1,7 +1,7 @@
 # Supported services
 
 Source: https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/supported-services
-Last updated: 2026-12-12
+Last updated: 2026-12-16
 
 This document lists the Cloud de Confiance by S3NS services that write Access Transparency logs.
 Access Transparency is enabled by default for every Cloud de Confiance
@@ -80,6 +80,7 @@ Access Transparency supports the following Cloud de Confiance by S3NS services:
 | [Cloud VPN](/network-connectivity/docs/vpn) | GA | None |
 | [Cloud Vision API](/vision) | GA | None |
 | [Cloud Workstations](/workstations/docs) | GA | None |
+| [Cluster Director](/cluster-director/docs/overview) | GA | None |
 | [Colab Enterprise](/colab/docs/introduction) | GA | None |
 | [Compliance Manager](/security-command-center/docs/compliance-manager-overview) | GA | None |
 | [Compute Engine](/compute-engine) | GA | None |

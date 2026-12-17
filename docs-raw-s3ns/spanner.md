@@ -1,7 +1,11 @@
 # Spanner documentation
 
 Source: https://documentation.s3ns.fr/spanner/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Databases
+
+# Spanner documentation
 
 [Read product documentation](https://documentation.s3ns.fr/spanner/docs/getting-started/set-up)
 

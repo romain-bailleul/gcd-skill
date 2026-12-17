@@ -1,7 +1,11 @@
 # Identity and Access Management documentation
 
 Source: https://documentation.s3ns.fr/iam/docs
-Last updated: 2026-12-14
+Last updated: 2026-12-17
+
+Security
+
+# Identity and Access Management documentation
 
 [Read product documentation](https://documentation.s3ns.fr/iam/docs/overview)
 

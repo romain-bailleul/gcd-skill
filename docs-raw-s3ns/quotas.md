@@ -1,7 +1,7 @@
 # Cloud Quotas documentation
 
 Source: https://documentation.s3ns.fr/docs/quotas
-Last updated: 2026-12-15
+Last updated: 2026-12-17
 
 [Read product documentation](https://documentation.s3ns.fr/docs/quotas/overview)
 

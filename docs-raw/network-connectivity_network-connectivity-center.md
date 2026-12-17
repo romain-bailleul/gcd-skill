@@ -1,7 +1,7 @@
 # Network Connectivity Center documentation
 
 Source: https://berlin.devsitetest.how/network-connectivity/docs/network-connectivity-center
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 [Read product documentation](https://berlin.devsitetest.how/network-connectivity/docs/network-connectivity-center/concepts/overview)
 

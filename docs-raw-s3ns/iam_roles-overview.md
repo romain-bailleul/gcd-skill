@@ -1,7 +1,7 @@
 # Roles overview
 
 Source: https://documentation.s3ns.fr/iam/docs/roles-overview
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 This page describes Identity and Access Management (IAM) roles, which are collections of
 IAM permissions.

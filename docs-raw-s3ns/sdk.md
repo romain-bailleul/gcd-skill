@@ -1,7 +1,11 @@
 # Google Cloud SDK documentation
 
 Source: https://documentation.s3ns.fr/sdk/docs
-Last updated: 2026-12-11
+Last updated: 2026-12-17
+
+Cloud de Confiance SDK, languages, frameworks, and tools
+
+# Google Cloud SDK documentation
 
 [Read product documentation](https://documentation.s3ns.fr/sdk/docs/overview)
 

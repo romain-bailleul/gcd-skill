@@ -1,7 +1,7 @@
 # Create service accounts
 
 Source: https://documentation.s3ns.fr/iam/docs/service-accounts-create
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 Identity and Access Management (IAM) service accounts provide identities for applications
 and automated workloads to authenticate and access Cloud de Confiance by S3NS resources. You

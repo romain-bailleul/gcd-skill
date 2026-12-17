@@ -1,7 +1,7 @@
 # Authentication for Google Cloud Dedicated in Germany APIs and services
 
 Source: https://berlin.devsitetest.how/docs/authentication
-Last updated: 2026-12-14
+Last updated: 2026-12-17
 
 This document helps you understand some key authentication methods and concepts
 and where to get help with implementing or troubleshooting authentication.
@@ -150,7 +150,7 @@ authenticating to.
 The following types of credentials can be created in the
 Google Cloud Dedicated console:
 
-- API keys You can use API keys with APIs that accept them to access the API. API keys that are not bound to a service account provide a project, which is used for billing and quota purposes. If the API key is bound to a service account, the API key also provides the identity and authorization of the service account ([Preview](https://berlin.devsitetest.how/products#product-launch-stages)). For more information about API keys, see [API keys](/docs/authentication/api-keys). For more information about API keys that are bound to a service account, see the [Google Cloud express mode FAQ](https://berlin.devsitetest.how/resources/cloud-express-faqs).
+- API keys You can use API keys with APIs that accept them to access the API. API keys that are not bound to a service account provide a project, which is used for billing and quota purposes. If the API key is bound to a service account, the API key also provides the identity and authorization of the service account ([Preview](https://berlin.devsitetest.how/products#product-launch-stages)). For more information about API keys, see [API keys](/docs/authentication/api-keys). For more information about API keys that are bound to a service account, see the [Gemini platform in express mode overview](/gemini/platform/models/start/express-mode#api-keys).
 
 - Service account keys Service account keys identify a principal (the service account) and the project associated with the service account.
 

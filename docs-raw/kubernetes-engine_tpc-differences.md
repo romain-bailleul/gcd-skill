@@ -1,7 +1,7 @@
 # GKE in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/kubernetes-engine/docs/tpc-differences
-Last updated: 2026-12-10
+Last updated: 2026-12-16
 
 Google Kubernetes Engine is a managed environment for deploying, managing, and scaling
 containerized applications. GKE is based on the
@@ -86,7 +86,7 @@ Google Cloud Dedicated.
 
 | | |
 | --- | --- |
-| **Security features** | The following security features are unavailable: - GKE security posture - Binary Authorization for GKE - Confidential Google Kubernetes Engine Nodes - GKE control plane authority - Policy Controller - Agent Identity for GKE (Preview) |
+| **Security features** | The following security features are unavailable: - GKE security posture - Binary Authorization for GKE - Confidential Google Kubernetes Engine Nodes - GKE control plane authority - Policy Controller - Agent Identity for GKE |
 | **Authentication** | Connect gateway is unavailable. |
 | **Workload identity** | Workload identity pool domains (and the Kubernetes principal identifiers that use them) are specified slightly differently in Google Cloud and Google Cloud Dedicated in Germany, using `eu0.svc.id.goog` rather than `svc.id.goog`. So, for example, when specifying a Kubernetes ServiceAccount using Workload Identity Federation for GKE in an [IAM policy](/kubernetes-engine/docs/concepts/workload-identity#kubernetes-resources-iam-policies), you use `.../PROJECT_ID.eu0.svc.id.goog/subject/ns/NAMESPACE/sa/KUBERNETES_SERVICE_ACCOUNT`. |
 | **Node security** | Secure kernel module loading is unavailable. |

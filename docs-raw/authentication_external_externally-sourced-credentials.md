@@ -1,7 +1,7 @@
 # Authenticate with client libraries
 
 Source: https://berlin.devsitetest.how/docs/authentication/external/externally-sourced-credentials
-Last updated: 2026-12-14
+Last updated: 2026-12-17
 
 This page describes how you can use client libraries to access Google APIs.
 
@@ -275,7 +275,7 @@ keys. In addition, the API key must not have an API restriction that prevents it
 from being used for the API.
 
 For more information about API keys created in express mode, see the
-[Google Cloud express mode FAQ](https://berlin.devsitetest.how/resources/cloud-express-faqs).
+[Gemini platform in express mode overview](/gemini/platform/models/start/express-mode#api-keys).
 
 When you use API keys in your applications, ensure that they are kept secure
 during both storage and transmission. Publicly exposing your API keys can

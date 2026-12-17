@@ -1,7 +1,11 @@
 # Resource Manager documentation
 
 Source: https://berlin.devsitetest.how/resource-manager/docs
-Last updated: 2026-12-10
+Last updated: 2026-12-17
+
+Security
+
+# Resource Manager documentation
 
 [Read product documentation](https://berlin.devsitetest.how/resource-manager/docs/manage-google-cloud-resources)
 
