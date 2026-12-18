@@ -1,7 +1,7 @@
 # Troubleshoot quota and limit errors
 
 Source: https://documentation.s3ns.fr/bigquery/docs/troubleshoot-quotas
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 BigQuery has various [quotas and limits](/bigquery/quotas)
 that limit the rate and volume of different requests and operations. They exist
@@ -524,7 +524,7 @@ following:
 
 ```
 
-For more information, see [BigQuery audit logs overview](/bigquery/docs/reference/auditlogs).
+For more information, see [Audit data access](/bigquery/docs/audit-data-access).
 
 #### Resolution
 
@@ -1086,7 +1086,7 @@ AND destination_table.dataset_id = "my_dataset"
 AND destination_table.table_id = "my_table"
 ```
 
-For more information, see [BigQuery audit logs overview](/bigquery/docs/reference/auditlogs).
+For more information, see [Audit data access](/bigquery/docs/audit-data-access).
 
 #### Resolution
 

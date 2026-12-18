@@ -3,6 +3,10 @@
 Source: https://documentation.s3ns.fr/network-connectivity/docs/router
 Last updated: 2026-12-17
 
+Networking
+
+# Cloud Router documentation
+
 [Read product documentation](https://documentation.s3ns.fr/network-connectivity/docs/router/concepts/overview)
 
 Cloud Router enables you to dynamically exchange routes between your

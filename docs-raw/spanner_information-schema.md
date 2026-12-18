@@ -1,7 +1,7 @@
 # Information schema for GoogleSQL-dialect databases
 
 Source: https://berlin.devsitetest.how/spanner/docs/information-schema
-Last updated: 2026-12-14
+Last updated: 2026-12-17
 
 The information schema is a built-in schema that's common to every
 Spanner database. You can run SQL queries against tables in the

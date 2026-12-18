@@ -1,7 +1,7 @@
 # Tune query performance
 
 Source: https://berlin.devsitetest.how/spanner/docs/query-tuning
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This page describes techniques for tuning Spanner query
 performance. Before you begin tuning your queries, review the following pages,

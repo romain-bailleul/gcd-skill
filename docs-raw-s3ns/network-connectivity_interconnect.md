@@ -3,6 +3,10 @@
 Source: https://documentation.s3ns.fr/network-connectivity/docs/interconnect
 Last updated: 2026-12-17
 
+Networking
+
+# Cloud Interconnect documentation
+
 [Read product documentation](https://documentation.s3ns.fr/network-connectivity/docs/interconnect/concepts/overview)
 
 Cloud Interconnect extends your external network to the Google network through a

@@ -1,10 +1,12 @@
 # Best practices on dependency management
 
 Source: https://documentation.s3ns.fr/docs/terraform/best-practices/dependency-management
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
-This document provides recommendations for expressing dependencies between
-resources in your Terraform configuration.
+Terraform dependencies control the order in which Cloud de Confiance by S3NS resources are
+created, updated, and replaced. Managing these dependencies with implicit
+references and explicit `depends_on` meta-arguments helps you prevent race
+conditions and avoid provisioning errors from uncreated upstream resources.
 
 ## Favor implicit dependencies over explicit dependencies
 

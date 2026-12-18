@@ -3,6 +3,10 @@
 Source: https://documentation.s3ns.fr/network-connectivity/docs/network-connectivity-center
 Last updated: 2026-12-17
 
+Networking
+
+# Network Connectivity Center documentation
+
 [Read product documentation](https://documentation.s3ns.fr/network-connectivity/docs/network-connectivity-center/concepts/overview)
 
 Network Connectivity Center lets you use a hub-and-spoke architecture for network connectivity

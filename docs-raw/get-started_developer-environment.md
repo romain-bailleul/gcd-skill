@@ -1,7 +1,7 @@
 # Set up a local development environment
 
 Source: https://berlin.devsitetest.how/docs/get-started/developer-environment
-Last updated: 2026-12-15
+Last updated: 2026-12-18
 
 Learn how to configure a local development environment for
 Google Cloud Dedicated in Germany. This document covers the core tools required to

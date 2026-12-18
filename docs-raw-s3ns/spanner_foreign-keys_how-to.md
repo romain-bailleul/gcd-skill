@@ -1,7 +1,7 @@
 # Create and manage foreign key relationships
 
 Source: https://documentation.s3ns.fr/spanner/docs/foreign-keys/how-to
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This page describes how to manage foreign key relationships in your database.
 

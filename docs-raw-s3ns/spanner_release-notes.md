@@ -1,7 +1,7 @@
 # Spanner release notes
 
 Source: https://documentation.s3ns.fr/spanner/docs/release-notes
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 This page documents production updates to Spanner. You
 can periodically check this page for announcements about new or updated features,

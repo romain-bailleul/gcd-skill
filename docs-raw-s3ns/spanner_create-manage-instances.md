@@ -1,7 +1,7 @@
 # Create and manage instances
 
 Source: https://documentation.s3ns.fr/spanner/docs/create-manage-instances
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 You can create and configure Spanner [instances](/spanner/docs/instances) to allocate
 compute capacity and manage database workloads for your applications. This

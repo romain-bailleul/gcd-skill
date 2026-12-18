@@ -1,7 +1,7 @@
 # Set up a local development environment
 
 Source: https://documentation.s3ns.fr/docs/get-started/developer-environment
-Last updated: 2026-12-15
+Last updated: 2026-12-18
 
 Learn how to configure a local development environment for
 Cloud de Confiance by S3NS. This document covers the core tools required to

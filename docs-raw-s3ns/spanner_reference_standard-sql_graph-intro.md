@@ -1,7 +1,7 @@
 # GQL overview
 
 Source: https://documentation.s3ns.fr/spanner/docs/reference/standard-sql/graph-intro
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 Graph Query Language (GQL) is a language designed to query graph data. This page
 describes the high level structure of GQL.

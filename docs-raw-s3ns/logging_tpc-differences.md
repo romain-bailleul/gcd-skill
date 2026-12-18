@@ -1,7 +1,7 @@
 # Logging in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/logging/docs/tpc-differences
-Last updated: 2026-12-10
+Last updated: 2026-12-16
 
 Cloud Logging is a real-time log-management system with storage, search,
 and analysis. Cloud Logging automatically collects log data from

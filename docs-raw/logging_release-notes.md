@@ -1,7 +1,7 @@
 # Logging release notes
 
 Source: https://berlin.devsitetest.how/logging/docs/release-notes
-Last updated: 2026-12-10
+Last updated: 2026-12-16
 
 This page documents production updates to Logging. You can
 periodically check this page for announcements about new or updated features,

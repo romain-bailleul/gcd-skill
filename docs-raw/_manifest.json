@@ -66,10 +66,10 @@
   "/api-keys/docs": {
     "title": "API Keys documentation",
     "filename": "api-keys.md",
-    "size": 918,
+    "size": 976,
     "url": "https://berlin.devsitetest.how/api-keys/docs",
     "last_updated": "2026-12-17",
-    "sha256": "528a230c969d73544fce214e0e49b5ca3f291167e569f1ad3b8a65dc162342f2"
+    "sha256": "2a1929aec3946dc9e6c7fed1463d61938e66c959bebed88d305ece3979a07739"
   },
   "/api-keys/docs/quotas": {
     "title": "Quotas and limits",
@@ -306,10 +306,10 @@
   "/assured-workloads/access-transparency/docs": {
     "title": "Access Transparency documentation",
     "filename": "assured-workloads_access-transparency.md",
-    "size": 1039,
+    "size": 1086,
     "url": "https://berlin.devsitetest.how/assured-workloads/access-transparency/docs",
     "last_updated": "2026-12-17",
-    "sha256": "369394cc6588e97322293efcfa080d62f49fde87b4c179eb3090b3a474f5b304"
+    "sha256": "f76910870ded8ab81592e0850251fd45f8c55bb955bb5998b06e068968fdaed0"
   },
   "/assured-workloads/access-transparency/docs/enable": {
     "title": "Verify that Access Transparency is enabled",
@@ -378,10 +378,10 @@
   "/bigquery/docs/controlling-costs": {
     "title": "Estimate and control costs",
     "filename": "bigquery_controlling-costs.md",
-    "size": 46004,
+    "size": 45747,
     "url": "https://berlin.devsitetest.how/bigquery/docs/controlling-costs",
-    "last_updated": "2026-12-14",
-    "sha256": "bb56f6ab7101d1506f2d7c6b5ef8346994ef1de1602a51023de0bd894815269a"
+    "last_updated": "2026-12-17",
+    "sha256": "9dbc127338fd450f37a7dac533ee519f31cbedbe97d29485ceb8233e9185aada"
   },
   "/bigquery/docs/create-machine-learning-model": {
     "title": "Create an ML model in BigQuery ML by using SQL",
@@ -482,10 +482,10 @@
   "/bigquery/docs/troubleshoot-quotas": {
     "title": "Troubleshoot quota and limit errors",
     "filename": "bigquery_troubleshoot-quotas.md",
-    "size": 84043,
+    "size": 84017,
     "url": "https://berlin.devsitetest.how/bigquery/docs/troubleshoot-quotas",
-    "last_updated": "2026-12-10",
-    "sha256": "5ee06183c95ac54e3882a0fbfdb01e5679397c1639d74bccf656a5fbdc85745d"
+    "last_updated": "2026-12-17",
+    "sha256": "df9a98bc0c2d416d325b7e5fa3d88e093f9e57ca66e6f856fe9e6783b5f9a60d"
   },
   "/bigtable/docs": {
     "title": "Bigtable documentation",
@@ -962,10 +962,10 @@
   "/compute/docs/release-notes": {
     "title": "Compute Engine release notes",
     "filename": "compute_release-notes.md",
-    "size": 32984,
+    "size": 33415,
     "url": "https://berlin.devsitetest.how/compute/docs/release-notes",
-    "last_updated": "2026-12-10",
-    "sha256": "e383f08323ef4e60b7f8cd2be236ae3795b9127a6aaa60736984444a2c492a34"
+    "last_updated": "2026-12-17",
+    "sha256": "56d2bb69a75a1d7982a9a51498254540bfec20bcf9796a08eaac65dca4268194"
   },
   "/compute/docs/tpc-differences": {
     "title": "Compute Engine in Google Cloud Dedicated versus Google Cloud",
@@ -978,10 +978,10 @@
   "/compute/shielded-vm/docs": {
     "title": "Shielded VM documentation",
     "filename": "compute_shielded-vm.md",
-    "size": 980,
+    "size": 1018,
     "url": "https://berlin.devsitetest.how/compute/shielded-vm/docs",
     "last_updated": "2026-12-17",
-    "sha256": "70eda57d09a45b18c8d645eef07977dbb4c563d136ff7da2c253938026f7098d"
+    "sha256": "3f98c51102e71134f8b3d340d883e3d0e7a01c4513f83f738906039f5ff31bb0"
   },
   "/compute/shielded-vm/docs/automating-responses-integrity-failures": {
     "title": "Automating responses to integrity validation failures",
@@ -1010,10 +1010,10 @@
   "/container-optimized-os/docs": {
     "title": "Container-Optimized OS from Google documentation",
     "filename": "container-optimized-os.md",
-    "size": 2507,
+    "size": 2568,
     "url": "https://berlin.devsitetest.how/container-optimized-os/docs",
     "last_updated": "2026-12-17",
-    "sha256": "a3f7ffc618f10df6b2bc59843136e5c06f50538182084219498167904938860f"
+    "sha256": "b29fcf613dd365755797d53b6a0c336597a1087c9601e1b744e43d7368b6a8b0"
   },
   "/container-optimized-os/docs/release-notes": {
     "title": "Container-Optimized OS release notes",
@@ -1116,8 +1116,8 @@
     "filename": "ai-ml.md",
     "size": 4054,
     "url": "https://berlin.devsitetest.how/docs/ai-ml",
-    "last_updated": "2026-12-15",
-    "sha256": "dcb1ff119177978979cc04e112877ac5335535d56d21be15e0ec8b69585546f8"
+    "last_updated": "2026-12-17",
+    "sha256": "3a587c7262e2f83f4ecbb5702e4386c8d41bc37c1f45c4cdb410a85fc5b9cdc1"
   },
   "/docs/application-development": {
     "title": "Application development",
@@ -1500,8 +1500,8 @@
     "filename": "get-started-tpc_setup-gcloud.md",
     "size": 4041,
     "url": "https://berlin.devsitetest.how/docs/get-started-tpc/setup-gcloud",
-    "last_updated": "2026-12-15",
-    "sha256": "eb1d8bc7203a00cd196f6835f6e4630b3059b500fe3e7214dedf75793c3a8b09"
+    "last_updated": "2026-12-18",
+    "sha256": "b076d94a6d07d1c7f959f8f29e52fbbe67d5b92ea032de76045433d8b1fa4db9"
   },
   "/docs/get-started-tpc/suggested-tutorials": {
     "title": "Suggested tutorials",
@@ -1524,7 +1524,7 @@
     "filename": "get-started_access-apis.md",
     "size": 2949,
     "url": "https://berlin.devsitetest.how/docs/get-started/access-apis",
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-18",
     "sha256": "50ae5b1680c99e6b5428c49d4b3ee9498602cc01c6cf4bd34ba1482217bc24fa"
   },
   "/docs/get-started/authentication": {
@@ -1548,7 +1548,7 @@
     "filename": "get-started_developer-environment.md",
     "size": 5979,
     "url": "https://berlin.devsitetest.how/docs/get-started/developer-environment",
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-18",
     "sha256": "eb15d91a7d4f3bdf0b977182e8a42f0465a458cecd23ca0cb4f62d6c0c2b5cd9"
   },
   "/docs/get-started/interact-with-resources": {
@@ -1650,10 +1650,10 @@
   "/docs/quotas": {
     "title": "Cloud Quotas documentation",
     "filename": "quotas.md",
-    "size": 1003,
+    "size": 1061,
     "url": "https://berlin.devsitetest.how/docs/quotas",
     "last_updated": "2026-12-17",
-    "sha256": "547b66ed20421d773a3178b8fa56ce1d625616d39d0788ed20cd4cf9e725a886"
+    "sha256": "08465425ef8d0e9d0d3c3883d08adf2636fe5dada20ad4c3c2eadd3d91ac6913"
   },
   "/docs/quotas/api-overview": {
     "title": "Cloud Quotas API overview",
@@ -1898,10 +1898,10 @@
   "/docs/terraform": {
     "title": "Terraform on Google Cloud documentation",
     "filename": "terraform.md",
-    "size": 1534,
+    "size": 1496,
     "url": "https://berlin.devsitetest.how/docs/terraform",
     "last_updated": "2026-12-17",
-    "sha256": "7eec87b4a858c10d27de682c038dbd099e3da38fce8f150913a2034f1b5a4851"
+    "sha256": "8d947506274633c7dcf4055b48ea5503f0c0ef71a7aa6b7046c5fce9850a2038"
   },
   "/docs/terraform/api": {
     "title": "Resources",
@@ -1946,10 +1946,10 @@
   "/docs/terraform/best-practices/dependency-management": {
     "title": "Best practices on dependency management",
     "filename": "terraform_best-practices_dependency-management.md",
-    "size": 7605,
+    "size": 7810,
     "url": "https://berlin.devsitetest.how/docs/terraform/best-practices/dependency-management",
-    "last_updated": "2026-12-10",
-    "sha256": "16261172da8ae69d98eb95f67e6991ed8de09461b949647db993fb9aacb39e8a"
+    "last_updated": "2026-12-17",
+    "sha256": "0495b5057c2d00bcd650abdb6e3eeaae1d88e2a4cdd329df140b2135814092c4"
   },
   "/docs/terraform/best-practices/general-style-structure": {
     "title": "Best practices for general style and structure",
@@ -2324,7 +2324,7 @@
     "filename": "gemini-enterprise-agent-platform_machine-learning_model-registry_introduction.md",
     "size": 2444,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction",
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-17",
     "sha256": "194888c9116c67bb01bfc07446fd22eab857d556749f4cc297727ee9616eefbf"
   },
   "/gemini-enterprise-agent-platform/machine-learning/predictions": {
@@ -2332,7 +2332,7 @@
     "filename": "gemini-enterprise-agent-platform_machine-learning_predictions.md",
     "size": 2959,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/machine-learning/predictions",
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-17",
     "sha256": "c091bd9f0ae555254eb9c29e0b8a545eb88958ab5b4496d61a3f4c5ed904eac6"
   },
   "/gemini-enterprise-agent-platform/models/model-garden/explore-models": {
@@ -2340,7 +2340,7 @@
     "filename": "gemini-enterprise-agent-platform_models_model-garden_explore-models.md",
     "size": 4574,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/models/model-garden/explore-models",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-17",
     "sha256": "1e99bd99cffa7283c3733b60fe9fd3c7b9c8ff828f440fed7616c305acc074cc"
   },
   "/gemini-enterprise-agent-platform/overview": {
@@ -2348,7 +2348,7 @@
     "filename": "gemini-enterprise-agent-platform_overview.md",
     "size": 755,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/overview",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-17",
     "sha256": "b586e9cb6199ce2a39f59a6dc526f6ed75990c92492243f162b04682d10d152c"
   },
   "/gemini-enterprise-agent-platform/tpc-differences": {
@@ -2586,17 +2586,17 @@
   "/kubernetes-engine/docs/concepts/kubernetes-engine-overview": {
     "title": "GKE overview",
     "filename": "kubernetes-engine_concepts_kubernetes-engine-overview.md",
-    "size": 6174,
+    "size": 6165,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/concepts/kubernetes-engine-overview",
-    "last_updated": "2026-12-10",
-    "sha256": "758125a90d7304a8884aef8113c666bd615f59f06d49e8da6318b54973d1b41f"
+    "last_updated": "2026-12-18",
+    "sha256": "33bca5fee71f3f843e0472dac10cc19178a563aaa98f4c6a197abde5cdb1813d"
   },
   "/kubernetes-engine/docs/concepts/machine-learning": {
     "title": "Introduction to AI/ML workloads on GKE",
     "filename": "kubernetes-engine_concepts_machine-learning.md",
     "size": 7144,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/concepts/machine-learning",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "001ac8def30ef9d71d5a6cb180e08c6524137e90015c896f612394df6f78841f"
   },
   "/kubernetes-engine/docs/how-to/cluster-access-for-kubectl": {
@@ -2604,7 +2604,7 @@
     "filename": "kubernetes-engine_how-to_cluster-access-for-kubectl.md",
     "size": 13163,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/how-to/cluster-access-for-kubectl",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-16",
     "sha256": "3dd181f31f7515ccdf01ca4ffefcdbc64c6c5c25fae5ab6dc4a7d51edb28ab6b"
   },
   "/kubernetes-engine/docs/how-to/workload-identity": {
@@ -2612,7 +2612,7 @@
     "filename": "kubernetes-engine_how-to_workload-identity.md",
     "size": 25474,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/how-to/workload-identity",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-16",
     "sha256": "4bdc0b69d07b8b1fec150a2c60a654e35aa3a3d21cba6e09b38109abac55b7f1"
   },
   "/kubernetes-engine/docs/quickstarts/create-cluster": {
@@ -2620,7 +2620,7 @@
     "filename": "kubernetes-engine_quickstarts_create-cluster.md",
     "size": 8461,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/quickstarts/create-cluster",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-16",
     "sha256": "3603778481e93610d947f0665632c70c955b461165b815d36fd35217eecbf83b"
   },
   "/kubernetes-engine/docs/reference/rest": {
@@ -2700,7 +2700,7 @@
     "filename": "logging_reference_libraries.md",
     "size": 20214,
     "url": "https://berlin.devsitetest.how/logging/docs/reference/libraries",
-    "last_updated": "2026-12-11",
+    "last_updated": "2026-12-16",
     "sha256": "29e90e94b5ad78515047c80dfc4e9746bb607282a11bad62ebe7eb29a1a905e6"
   },
   "/logging/docs/reference/v2/rest": {
@@ -2716,7 +2716,7 @@
     "filename": "logging_release-notes.md",
     "size": 2778,
     "url": "https://berlin.devsitetest.how/logging/docs/release-notes",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-16",
     "sha256": "a167fb4ea659c7ff5a97a15e4716962fcfb8ce435ee1c03ec48b486521552c2f"
   },
   "/logging/docs/tpc-differences": {
@@ -2724,7 +2724,7 @@
     "filename": "logging_tpc-differences.md",
     "size": 5024,
     "url": "https://berlin.devsitetest.how/logging/docs/tpc-differences",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-16",
     "sha256": "a424d4e56ea7e356fc90f747fd2edaab7e4b1e10f0b21c24dd1c455244a3a09a"
   },
   "/logging/docs/view/building-queries": {
@@ -2732,23 +2732,23 @@
     "filename": "logging_view_building-queries.md",
     "size": 22175,
     "url": "https://berlin.devsitetest.how/logging/docs/view/building-queries",
-    "last_updated": "2026-12-11",
+    "last_updated": "2026-12-16",
     "sha256": "b7ed2baf1493226153c35d54d988e0541917ccdb997dad03ba48287060af09e6"
   },
   "/logging/docs/view/logs-viewer-interface": {
     "title": "View and analyze log entries",
     "filename": "logging_view_logs-viewer-interface.md",
-    "size": 39707,
+    "size": 36087,
     "url": "https://berlin.devsitetest.how/logging/docs/view/logs-viewer-interface",
-    "last_updated": "2026-12-14",
-    "sha256": "6c1db8f6a9335c82186a56d89e0a030a9d6a973d2087f4a72b9fef70cb6fd387"
+    "last_updated": "2026-12-16",
+    "sha256": "28c92a87813ec42b778249da53aa0d5ed0403500a0440efacc5660276fe2936c"
   },
   "/logging/docs/write-query-log-entries-gcloud": {
     "title": "Quickstart: Write and query log entries with the gcloud CLI",
     "filename": "logging_write-query-log-entries-gcloud.md",
     "size": 10970,
     "url": "https://berlin.devsitetest.how/logging/docs/write-query-log-entries-gcloud",
-    "last_updated": "2026-12-11",
+    "last_updated": "2026-12-16",
     "sha256": "caee029ce98f34aa950bd98ed8d213eac010b0c69fd387b880c27474765c9829"
   },
   "/managed-spark/docs": {
@@ -2778,10 +2778,10 @@
   "/managed-spark/docs/quickstarts/update-cluster-console": {
     "title": "Quickstart: Create a cluster by using the Google Cloud Dedicated console",
     "filename": "managed-spark_quickstarts_update-cluster-console.md",
-    "size": 8015,
+    "size": 8028,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/quickstarts/update-cluster-console",
-    "last_updated": "2026-12-15",
-    "sha256": "2be51f6eaa7a1f9fafcd2875d0176838a8e6551c51911030f43dc83ae91cc20d"
+    "last_updated": "2026-12-17",
+    "sha256": "b44354deb033c600273c42946c4010d07f6249fce5ee5d0bc33ac74e49f28258"
   },
   "/managed-spark/docs/reference/libraries": {
     "title": "Dataproc client libraries",
@@ -2898,10 +2898,10 @@
   "/network-connectivity/docs/interconnect": {
     "title": "Cloud Interconnect documentation",
     "filename": "network-connectivity_interconnect.md",
-    "size": 3030,
+    "size": 3078,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/interconnect",
     "last_updated": "2026-12-17",
-    "sha256": "51531bcff5157389ad7fe0f89f99e5f7d5b9c1e3f7c22dc48ca5261b3f581a92"
+    "sha256": "cd7594be6168ca15bb95058e70aaa1608fdb63131c0598a1c24bf588bdf0c789"
   },
   "/network-connectivity/docs/interconnect/tpc-differences": {
     "title": "Cloud Interconnect in Google Cloud Dedicated versus Google Cloud",
@@ -2914,10 +2914,10 @@
   "/network-connectivity/docs/network-connectivity-center": {
     "title": "Network Connectivity Center documentation",
     "filename": "network-connectivity_network-connectivity-center.md",
-    "size": 2511,
+    "size": 2568,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/network-connectivity-center",
     "last_updated": "2026-12-17",
-    "sha256": "6cafdca69a0a5ef379be16ef7158cbe810e49875814539c3b869d1adb92bd15d"
+    "sha256": "c7602767444ce8acc317e1e474aa27bdb6337e29316ff1129ffdc6277989cc12"
   },
   "/network-connectivity/docs/network-connectivity-center/tpc-differences": {
     "title": "NCC in Google Cloud Dedicated versus Google Cloud",
@@ -2938,10 +2938,10 @@
   "/network-connectivity/docs/router": {
     "title": "Cloud Router documentation",
     "filename": "network-connectivity_router.md",
-    "size": 2480,
+    "size": 2522,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/router",
     "last_updated": "2026-12-17",
-    "sha256": "6734a4710fc2594ee259bd1ed952be94583e0400646c15e43fed1ce6a7bd3c2e"
+    "sha256": "9ab27cea11622960b4010aa577ea5c44b8bff412b1e0e6e89c5fac166d262758"
   },
   "/network-connectivity/docs/router/tpc-differences": {
     "title": "Cloud Router in Google Cloud Dedicated versus Google Cloud",
@@ -2954,10 +2954,10 @@
   "/network-connectivity/docs/vpn": {
     "title": "Cloud VPN documentation",
     "filename": "network-connectivity_vpn.md",
-    "size": 1970,
+    "size": 2009,
     "url": "https://berlin.devsitetest.how/network-connectivity/docs/vpn",
     "last_updated": "2026-12-17",
-    "sha256": "ebbc22046960b2a434b78598cf7de326839bc4c7d455cc6848b47d4dba33c36d"
+    "sha256": "674387975d04afb99f177ce7eb68e8c193fd1d1e34114007c968c66aa97bb4ba"
   },
   "/network-connectivity/docs/vpn/concepts/tpc-differences": {
     "title": "Cloud VPN in Google Cloud Dedicated versus Google Cloud",
@@ -3122,10 +3122,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 217575,
+    "size": 225180,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2026-12-17",
-    "sha256": "545f6cd7983e5feb54e24617a6c3b9511ca0b065c71289638bbe214d6c006e77"
+    "last_updated": "2026-12-18",
+    "sha256": "86ebd73ceda203d18cc7b67a686a74fcda549bdbd6f05509bfc24287de578461"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3338,10 +3338,10 @@
   "/run/docs/tpc-differences": {
     "title": "Cloud Run in Google Cloud Dedicated versus Google Cloud",
     "filename": "run_tpc-differences.md",
-    "size": 6827,
+    "size": 6804,
     "url": "https://berlin.devsitetest.how/run/docs/tpc-differences",
     "last_updated": "2026-12-17",
-    "sha256": "9d0e8d3d027bd3fd4c8559b07116acd849f0764dcf1cd4cf1234b47e019d5557"
+    "sha256": "62898719e131daa1fb3b65e178b9f1d84557692f736098c4f9590a7ab8f93616"
   },
   "/sdk/docs": {
     "title": "Google Cloud SDK documentation",
@@ -3354,10 +3354,10 @@
   "/sdk/docs/release-notes": {
     "title": "Google Cloud CLI - Release Notes",
     "filename": "sdk_release-notes.md",
-    "size": 1830605,
+    "size": 1830847,
     "url": "https://berlin.devsitetest.how/sdk/docs/release-notes",
-    "last_updated": "2026-12-15",
-    "sha256": "21948c6e3fcffff062be33a96a5e08ae3153c409401ffbd970fa8138f0c21166"
+    "last_updated": "2026-12-18",
+    "sha256": "44500ba1920d1f82bde8f9b13e10fb922c55ab80ba1b64144c2e740da53dd44e"
   },
   "/secret-manager/docs": {
     "title": "Secret Manager documentation",
@@ -3540,7 +3540,7 @@
     "filename": "spanner_choose-googlesql-or-postgres.md",
     "size": 2349,
     "url": "https://berlin.devsitetest.how/spanner/docs/choose-googlesql-or-postgres",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "0a5a785e8e02b87ff21ca3d4ac4c02744ecae7ce1465fda8eb2a00e9911d4e07"
   },
   "/spanner/docs/create-manage-instances": {
@@ -3548,7 +3548,7 @@
     "filename": "spanner_create-manage-instances.md",
     "size": 106865,
     "url": "https://berlin.devsitetest.how/spanner/docs/create-manage-instances",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-17",
     "sha256": "2a6f08e2a8ace48b7dfba9befda7daeb17b54322b8057647ea39bf92407584bc"
   },
   "/spanner/docs/create-query-database-console": {
@@ -3556,7 +3556,7 @@
     "filename": "spanner_create-query-database-console.md",
     "size": 14279,
     "url": "https://berlin.devsitetest.how/spanner/docs/create-query-database-console",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "ea5045f7df6afa74d8c808c85649a71ee8d6f5206176d5be111b50e6dfea5ea2"
   },
   "/spanner/docs/dataflow-connector": {
@@ -3564,7 +3564,7 @@
     "filename": "spanner_dataflow-connector.md",
     "size": 23530,
     "url": "https://berlin.devsitetest.how/spanner/docs/dataflow-connector",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "ce8d8cfc0a0669a1df13c46e85369f50e7de4c89f6b7b338b7937e02d2bbdbe5"
   },
   "/spanner/docs/dml-tasks": {
@@ -3572,7 +3572,7 @@
     "filename": "spanner_dml-tasks.md",
     "size": 183309,
     "url": "https://berlin.devsitetest.how/spanner/docs/dml-tasks",
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-17",
     "sha256": "510d89400ff1722249ecef1dc3e83278b776cd9adc2f9de787bfdcd46d6df326"
   },
   "/spanner/docs/editions-overview": {
@@ -3580,7 +3580,7 @@
     "filename": "spanner_editions-overview.md",
     "size": 12320,
     "url": "https://berlin.devsitetest.how/spanner/docs/editions-overview",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "7eb65cb1fc315c99a0130431c154a74fe268bad2459e1f0c73c19483e3612d7a"
   },
   "/spanner/docs/emulator": {
@@ -3588,7 +3588,7 @@
     "filename": "spanner_emulator.md",
     "size": 8162,
     "url": "https://berlin.devsitetest.how/spanner/docs/emulator",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "2876fc61acae329e0b1d5965a5da2ee942c845d3f017ab0adbc7dfad7136ea16"
   },
   "/spanner/docs/foreign-keys/how-to": {
@@ -3596,7 +3596,7 @@
     "filename": "spanner_foreign-keys_how-to.md",
     "size": 20951,
     "url": "https://berlin.devsitetest.how/spanner/docs/foreign-keys/how-to",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "785c6fe666f7abb38fea332197ff7d04c1988b1314a1e0bd7e3e637b411c145e"
   },
   "/spanner/docs/graph/set-up": {
@@ -3604,7 +3604,7 @@
     "filename": "spanner_graph_set-up.md",
     "size": 40394,
     "url": "https://berlin.devsitetest.how/spanner/docs/graph/set-up",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "b3d55f9a7b609331019a8d3ac9c3f359765497a22a79be86595fd1d8a55e9607"
   },
   "/spanner/docs/import-export-csv": {
@@ -3612,7 +3612,7 @@
     "filename": "spanner_import-export-csv.md",
     "size": 21837,
     "url": "https://berlin.devsitetest.how/spanner/docs/import-export-csv",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "d9fa15258689b26911792fc4f8a5c7522d690e4d323ae3951d83514bde97bd26"
   },
   "/spanner/docs/information-schema": {
@@ -3620,7 +3620,7 @@
     "filename": "spanner_information-schema.md",
     "size": 70601,
     "url": "https://berlin.devsitetest.how/spanner/docs/information-schema",
-    "last_updated": "2026-12-14",
+    "last_updated": "2026-12-17",
     "sha256": "62670d8ae6dcfc4c6937a58ec11d8b8883ac34ae72e0e22fef31532adb37dc04"
   },
   "/spanner/docs/modify-mutation-api": {
@@ -3628,7 +3628,7 @@
     "filename": "spanner_modify-mutation-api.md",
     "size": 57482,
     "url": "https://berlin.devsitetest.how/spanner/docs/modify-mutation-api",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "89d387734637822cd756be545cfb8d1b0977256b89d37482155e1dfc03e5c09b"
   },
   "/spanner/docs/monitoring-cloud": {
@@ -3636,7 +3636,7 @@
     "filename": "spanner_monitoring-cloud.md",
     "size": 20063,
     "url": "https://berlin.devsitetest.how/spanner/docs/monitoring-cloud",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "e8943f5fc101b7bc7bcc03422cb20d66e59a4bf7ee55f42499cb736aab2598a0"
   },
   "/spanner/docs/query-execution-operators": {
@@ -3644,7 +3644,7 @@
     "filename": "spanner_query-execution-operators.md",
     "size": 7687,
     "url": "https://berlin.devsitetest.how/spanner/docs/query-execution-operators",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "35a3a54d364b505c6de7eb611d69c3fed9076e8e7170ecde49bf582cd781bfc8"
   },
   "/spanner/docs/query-tuning": {
@@ -3652,7 +3652,7 @@
     "filename": "spanner_query-tuning.md",
     "size": 34430,
     "url": "https://berlin.devsitetest.how/spanner/docs/query-tuning",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "7a7e126d250109230fc891dfefa787d5cd4742c3cd7e208173c1d20dbeda2618"
   },
   "/spanner/docs/reference/libraries": {
@@ -3660,7 +3660,7 @@
     "filename": "spanner_reference_libraries.md",
     "size": 21843,
     "url": "https://berlin.devsitetest.how/spanner/docs/reference/libraries",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "c43dd431838afcbf85615a0a22eb4df0fe07a2050823fe45ef0c0f2fb058df45"
   },
   "/spanner/docs/reference/postgresql/overview": {
@@ -3668,7 +3668,7 @@
     "filename": "spanner_reference_postgresql_overview.md",
     "size": 2006,
     "url": "https://berlin.devsitetest.how/spanner/docs/reference/postgresql/overview",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "2b8405dfeb27dce698d075118bbbff44a433dafd0f1246c32138e4f883a67cff"
   },
   "/spanner/docs/reference/rest": {
@@ -3692,7 +3692,7 @@
     "filename": "spanner_reference_standard-sql_graph-intro.md",
     "size": 3128,
     "url": "https://berlin.devsitetest.how/spanner/docs/reference/standard-sql/graph-intro",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "e337fe454822b30d169110104f5d11d3b0ed02b6a513c1736681af9d12826757"
   },
   "/spanner/docs/reference/standard-sql/lexical": {
@@ -3700,7 +3700,7 @@
     "filename": "spanner_reference_standard-sql_lexical.md",
     "size": 29248,
     "url": "https://berlin.devsitetest.how/spanner/docs/reference/standard-sql/lexical",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "d03d5f63b844aa40096191664ddd1e64911513f4bb7779edfd23297945ec48e2"
   },
   "/spanner/docs/release-notes": {
@@ -3708,7 +3708,7 @@
     "filename": "spanner_release-notes.md",
     "size": 24435,
     "url": "https://berlin.devsitetest.how/spanner/docs/release-notes",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-17",
     "sha256": "67b3018e0021d9e28d66010273296421f2ec5c0c6bf8100b1b64396e22749bfc"
   },
   "/spanner/docs/tpc-differences": {
@@ -3716,7 +3716,7 @@
     "filename": "spanner_tpc-differences.md",
     "size": 4701,
     "url": "https://berlin.devsitetest.how/spanner/docs/tpc-differences",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "99d3349af4d541272bfc61aa3b868c3c8e9e5e418c9d9a5ab95432636a8461fd"
   },
   "/spanner/docs/troubleshooting-query-performance-regressions": {
@@ -3724,7 +3724,7 @@
     "filename": "spanner_troubleshooting-query-performance-regressions.md",
     "size": 13919,
     "url": "https://berlin.devsitetest.how/spanner/docs/troubleshooting-query-performance-regressions",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "e658728589bab641ab151f66c09966af323ca32b6c7def1d87ea5ecb4cad793e"
   },
   "/sql/docs": {
@@ -3740,7 +3740,7 @@
     "filename": "sql_release-notes.md",
     "size": 64385,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-18",
     "sha256": "b4ee0935c6a09bf8ce13663939e4d9a18b60aa1adaa899ce2d8237807c6a65e2"
   },
   "/sql/docs/tpc-differences": {
@@ -3748,7 +3748,7 @@
     "filename": "sql_tpc-differences.md",
     "size": 7002,
     "url": "https://berlin.devsitetest.how/sql/docs/tpc-differences",
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-17",
     "sha256": "d8ebee4c387d1473695f8fe04e0d67211d61497577aa4016e901f79f77eab039"
   },
   "/storage-transfer/docs": {

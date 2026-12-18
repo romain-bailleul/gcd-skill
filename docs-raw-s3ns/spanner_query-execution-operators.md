@@ -1,7 +1,7 @@
 # Query execution operators
 
 Source: https://documentation.s3ns.fr/spanner/docs/query-execution-operators
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This page describes the operators used in Spanner
 [query execution plans](/spanner/docs/query-execution-plans). For information about how to retrieve an execution

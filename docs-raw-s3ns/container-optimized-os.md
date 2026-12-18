@@ -3,6 +3,10 @@
 Source: https://documentation.s3ns.fr/container-optimized-os/docs
 Last updated: 2026-12-17
 
+Compute
+
+# Container-Optimized OS from Google documentation
+
 [Read product documentation](https://documentation.s3ns.fr/container-optimized-os/docs/concepts/features-and-benefits)
 
 Container-Optimized OS is an operating system image for your [Compute Engine](/compute) VMs that is optimized for running Docker containers. With Container-Optimized OS, you can

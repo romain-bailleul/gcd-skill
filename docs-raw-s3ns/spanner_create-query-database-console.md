@@ -1,7 +1,7 @@
 # Create and query a database in the Cloud de Confiance console
 
 Source: https://documentation.s3ns.fr/spanner/docs/create-query-database-console
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This quickstart is for developers and database administrators new to
 Spanner. In the Cloud de Confiance console, you provision an instance and create

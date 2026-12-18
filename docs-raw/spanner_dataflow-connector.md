@@ -1,7 +1,7 @@
 # Import, export, and modify data using Dataflow
 
 Source: https://berlin.devsitetest.how/spanner/docs/dataflow-connector
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This page describes how to use the Dataflow connector for
 Spanner to import, export, and modify data in Spanner

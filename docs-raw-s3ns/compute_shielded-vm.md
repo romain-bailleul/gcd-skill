@@ -3,6 +3,10 @@
 Source: https://documentation.s3ns.fr/compute/shielded-vm/docs
 Last updated: 2026-12-17
 
+Compute
+
+# Shielded VM documentation
+
 [Read product documentation](https://documentation.s3ns.fr/compute/shielded-vm/docs/shielded-vm)
 
 Shielded VM provides verifiable integrity of your Compute Engine VM

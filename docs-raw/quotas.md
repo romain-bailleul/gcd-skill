@@ -3,6 +3,10 @@
 Source: https://berlin.devsitetest.how/docs/quotas
 Last updated: 2026-12-17
 
+Costs and usage management
+
+# Cloud Quotas documentation
+
 [Read product documentation](https://berlin.devsitetest.how/docs/quotas/overview)
 
 Cloud Quotas enables customers to manage quotas for all of their Google Cloud Dedicated in Germany services. With

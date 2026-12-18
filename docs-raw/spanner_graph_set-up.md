@@ -1,7 +1,7 @@
 # Set up and query Spanner Graph
 
 Source: https://berlin.devsitetest.how/spanner/docs/graph/set-up
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This document shows you how to set up and query a Spanner Graph database to
 model, store, and analyze complex data relationships using the Google Cloud Dedicated console

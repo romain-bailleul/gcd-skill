@@ -1,7 +1,7 @@
 # Lexical structure and syntax in GoogleSQL
 
 Source: https://documentation.s3ns.fr/spanner/docs/reference/standard-sql/lexical
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 A GoogleSQL statement comprises a series of tokens. Tokens include
 identifiers, quoted identifiers, literals, keywords, operators, and

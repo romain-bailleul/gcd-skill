@@ -1,7 +1,7 @@
 # Spanner client libraries
 
 Source: https://berlin.devsitetest.how/spanner/docs/reference/libraries
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This page shows how to get started with the Cloud Client Libraries for the
 Cloud Spanner API. Client libraries make it easier to access

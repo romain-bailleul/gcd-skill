@@ -3,6 +3,10 @@
 Source: https://documentation.s3ns.fr/network-connectivity/docs/vpn
 Last updated: 2026-12-17
 
+Networking
+
+# Cloud VPN documentation
+
 [Read product documentation](https://documentation.s3ns.fr/network-connectivity/docs/vpn/concepts/overview)
 
 Cloud VPN securely extends your peer network to Google's network

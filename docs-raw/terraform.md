@@ -3,7 +3,7 @@
 Source: https://berlin.devsitetest.how/docs/terraform
 Last updated: 2026-12-17
 
-Google Cloud Dedicated SDK, languages, frameworks, and tools
+Infrastructure as code
 
 # Terraform on Google Cloud documentation
 

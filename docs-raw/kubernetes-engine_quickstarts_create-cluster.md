@@ -1,7 +1,7 @@
 # Quickstart: Create a cluster and deploy a workload
 
 Source: https://berlin.devsitetest.how/kubernetes-engine/docs/quickstarts/create-cluster
-Last updated: 2026-12-10
+Last updated: 2026-12-16
 
 # Create a cluster and deploy a workload in the Google Cloud Dedicated console
 

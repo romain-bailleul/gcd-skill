@@ -1,7 +1,7 @@
 # AI and ML
 
 Source: https://berlin.devsitetest.how/docs/ai-ml
-Last updated: 2026-12-15
+Last updated: 2026-12-17
 
 ### Platform overview
 
@@ -107,6 +107,6 @@ Manage the complete lifecycle of your ML models.
 
 Provide model monitoring for feature skew and drift.
 
-#### [Vertex AI TensorBoard](/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-introduction)
+#### [TensorBoard in Gemini](/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-introduction)
 
 Track, visualize, and compare ML experiments.

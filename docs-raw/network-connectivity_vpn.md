@@ -3,6 +3,10 @@
 Source: https://berlin.devsitetest.how/network-connectivity/docs/vpn
 Last updated: 2026-12-17
 
+Networking
+
+# Cloud VPN documentation
+
 [Read product documentation](https://berlin.devsitetest.how/network-connectivity/docs/vpn/concepts/overview)
 
 Cloud VPN securely extends your peer network to Google's network

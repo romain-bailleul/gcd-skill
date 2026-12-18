@@ -1,7 +1,7 @@
 # Insert, update, and delete data using mutations
 
 Source: https://documentation.s3ns.fr/spanner/docs/modify-mutation-api
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This page describes how to insert, update, and delete data using mutations. A
 mutation represents a sequence of inserts, updates, and deletes that

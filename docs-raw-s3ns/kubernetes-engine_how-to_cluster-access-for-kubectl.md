@@ -1,7 +1,7 @@
 # Install kubectl and configure cluster access
 
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs/how-to/cluster-access-for-kubectl
-Last updated: 2026-12-10
+Last updated: 2026-12-16
 
 This page provides instructions to install the `kubectl` command-line tool that's
 used to manage and access Google Kubernetes Engine (GKE) clusters. The `kubectl`

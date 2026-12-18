@@ -3,6 +3,10 @@
 Source: https://documentation.s3ns.fr/assured-workloads/access-transparency/docs
 Last updated: 2026-12-17
 
+Security
+
+# Access Transparency documentation
+
 [Read product documentation](https://documentation.s3ns.fr/assured-workloads/access-transparency/docs/overview)
 
 Access Transparency records the actions that S3NS personnel take when accessing Customer Data stored

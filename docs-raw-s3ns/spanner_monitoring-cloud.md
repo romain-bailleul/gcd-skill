@@ -1,7 +1,7 @@
 # Monitor instances with Cloud Monitoring
 
 Source: https://documentation.s3ns.fr/spanner/docs/monitoring-cloud
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This document describes how to use the Cloud Monitoring console to monitor
 your Spanner instances.

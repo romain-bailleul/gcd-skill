@@ -1,7 +1,7 @@
 # Compute Engine release notes
 
 Source: https://berlin.devsitetest.how/compute/docs/release-notes
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This page contains the latest release notes for features and updates to the
 Compute Engine service.
@@ -23,6 +23,18 @@ or programmatically access release notes in
 To get the latest product updates delivered to you, add the URL of this page to your
 [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://berlin.devsitetest.how/feeds/compute-release-notes.xml) directly.
+
+## December 17, 2026
+
+Feature
+
+**Generally available**: You can add a customer-managed encryption key (CMEK) to
+an existing disk, standard snapshot, or archive snapshot that's protected by a
+Google Cloud-powered key. Adding a CMEK to an existing resource
+doesn't require downtime.
+
+For more information, see
+[Add CMEKs to resources that are protected with Google Cloud-powered keys](/compute/docs/disks/disk-encryption#add-cmek).
 
 ## November 12, 2026
 

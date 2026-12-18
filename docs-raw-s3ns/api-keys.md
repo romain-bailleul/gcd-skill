@@ -3,6 +3,10 @@
 Source: https://documentation.s3ns.fr/api-keys/docs
 Last updated: 2026-12-17
 
+Access and resource management
+
+# API Keys documentation
+
 [Read product documentation](https://documentation.s3ns.fr/api-keys/docs/overview)
 
 API Keys lets you create and manage your API keys for your projects.

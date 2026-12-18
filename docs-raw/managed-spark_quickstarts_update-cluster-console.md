@@ -1,13 +1,14 @@
 # Quickstart: Create a cluster by using the Google Cloud Dedicated console
 
 Source: https://berlin.devsitetest.how/managed-spark/docs/quickstarts/update-cluster-console
-Last updated: 2026-12-15
+Last updated: 2026-12-17
 
 # Create a cluster by using the Google Cloud Dedicated console
 
-This page shows you how to use the Google Cloud Dedicated console to create a
-Managed Service for Apache Spark cluster, run a basic [Apache Spark](http://spark.apache.org/) job in the cluster, and then modify the number
-of workers in the cluster.
+You can run distributed data processing workloads with Managed Service for Apache Spark.
+In this quickstart, you use the Google Cloud Dedicated console to create a cluster, run a
+basic [Apache Spark](http://spark.apache.org/) job, and modify its worker
+count.
 
 ## Before you begin
 

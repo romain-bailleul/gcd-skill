@@ -3,6 +3,10 @@
 Source: https://berlin.devsitetest.how/api-keys/docs
 Last updated: 2026-12-17
 
+Access and resource management
+
+# API Keys documentation
+
 [Read product documentation](https://berlin.devsitetest.how/api-keys/docs/overview)
 
 API Keys lets you create and manage your API keys for your projects.

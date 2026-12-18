@@ -1,7 +1,7 @@
 # GKE overview
 
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs/concepts/kubernetes-engine-overview
-Last updated: 2026-12-10
+Last updated: 2026-12-18
 
 This page provides an overview of Google Kubernetes Engine (GKE). GKE
 is a managed implementation of the [Kubernetes](https://kubernetes.io) open
@@ -64,7 +64,7 @@ For more information, refer to
 
 ### Kubernetes versions and features
 
-GKE automatically upgrades the control plane and worker nodes of clusters to new Kubernetes versions so that the clusters receives new features, bug fixes, and security patches. GKE provides various capabilities to manage these upgrades to minimize disruption to your workloads while keeping them performant, reliable, and secure.
+GKE automatically upgrades the control plane and worker nodes of clusters to new Kubernetes versions so that the clusters receives new features, bug fixes, and security patches. GKE provides various capabilities to manage these upgrades to minimize disruption to your workloads while keeping them performant and reliable.
 
 For more information, see [About GKE cluster upgrades](/kubernetes-engine/upgrades).
 

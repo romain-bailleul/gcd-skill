@@ -1,7 +1,7 @@
 # Authenticate to Cloud de Confiance APIs from GKE workloads
 
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs/how-to/workload-identity
-Last updated: 2026-12-10
+Last updated: 2026-12-16
 
 This page shows you how to more securely access Cloud de Confiance APIs from
 your workloads that run in Google Kubernetes Engine (GKE) clusters by using

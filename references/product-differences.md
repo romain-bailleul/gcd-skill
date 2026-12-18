@@ -30,14 +30,14 @@ All products share these platform-wide constraints:
 | Cloud Interconnect | Qualifié SecNumCloud 3.2 | `network-connectivity_interconnect_tpc-differences.md` | 2026-12-10 | `e8eefa543b` |
 | Cloud KMS | Qualifié SecNumCloud 3.2 | `kms_tpc-differences.md` | 2026-12-10 | `407d108d82` |
 | Cloud Load Balancing | Qualifié SecNumCloud 3.2 | `load-balancing_tpc-differences.md` | 2026-12-17 | `7d30b661e2` |
-| Cloud Logging | Qualifié SecNumCloud 3.2 | `logging_tpc-differences.md` | 2026-12-10 | `3c7ede3f89` |
+| Cloud Logging | Qualifié SecNumCloud 3.2 | `logging_tpc-differences.md` | 2026-12-16 | `3c7ede3f89` |
 | Cloud Monitoring | Qualifié SecNumCloud 3.2 | `monitoring_tpc-differences.md` | 2026-12-10 | `64c4c68e30` |
 | Cloud NAT | Qualifié SecNumCloud 3.2 | `nat_tpc-differences.md` | 2026-12-10 | `355f0cd2d2` |
 | Cloud NGFW | Qualifié SecNumCloud 3.2 | `firewall_tpc-differences.md` | 2026-12-10 | `b038ad3e50` |
 | Cloud Quotas | Qualification en cours | `quotas_tpc-differences.md` | 2026-12-15 | `8ab8f5aa35` |
 | Cloud Router | Qualifié SecNumCloud 3.2 | `network-connectivity_router_tpc-differences.md` | 2026-12-10 | `539f8b73c2` |
-| Cloud Run | Qualification en cours | `run_tpc-differences.md` | 2026-12-17 | `9b1463328d` |
-| Cloud SQL | Qualifié SecNumCloud 3.2 | `sql_tpc-differences.md` | 2026-12-15 | `04e0837d24` |
+| Cloud Run | Qualification en cours | `run_tpc-differences.md` | 2026-12-17 | `48677180f0` |
+| Cloud SQL | Qualifié SecNumCloud 3.2 | `sql_tpc-differences.md` | 2026-12-17 | `04e0837d24` |
 | Cloud Storage | Qualifié SecNumCloud 3.2 | `storage_tpc-differences.md` | 2026-12-14 | `f5a3d260b4` |
 | Cloud VPN | Qualifié SecNumCloud 3.2 | `network-connectivity_vpn_tpc-differences.md` | 2026-12-10 | `09d1827aa5` |
 | Compute Engine | Qualifié SecNumCloud 3.2 | `compute_tpc-differences.md` | 2026-12-10 | `5b98a1f545` |
@@ -55,7 +55,7 @@ All products share these platform-wide constraints:
 | Resource Manager | Qualifié SecNumCloud 3.2 | `resource-manager_tpc-differences.md` | 2026-12-10 | `4ae45cb244` |
 | Secret Manager | Qualification en cours | `secret-manager_tpc-differences.md` | 2026-12-10 | `8b91ad9041` |
 | Service Usage | Qualifié SecNumCloud 3.2 | `service-usage_tpc-differences.md` | 2026-12-10 | `c466abb91d` |
-| Spanner | — | `spanner_tpc-differences.md` | 2026-12-10 | `ce5a61820a` |
+| Spanner | — | `spanner_tpc-differences.md` | 2026-12-17 | `ce5a61820a` |
 | Storage Transfer Service | Qualification en cours | `storage-transfer_tpc-differences.md` | 2026-12-10 | `80ee70db02` |
 | Terraform | — | `terraform_tpc-differences.md` | 2026-12-10 | `12838c2907` |
 | VPC | Qualifié SecNumCloud 3.2 | `vpc_tpc-differences.md` | 2026-12-12 | `663bb55b8a` |
@@ -493,7 +493,7 @@ All products share these platform-wide constraints:
 - Multi-region functionality is unavailable because Cloud de Confiance has only a single region.
 - Only deterministic URLs are available for services.
 - GPU configurations aren't available.
-- Deploying Cloud Run functions, Cloud Run worker pools, and Cloud Run instances are not available.
+- Deploying Cloud Run worker pools and Cloud Run instances aren't available.
 - The Cloud Run domain mappings feature is unavailable.
 - **Hardware and OS — Execution environment:** Only the [second generation execution environment](https://documentation.s3ns.fr/run/docs/about-execution-environments) is available. The second generation environment provides full Linux compatibility and improved CPU performance.
 - **Hardware and OS — GPUs:** Attaching GPUs to your Cloud Run services or jobs is unavailable.

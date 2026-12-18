@@ -1,7 +1,7 @@
 # Emulate Spanner locally
 
 Source: https://berlin.devsitetest.how/spanner/docs/emulator
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 The [Google Cloud CLI](/sdk) provides a local, in-memory emulator to
 develop and test your applications. Because the emulator stores data only in

@@ -1,7 +1,7 @@
 # Troubleshoot query performance regressions
 
 Source: https://documentation.s3ns.fr/spanner/docs/troubleshooting-query-performance-regressions
-Last updated: 2026-12-10
+Last updated: 2026-12-17
 
 This page explains how to detect changes in query execution speed, inspect
 query execution plans, and specify a different index for future queries if
