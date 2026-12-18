@@ -281,6 +281,59 @@ appears in `gcloud services list --available`.
 
 ⇒ Treat Cloud IAP as unavailable on S3NS.
 
+## Cloud Run Functions (deploy from source via Cloud Build) and `--build-service-account` bug
+
+**2026-12-18, functional.** Probed on `run.s3nsapis.fr` and `cloudbuild.s3nsapis.fr` in
+`u-france-east1` after Cloud Run functions and source deployments became documented available
+on 2026-12-17:
+
+- **Source deployment + Buildpacks work end to end:** Deploying a Python HTTP function with
+  `gcloud run deploy --source . --function=... --base-image=python312 --region=u-france-east1`
+  auto-creates the `cloud-run-source-deploy` Artifact Registry repository, builds via Cloud
+  Build buildpacks on the sovereign base image
+  `docker.s3nsregistry.fr/s3ns-system/serverless-runtimes-tpc/ubuntu-22/runtimes/python312`,
+  and serves 100% traffic on `*.u-france-east1.s3nsrun.fr` (~23 s).
+- **Direct VPC Egress is mandatory even for functions:** Omitting `--network`, `--subnet`, and
+  `--vpc-egress=all-traffic` fails validation with
+  `metadata.annotations: run.googleapis.com/vpc-access-egress must be set to 'all-traffic'`.
+- **Custom `--build-service-account` hits a sovereign universe catch-22 bug:**
+  - Passing `projects/s3ns:<project>/serviceAccounts/<sa>` succeeds in Cloud Build
+    (`Building Container... done`) but is then rejected by Cloud Run annotation validation:
+    `Invalid format for build service account ... Should be matching ^projects/[a-z0-9-]+/serviceAccounts/[^/]+$`
+    (the regex rejects the `:` in universe-prefixed project IDs).
+  - Passing `projects/<PROJECT_NUMBER>/serviceAccounts/<sa>` is rejected upfront by Cloud
+    Build with `Permission 'iam.serviceAccounts.get' denied` (requires `projects/{PROJECT_ID}/...`).
+  - **Workaround:** Omit `--build-service-account` and grant `roles/run.builder`,
+    `roles/logging.logWriter`, and `roles/serviceusage.serviceUsageConsumer` to the default
+    Compute Engine service account
+    (`<PROJECT_NUMBER>-compute@developer.s3ns-system.iam.gserviceaccount.com`).
+
+⇒ Cloud Run Functions and deploy-from-source work end to end on S3NS with Direct VPC Egress
+(`--vpc-egress=all-traffic`) and the default Compute Engine build service account.
+
+## Apigee X (`apigee.s3nsapis.fr`) provisions `CLOUD` organizations with `disableVpcPeering: true`
+
+**2026-12-18, functional.** Probed on an S3NS project where `apigee` and `apigeeconnect`
+appear in `gcloud services list --available` (not yet offered on all S3NS orgs and not yet
+documented on `documentation.s3ns.fr`):
+
+- **Discovery vs live reality:** 372 of 376 methods in S3NS `apigee v1` Discovery still carry
+  the description *"method is not available in this (s3nsapis.fr) universe"*, yet the live
+  service is active (`apigee.s3nsapis.fr` resolves to `177.222.84.179`; `GET /v1/organizations`
+  returns `HTTP 200 {}`; `GET /v1/organizations/<project>` returns `HTTP 403 PERMISSION_DENIED`
+  versus `HTTP 404` HTML on a fake control path).
+- **Functional org lifecycle works end to end:** Enabling `apigee.googleapis.com` succeeded,
+  and `POST /v1/organizations?parent=projects/<project>` with
+  `{"analyticsRegion": "u-france-east1", "runtimeType": "CLOUD", "billingType": "EVALUATION", "disableVpcPeering": true}`
+  (VPC-peering-less / PSC mode, since Private Services Access is unavailable on S3NS)
+  completed (`state: FINISHED`, 100%, ~2m37s). `GET /v1/organizations/<project>` returned
+  `HTTP 200` with generated `caCertificate`, and
+  `DELETE /v1/organizations/<project>?retention=NO_RETENTION` completed cleanly (~1m16s).
+
+⇒ Apigee X (`runtimeType: CLOUD`, `disableVpcPeering: true`) is functionally active in
+`u-france-east1` on S3NS projects where `apigee` is offered, even while still undocumented
+and marked unavailable in Discovery method descriptions.
+
 ## How to reproduce
 
 ```bash

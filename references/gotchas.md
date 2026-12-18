@@ -93,9 +93,20 @@ public GCP to Google Cloud Dedicated (Berlin) or Cloud de Confiance by S3NS (Fra
   - Partial A3 nodes (`a3-highgpu-{1,2,4}g-nolssd`) require **GKE >= 1.36** (`REGULAR` channel); on GKE `1.35`, the `ComputeClass` controller reports `MachineTypeNotFound` and only `8g-nolssd` works.
   - Do **not** set `storage.bootDiskType: hyperdisk-balanced` in a `ComputeClass` spec: GKE Warden rejects it (`allowed boot disk types: [pd-balanced]`). Omit `storage.bootDiskType` and Autopilot automatically attaches a `hyperdisk-balanced` boot disk.
   - Spot VMs **do** work on GKE Autopilot on S3NS (including on A3 GPU nodes), and partial A3 (`1g`) also works in On-Demand on S3NS.
-- **Cloud Run:** Deploys containers from Artifact Registry only; service URLs use
-  `*.s3nsrun.fr` (S3NS) or `*.run-berlin-build0.goog` (Berlin). Uses Direct VPC egress only
-  (Serverless VPC Access connectors are not supported). Cloud Run functions are not available.
+- **Cloud Run:** Service URLs use `*.s3nsrun.fr` (S3NS) or `*.run-berlin-build0.goog`
+  (Berlin). Uses Direct VPC egress only (`--network`, `--subnet`, and
+  `--vpc-egress=all-traffic` are mandatory; Serverless VPC Access connectors are not
+  supported). On S3NS, **Cloud Run functions** and **deploying from source via Cloud Build**
+  are available (documented 2026-12-17, live-verified 2026-12-18), but avoid custom
+  `--build-service-account` (catch-22 regex bug rejecting `:` in `projects/s3ns:<id>/...`) —
+  use the default Compute Engine SA (`<PROJECT_NUMBER>-compute@developer.s3ns-system.iam.gserviceaccount.com`)
+  with `roles/run.builder`, `roles/logging.logWriter`, and
+  `roles/serviceusage.serviceUsageConsumer`.
+- **Apigee X (S3NS, early rollout):** Offered on select S3NS projects (`apigee`,
+  `apigeeconnect`) while still undocumented on `documentation.s3ns.fr`. Functional
+  provisioning of a `CLOUD` `EVALUATION` org in `u-france-east1` works end to end (verified
+  2026-12-18) using **`disableVpcPeering: true`** (PSC / VPC-peering-less mode, required
+  because Private Services Access is unavailable on S3NS).
 - **Bigtable:** Does **not** support Terraform (`google_bigtable_*` resources fail). Provision
   Bigtable instances, clusters, and tables via `gcloud`, `cbt`, client libraries, or the console.
   GoogleSQL for Bigtable and Data Boost are unavailable.
