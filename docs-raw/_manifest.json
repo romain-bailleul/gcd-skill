@@ -530,10 +530,10 @@
   "/bigtable/docs/managing-backups": {
     "title": "Manage backups",
     "filename": "bigtable_managing-backups.md",
-    "size": 54507,
+    "size": 54173,
     "url": "https://berlin.devsitetest.how/bigtable/docs/managing-backups",
-    "last_updated": "2026-12-17",
-    "sha256": "728dcf090489b955d6875a3992bd1617e1139e7f3c688ed05b5607ec34cf4758"
+    "last_updated": "2026-12-18",
+    "sha256": "f47129ae45075ae66dc80df3ee76dffe0718cff10f4e37ee0dd84be8c07d22e5"
   },
   "/bigtable/docs/managing-tables": {
     "title": "Create and manage tables",
@@ -778,10 +778,10 @@
   "/composer/docs/airflow-configurations": {
     "title": "Blocked and limited Airflow configuration options",
     "filename": "composer_airflow-configurations.md",
-    "size": 114365,
+    "size": 114656,
     "url": "https://berlin.devsitetest.how/composer/docs/airflow-configurations",
-    "last_updated": "2026-12-16",
-    "sha256": "720b7839dd04fa1b6a335da8d155ced33e815b7c7dda952d9c0e7ba416fefa0a"
+    "last_updated": "2026-12-18",
+    "sha256": "f9b730e9d44f3771afea8465d8d95a633db25e84de893bf71f50f70d9aa0311e"
   },
   "/composer/docs/composer-3/composer-overview": {
     "title": "Managed Airflow overview",
@@ -810,18 +810,18 @@
   "/composer/docs/composer-versions": {
     "title": "Managed Service for Apache Airflow version list",
     "filename": "composer_composer-versions.md",
-    "size": 1424988,
+    "size": 1425188,
     "url": "https://berlin.devsitetest.how/composer/docs/composer-versions",
-    "last_updated": "2026-12-16",
-    "sha256": "db15aac4192224646d787ca9f3856be6cd26e171f0dbddadc95cefa96858f638"
+    "last_updated": "2026-12-18",
+    "sha256": "ccf0732f7b67e7b0226dc3252b0a6ae6b22816f7f344077ff8eba9bdbe4890ad"
   },
   "/composer/docs/gcloud-installation": {
     "title": "Using Google Cloud CLI with Managed Airflow",
     "filename": "composer_gcloud-installation.md",
-    "size": 2231,
+    "size": 2384,
     "url": "https://berlin.devsitetest.how/composer/docs/gcloud-installation",
-    "last_updated": "2026-12-16",
-    "sha256": "c2b54bc8ae5fcc9184fe0dd964cb671e13ee60ee7eefe19afd5b7add7960b79c"
+    "last_updated": "2026-12-18",
+    "sha256": "135af1fc636ff37edfc7b45a35631ce79fec40aa4e2ccb4647391772a8b83693"
   },
   "/composer/docs/latest/composer-overview": {
     "title": "Managed Airflow overview",
@@ -922,17 +922,17 @@
   "/compute/docs/disks/hyperdisks": {
     "title": "Google Cloud Hyperdisk overview",
     "filename": "compute_disks_hyperdisks.md",
-    "size": 31360,
+    "size": 31353,
     "url": "https://berlin.devsitetest.how/compute/docs/disks/hyperdisks",
-    "last_updated": "2026-12-16",
-    "sha256": "8618e2a1b93336edae663aa992f28dd76e79c3aa7e9cb6fc76dee961d6f2e084"
+    "last_updated": "2026-12-18",
+    "sha256": "fe69301c2b64440760879bbe885f7c43db509bee80fbfbfd531a8d9c5d82795e"
   },
   "/compute/docs/gpus": {
     "title": "GPU machine types",
     "filename": "compute_gpus.md",
     "size": 44547,
     "url": "https://berlin.devsitetest.how/compute/docs/gpus",
-    "last_updated": "2026-12-11",
+    "last_updated": "2026-12-17",
     "sha256": "edb014f1071f70eee9fcee771566cd06a7a3f77d7c095adff4f1f4c3f4e5b67a"
   },
   "/compute/docs/instances/create-start-instance": {
@@ -940,7 +940,7 @@
     "filename": "compute_instances_create-start-instance.md",
     "size": 21209,
     "url": "https://berlin.devsitetest.how/compute/docs/instances/create-start-instance",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "700fa591ec957004762cd762d78389e99cd4f43abeb46d5b14f7996161d283e4"
   },
   "/compute/docs/instances/ssh": {
@@ -948,7 +948,7 @@
     "filename": "compute_instances_ssh.md",
     "size": 4639,
     "url": "https://berlin.devsitetest.how/compute/docs/instances/ssh",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "27f98a3a22dcb5148d663b99ffb7c4443de7c37bd814f7ee152a1aea24014872"
   },
   "/compute/docs/reference/rest/v1": {
@@ -962,17 +962,17 @@
   "/compute/docs/release-notes": {
     "title": "Compute Engine release notes",
     "filename": "compute_release-notes.md",
-    "size": 33415,
+    "size": 33413,
     "url": "https://berlin.devsitetest.how/compute/docs/release-notes",
     "last_updated": "2026-12-17",
-    "sha256": "56d2bb69a75a1d7982a9a51498254540bfec20bcf9796a08eaac65dca4268194"
+    "sha256": "98616eb0ba05c3141af97b31b8e281a17d152833342b1556b0297164c6ad0bd3"
   },
   "/compute/docs/tpc-differences": {
     "title": "Compute Engine in Google Cloud Dedicated versus Google Cloud",
     "filename": "compute_tpc-differences.md",
     "size": 13734,
     "url": "https://berlin.devsitetest.how/compute/docs/tpc-differences",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "0a86fff7657d7a2c4a8ef5ffb8c888ae64b60f187764bdeb9ae01959825e00ab"
   },
   "/compute/shielded-vm/docs": {
@@ -988,7 +988,7 @@
     "filename": "compute_shielded-vm_automating-responses-integrity-failures.md",
     "size": 19563,
     "url": "https://berlin.devsitetest.how/compute/shielded-vm/docs/automating-responses-integrity-failures",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "c799cb3eb0dfaf6d4c518c0e446076f61b73b5403983e3e179fb387fe4dbf23a"
   },
   "/compute/shielded-vm/docs/quickstart": {
@@ -996,16 +996,16 @@
     "filename": "compute_shielded-vm_quickstart.md",
     "size": 2397,
     "url": "https://berlin.devsitetest.how/compute/shielded-vm/docs/quickstart",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-17",
     "sha256": "a189370fd312826514fa65c045c3da802cb1249241366a1067d308580d0018d9"
   },
   "/compute/shielded-vm/docs/shielded-vm": {
     "title": "Shielded VM overview",
     "filename": "compute_shielded-vm_shielded-vm.md",
-    "size": 32468,
+    "size": 32525,
     "url": "https://berlin.devsitetest.how/compute/shielded-vm/docs/shielded-vm",
-    "last_updated": "2026-12-16",
-    "sha256": "c58ac04901faaaf43e8fc6ecaf827fc048bab9681603e8d0b6ad2eb64dd2abbe"
+    "last_updated": "2026-12-18",
+    "sha256": "77222efcfd7056c76c6b0c99783f4e0ae7c4e368205b519bdac8ef9cab73f966"
   },
   "/container-optimized-os/docs": {
     "title": "Container-Optimized OS from Google documentation",
@@ -1020,7 +1020,7 @@
     "filename": "container-optimized-os_release-notes.md",
     "size": 11000,
     "url": "https://berlin.devsitetest.how/container-optimized-os/docs/release-notes",
-    "last_updated": "2026-12-14",
+    "last_updated": "2026-12-17",
     "sha256": "61a1ddc3978419f2f92d69f4dadca7ee15149fab06ee14f7f3742d74cb36c282"
   },
   "/container-optimized-os/docs/tpc-differences": {
@@ -1058,10 +1058,10 @@
   "/dns/docs/records": {
     "title": "Add, update, and delete records",
     "filename": "dns_records.md",
-    "size": 24215,
+    "size": 24383,
     "url": "https://berlin.devsitetest.how/dns/docs/records",
-    "last_updated": "2026-12-10",
-    "sha256": "10091afcf9b534467ef7f9516cd5801af55e7cbdf1db01f7d99f06a5883379fe"
+    "last_updated": "2026-12-18",
+    "sha256": "a3f3c85c83030b2aff5021b4b04346d7af1ca873ce15da809c103e240e9a9c91"
   },
   "/dns/docs/release-notes": {
     "title": "Cloud DNS release notes",
@@ -1226,10 +1226,10 @@
   "/docs/authentication/rest": {
     "title": "Authenticate with REST",
     "filename": "authentication_rest.md",
-    "size": 14850,
+    "size": 14997,
     "url": "https://berlin.devsitetest.how/docs/authentication/rest",
-    "last_updated": "2026-12-16",
-    "sha256": "4bb128e613d3c1156cad1f0a6903e4ae0760706a62086da6ff898a04644b893e"
+    "last_updated": "2026-12-18",
+    "sha256": "74dac451e3e9dcd13aef5121b44df2109f2956c82d262ce9c9c57cc30eff253c"
   },
   "/docs/authentication/set-up-adc-attached-service-account": {
     "title": "Set up ADC for a resource with an attached service account",
@@ -1258,10 +1258,10 @@
   "/docs/authentication/set-up-adc-local-dev-environment": {
     "title": "Set up ADC for a local development environment",
     "filename": "authentication_set-up-adc-local-dev-environment.md",
-    "size": 5985,
+    "size": 6124,
     "url": "https://berlin.devsitetest.how/docs/authentication/set-up-adc-local-dev-environment",
-    "last_updated": "2026-12-16",
-    "sha256": "96f4298bec16915b6efa1c8d83582f30e209962b58acaa2e5925bdd5853aaa5f"
+    "last_updated": "2026-12-18",
+    "sha256": "4b6c4f56668c04963ae4d0008266dac00da8b53e00547db647b33979c68f1a43"
   },
   "/docs/authentication/set-up-adc-on-premises": {
     "title": "Set up ADC for on-premises or another cloud provider",
@@ -1700,7 +1700,7 @@
     "filename": "quotas_custom-constraints.md",
     "size": 22825,
     "url": "https://berlin.devsitetest.how/docs/quotas/custom-constraints",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-17",
     "sha256": "465de88a2b6bd1e27514a789b8fa625a8eaa2fd04ea0dfdcc77c6f9979209329"
   },
   "/docs/quotas/development-environment": {
@@ -2202,10 +2202,10 @@
   "/filestore/docs/creating-instances": {
     "title": "Create an instance",
     "filename": "filestore_creating-instances.md",
-    "size": 34955,
+    "size": 34933,
     "url": "https://berlin.devsitetest.how/filestore/docs/creating-instances",
-    "last_updated": "2026-12-10",
-    "sha256": "5aa4b3d48f23dbdd908f9b58faad9efc22221de25998286c14410a8708af35af"
+    "last_updated": "2026-12-18",
+    "sha256": "b05ce24739ae97b837b7dbbda94d984156905ebfa37ca4efb09eb1b0ffe11fd9"
   },
   "/filestore/docs/csi-driver": {
     "title": "Access Filestore instances with the Filestore CSI driver",
@@ -2226,10 +2226,10 @@
   "/filestore/docs/known-issues": {
     "title": "Known issues",
     "filename": "filestore_known-issues.md",
-    "size": 4586,
+    "size": 4605,
     "url": "https://berlin.devsitetest.how/filestore/docs/known-issues",
-    "last_updated": "2026-12-10",
-    "sha256": "e8d10b3f6cf4e9f2cd3cfffd075e898eb69fec0c78dbf9c67a0f8086e9462e0a"
+    "last_updated": "2026-12-18",
+    "sha256": "00e3e6e3d8c1814d97baf58282f01b4f8d2957aa22b73db7192035847ea4bba1"
   },
   "/filestore/docs/monitoring-instances": {
     "title": "Monitoring instances and quota",
@@ -2242,10 +2242,10 @@
   "/filestore/docs/mounting-fileshares": {
     "title": "Mounting file shares on Compute Engine clients",
     "filename": "filestore_mounting-fileshares.md",
-    "size": 23744,
+    "size": 23714,
     "url": "https://berlin.devsitetest.how/filestore/docs/mounting-fileshares",
-    "last_updated": "2026-12-10",
-    "sha256": "ac7709685700027370e4cf3ef0f6a1ed784003bbc8fdf6175634000a961cb1cc"
+    "last_updated": "2026-12-18",
+    "sha256": "f9507b6f102f23b8a0c33d8e517d7b664991cc1e5f162463799db8eb43259e0d"
   },
   "/filestore/docs/overview": {
     "title": "Filestore overview",
@@ -2280,12 +2280,12 @@
     "sha256": "9b06d51cd1b9780407a70f071128b4b53bcd7944a044bc50e5c400b65be6416c"
   },
   "/filestore/docs/troubleshooting": {
-    "title": "Troubleshoot slow performance",
+    "title": "Troubleshooting overview",
     "filename": "filestore_troubleshooting.md",
-    "size": 3738,
+    "size": 2289,
     "url": "https://berlin.devsitetest.how/filestore/docs/troubleshooting",
-    "last_updated": "2026-12-16",
-    "sha256": "c31b2b8b7e1f9e8f5b0256c5a6ed1b47260ad89739e30f942ad9df6df8aadaaa"
+    "last_updated": "2026-12-18",
+    "sha256": "ec453058e83710033bf301b12117ae365bcb30aabb0c4f83cc99954819719dea"
   },
   "/firewall/docs": {
     "title": "Cloud Next Generation Firewall documentation",
@@ -2324,7 +2324,7 @@
     "filename": "gemini-enterprise-agent-platform_machine-learning_model-registry_introduction.md",
     "size": 2444,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-18",
     "sha256": "194888c9116c67bb01bfc07446fd22eab857d556749f4cc297727ee9616eefbf"
   },
   "/gemini-enterprise-agent-platform/machine-learning/predictions": {
@@ -2332,7 +2332,7 @@
     "filename": "gemini-enterprise-agent-platform_machine-learning_predictions.md",
     "size": 2959,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/machine-learning/predictions",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-18",
     "sha256": "c091bd9f0ae555254eb9c29e0b8a545eb88958ab5b4496d61a3f4c5ed904eac6"
   },
   "/gemini-enterprise-agent-platform/models/model-garden/explore-models": {
@@ -2340,7 +2340,7 @@
     "filename": "gemini-enterprise-agent-platform_models_model-garden_explore-models.md",
     "size": 4574,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/models/model-garden/explore-models",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-18",
     "sha256": "1e99bd99cffa7283c3733b60fe9fd3c7b9c8ff828f440fed7616c305acc074cc"
   },
   "/gemini-enterprise-agent-platform/overview": {
@@ -2348,7 +2348,7 @@
     "filename": "gemini-enterprise-agent-platform_overview.md",
     "size": 755,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/overview",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-18",
     "sha256": "b586e9cb6199ce2a39f59a6dc526f6ed75990c92492243f162b04682d10d152c"
   },
   "/gemini-enterprise-agent-platform/tpc-differences": {
@@ -2426,10 +2426,10 @@
   "/iam/docs/permissions-change-log": {
     "title": "IAM permissions change log",
     "filename": "iam_permissions-change-log.md",
-    "size": 2290773,
+    "size": 2334653,
     "url": "https://berlin.devsitetest.how/iam/docs/permissions-change-log",
-    "last_updated": "2026-12-16",
-    "sha256": "f10e4ad41563354201ded0f515938e55fef3f30287bf57ce715d69b2c86c0d36"
+    "last_updated": "2026-12-18",
+    "sha256": "fad999d248dcfe4aca0ccc42216d49f96c4e5d550e7530161b6fee640b54442b"
   },
   "/iam/docs/reference/rest": {
     "title": "Identity and Access Management (IAM) API",
@@ -3122,10 +3122,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 225180,
+    "size": 222653,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2026-12-18",
-    "sha256": "86ebd73ceda203d18cc7b67a686a74fcda549bdbd6f05509bfc24287de578461"
+    "last_updated": "2026-12-19",
+    "sha256": "9dc0a15dcb2ad6f89fc5e4993a57dd5f5f74fb4f578ab3eeb3fea094309f3e09"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3228,31 +3228,31 @@
     "filename": "run.md",
     "size": 1145,
     "url": "https://berlin.devsitetest.how/run/docs",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-18",
     "sha256": "a095e997df1f94a6722b79b1cd1d5ec47d16acda887ead7bcac226bad2d41ef5"
   },
   "/run/docs/about-execution-environments": {
     "title": "Select an execution environment for services",
     "filename": "run_about-execution-environments.md",
-    "size": 4159,
+    "size": 3538,
     "url": "https://berlin.devsitetest.how/run/docs/about-execution-environments",
-    "last_updated": "2026-12-17",
-    "sha256": "587f77a633b6185a31b515a967154315badb6acde3bda3c32083607917e3f41f"
+    "last_updated": "2026-12-19",
+    "sha256": "bf9b822c7abc42e7d961f6f624893fc63b34e7daac1bfacb82a6f62279f0101b"
   },
   "/run/docs/configuring": {
     "title": "Configure Cloud Run services",
     "filename": "run_configuring.md",
-    "size": 10767,
+    "size": 10630,
     "url": "https://berlin.devsitetest.how/run/docs/configuring",
-    "last_updated": "2026-12-14",
-    "sha256": "c442c26c8658b711427bae4e9d848e5522b2698f1ad4cffec9f2dd887aa5f8bc"
+    "last_updated": "2026-12-18",
+    "sha256": "f08a8047e6286cd74dac1557a03cefa393bf864a63838e5a73a72c862c7b5221"
   },
   "/run/docs/configuring/static-outbound-ip": {
     "title": "Static outbound IP address",
     "filename": "run_configuring_static-outbound-ip.md",
     "size": 9820,
     "url": "https://berlin.devsitetest.how/run/docs/configuring/static-outbound-ip",
-    "last_updated": "2026-12-14",
+    "last_updated": "2026-12-18",
     "sha256": "40547ac42827ede7f316ace9923a3b0065c15141eeecc676ce7bf484398c42ea"
   },
   "/run/docs/container-contract": {
@@ -3260,31 +3260,31 @@
     "filename": "run_container-contract.md",
     "size": 25909,
     "url": "https://berlin.devsitetest.how/run/docs/container-contract",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-18",
     "sha256": "00a3900e936eb695c036c1b2815ace24b74b6b748747b23ccbd37eff9835b727"
   },
   "/run/docs/deploy-functions": {
     "title": "Deploy a Cloud Run function",
     "filename": "run_deploy-functions.md",
-    "size": 35530,
+    "size": 35370,
     "url": "https://berlin.devsitetest.how/run/docs/deploy-functions",
-    "last_updated": "2026-12-17",
-    "sha256": "76f4a871c87033de1764176831177e5cc85eb9891d9e6fc376e22c848697fab8"
+    "last_updated": "2026-12-18",
+    "sha256": "eafa7f5cbe48f261d4904b0a9c9d2530f45daa2b348d88ff6dd79e854b6a0fc5"
   },
   "/run/docs/deploying": {
     "title": "Deploy container images to Cloud Run services",
     "filename": "run_deploying.md",
-    "size": 50108,
+    "size": 50255,
     "url": "https://berlin.devsitetest.how/run/docs/deploying",
-    "last_updated": "2026-12-14",
-    "sha256": "e4034535199c7290da47de1b237502bdd4ac563c3608f90e31f51c1173574ad6"
+    "last_updated": "2026-12-18",
+    "sha256": "4804fd72b6a95df737cc11b9bf2c941ab6d83fe79d3caa507a008f2c29be15e3"
   },
   "/run/docs/execute/jobs-on-schedule": {
     "title": "Execute jobs on a schedule",
     "filename": "run_execute_jobs-on-schedule.md",
     "size": 5537,
     "url": "https://berlin.devsitetest.how/run/docs/execute/jobs-on-schedule",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-18",
     "sha256": "4322b64f3184fe0820dfca53050e2216555719c7982173a175d957b66d27fbb1"
   },
   "/run/docs/overview/what-is-cloud-run": {
@@ -3292,7 +3292,7 @@
     "filename": "run_overview_what-is-cloud-run.md",
     "size": 11033,
     "url": "https://berlin.devsitetest.how/run/docs/overview/what-is-cloud-run",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-18",
     "sha256": "8296e48deaa0e28ab8b424913c0582b7270b9cef3f3ad702c0e0c7c8a03cc5c0"
   },
   "/run/docs/quickstarts": {
@@ -3308,7 +3308,7 @@
     "filename": "run_reference_container-contract.md",
     "size": 25919,
     "url": "https://berlin.devsitetest.how/run/docs/reference/container-contract",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-18",
     "sha256": "00a3900e936eb695c036c1b2815ace24b74b6b748747b23ccbd37eff9835b727"
   },
   "/run/docs/reference/iam/roles": {
@@ -3316,7 +3316,7 @@
     "filename": "run_reference_iam_roles.md",
     "size": 46900,
     "url": "https://berlin.devsitetest.how/run/docs/reference/iam/roles",
-    "last_updated": "2026-12-14",
+    "last_updated": "2026-12-18",
     "sha256": "24e0d881cff62b559131e397029adcef0b292066d6dff383b5e62e50604c2b27"
   },
   "/run/docs/release-notes": {
@@ -3324,23 +3324,23 @@
     "filename": "run_release-notes.md",
     "size": 1204,
     "url": "https://berlin.devsitetest.how/run/docs/release-notes",
-    "last_updated": "2026-12-14",
+    "last_updated": "2026-12-18",
     "sha256": "18e664827983f2be6676d8ae00799a1bc1e1cd351e6dded411dbbb786fbcefae"
   },
   "/run/docs/resource-model": {
     "title": "Deployment options and resource model",
     "filename": "run_resource-model.md",
-    "size": 6333,
+    "size": 6462,
     "url": "https://berlin.devsitetest.how/run/docs/resource-model",
-    "last_updated": "2026-12-17",
-    "sha256": "0c47e956ba56bc4a28ef176f590e30e1acb6505c884f0e77834c09801e61ff9d"
+    "last_updated": "2026-12-19",
+    "sha256": "4c45ff989190ed05e3c84a38f5223bcbc8a050ea5dc9249ed8e09e379370da4d"
   },
   "/run/docs/tpc-differences": {
     "title": "Cloud Run in Google Cloud Dedicated versus Google Cloud",
     "filename": "run_tpc-differences.md",
     "size": 6804,
     "url": "https://berlin.devsitetest.how/run/docs/tpc-differences",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-18",
     "sha256": "62898719e131daa1fb3b65e178b9f1d84557692f736098c4f9590a7ab8f93616"
   },
   "/sdk/docs": {
@@ -3642,10 +3642,10 @@
   "/spanner/docs/query-execution-operators": {
     "title": "Query execution operators",
     "filename": "spanner_query-execution-operators.md",
-    "size": 7687,
+    "size": 7747,
     "url": "https://berlin.devsitetest.how/spanner/docs/query-execution-operators",
-    "last_updated": "2026-12-17",
-    "sha256": "35a3a54d364b505c6de7eb611d69c3fed9076e8e7170ecde49bf582cd781bfc8"
+    "last_updated": "2026-12-19",
+    "sha256": "6ed74f5cee987836d9adb67cbf04cb4f470f179b692067cf928a69898ae6f29f"
   },
   "/spanner/docs/query-tuning": {
     "title": "Tune query performance",
@@ -3740,7 +3740,7 @@
     "filename": "sql_release-notes.md",
     "size": 64385,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-19",
     "sha256": "b4ee0935c6a09bf8ce13663939e4d9a18b60aa1adaa899ce2d8237807c6a65e2"
   },
   "/sql/docs/tpc-differences": {
@@ -3874,10 +3874,10 @@
   "/storage/docs/troubleshooting": {
     "title": "Troubleshooting",
     "filename": "storage_troubleshooting.md",
-    "size": 33654,
+    "size": 33914,
     "url": "https://berlin.devsitetest.how/storage/docs/troubleshooting",
-    "last_updated": "2026-12-14",
-    "sha256": "5ba2296e33f16dcc24930e87d5335648a3dbc968b0187f34ccd778a4364e42a3"
+    "last_updated": "2026-12-18",
+    "sha256": "5994e78556d7b279cef7274fec77cf4c718d42695b22ee609d7578735f2a68ad"
   },
   "/storage/docs/uploading-objects": {
     "title": "Upload objects from a file system",

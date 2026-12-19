@@ -1,7 +1,7 @@
 # Cloud Run release notes
 
 Source: https://berlin.devsitetest.how/run/docs/release-notes
-Last updated: 2026-12-14
+Last updated: 2026-12-18
 
 This page documents production updates to Cloud Run. You
 can periodically check this page for announcements about new or updated

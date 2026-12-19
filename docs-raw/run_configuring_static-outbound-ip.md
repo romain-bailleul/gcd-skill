@@ -1,7 +1,7 @@
 # Static outbound IP address
 
 Source: https://berlin.devsitetest.how/run/docs/configuring/static-outbound-ip
-Last updated: 2026-12-14
+Last updated: 2026-12-18
 
 By default, Cloud Run workloads connect to external endpoints on the
 internet using a regional pool of dynamic IP addresses shared across all

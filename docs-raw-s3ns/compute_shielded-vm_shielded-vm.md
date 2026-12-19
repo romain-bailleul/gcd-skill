@@ -1,17 +1,16 @@
 # Shielded VM overview
 
 Source: https://documentation.s3ns.fr/compute/shielded-vm/docs/shielded-vm
-Last updated: 2026-12-16
+Last updated: 2026-12-18
 
-This page discusses key concepts and terminology for Shielded VM. To
-get started using Shielded VM, try the [quickstart](/compute/shielded-vm/docs/quickstart) or
-see [Modifying Shielded VM options](/compute/shielded-vm/docs/modifying-shielded-vm).
-
-Shielded VM offers verifiable integrity of your Compute Engine VM
-instances, so you can be confident your instances haven't been compromised by
-boot- or kernel-level
-[malware](https://en.wikipedia.org/wiki/Malware) or
-[rootkits](https://en.wikipedia.org/wiki/Rootkit).
+Shielded VM provides verifiable integrity for your Compute Engine VM
+instances to help protect workloads against boot- and kernel-level
+[malware](https://en.wikipedia.org/wiki/Malware) and
+[rootkits](https://en.wikipedia.org/wiki/Rootkit). This security architecture
+uses features such as Secure Boot, a virtual trusted platform module (vTPM), and
+integrity monitoring to help defend instances from compromise. To get started,
+try the [quickstart](/compute/shielded-vm/docs/quickstart) or see
+[Modifying Shielded VM options](/compute/shielded-vm/docs/modifying-shielded-vm).
 
 ## Key benefits of Shielded VMs
 

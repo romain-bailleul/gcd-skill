@@ -1,7 +1,7 @@
 # Mounting file shares on Compute Engine clients
 
 Source: https://berlin.devsitetest.how/filestore/docs/mounting-fileshares
-Last updated: 2026-12-10
+Last updated: 2026-12-18
 
 This page shows you how to mount a Filestore file share on a
 Compute Engine virtual machine (VM) instance that's in the same Google Cloud Dedicated in Germany
@@ -649,4 +649,4 @@ sudo mount 10.0.0.2:/vol1/nfs /mnt/nfs
 
 - Learn how to [mount file shares on clients in a remote network](/filestore/docs/remote-mounting).
 
-- [Troubleshoot mounting issues](/filestore/docs/troubleshooting#unable_to_mount_file_share) related to Filestore.
+- [Troubleshoot mounting issues](/filestore/docs/mount-issues) related to Filestore.

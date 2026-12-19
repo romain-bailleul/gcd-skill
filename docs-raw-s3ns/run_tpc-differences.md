@@ -1,7 +1,7 @@
 # Cloud Run in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/run/docs/tpc-differences
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 Cloud Run is a managed compute platform that lets you run
 containers directly on top of scalable infrastructure. Because

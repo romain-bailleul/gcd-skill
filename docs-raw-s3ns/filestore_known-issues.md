@@ -1,7 +1,7 @@
 # Known issues
 
 Source: https://documentation.s3ns.fr/filestore/docs/known-issues
-Last updated: 2026-12-10
+Last updated: 2026-12-18
 
 Filestore has the following known issues.
 
@@ -79,4 +79,4 @@ For other options, see [Copy data to or from instances](/filestore/docs/copying-
 
 - [Operations concurrency](/filestore/docs/operations-concurrency)
 
-- [Troubleshoot performance-related issues](/filestore/docs/troubleshooting)
+- [Troubleshoot performance-related issues](/filestore/docs/troubleshooting-performance-issues)

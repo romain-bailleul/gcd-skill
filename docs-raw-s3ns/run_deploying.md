@@ -1,7 +1,7 @@
 # Deploy container images to Cloud Run services
 
 Source: https://documentation.s3ns.fr/run/docs/deploying
-Last updated: 2026-12-14
+Last updated: 2026-12-18
 
 Cloud Run lets you run scalable containerized apps through container
 image deployments. When you deploy a container image to run a new service or a
@@ -78,25 +78,33 @@ To deploy a container image:
 
 - In the Cloud de Confiance console, go to the Cloud Run page: [Go to Cloud Run](https://console.cloud.s3nscloud.fr/run)
 
-- Click **Deploy container** to display the **Create service** form.
+- Click **Deploy container**. To automate continuous deployment from a repository instead, click **Connect repository** and follow the [instructions for continuous deployments](/run/docs/continuous-deployment-with-cloud-build#setup-cd).
+
+- In the **Container image URL** field, enter or select the container image you want to deploy.
 
 - Enter a service name. Service names must be 49 characters or less and must be unique per region and project. A service name cannot be changed later and is publicly visible.
 
 - In the **Region** field, use the default value.
 
+- Optional: Under **Custom URLs** (Preview), click **Add a custom URL** to add a [custom URL](/run/docs/custom-urls) for your service.
+
 - Under **Authentication**, configure the following:
 
-  - If you are creating a public API or website, select **Allow public access**. Selecting this assigns the IAM Invoker role to the special identifier `allUser`. You can [use IAM to edit this setting](/run/docs/securing/authenticating#service-to-service) later after you create the service.
+  - If you are creating a public API or website, select **Allow public access**. Selecting this disables the Cloud Run Invoker IAM check so the service can be reached without authentication. You can [change this setting](/run/docs/authenticating/public) later after you create the service.
 
   - If you want a secure service protected by authentication, select **Require authentication**.
 
-- Set [billing](/run/docs/configuring/billing-settings) as needed.
+- Optional: Add [environment variables](/run/docs/configuring/services/environment-variables) or [reference a secret](/run/docs/configuring/services/secrets).
 
-- Under **Service scaling**, if you use the default Cloud Run [autoscaling](/run/docs/about-instance-autoscaling), optionally specify the [minimum](/run/docs/configuring/min-instances) and [maximum](/run/docs/configuring/max-instances) instances, or configure [scaling controls](/run/docs/configuring/scaling-controls). If you use [manual scaling](/run/docs/configuring/services/manual-scaling), specify the number of instances for the service.
+- Click **Edit advanced configuration** to set other optional settings in the appropriate tabs:
 
-- Set the [**Ingress**](/run/docs/securing/ingress) settings in the form as needed.
+  - [Billing](/run/docs/configuring/billing-settings)
 
-- Click **Containers, Networking, Security** to set other optional settings in the appropriate tabs:
+  - [Autoscaling](/run/docs/about-instance-autoscaling) and [manual scaling](/run/docs/configuring/services/manual-scaling),
+
+  - [Minimum](/run/docs/configuring/min-instances) and [maximum](/run/docs/configuring/max-instances) instances
+
+  - [Ingress](/run/docs/securing/ingress)
 
   - [Concurrency](/run/docs/configuring/concurrency)
 
@@ -108,15 +116,11 @@ To deploy a container image:
 
   - [Request timeout](/run/docs/configuring/request-timeout)
 
-  - [Secrets](/run/docs/configuring/services/secrets)
-
-  - [Environment variables](/run/docs/configuring/services/environment-variables)
-
   - [Execution environment](/run/docs/configuring/execution-environments)
 
   - [HTTP/2](/run/docs/configuring/http2)
 
-  - [Service accounts](/run/docs/configuring/services/service-identity)
+  - [Service account](/run/docs/configuring/services/service-identity)
 
   - [Cloud SQL connections](/run/docs/configuring/connect-cloudsql)
 
@@ -189,7 +193,7 @@ gcloud run services replace service.yaml
 
 The `gcloud run services replace` command defaults to using the `service.yaml` file if present.
 
-- Optionally, [make your service public](/run/docs/authenticating/public) if you want to allow unauthenticated access to the service.
+- Optional: [Make your service public](/run/docs/authenticating/public) if you want to allow unauthenticated access to the service.
 
 ### Terraform
 
@@ -447,7 +451,7 @@ To deploy a new revision of an existing service:
 
   - [Authentication](/run/docs/authenticating/overview) preferences
 
-  - [Service accounts](/run/docs/configuring/services/service-identity)
+  - [Service account](/run/docs/configuring/services/service-identity)
 
   - [Binary Authorization](/run/docs/securing/binary-authorization)
 
@@ -816,11 +820,11 @@ To deploy a new service with sidecars:
 
 - Supply the service name and the URL to the ingress container image you want to deploy.
 
-- Click **Containers, Networking, Security**.
+- Click **Edit advanced configuration**.
 
-- In the **Edit container** card, configure the ingress container as needed.
+- Click the **Containers** tab and configure the ingress container as needed.
 
-- Click **Add container** and configure a sidecar container you want to add alongside the ingress container. If the sidecar depends on another container in the service, indicate this in the **[Container start-up order](/run/docs/configuring/services/containers#container-ordering)** menu. Repeat this step for each sidecar container you are deploying.
+- Click **Add container** and configure a sidecar container you want to add alongside the ingress container. If the sidecar depends on another container in the service, indicate this in the **[Container start up order](/run/docs/configuring/services/containers#container-ordering)** menu. Repeat this step for each sidecar container you are deploying.
 
 - Click **Create**.
 
@@ -832,7 +836,7 @@ To configure an existing service with sidecars:
 
 - Click the **Containers** tab.
 
-- Click **Add container** and configure a sidecar container you want to add alongside the ingress container. If the sidecar depends on another container in the service, indicate this in the **[Container start-up order](/run/docs/configuring/services/containers#container-ordering)** menu. Repeat this step for each sidecar container you are deploying.
+- Click **Add container** and configure a sidecar container you want to add alongside the ingress container. If the sidecar depends on another container in the service, indicate this in the **[Container start up order](/run/docs/configuring/services/containers#container-ordering)** menu. Repeat this step for each sidecar container you are deploying.
 
 - Click **View diff & redeploy**.
 

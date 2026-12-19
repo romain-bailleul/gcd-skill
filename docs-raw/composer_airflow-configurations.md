@@ -1,11 +1,13 @@
 # Blocked and limited Airflow configuration options
 
 Source: https://berlin.devsitetest.how/composer/docs/airflow-configurations
-Last updated: 2026-12-16
+Last updated: 2026-12-18
 
-This page lists Airflow
-[configuration options](https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html) that are blocked or limited in
-Managed Airflow.
+Managed Service for Apache Airflow restricts or blocks certain Apache Airflow configuration
+options to help maintain environment stability and security. These controls
+include parameters limited to specific value ranges in Managed Airflow (Gen 3) and
+blocked settings that you can't override. For standard parameter definitions,
+see the Apache Airflow [configuration options](https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html) reference.
 
 ## Limited configuration options in Managed Airflow (Gen 3)
 

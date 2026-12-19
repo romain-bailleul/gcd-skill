@@ -1,17 +1,11 @@
 # Select an execution environment for services
 
 Source: https://berlin.devsitetest.how/run/docs/about-execution-environments
-Last updated: 2026-12-17
+Last updated: 2026-12-19
 
 All Cloud Run instances are sandboxed. The sandboxing technology and
-available features differ depending on the
-*execution environment*.
-
-Only the second generation execution environment is available in Google Cloud Dedicated in Germany.
-
-The first generation execution environment is based on [gVisor](https://gvisor.dev/)
-and features fast [cold start](/run/docs/tips/general#using_minimum_instances_to_reduce_cold_starts)
-times and emulation of most, but not all operating system calls.
+available features differ depending on the *execution environment*. Only the
+second generation execution environment is available in Google Cloud Dedicated in Germany.
 
 The second generation execution environment is a microVM and provides full
 Linux compatibility rather than system call emulation. This execution environment
@@ -24,14 +18,6 @@ provides:
 - Full Linux compatibility, including support for all system calls, namespaces, and cgroups
 
 - Network file system support
-
-Although the second generation execution environment generally performs faster
-under sustained load, it has longer [cold start times](/run/docs/tips/general#starting_services_quickly)
-than first generation for some services.
-
-Both execution environments have the same pricing. See the
-[Cloud Run pricing page](https://berlin.devsitetest.how/run/pricing)
-for details.
 
 ## Graceful shutdowns
 

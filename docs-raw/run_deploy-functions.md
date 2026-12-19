@@ -1,7 +1,7 @@
 # Deploy a Cloud Run function
 
 Source: https://berlin.devsitetest.how/run/docs/deploy-functions
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 This page describes how to deploy and modify a
 Cloud Run function. For an example walkthrough of deploying a
@@ -136,7 +136,7 @@ of your choice.
 
 - In the **Runtime** list, use the default value, or select a runtime version.
 
-- Optionally, in the **Trigger** section, click **Add trigger** and select an option. The **Eventarc trigger** pane opens, where you can modify the following details for the trigger:
+- Optional: In the **Trigger** section, click **Add trigger** and select an option. The **Eventarc trigger** pane opens, where you can modify the following details for the trigger:
 
   - In the **Trigger name** field, enter a name for the trigger, or use the default name.
 
@@ -156,49 +156,51 @@ of your choice.
 
   - In the **Service account** field, select a service account. Eventarc triggers are linked to service accounts to use as an identity when invoking your function. Your Eventarc trigger's service account must have the permission to invoke your function. By default, Cloud Run uses the [Compute Engine default service account](/compute/docs/access/service-accounts#default_service_account).
 
-  - Optionally, specify the **Service URL path** to send the incoming request to. This is the relative path on the destination service to which the events for the trigger should be sent. For example: `/`, `/route`, `route`, and `route/subroute`.
+  - Optional: Specify the **Service URL path** to send the incoming request to. This is the relative path on the destination service to which the events for the trigger should be sent. For example: `/`, `/route`, `route`, and `route/subroute`.
 
   - Once you've completed the required fields, click **Save trigger**.
 
+- Optional: Under **Custom URLs** (Preview), click **Add a custom URL** to add a [custom URL](/run/docs/custom-urls) for your function.
+
 - Under **Authentication**, configure the following:
 
-  - If you are creating a public HTTP function, for example a webhook, select **Allow public access**. Selecting this assigns the IAM Invoker role to the special identifier `allUser`. You can [use IAM to edit this setting](/run/docs/securing/authenticating#service-to-service) later after you create the service. If you don't have permissions (Cloud Run Admin role) to select this, the service will deploy and require authentication.
+  - If you are creating a public HTTP function, for example a webhook, select **Allow public access**. Selecting this disables the Cloud Run Invoker IAM check so the function can be reached without authentication. You can [change this setting](/run/docs/authenticating/public) later after you create the service. If you don't have permissions (Cloud Run Admin role) to select this, the service will deploy and require authentication.
 
   - If you are creating an event-triggered function, select **Require authentication**.
 
-- Optionally, update the following additional configurations for your functions:
+- Optional: Add [environment variables](/run/docs/configuring/services/environment-variables) or [reference a secret](/run/docs/configuring/services/secrets).
 
-  - Set [**Billing**](/run/docs/configuring/billing-settings) as needed.
+- Optional: Click **Edit advanced configuration** to set other optional settings in the appropriate tabs:
 
-  - Under **Service scaling**, if you use the default Cloud Run [autoscaling](/run/docs/about-instance-autoscaling), optionally specify the [minimum](/run/docs/configuring/min-instances) instances. If you use [manual scaling](/run/docs/configuring/services/manual-scaling), specify the number of instances for the service.
+  - [Billing](/run/docs/configuring/billing-settings)
 
-  - Set the [**Ingress control**](/run/docs/securing/ingress) settings as needed.
+  - [Autoscaling](/run/docs/about-instance-autoscaling)
 
-  - Expand the **Container(s), Volumes, Networking, Security** section, to set other optional settings in the appropriate tabs:
+  - [Minimum instances](/run/docs/configuring/min-instances)
 
-    - [Concurrency](/run/docs/configuring/concurrency)
+  - [Manual scaling](/run/docs/configuring/services/manual-scaling)
 
-    - [Container configuration](/run/docs/configuring/services/containers)
+  - [Ingress control](/run/docs/securing/ingress)
 
-    - [CPU limits](/run/docs/configuring/services/cpu)
+  - [Concurrency](/run/docs/configuring/concurrency)
 
-    - [Memory limits](/run/docs/configuring/services/memory-limits)
+  - [Container configuration](/run/docs/configuring/services/containers)
 
-    - [Request timeout](/run/docs/configuring/request-timeout)
+  - [CPU limits](/run/docs/configuring/services/cpu)
 
-    - [Secrets](/run/docs/configuring/services/secrets)
+  - [Memory limits](/run/docs/configuring/services/memory-limits)
 
-    - [Environment variables](/run/docs/configuring/services/environment-variables)
+  - [Request timeout](/run/docs/configuring/request-timeout)
 
-    - [Execution environment](/run/docs/configuring/execution-environments)
+  - [Execution environment](/run/docs/configuring/execution-environments)
 
-    - [HTTP/2](/run/docs/configuring/http2)
+  - [HTTP/2](/run/docs/configuring/http2)
 
-    - [Service accounts](/run/docs/configuring/services/service-identity)
+  - [Service account](/run/docs/configuring/services/service-identity)
 
-    - [Cloud SQL connections](/run/docs/configuring/connect-cloudsql)
+  - [Cloud SQL connections](/run/docs/configuring/connect-cloudsql)
 
-    - [VPC connection](/run/docs/configuring/connecting-vpc)
+  - [VPC connection](/run/docs/configuring/connecting-vpc)
 
 - Click **Create**, and wait for Cloud Run to create the service using a placeholder revision.
 
@@ -240,7 +242,7 @@ Replace:
 
 Optional:
 
-  - If you are creating a public HTTP function, for example a webhook, specify the `--allow-unauthenticated` flag. This flag assigns the Cloud Run IAM Invoker role to the special identifier `allUser`. You can [use IAM to edit this setting](/run/docs/securing/authenticating#service-to-service) later after you create the service. If you are creating an event-triggered function or authenticated service, you can omit this flag.
+  - If you are creating a public HTTP function, for example a webhook, specify the `--allow-unauthenticated` flag. This flag assigns the Cloud Run IAM Invoker role to the special identifier `allUsers`. You can [use IAM to edit this setting](/run/docs/securing/authenticating#service-to-service) later after you create the service. If you are creating an event-triggered function or authenticated service, you can omit this flag.
 
 Optionally, after deploying your function, you can add Eventarc
 triggers to your function. To add a trigger, run the following command:

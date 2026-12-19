@@ -1,7 +1,7 @@
 # Manage backups
 
 Source: https://documentation.s3ns.fr/bigtable/docs/managing-backups
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 Bigtable backups help you protect your tables against accidental data
 loss, corruption, or disaster scenarios. You can create, copy, restore, and
@@ -719,8 +719,11 @@ more quickly than a standard backup.
 
 ### Console
 
-You can't restore to a different project using the Cloud de Confiance console.
-If you need to do so, use the gcloud CLI instead.
+You can't restore to a different project or configure deletion protection or
+an automated backup policy using the Cloud de Confiance console. If you need to
+do so, use the gcloud CLI or the
+[`RestoreTable`](/bigtable/docs/reference/admin/rest/v2/projects.instances.tables/restore)
+API method instead.
 
 - In the Cloud de Confiance console, go to the Bigtable **Instances** page. [Open the instance list](https://console.cloud.s3nscloud.fr/bigtable/instances)
 
@@ -733,14 +736,6 @@ If you need to do so, use the gcloud CLI instead.
 - Select the instance that you want to restore to. Instances that don't have enough storage for the new table are unavailable. If you don't have permission to create a table in an instance, the instance is unavailable. If you restore from a backup that is protected by CMEK, the destination instance must be CMEK-protected as well. If you restore from a backup of a table with [microsecond timestamp granularity](/bigtable/docs/data-types#timestamp_granularity), the destination instance must be an Enterprise Plus instance.
 
 - Enter a unique ID for the table that is created from the backup. You can't change this ID later.
-
-- Optional: To prevent the restored table from being deleted, select **Enable deletion protection**.
-
-- Optional: To enable daily automated backups on the restored table, select **Enable automated backup**.
-
-  - In the **Retention period** field, to specify a custom retention period, enter a value from 3 days up to 90 days.
-
-  - Enterprise Plus edition: in the **Select clusters to back up** field, to create daily backups only in specific clusters, select the cluster locations, and then click **Ok**.
 
 - Click **Restore**. The console displays the **Tables** page filtered to show the new table. The console displays the restore status for each cluster. When the status column for all clusters shows **Ready**, the table has been restored and replicated to all clusters in the instance.
 

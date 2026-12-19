@@ -1,7 +1,7 @@
 # GPU machine types
 
 Source: https://documentation.s3ns.fr/compute/docs/gpus
-Last updated: 2026-12-11
+Last updated: 2026-12-17
 
 This document outlines the NVIDIA GPU models that you can use to
 accelerate machine learning (ML), data processing, and graphics-intensive

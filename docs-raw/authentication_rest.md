@@ -1,13 +1,15 @@
 # Authenticate with REST
 
 Source: https://berlin.devsitetest.how/docs/authentication/rest
-Last updated: 2026-12-16
+Last updated: 2026-12-18
 
-This page describes how to authenticate when you make a REST request to a Google
-API.
+To send authenticated REST requests directly to Google APIs, you can include
+credentials such as access tokens or API keys with your HTTP requests. This
+document shows you how to obtain and use these credentials, and how to set a
+quota project when required.
 
-For information about how to authenticate when you use Google client libraries,
-see [Authenticate using client libraries](/docs/authentication/client-libraries).
+To authenticate when you use Google client libraries, see
+[Authenticate using client libraries](/docs/authentication/client-libraries).
 
 ## Before you begin
 

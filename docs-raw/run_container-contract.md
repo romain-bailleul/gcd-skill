@@ -1,7 +1,7 @@
 # Container runtime contract
 
 Source: https://berlin.devsitetest.how/run/docs/container-contract
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 This page lists key requirements and behaviors of containers in
 Cloud Run. The page also calls out the differences between Cloud Run

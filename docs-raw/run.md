@@ -1,7 +1,7 @@
 # Cloud Run documentation
 
 Source: https://berlin.devsitetest.how/run/docs
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 Application hosting
 

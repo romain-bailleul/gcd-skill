@@ -1,7 +1,7 @@
 # Troubleshooting
 
 Source: https://documentation.s3ns.fr/storage/docs/troubleshooting
-Last updated: 2026-12-14
+Last updated: 2026-12-18
 
 This page describes troubleshooting methods for common errors you may encounter
 while using Cloud Storage.
@@ -495,6 +495,14 @@ Cloud Storage.
 - If your workload consists of 1000's of requests per second to a bucket, see [Request rate and access distribution guidelines](/storage/docs/request-rate) for a discussion of best practices, including ramping up your workload gradually and avoiding sequential filenames.
 
 - If your workload is potentially using 50 Gbps or more of network egress to specific locations, [check your bandwidth usage](/storage/docs/bandwidth-usage#bandwidth-monitoring) to ensure you're not encountering a bandwidth quota.
+
+### 500: Internal Server Error
+
+**Issue**: My requests are failing with a `500 Internal Server Error` (or an XML
+API `InternalError`) response.
+
+**Solution**: Retry the request by using
+[exponential backoff](/storage/docs/retry-strategy#exponential-backoff).
 
 ## Object context errors
 
