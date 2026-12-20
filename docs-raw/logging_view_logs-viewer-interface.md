@@ -1,7 +1,7 @@
 # View and analyze log entries
 
 Source: https://berlin.devsitetest.how/logging/docs/view/logs-viewer-interface
-Last updated: 2026-12-16
+Last updated: 2026-12-18
 
 You can use the Logs Explorer in the Google Cloud Dedicated console to retrieve, view,
 and analyze log entries to troubleshoot issues and improve system

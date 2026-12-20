@@ -1,7 +1,7 @@
 # Google Cloud release notes
 
 Source: https://documentation.s3ns.fr/release-notes
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 The following release notes cover the most recent changes over the last 60 days.
 For a comprehensive list of product-specific release notes, see the
@@ -15,6 +15,19 @@ can programmatically access release notes in
 To get the latest product updates delivered to you, add the URL of this page to your
 [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators), or add the
 [feed URL](https://documentation.s3ns.fr/feeds/gcp-release-notes.xml) directly.
+
+## December 18, 2026
+
+**Cloud Run**
+
+Feature
+
+[Cloud Run functions](/run/docs/deploy-functions),
+[service deployments from source](/run/docs/deploying-source-code) using
+Cloud Build,
+[language runtimes](/run/docs/configuring/services/runtime-base-images), and
+[automatic base image updates](/run/docs/configuring/services/automatic-base-image-updates)
+are available in your Google Cloud Dedicated universe.
 
 ## December 17, 2026
 
@@ -4008,11 +4021,3 @@ Feature
 
 Bigtable is now available in Google Cloud. For more information, see
 [Bigtable in Google Cloud versus Google Cloud](/bigtable/docs/tpc-differences).
-
-## October 20, 2026
-
-**Filestore**
-
-Feature
-
-Filestore is available in Google Cloud. For more information, see [Filestore differences in Google Cloud versus Google Cloud](/filestore/docs/tpc-differences).

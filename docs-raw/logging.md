@@ -1,7 +1,7 @@
 # Cloud Logging documentation
 
 Source: https://berlin.devsitetest.how/logging/docs
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 Observability and monitoring
 
