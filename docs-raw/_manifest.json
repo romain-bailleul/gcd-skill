@@ -3122,10 +3122,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 222855,
+    "size": 222661,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2026-12-20",
-    "sha256": "dbd7935c596bd92b98f88791802b5c43e24d65e44cde4e5c5de6451fb31c248f"
+    "last_updated": "2026-12-21",
+    "sha256": "17e472726360ff37656908270b78c40c3f55100cbf53e1b83471cf9d15eda064"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3322,10 +3322,10 @@
   "/run/docs/release-notes": {
     "title": "Cloud Run release notes",
     "filename": "run_release-notes.md",
-    "size": 1204,
+    "size": 1597,
     "url": "https://berlin.devsitetest.how/run/docs/release-notes",
     "last_updated": "2026-12-18",
-    "sha256": "18e664827983f2be6676d8ae00799a1bc1e1cd351e6dded411dbbb786fbcefae"
+    "sha256": "6fbad43c687e4e9ec9d68f2334b63daf34407fbc36678639585011eb54c24334"
   },
   "/run/docs/resource-model": {
     "title": "Deployment options and resource model",
@@ -3405,7 +3405,7 @@
     "size": 22864,
     "url": "https://berlin.devsitetest.how/secret-manager/docs/reference/libraries",
     "last_updated": "2026-12-10",
-    "sha256": "915ef7dc2998e414263685ce85b8864188889504e24dc4d055bb03bfb1f420f4"
+    "sha256": "856aee1dd599089ffc9b2e538a7112289b8af2ca37698609f9f44c6ffe3a11b4"
   },
   "/secret-manager/docs/reference/rest": {
     "title": "Secret Manager API",
@@ -3661,7 +3661,7 @@
     "size": 21843,
     "url": "https://berlin.devsitetest.how/spanner/docs/reference/libraries",
     "last_updated": "2026-12-17",
-    "sha256": "c43dd431838afcbf85615a0a22eb4df0fe07a2050823fe45ef0c0f2fb058df45"
+    "sha256": "2d1ec8cf247bd1051c95c8db4c16356e87a2bd3ce02c51b8947e6ad059e04576"
   },
   "/spanner/docs/reference/postgresql/overview": {
     "title": "The PostgreSQL language in Spanner",
@@ -3740,7 +3740,7 @@
     "filename": "sql_release-notes.md",
     "size": 64385,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2026-12-20",
+    "last_updated": "2026-12-21",
     "sha256": "b4ee0935c6a09bf8ce13663939e4d9a18b60aa1adaa899ce2d8237807c6a65e2"
   },
   "/sql/docs/tpc-differences": {
@@ -3853,7 +3853,7 @@
     "size": 17492,
     "url": "https://berlin.devsitetest.how/storage/docs/reference/libraries",
     "last_updated": "2026-12-14",
-    "sha256": "a834d7b2b5e45b53ad4b8645513627925090097cf7b74cf8065a5e3222b43967"
+    "sha256": "0ae10ca0d69c08fc9e24f594b40e0b38db97b117c4bc1eddf61ac053ec1ba3a5"
   },
   "/storage/docs/release-notes": {
     "title": "Cloud Storage release notes",

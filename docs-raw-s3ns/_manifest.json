@@ -3114,10 +3114,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 221685,
+    "size": 221491,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-20",
-    "sha256": "4bb79a43f071865761b392fb147215eb5a7653e55dbf0d9a67eba0eb7b22ffa1"
+    "last_updated": "2026-12-21",
+    "sha256": "282a2887a140d2d284e99aa28c9b99fd339f3985dff8806d74bc7295ceb813b3"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3314,10 +3314,10 @@
   "/run/docs/release-notes": {
     "title": "Cloud Run release notes",
     "filename": "run_release-notes.md",
-    "size": 1175,
+    "size": 1568,
     "url": "https://documentation.s3ns.fr/run/docs/release-notes",
     "last_updated": "2026-12-18",
-    "sha256": "b5b8d2aa73f8989b842760de644db9424384d05892b6143b2afd387eb07a1ddc"
+    "sha256": "64cb61e65e7d8c6ac9b3da75ca4f97fc5b2d09baca95b183b516e2f67e7301c4"
   },
   "/run/docs/resource-model": {
     "title": "Deployment options and resource model",
@@ -3397,7 +3397,7 @@
     "size": 22840,
     "url": "https://documentation.s3ns.fr/secret-manager/docs/reference/libraries",
     "last_updated": "2026-12-10",
-    "sha256": "069cda1386292dbc2a1cf778807a980ef97b2df615c204de00f62f2fd46a875c"
+    "sha256": "86088f30a37a915539b41ef649f4cac758a4e28730b42095516de70996bf06f6"
   },
   "/secret-manager/docs/reference/rest": {
     "title": "Secret Manager API",
@@ -3653,7 +3653,7 @@
     "size": 21819,
     "url": "https://documentation.s3ns.fr/spanner/docs/reference/libraries",
     "last_updated": "2026-12-17",
-    "sha256": "c8f50778509678174793963969cd2627cf366b4292e27f3024470d816010e324"
+    "sha256": "234b0e8df73c018ac8b4e1ee2820f8c3aa8d0a67e0f1f877243704e40f69dc76"
   },
   "/spanner/docs/reference/postgresql/overview": {
     "title": "The PostgreSQL language in Spanner",
@@ -3732,7 +3732,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-20",
+    "last_updated": "2026-12-21",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {
@@ -3845,7 +3845,7 @@
     "size": 17444,
     "url": "https://documentation.s3ns.fr/storage/docs/reference/libraries",
     "last_updated": "2026-12-14",
-    "sha256": "3e424fee9125c7f3cce2cba45c89a126a6915ee74dd99820b7cab05bfce4c48e"
+    "sha256": "e225a6dc74db85f59ffcb5b2d7e4f14b7be1d45138345e5a534672d7b8e8327d"
   },
   "/storage/docs/release-notes": {
     "title": "Cloud Storage release notes",

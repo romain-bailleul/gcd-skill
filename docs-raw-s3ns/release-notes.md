@@ -1,7 +1,7 @@
 # Google Cloud release notes
 
 Source: https://documentation.s3ns.fr/release-notes
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 The following release notes cover the most recent changes over the last 60 days.
 For a comprehensive list of product-specific release notes, see the
@@ -4012,12 +4012,3 @@ Change
     - 1.36 to [1.36.4-gke.2046003](https://documentation.s3ns.fr/kubernetes-engine/docs/changelogs/1.36#1-36-4-gke-2046003)
 
     - 1.37 to [1.37.1-gke.1552000](https://documentation.s3ns.fr/kubernetes-engine/docs/changelogs/1.37#1-37-1-gke-1552000)
-
-## October 21, 2026
-
-**Bigtable**
-
-Feature
-
-Bigtable is now available in Google Cloud. For more information, see
-[Bigtable in Google Cloud versus Google Cloud](/bigtable/docs/tpc-differences).
