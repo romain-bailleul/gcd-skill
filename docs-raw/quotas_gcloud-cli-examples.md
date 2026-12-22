@@ -1,7 +1,7 @@
 # Manage quotas using the gcloud CLI
 
 Source: https://berlin.devsitetest.how/docs/quotas/gcloud-cli-examples
-Last updated: 2026-12-15
+Last updated: 2026-12-21
 
 The following sections contain example
 [`gcloud quotas info`](/sdk/gcloud/reference/quotas/info)

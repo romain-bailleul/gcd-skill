@@ -1,7 +1,7 @@
 # Quickstart: Run an Apache Airflow DAG in Managed Airflow (Gen 3)
 
 Source: https://documentation.s3ns.fr/composer/docs/latest/run-apache-airflow-dag
-Last updated: 2026-12-16
+Last updated: 2026-12-21
 
 # Run an Apache Airflow DAG in Managed Airflow (Gen 3)
 

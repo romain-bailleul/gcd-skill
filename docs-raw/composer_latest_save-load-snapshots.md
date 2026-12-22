@@ -1,7 +1,7 @@
 # Save and load environment snapshots
 
 Source: https://berlin.devsitetest.how/composer/docs/latest/save-load-snapshots
-Last updated: 2026-12-16
+Last updated: 2026-12-21
 
 This page explains how to save and load the state of your environment using
 environment snapshots.

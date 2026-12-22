@@ -1,7 +1,7 @@
 # Cloud Quotas API overview
 
 Source: https://documentation.s3ns.fr/docs/quotas/api-overview
-Last updated: 2026-12-15
+Last updated: 2026-12-21
 
 The Cloud Quotas API lets you programmatically adjust project-level
 [quotas](/docs/quotas/overview)

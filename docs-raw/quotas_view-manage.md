@@ -1,7 +1,7 @@
 # View and manage quotas
 
 Source: https://berlin.devsitetest.how/docs/quotas/view-manage
-Last updated: 2026-12-16
+Last updated: 2026-12-21
 
 This document describes how you can view quota values in the
 Google Cloud Dedicated console. You can also manage quotas from the
@@ -58,7 +58,7 @@ other [predefined roles](/iam/docs/roles-overview#predefined).
 
 ## View quotas in the Google Cloud Dedicated console
 
-You can view your current quota values in two different areas of the
+You can view your current quota values in the following areas of the
 [Google Cloud Dedicated console](https://console.cloud.berlin-build0.goog/):
 
 - The [**Quotas & System Limits**](https://console.cloud.berlin-build0.goog/quotas?project=_) page, which lists all quota usage and values for your project.

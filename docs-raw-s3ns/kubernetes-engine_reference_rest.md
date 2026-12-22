@@ -1,13 +1,15 @@
 # Kubernetes Engine API
 
 Source: https://documentation.s3ns.fr/kubernetes-engine/docs/reference/rest
-Last updated: 2026-09-02
+Last updated: 2026-12-21
 
 Builds and manages container-based applications, powered by the open source Kubernetes technology.
 
 - [REST Resource: v1beta1.projects.aggregated.usableSubnetworks](#v1beta1.projects.aggregated.usableSubnetworks)
 
 - [REST Resource: v1beta1.projects.locations](#v1beta1.projects.locations)
+
+- [REST Resource: v1beta1.projects.locations.acceleratorNetworkProfiles](#v1beta1.projects.locations.acceleratorNetworkProfiles)
 
 - [REST Resource: v1beta1.projects.locations.clusters](#v1beta1.projects.locations.clusters)
 
@@ -71,6 +73,15 @@ A [service endpoint](https://documentation.s3ns.fr/apis/design/glossary#api_serv
 | --- | --- |
 | `getServerConfig` | `GET /v1beta1/{name=projects/*/locations/*}/serverConfig` Zonal clusters are not supported. Returns configuration info about the Cloud de Confiance Kubernetes Engine service. |
 | `list` | `GET /v1beta1/{parent=projects/*}/locations` Zonal clusters are not supported. Fetches locations that offer Cloud de Confiance Kubernetes Engine. |
+
+## REST Resource: [v1beta1.projects.locations.acceleratorNetworkProfiles](/kubernetes-engine/docs/reference/rest/v1beta1/projects.locations.acceleratorNetworkProfiles)
+
+| Methods | |
+| --- | --- |
+| `create` | The method `google.container.v1beta1.ClusterManager.CreateAcceleratorNetworkProfile` is not available in Cloud de Confiance by S3NS. |
+| `delete` | The method `google.container.v1beta1.ClusterManager.DeleteAcceleratorNetworkProfile` is not available in Cloud de Confiance by S3NS. |
+| `get` | The method `google.container.v1beta1.ClusterManager.GetAcceleratorNetworkProfile` is not available in Cloud de Confiance by S3NS. |
+| `list` | The method `google.container.v1beta1.ClusterManager.ListAcceleratorNetworkProfiles` is not available in Cloud de Confiance by S3NS. |
 
 ## REST Resource: [v1beta1.projects.locations.clusters](/kubernetes-engine/docs/reference/rest/v1beta1/projects.locations.clusters)
 

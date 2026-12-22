@@ -1,7 +1,7 @@
 # Dataproc client libraries
 
 Source: https://berlin.devsitetest.how/managed-spark/docs/reference/libraries
-Last updated: 2026-12-15
+Last updated: 2026-12-21
 
 This page shows how to get started with the Cloud Client Libraries for the
 Dataproc API. Client libraries make it easier to access

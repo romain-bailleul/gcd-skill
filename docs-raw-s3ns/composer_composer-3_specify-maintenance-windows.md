@@ -1,7 +1,7 @@
 # Specify maintenance windows
 
 Source: https://documentation.s3ns.fr/composer/docs/composer-3/specify-maintenance-windows
-Last updated: 2026-12-16
+Last updated: 2026-12-21
 
 This page explains how to define maintenance windows for your environments.
 

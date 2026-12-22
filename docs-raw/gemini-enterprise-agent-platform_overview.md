@@ -1,7 +1,7 @@
 # Gemini platform overview
 
 Source: https://berlin.devsitetest.how/gemini-enterprise-agent-platform/overview
-Last updated: 2026-12-18
+Last updated: 2026-12-21
 
 The **Gemini platform** is a platform that supports the machine learning
 lifecycle by providing tools to discover, manage, and deploy open models from

@@ -1,7 +1,7 @@
 # Bigtable documentation
 
 Source: https://documentation.s3ns.fr/bigtable/docs
-Last updated: 2026-12-17
+Last updated: 2026-12-21
 
 Databases
 

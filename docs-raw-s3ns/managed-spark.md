@@ -1,7 +1,7 @@
 # Managed Service for Apache Spark documentation
 
 Source: https://documentation.s3ns.fr/managed-spark/docs
-Last updated: 2026-12-17
+Last updated: 2026-12-21
 
 Data analytics
 

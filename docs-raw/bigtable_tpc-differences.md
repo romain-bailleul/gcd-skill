@@ -1,7 +1,7 @@
 # Bigtable in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/bigtable/docs/tpc-differences
-Last updated: 2026-12-11
+Last updated: 2026-12-21
 
 Bigtable is a fully managed, NoSQL wide-column database service
 for large analytical and operational workloads. It offers high throughput and

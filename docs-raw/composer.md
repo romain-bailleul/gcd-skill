@@ -1,7 +1,7 @@
 # Managed Service for Apache Airflow documentation
 
 Source: https://berlin.devsitetest.how/composer/docs
-Last updated: 2026-12-17
+Last updated: 2026-12-21
 
 Data analytics
 

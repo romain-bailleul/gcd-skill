@@ -1,7 +1,7 @@
 # Schema design best practices
 
 Source: https://documentation.s3ns.fr/bigtable/docs/schema-design
-Last updated: 2026-12-10
+Last updated: 2026-12-21
 
 An effective Bigtable schema lets you maximize read and write
 throughput, prevent hotspots, and scale your storage efficiently. Before you

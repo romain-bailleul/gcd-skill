@@ -1,7 +1,7 @@
 # View and manage quotas
 
 Source: https://documentation.s3ns.fr/docs/quotas/help/request_increase
-Last updated: 2026-12-16
+Last updated: 2026-12-21
 
 This document describes how you can view quota values in the
 Cloud de Confiance console. You can also manage quotas from the
@@ -58,7 +58,7 @@ other [predefined roles](/iam/docs/roles-overview#predefined).
 
 ## View quotas in the Cloud de Confiance console
 
-You can view your current quota values in two different areas of the
+You can view your current quota values in the following areas of the
 [Cloud de Confiance console](https://console.cloud.s3nscloud.fr/):
 
 - The [**Quotas & System Limits**](https://console.cloud.s3nscloud.fr/quotas?project=_) page, which lists all quota usage and values for your project.

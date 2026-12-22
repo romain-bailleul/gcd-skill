@@ -1,7 +1,7 @@
 # Model garden overview
 
 Source: https://berlin.devsitetest.how/gemini-enterprise-agent-platform/models/model-garden/explore-models
-Last updated: 2026-12-18
+Last updated: 2026-12-21
 
 The Gemini platform's model garden is an AI/ML model library
 that helps you discover, test, customize, and deploy models and assets from

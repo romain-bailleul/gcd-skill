@@ -1,7 +1,7 @@
 # Cloud Quotas overview
 
 Source: https://berlin.devsitetest.how/docs/quotas/overview
-Last updated: 2026-12-15
+Last updated: 2026-12-21
 
 Google Cloud Dedicated in Germany uses quotas to help maintain fairness and reduce
 spikes in resource use and availability. A quota restricts how much of a
@@ -40,7 +40,7 @@ quotas and limits page—for example,
 
 The following links provide additional information related to resource usage:
 
-- For other API usage metrics, see [Monitoring your API usage](/apis/docs/monitoring)
+- For other API usage metrics, see [Monitoring your API usage](/apis/docs/monitoring).
 
 ## Types of quotas
 

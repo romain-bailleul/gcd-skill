@@ -1,7 +1,7 @@
 # Known issues
 
 Source: https://berlin.devsitetest.how/docs/quotas/known-issues
-Last updated: 2026-12-15
+Last updated: 2026-12-21
 
 Known issues for Cloud Quotas include delayed quota value updates
 during rollouts and `QuotaPreference` requirements in the

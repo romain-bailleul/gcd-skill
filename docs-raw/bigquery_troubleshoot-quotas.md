@@ -1,7 +1,7 @@
 # Troubleshoot quota and limit errors
 
 Source: https://berlin.devsitetest.how/bigquery/docs/troubleshoot-quotas
-Last updated: 2026-12-17
+Last updated: 2026-12-21
 
 BigQuery has various [quotas and limits](/bigquery/quotas)
 that limit the rate and volume of different requests and operations. They exist
@@ -636,7 +636,7 @@ happens in the following situations:
 
 **Error message**
 
-`Resources exceeded during query execution: Python user-defined function execution exceeded rate limits or capacity. Check https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas for more details.`
+`Resources exceeded during query execution: Python user-defined function execution exceeded rate limits or capacity. Check https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas#ts-python-udf-execution-rate-limits for more details.`
 
 #### Resolution
 

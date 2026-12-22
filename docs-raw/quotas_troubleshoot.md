@@ -1,7 +1,7 @@
 # Troubleshoot quota errors
 
 Source: https://berlin.devsitetest.how/docs/quotas/troubleshoot
-Last updated: 2026-12-15
+Last updated: 2026-12-21
 
 You might receive quota errors for a number of reasons, such as exceeding quota
 values or not setting the quota on a project correctly. If you want to be
@@ -45,6 +45,9 @@ enforced separately for each dimension value. For example, per-user quota is
 enforced for each user, per-region quota is enforced for each region, and per-IP
 address is enforced for each IP address. Per-user quotas don't show usage in
 Cloud Quotas. For more details, see [per-user quota usage doesn't appear](/docs/quotas/known-issues#per-user_quota_usage_doesnt_appear).
+
+The following scenarios can cause HTTP `429` errors even when project-level
+quota usage appears low:
 
 - **Per-user quota exhaustion**: For per-user rate quotas, the quota value is enforced separately for each authenticated principal (such as a user account or service account), while the Google Cloud Dedicated console displays the aggregate quota value for your entire project. If all backend instances of your application authenticate using the same service account, that single principal can exhaust its per-user rate quota while overall project utilization remains low.
 

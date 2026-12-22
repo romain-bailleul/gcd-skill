@@ -1,7 +1,7 @@
 # cbt CLI overview
 
 Source: https://berlin.devsitetest.how/bigtable/docs/cbt-overview
-Last updated: 2026-12-10
+Last updated: 2026-12-21
 
 The
 `cbt` CLI

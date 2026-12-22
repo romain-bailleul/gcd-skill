@@ -1,7 +1,7 @@
 # Managed Service for Apache Spark release notes
 
 Source: https://berlin.devsitetest.how/managed-spark/docs/release-notes
-Last updated: 2026-12-15
+Last updated: 2026-12-21
 
 These release notes include announcements of new and updated Managed Service for Apache Spark
 features, bug fixes, known issues, and deprecated functionality.

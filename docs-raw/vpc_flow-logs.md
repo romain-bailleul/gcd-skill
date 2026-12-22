@@ -1,27 +1,17 @@
 # VPC Flow Logs
 
 Source: https://berlin.devsitetest.how/vpc/docs/flow-logs
-Last updated: 2026-12-14
+Last updated: 2026-12-21
 
 VPC Flow Logs samples packets in your Virtual Private Cloud (VPC)
-network to generate flow logs. Flow logs are aggregated by IP connection
-(5-tuple). VPC Flow Logs samples the following packets:
-
-- Packets that are sent from and received by [virtual machine (VM) instances](/compute/docs/instances), including instances used as [Google Kubernetes Engine nodes](/kubernetes-engine/docs)
-
-- Packets that are sent from and received by [Cloud Run](/run/docs/configuring/vpc-direct-vpc) or [App Engine](/appengine/docs/standard/vpc-direct-vpc) resources configured with Direct VPC egress
-
-- Packets that are sent through VLAN attachments for [Cloud Interconnect](/network-connectivity/docs/interconnect/concepts/overview) and [Cloud VPN](/network-connectivity/docs/vpn/concepts/overview) tunnels
-
-You can view flow logs in [Cloud Logging](/logging), and you
-can export logs to any destination that Cloud Logging export supports.
-These logs can be used for network monitoring, forensics, security analysis,
-and expense optimization. For more information, see
-[Supported configurations](#configurations).
+network to generate flow logs. These logs help you monitor network performance,
+investigate security incidents, and optimize network traffic costs. You can view
+flow logs in [Cloud Logging](/logging) and export them to any destination
+that Logging export supports.
 
 ## Use cases
 
-The following are use cases for VPC Flow Logs.
+The following sections describe common use cases for VPC Flow Logs.
 
 ### Network monitoring
 
@@ -30,7 +20,7 @@ throughput and performance. You can:
 
 - Monitor the VPC network
 
-- Perform network diagnosis
+- Diagnose network issues
 
 - Filter the flow logs by VMs, serverless endpoints, VLAN attachments, and Cloud VPN tunnels to understand traffic changes
 
@@ -60,6 +50,16 @@ if an incident occurs, you can examine the following:
 - Which IPs are compromised by analyzing all the incoming and outgoing network flows
 
 [Learn how Google Cloud Dedicated in Germany users strengthen their cyber defense with VPC Flow Logs](https://www.youtube.com/watch?v=v3lx-rKkM-g).
+
+## Supported resources
+
+VPC Flow Logs samples the following packets:
+
+- Packets that are sent from and received by [virtual machine (VM) instances](/compute/docs/instances), including instances that are used as [Google Kubernetes Engine nodes](/kubernetes-engine/docs)
+
+- Packets that are sent from and received by [Cloud Run](/run/docs/configuring/vpc-direct-vpc) and [App Engine](/appengine/docs/standard/vpc-direct-vpc) resources that are configured with Direct VPC egress
+
+- Packets that are sent through VLAN attachments for [Cloud Interconnect](/network-connectivity/docs/interconnect/concepts/overview) and through [Cloud VPN](/network-connectivity/docs/vpn/concepts/overview) tunnels
 
 ## Supported configurations
 

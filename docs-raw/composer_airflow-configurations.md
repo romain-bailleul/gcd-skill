@@ -1,7 +1,7 @@
 # Blocked and limited Airflow configuration options
 
 Source: https://berlin.devsitetest.how/composer/docs/airflow-configurations
-Last updated: 2026-12-18
+Last updated: 2026-12-21
 
 Managed Service for Apache Airflow restricts or blocks certain Apache Airflow configuration
 options to help maintain environment stability and security. These controls

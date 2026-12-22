@@ -1,7 +1,7 @@
 # Quickstart: Create and update counters in Bigtable
 
 Source: https://berlin.devsitetest.how/bigtable/docs/create-update-counters
-Last updated: 2026-12-10
+Last updated: 2026-12-21
 
 # Create and update counters in Bigtable
 

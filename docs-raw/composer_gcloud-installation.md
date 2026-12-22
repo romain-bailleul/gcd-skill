@@ -1,7 +1,7 @@
 # Using Google Cloud CLI with Managed Airflow
 
 Source: https://berlin.devsitetest.how/composer/docs/gcloud-installation
-Last updated: 2026-12-18
+Last updated: 2026-12-21
 
 To manage Managed Service for Apache Airflow environments from the command line, you can use the
 Google Cloud CLI. This document shows you how to get started with the

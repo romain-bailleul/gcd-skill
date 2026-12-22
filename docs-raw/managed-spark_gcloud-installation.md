@@ -1,7 +1,7 @@
 # gcloud CLI
 
 Source: https://berlin.devsitetest.how/managed-spark/docs/gcloud-installation
-Last updated: 2026-12-15
+Last updated: 2026-12-21
 
 In addition to using the [Managed Service for Apache Spark APIs](/managed-spark/docs/reference) or the
 [Managed Service for Apache Spark in the Google Cloud Dedicated console](https://console.cloud.berlin-build0.goog/dataproc/overview),

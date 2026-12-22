@@ -1,7 +1,7 @@
 # Load CSV data from Cloud Storage
 
 Source: https://documentation.s3ns.fr/bigquery/docs/loading-data-cloud-storage-csv
-Last updated: 2026-12-10
+Last updated: 2026-12-21
 
 BigQuery lets you load CSV data from Cloud Storage into a new
 table or partition, or append to or overwrite an existing table or partition.
@@ -134,11 +134,11 @@ table, select one of the following options:
 
 - In the Cloud de Confiance console, go to the **BigQuery** page. [Go to BigQuery](https://console.cloud.s3nscloud.fr/bigquery)
 
-- In the left pane, click explore **Explorer**.
+- In the left pane, click explore **Explorer**. If you don't see the left pane, click last_page **Expand left pane** to open the pane.
 
 - In the **Explorer** pane, expand your project, click **Datasets**, and then select a dataset.
 
-- In the **Dataset info** section, click add_box **Create table**.
+- In the dataset details pane, click add_box **Create Table**.
 
 - In the **Create table** pane, specify the following details:
 
@@ -158,16 +158,16 @@ table, select one of the following options:
 
   - In the **Schema** section, enter the [schema](/bigquery/docs/schemas) definition. To enable the [auto-detection](/bigquery/docs/schema-detect) of a schema, select **Auto detect**. You can enter schema information manually by using one of the following methods:
 
-    - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](/bigquery/docs/schemas#specifying_a_json_schema_file). You can view the schema of an existing table in JSON format by entering the following command:
+    - Option 1: Click the **Edit as text** toggle and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](/bigquery/docs/schemas#specifying_a_json_schema_file). You can view the schema of an existing table in JSON format by entering the following command:
 
 ```
     bq show --format=prettyjson dataset.table
 
 ```
 
-    - Option 2: Click add_box **Add field** and enter the table schema. Specify each field's **Name**, [**Type**](/bigquery/docs/schemas#standard_sql_data_types), and [**Mode**](/bigquery/docs/schemas#modes).
+    - Option 2: Click add_box **Add field** and enter the table schema. Specify the **Field name**, [**Type**](/bigquery/docs/schemas#standard_sql_data_types), and [**Mode**](/bigquery/docs/schemas#modes) for each field.
 
-  - Optional: Specify **Partition and cluster settings**. For more information, see [Creating partitioned tables](/bigquery/docs/creating-partitioned-tables) and [Creating and using clustered tables](/bigquery/docs/creating-clustered-tables).
+  - Optional: Specify the **Partitioning settings** and **Cluster settings**. For more information, see [Creating partitioned tables](/bigquery/docs/creating-partitioned-tables) and [Creating and using clustered tables](/bigquery/docs/creating-clustered-tables).
 
   - Click **Advanced options** and do the following:
 
@@ -205,7 +205,7 @@ table, select one of the following options:
 
     - For **Null markers**, enter a list of custom strings that represents a NULL value in CSV data.
 
-    - For **Encryption**, click **Customer-managed key** to use a [Cloud Key Management Service key](/bigquery/docs/customer-managed-encryption). If you leave the **Google Cloud-powered key** setting, BigQuery [encrypts the data at rest](/docs/security/encryption/default-encryption).
+    - For **Encryption**, to use a [Cloud Key Management Service key](/bigquery/docs/customer-managed-encryption), select **Cloud KMS key**, and then select a key in the **Select a Cloud KMS key** list. If you leave **Google Cloud-powered encryption key** selected, BigQuery [encrypts the data at rest](/docs/security/encryption/default-encryption).
 
   - Click **Create table**.
 
@@ -1207,11 +1207,11 @@ overwrite the table.
 
 - In the Cloud de Confiance console, go to the **BigQuery** page. [Go to BigQuery](https://console.cloud.s3nscloud.fr/bigquery)
 
-- In the left pane, click explore **Explorer**.
+- In the left pane, click explore **Explorer**. If you don't see the left pane, click last_page **Expand left pane** to open the pane.
 
 - In the **Explorer** pane, expand your project, click **Datasets**, and then select a dataset.
 
-- In the **Dataset info** section, click add_box **Create table**.
+- In the dataset details pane, click add_box **Create Table**.
 
 - In the **Create table** pane, specify the following details:
 
@@ -1231,16 +1231,16 @@ overwrite the table.
 
   - In the **Schema** section, enter the [schema](/bigquery/docs/schemas) definition. To enable the [auto-detection](/bigquery/docs/schema-detect) of a schema, select **Auto detect**. You can enter schema information manually by using one of the following methods:
 
-    - Option 1: Click **Edit as text** and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](/bigquery/docs/schemas#specifying_a_json_schema_file). You can view the schema of an existing table in JSON format by entering the following command:
+    - Option 1: Click the **Edit as text** toggle and paste the schema in the form of a JSON array. When you use a JSON array, you generate the schema using the same process as [creating a JSON schema file](/bigquery/docs/schemas#specifying_a_json_schema_file). You can view the schema of an existing table in JSON format by entering the following command:
 
 ```
     bq show --format=prettyjson dataset.table
 
 ```
 
-    - Option 2: Click add_box **Add field** and enter the table schema. Specify each field's **Name**, [**Type**](/bigquery/docs/schemas#standard_sql_data_types), and [**Mode**](/bigquery/docs/schemas#modes).
+    - Option 2: Click add_box **Add field** and enter the table schema. Specify the **Field name**, [**Type**](/bigquery/docs/schemas#standard_sql_data_types), and [**Mode**](/bigquery/docs/schemas#modes) for each field.
 
-  - Optional: Specify **Partition and cluster settings**. For more information, see [Creating partitioned tables](/bigquery/docs/creating-partitioned-tables) and [Creating and using clustered tables](/bigquery/docs/creating-clustered-tables). You cannot convert a table to a partitioned or clustered table by appending or overwriting it. The Cloud de Confiance console does not support appending to or overwriting partitioned or clustered tables in a load job.
+  - Optional: Specify the **Partitioning settings** and **Cluster settings**. For more information, see [Creating partitioned tables](/bigquery/docs/creating-partitioned-tables) and [Creating and using clustered tables](/bigquery/docs/creating-clustered-tables). You cannot convert a table to a partitioned or clustered table by appending or overwriting it. The Cloud de Confiance console does not support appending to or overwriting partitioned or clustered tables in a load job.
 
   - Click **Advanced options** and do the following:
 
@@ -1278,7 +1278,7 @@ overwrite the table.
 
     - For **Null markers**, enter a list of custom strings that represents a NULL value in CSV data.
 
-    - For **Encryption**, click **Customer-managed key** to use a [Cloud Key Management Service key](/bigquery/docs/customer-managed-encryption). If you leave the **Google Cloud-powered key** setting, BigQuery [encrypts the data at rest](/docs/security/encryption/default-encryption).
+    - For **Encryption**, to use a [Cloud Key Management Service key](/bigquery/docs/customer-managed-encryption), select **Cloud KMS key**, and then select a key in the **Select a Cloud KMS key** list. If you leave **Google Cloud-powered encryption key** selected, BigQuery [encrypts the data at rest](/docs/security/encryption/default-encryption).
 
   - Click **Create table**.
 

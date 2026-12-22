@@ -1,7 +1,7 @@
 # Bigtable documentation
 
 Source: https://berlin.devsitetest.how/bigtable/docs
-Last updated: 2026-12-17
+Last updated: 2026-12-21
 
 Databases
 
