@@ -1,7 +1,7 @@
 # Essential Contacts overview
 
 Source: https://documentation.s3ns.fr/resource-manager/docs/managing-notification-contacts
-Last updated: 2026-12-10
+Last updated: 2026-12-22
 
 You can use Essential Contacts to establish a custom directory of
 contacts to address critical Cloud de Confiance by S3NS notifications to the appropriate teams
@@ -29,8 +29,8 @@ for the following specific notification categories:
 
 - Technical
 
-You can also define contacts to receive notifications from all of these
-categories at the same time.
+You can also assign a contact to the **All** category to receive notifications
+from all of these categories at the same time.
 
 ## Notify the right people
 
@@ -297,6 +297,8 @@ The following limitations apply when configuring Essential Contacts:
 - [Manage Essential Contacts](/resource-manager/docs/manage-essential-contacts).
 
 - [Review the fallback contacts reference](/resource-manager/docs/essential-contacts-fallback-contacts).
+
+- [View Essential Contacts audit logs](/resource-manager/docs/essential-contacts-audit-logging).
 
 - [Create custom constraints for Essential Contacts](/resource-manager/docs/essentialcontacts-custom-org-policies).
 

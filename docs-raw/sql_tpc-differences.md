@@ -1,7 +1,7 @@
 # Cloud SQL in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/sql/docs/tpc-differences
-Last updated: 2026-12-17
+Last updated: 2026-12-22
 
 Cloud SQL is a fully managed relational database service for MySQL and
 PostgreSQL. This frees you from database administration tasks so that you

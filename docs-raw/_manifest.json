@@ -188,7 +188,7 @@
     "filename": "asset-inventory_asset-names.md",
     "size": 50203,
     "url": "https://berlin.devsitetest.how/asset-inventory/docs/asset-names",
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-23",
     "sha256": "183ea17ad4e34c0a1b9cfa9a7bb3718f0d4e6740a3052976a8fd3e71791983ea"
   },
   "/asset-inventory/docs/asset-types": {
@@ -196,7 +196,7 @@
     "filename": "asset-inventory_asset-types.md",
     "size": 49963,
     "url": "https://berlin.devsitetest.how/asset-inventory/docs/asset-types",
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-23",
     "sha256": "c1b7adb99181dee47ec3e8031589703aa88355d62163382d605bd8410530cac1"
   },
   "/asset-inventory/docs/client-libraries": {
@@ -2634,10 +2634,10 @@
   "/kubernetes-engine/docs/release-notes": {
     "title": "GKE release notes",
     "filename": "kubernetes-engine_release-notes.md",
-    "size": 1598580,
+    "size": 1602869,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/release-notes",
-    "last_updated": "2026-12-16",
-    "sha256": "8a7ca2ae015ef6c8e4f0ac7605e4e5e10d15300e96097aaadfa85d45b5bcb593"
+    "last_updated": "2026-12-22",
+    "sha256": "92a0ee098f9340d41f3382d904657285bfb7f8cc9e2e629e1bfcd9816d2c8f75"
   },
   "/kubernetes-engine/docs/tpc-differences": {
     "title": "GKE in Google Cloud Dedicated versus Google Cloud",
@@ -2754,10 +2754,10 @@
   "/managed-spark/docs": {
     "title": "Managed Service for Apache Spark documentation",
     "filename": "managed-spark.md",
-    "size": 2587,
+    "size": 2596,
     "url": "https://berlin.devsitetest.how/managed-spark/docs",
-    "last_updated": "2026-12-21",
-    "sha256": "e3ec9a5f9de895271e8962e0d7bd9ce3c9bee2cb5b9bb2d4fdaa3e883479d81f"
+    "last_updated": "2026-12-22",
+    "sha256": "53b6e84ecc27de7fbbf13316926c63c6dfcb4c0710a38e0953e35fa2f96c86f1"
   },
   "/managed-spark/docs/gcloud-installation": {
     "title": "gcloud CLI",
@@ -3124,7 +3124,7 @@
     "filename": "release-notes.md",
     "size": 222661,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2026-12-22",
+    "last_updated": "2026-12-23",
     "sha256": "17e472726360ff37656908270b78c40c3f55100cbf53e1b83471cf9d15eda064"
   },
   "/resource-manager/docs": {
@@ -3186,10 +3186,10 @@
   "/resource-manager/docs/managing-notification-contacts": {
     "title": "Essential Contacts overview",
     "filename": "resource-manager_managing-notification-contacts.md",
-    "size": 18952,
+    "size": 19075,
     "url": "https://berlin.devsitetest.how/resource-manager/docs/managing-notification-contacts",
-    "last_updated": "2026-12-10",
-    "sha256": "c85a5dcaf3fb315791725e47d7b80256aa70d12487c6afad930c5f2aeb00e45c"
+    "last_updated": "2026-12-22",
+    "sha256": "a328cd6cf63e87aa079f183544de4c7a423e327d7dde9dc32fedb1dffff32fda"
   },
   "/resource-manager/docs/reference/essentialcontacts/rest": {
     "title": "Essential Contacts API",
@@ -3740,7 +3740,7 @@
     "filename": "sql_release-notes.md",
     "size": 64385,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2026-12-22",
+    "last_updated": "2026-12-23",
     "sha256": "b4ee0935c6a09bf8ce13663939e4d9a18b60aa1adaa899ce2d8237807c6a65e2"
   },
   "/sql/docs/tpc-differences": {
@@ -3748,7 +3748,7 @@
     "filename": "sql_tpc-differences.md",
     "size": 7002,
     "url": "https://berlin.devsitetest.how/sql/docs/tpc-differences",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-22",
     "sha256": "d8ebee4c387d1473695f8fe04e0d67211d61497577aa4016e901f79f77eab039"
   },
   "/storage-transfer/docs": {

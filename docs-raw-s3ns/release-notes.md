@@ -1,7 +1,7 @@
 # Google Cloud release notes
 
 Source: https://documentation.s3ns.fr/release-notes
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 The following release notes cover the most recent changes over the last 60 days.
 For a comprehensive list of product-specific release notes, see the

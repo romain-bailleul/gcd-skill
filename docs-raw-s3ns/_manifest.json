@@ -188,7 +188,7 @@
     "filename": "asset-inventory_asset-names.md",
     "size": 50202,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/asset-names",
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-23",
     "sha256": "183ea17ad4e34c0a1b9cfa9a7bb3718f0d4e6740a3052976a8fd3e71791983ea"
   },
   "/asset-inventory/docs/asset-types": {
@@ -196,7 +196,7 @@
     "filename": "asset-inventory_asset-types.md",
     "size": 49446,
     "url": "https://documentation.s3ns.fr/asset-inventory/docs/asset-types",
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-23",
     "sha256": "f1d6d93bf3a2f17d94822e60b19fedf315d70bcb27bd7a9f1835ae06c06a33b2"
   },
   "/asset-inventory/docs/client-libraries": {
@@ -2626,10 +2626,10 @@
   "/kubernetes-engine/docs/release-notes": {
     "title": "GKE release notes",
     "filename": "kubernetes-engine_release-notes.md",
-    "size": 1596214,
+    "size": 1600478,
     "url": "https://documentation.s3ns.fr/kubernetes-engine/docs/release-notes",
-    "last_updated": "2026-12-16",
-    "sha256": "9a74e195947e7de6e5075c4ec99aeb9f227891abedb47a924c80f2faa5f4e908"
+    "last_updated": "2026-12-22",
+    "sha256": "aff5336a762848d549559d7aafbf7f7f4c33895b969c47a3043b15738149cc34"
   },
   "/kubernetes-engine/docs/tpc-differences": {
     "title": "GKE in Cloud de Confiance versus Google Cloud",
@@ -2746,10 +2746,10 @@
   "/managed-spark/docs": {
     "title": "Managed Service for Apache Spark documentation",
     "filename": "managed-spark.md",
-    "size": 2583,
+    "size": 2592,
     "url": "https://documentation.s3ns.fr/managed-spark/docs",
-    "last_updated": "2026-12-21",
-    "sha256": "4db79592bbe0a17e8a324e54143dedec5679acfb7e161c7f418ceb3eaf38fcec"
+    "last_updated": "2026-12-22",
+    "sha256": "5cacc4a0669d32dde75e9716904f3a9c1bcbe8299ba394a22729799079d51fd1"
   },
   "/managed-spark/docs/gcloud-installation": {
     "title": "gcloud CLI",
@@ -3116,7 +3116,7 @@
     "filename": "release-notes.md",
     "size": 221491,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-22",
+    "last_updated": "2026-12-23",
     "sha256": "282a2887a140d2d284e99aa28c9b99fd339f3985dff8806d74bc7295ceb813b3"
   },
   "/resource-manager/docs": {
@@ -3178,10 +3178,10 @@
   "/resource-manager/docs/managing-notification-contacts": {
     "title": "Essential Contacts overview",
     "filename": "resource-manager_managing-notification-contacts.md",
-    "size": 18780,
+    "size": 18903,
     "url": "https://documentation.s3ns.fr/resource-manager/docs/managing-notification-contacts",
-    "last_updated": "2026-12-10",
-    "sha256": "65eb88215007d2cad1b4118d19d3690d5f0ec549002a8a6ada3f9d6ebf52a751"
+    "last_updated": "2026-12-22",
+    "sha256": "6223c2d656d034bb13a22345791fe784b05fd87fe5b5e7de38421c524eaa9bb3"
   },
   "/resource-manager/docs/reference/essentialcontacts/rest": {
     "title": "Essential Contacts API",
@@ -3732,7 +3732,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-22",
+    "last_updated": "2026-12-23",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {
@@ -3740,7 +3740,7 @@
     "filename": "sql_tpc-differences.md",
     "size": 6852,
     "url": "https://documentation.s3ns.fr/sql/docs/tpc-differences",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-22",
     "sha256": "c160267ee3080c136c8fc7239b440c674f05c94fc33542726c058e4ec3e10daa"
   },
   "/storage-transfer/docs": {

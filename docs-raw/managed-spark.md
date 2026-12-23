@@ -1,7 +1,7 @@
 # Managed Service for Apache Spark documentation
 
 Source: https://berlin.devsitetest.how/managed-spark/docs
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 Data analytics
 
@@ -47,7 +47,7 @@ info
 
 ### Resources
 
-- [Best practices](https://berlin.devsitetest.how/blog/topics/developers-practitioners/best-practices-guide)
+- [Best practices](https://berlin.devsitetest.how/blog/topics/developers-practitioners/dataproc-best-practices-guide)
 
 - [Release notes](/managed-spark/docs/release-notes)
 
