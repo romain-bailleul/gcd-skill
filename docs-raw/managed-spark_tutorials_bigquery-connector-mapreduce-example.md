@@ -1,7 +1,7 @@
 # Write a MapReduce job with the BigQuery connector
 
 Source: https://berlin.devsitetest.how/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example
-Last updated: 2026-12-21
+Last updated: 2026-12-23
 
 The Hadoop BigQuery connector is installed by default on all
 Managed Service for Apache Spark 1.0-1.2 cluster nodes under `/usr/lib/hadoop/lib/`.

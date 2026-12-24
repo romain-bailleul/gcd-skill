@@ -1500,8 +1500,8 @@
     "filename": "get-started-tpc_setup-gcloud.md",
     "size": 4041,
     "url": "https://berlin.devsitetest.how/docs/get-started-tpc/setup-gcloud",
-    "last_updated": "2026-12-18",
-    "sha256": "b076d94a6d07d1c7f959f8f29e52fbbe67d5b92ea032de76045433d8b1fa4db9"
+    "last_updated": "2026-12-24",
+    "sha256": "d9fabab0b79471b0cce3f3d1f2e778dbbc088b23f3e76fdce7875be94b5818e2"
   },
   "/docs/get-started-tpc/suggested-tutorials": {
     "title": "Suggested tutorials",
@@ -1524,7 +1524,7 @@
     "filename": "get-started_access-apis.md",
     "size": 2949,
     "url": "https://berlin.devsitetest.how/docs/get-started/access-apis",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-24",
     "sha256": "50ae5b1680c99e6b5428c49d4b3ee9498602cc01c6cf4bd34ba1482217bc24fa"
   },
   "/docs/get-started/authentication": {
@@ -1548,7 +1548,7 @@
     "filename": "get-started_developer-environment.md",
     "size": 5979,
     "url": "https://berlin.devsitetest.how/docs/get-started/developer-environment",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-24",
     "sha256": "eb15d91a7d4f3bdf0b977182e8a42f0465a458cecd23ca0cb4f62d6c0c2b5cd9"
   },
   "/docs/get-started/interact-with-resources": {
@@ -2324,7 +2324,7 @@
     "filename": "gemini-enterprise-agent-platform_machine-learning_model-registry_introduction.md",
     "size": 2444,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "194888c9116c67bb01bfc07446fd22eab857d556749f4cc297727ee9616eefbf"
   },
   "/gemini-enterprise-agent-platform/machine-learning/predictions": {
@@ -2332,7 +2332,7 @@
     "filename": "gemini-enterprise-agent-platform_machine-learning_predictions.md",
     "size": 2959,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/machine-learning/predictions",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "c091bd9f0ae555254eb9c29e0b8a545eb88958ab5b4496d61a3f4c5ed904eac6"
   },
   "/gemini-enterprise-agent-platform/models/model-garden/explore-models": {
@@ -2340,7 +2340,7 @@
     "filename": "gemini-enterprise-agent-platform_models_model-garden_explore-models.md",
     "size": 4574,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/models/model-garden/explore-models",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "1e99bd99cffa7283c3733b60fe9fd3c7b9c8ff828f440fed7616c305acc074cc"
   },
   "/gemini-enterprise-agent-platform/overview": {
@@ -2348,7 +2348,7 @@
     "filename": "gemini-enterprise-agent-platform_overview.md",
     "size": 755,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/overview",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "b586e9cb6199ce2a39f59a6dc526f6ed75990c92492243f162b04682d10d152c"
   },
   "/gemini-enterprise-agent-platform/tpc-differences": {
@@ -2634,10 +2634,10 @@
   "/kubernetes-engine/docs/release-notes": {
     "title": "GKE release notes",
     "filename": "kubernetes-engine_release-notes.md",
-    "size": 1602869,
+    "size": 1603457,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/release-notes",
     "last_updated": "2026-12-22",
-    "sha256": "92a0ee098f9340d41f3382d904657285bfb7f8cc9e2e629e1bfcd9816d2c8f75"
+    "sha256": "33d6002213594ea335ecc2abb84ceec98c67075dd37679ed7f465bb7ebddfbe0"
   },
   "/kubernetes-engine/docs/tpc-differences": {
     "title": "GKE in Google Cloud Dedicated versus Google Cloud",
@@ -2756,7 +2756,7 @@
     "filename": "managed-spark.md",
     "size": 2596,
     "url": "https://berlin.devsitetest.how/managed-spark/docs",
-    "last_updated": "2026-12-22",
+    "last_updated": "2026-12-23",
     "sha256": "53b6e84ecc27de7fbbf13316926c63c6dfcb4c0710a38e0953e35fa2f96c86f1"
   },
   "/managed-spark/docs/gcloud-installation": {
@@ -2764,7 +2764,7 @@
     "filename": "managed-spark_gcloud-installation.md",
     "size": 773,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/gcloud-installation",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "0c58f8b680dc893aead38301e41cc16947be74f4313c0a8fbb26b3f0f20340f6"
   },
   "/managed-spark/docs/guides/images": {
@@ -2772,7 +2772,7 @@
     "filename": "managed-spark_guides_images.md",
     "size": 22286,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/guides/images",
-    "last_updated": "2026-12-22",
+    "last_updated": "2026-12-23",
     "sha256": "0113eaf6d6a76dd5a14e15a05f8b369ffd97dc6fe4e12fd829b379d19f7aee87"
   },
   "/managed-spark/docs/quickstarts/update-cluster-console": {
@@ -2780,7 +2780,7 @@
     "filename": "managed-spark_quickstarts_update-cluster-console.md",
     "size": 8028,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/quickstarts/update-cluster-console",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "b44354deb033c600273c42946c4010d07f6249fce5ee5d0bc33ac74e49f28258"
   },
   "/managed-spark/docs/reference/libraries": {
@@ -2788,7 +2788,7 @@
     "filename": "managed-spark_reference_libraries.md",
     "size": 17199,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/reference/libraries",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "2eab3bf966fac0b15f1c99c5c3bc4c20b4231d2c8a497f04c88eed391c2cc26a"
   },
   "/managed-spark/docs/release-notes": {
@@ -2796,7 +2796,7 @@
     "filename": "managed-spark_release-notes.md",
     "size": 1628,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/release-notes",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "f71054f2ecf64934bc4a037a3cf42b775419e77792abad76ce0b41a76110e369"
   },
   "/managed-spark/docs/support/diagnose-command": {
@@ -2804,7 +2804,7 @@
     "filename": "managed-spark_support_diagnose-command.md",
     "size": 15291,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/support/diagnose-command",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "d13e474db50304c11072d0a6a0e145384cd56e0f5d5091c03a675f49e765e28d"
   },
   "/managed-spark/docs/tpc-differences": {
@@ -2812,7 +2812,7 @@
     "filename": "managed-spark_tpc-differences.md",
     "size": 6392,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/tpc-differences",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "e317b48a01a92136d01d92f9a507062557332d1297968414b13e2d0034e21d11"
   },
   "/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example": {
@@ -2820,7 +2820,7 @@
     "filename": "managed-spark_tutorials_bigquery-connector-mapreduce-example.md",
     "size": 21329,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example",
-    "last_updated": "2026-12-21",
+    "last_updated": "2026-12-23",
     "sha256": "827a13955e3c7ec9c9b3da6a97efe1f01197c4f0e4bc98cd7873617aeda23097"
   },
   "/managed-spark/docs/tutorials/gcs-connector-spark-tutorial": {
@@ -3122,10 +3122,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 222661,
+    "size": 231394,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2026-12-23",
-    "sha256": "17e472726360ff37656908270b78c40c3f55100cbf53e1b83471cf9d15eda064"
+    "last_updated": "2026-12-24",
+    "sha256": "522534644df4b75108aa9da945e7e0143ecf49c53e5c7f578a5f641d0e5f28e9"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3354,10 +3354,10 @@
   "/sdk/docs/release-notes": {
     "title": "Google Cloud CLI - Release Notes",
     "filename": "sdk_release-notes.md",
-    "size": 1830847,
+    "size": 1831847,
     "url": "https://berlin.devsitetest.how/sdk/docs/release-notes",
-    "last_updated": "2026-12-18",
-    "sha256": "44500ba1920d1f82bde8f9b13e10fb922c55ab80ba1b64144c2e740da53dd44e"
+    "last_updated": "2026-12-24",
+    "sha256": "bdaa9f3ff065c4874aff9feb1dd6fbce2dcc12875efadefadac61440590be46b"
   },
   "/secret-manager/docs": {
     "title": "Secret Manager documentation",
@@ -3740,7 +3740,7 @@
     "filename": "sql_release-notes.md",
     "size": 64385,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-24",
     "sha256": "b4ee0935c6a09bf8ce13663939e4d9a18b60aa1adaa899ce2d8237807c6a65e2"
   },
   "/sql/docs/tpc-differences": {

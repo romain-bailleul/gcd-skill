@@ -1,7 +1,7 @@
 # Quickstart: Create a cluster by using the Google Cloud Dedicated console
 
 Source: https://berlin.devsitetest.how/managed-spark/docs/quickstarts/update-cluster-console
-Last updated: 2026-12-21
+Last updated: 2026-12-23
 
 # Create a cluster by using the Google Cloud Dedicated console
 
