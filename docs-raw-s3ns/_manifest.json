@@ -924,7 +924,7 @@
     "filename": "compute_disks_hyperdisks.md",
     "size": 31351,
     "url": "https://documentation.s3ns.fr/compute/docs/disks/hyperdisks",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-23",
     "sha256": "00065d969c2e68b4e4c666cc40531eafb7f5e1f552c4d2ee83f4e2a766019de6"
   },
   "/compute/docs/gpus": {
@@ -3116,7 +3116,7 @@
     "filename": "release-notes.md",
     "size": 230175,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-24",
+    "last_updated": "2026-12-25",
     "sha256": "dfe0db33b7d47a88a8b571e4cfd3aab6456f3cbe3c9cd723e2de06c470045ad6"
   },
   "/resource-manager/docs": {
@@ -3732,7 +3732,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-24",
+    "last_updated": "2026-12-25",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {

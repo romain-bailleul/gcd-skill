@@ -924,7 +924,7 @@
     "filename": "compute_disks_hyperdisks.md",
     "size": 31353,
     "url": "https://berlin.devsitetest.how/compute/docs/disks/hyperdisks",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-23",
     "sha256": "fe69301c2b64440760879bbe885f7c43db509bee80fbfbfd531a8d9c5d82795e"
   },
   "/compute/docs/gpus": {
@@ -3124,7 +3124,7 @@
     "filename": "release-notes.md",
     "size": 231394,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2026-12-24",
+    "last_updated": "2026-12-25",
     "sha256": "522534644df4b75108aa9da945e7e0143ecf49c53e5c7f578a5f641d0e5f28e9"
   },
   "/resource-manager/docs": {
@@ -3740,7 +3740,7 @@
     "filename": "sql_release-notes.md",
     "size": 64385,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2026-12-24",
+    "last_updated": "2026-12-25",
     "sha256": "b4ee0935c6a09bf8ce13663939e4d9a18b60aa1adaa899ce2d8237807c6a65e2"
   },
   "/sql/docs/tpc-differences": {

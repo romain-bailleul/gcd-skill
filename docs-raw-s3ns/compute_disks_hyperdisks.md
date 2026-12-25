@@ -1,7 +1,7 @@
 # Google Cloud Hyperdisk overview
 
 Source: https://documentation.s3ns.fr/compute/docs/disks/hyperdisks
-Last updated: 2026-12-18
+Last updated: 2026-12-23
 
 If you need boot or data disks for your virtual machine (VM) instances,
 containers, and bare metal instances, then Google recommends using
