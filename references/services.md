@@ -261,7 +261,7 @@ Total scraped pages: **497** (Berlin GCD) / **496** (France S3NS).
 | API Keys | 4 | 4 | — | — | 2026-12-17 |
 | Artifact Registry | 6 | 6 | Qualifié SecNumCloud 3.2 | `artifact-registry_tpc-differences.md` | 2026-12-17 |
 | BigQuery | 16 | 16 | Qualifié SecNumCloud 3.2 | `bigquery_tpc-differences.md` | 2026-12-21 |
-| Bigtable | 14 | 14 | Qualification en cours | `bigtable_tpc-differences.md` | 2026-12-21 |
+| Bigtable | 14 | 14 | Qualification en cours | `bigtable_tpc-differences.md` | 2026-12-25 |
 | Cloud Armor | 3 | 3 | Qualifié SecNumCloud 3.2 | `armor_tpc-differences.md` | 2026-12-17 |
 | Cloud Asset Inventory | 17 | 17 | — | `asset-inventory_tpc-differences.md` | 2026-12-23 |
 | Cloud Billing | 7 | 7 | — | `billing_tpc-differences.md` | 2026-12-17 |
@@ -277,7 +277,7 @@ Total scraped pages: **497** (Berlin GCD) / **496** (France S3NS).
 | Cloud Quotas | 29 | 29 | Qualification en cours | `quotas_tpc-differences.md` | 2026-12-21 |
 | Cloud Router | 2 | 2 | Qualifié SecNumCloud 3.2 | `network-connectivity_router_tpc-differences.md` | 2026-12-17 |
 | Cloud Run | 15 | 15 | Qualification en cours | `run_tpc-differences.md` | 2026-12-19 |
-| Cloud SQL | 3 | 3 | Qualifié SecNumCloud 3.2 | `sql_tpc-differences.md` | 2026-12-25 |
+| Cloud SQL | 3 | 3 | Qualifié SecNumCloud 3.2 | `sql_tpc-differences.md` | 2026-12-26 |
 | Cloud Storage | 10 | 10 | Qualifié SecNumCloud 3.2 | `storage_tpc-differences.md` | 2026-12-18 |
 | Cloud VPN | 3 | 3 | Qualifié SecNumCloud 3.2 | `network-connectivity_vpn_tpc-differences.md` | 2026-12-17 |
 | Compute Engine | 12 | 12 | Qualifié SecNumCloud 3.2 | `compute_tpc-differences.md` | 2026-12-23 |
@@ -288,7 +288,7 @@ Total scraped pages: **497** (Berlin GCD) / **496** (France S3NS).
 | Google Kubernetes Engine (GKE) | 9 | 9 | Qualifié SecNumCloud 3.2 | `kubernetes-engine_tpc-differences.md` | 2026-12-22 |
 | IAM | 18 | 18 | Qualifié SecNumCloud 3.2 | `iam_tpc-differences.md` | 2026-12-18 |
 | Managed Airflow (Cloud Composer 3) | 18 | 18 | Qualification en cours | `composer_tpc-differences.md` | 2026-12-21 |
-| Managed Service for Apache Spark (Dataproc) | 10 | 10 | Qualification en cours | `managed-spark_tpc-differences.md` | 2026-12-23 |
+| Managed Service for Apache Spark (Dataproc) | 10 | 10 | Qualification en cours | `managed-spark_tpc-differences.md` | 2026-12-26 |
 | NCC | 1 | 1 | — | `network-connectivity_network-connectivity-center_tpc-differences.md` | 2026-12-10 |
 | Network Service Tiers | 3 | 3 | Qualifié SecNumCloud 3.2 | `network-tiers_tpc-differences.md` | 2026-12-17 |
 | Organization Policy | 3 | 3 | Qualifié SecNumCloud 3.2 | `organization-policy_tpc-differences.md` | 2026-12-17 |

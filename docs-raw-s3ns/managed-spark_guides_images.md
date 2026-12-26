@@ -1,7 +1,7 @@
 # Create a Managed Service for Apache Spark custom image
 
 Source: https://documentation.s3ns.fr/managed-spark/docs/guides/images
-Last updated: 2026-12-23
+Last updated: 2026-12-26
 
 You can create a Managed Service for Apache Spark cluster with a
 [custom image](/compute/docs/images#custom_images) that includes

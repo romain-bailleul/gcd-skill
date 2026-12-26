@@ -1,7 +1,7 @@
 # View cluster diagnostic data
 
 Source: https://berlin.devsitetest.how/managed-spark/docs/support/diagnose-command
-Last updated: 2026-12-23
+Last updated: 2026-12-26
 
 "View Managed Service for Apache Spark cluster diagnostic data"
 

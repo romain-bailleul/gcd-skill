@@ -1,7 +1,7 @@
 # Google Cloud release notes
 
 Source: https://berlin.devsitetest.how/release-notes
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 The following release notes cover the most recent changes over the last 60 days.
 For a comprehensive list of product-specific release notes, see the
@@ -3697,15 +3697,6 @@ Change
     - 1.33 to [1.33.13-gke.1915000](https://berlin.devsitetest.how/kubernetes-engine/docs/changelogs/1.33#1-33-13-gke-1915000)
 
 ## October 26, 2026
-
-**Compute Engine**
-
-Security
-
-A vulnerability (CVE-2026-85299) about incorrect authorization in
-Compute Engine was discovered and has been addressed. For more information,
-see the
-[GCP-2026-073 security bulletin](/compute/docs/security-bulletins#gcp-2026-073).
 
 **Google Kubernetes Engine**
 

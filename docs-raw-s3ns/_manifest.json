@@ -522,10 +522,10 @@
   "/bigtable/docs/create-update-counters": {
     "title": "Quickstart: Create and update counters in Bigtable",
     "filename": "bigtable_create-update-counters.md",
-    "size": 13779,
+    "size": 14095,
     "url": "https://documentation.s3ns.fr/bigtable/docs/create-update-counters",
-    "last_updated": "2026-12-21",
-    "sha256": "f929443954e4b6125fcdef8c05ad799e31f27bc4dd9db9b6306758d3779af201"
+    "last_updated": "2026-12-25",
+    "sha256": "f6a06a9ced63c02eb6534438992db7541bf74385f8590f5886dbb72fedffee2f"
   },
   "/bigtable/docs/managing-backups": {
     "title": "Manage backups",
@@ -2748,7 +2748,7 @@
     "filename": "managed-spark.md",
     "size": 2592,
     "url": "https://documentation.s3ns.fr/managed-spark/docs",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-26",
     "sha256": "5cacc4a0669d32dde75e9716904f3a9c1bcbe8299ba394a22729799079d51fd1"
   },
   "/managed-spark/docs/gcloud-installation": {
@@ -2756,7 +2756,7 @@
     "filename": "managed-spark_gcloud-installation.md",
     "size": 762,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/gcloud-installation",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-26",
     "sha256": "34aa39901586494c3bb300e4c1589451eea5ac1094f37c7bfab0ff4061c5a6a9"
   },
   "/managed-spark/docs/guides/images": {
@@ -2764,7 +2764,7 @@
     "filename": "managed-spark_guides_images.md",
     "size": 22148,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/guides/images",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-26",
     "sha256": "f7ef2a7d571d3f6837ead50864e384b8af1e31c950d84862a219dd463e71edb9"
   },
   "/managed-spark/docs/quickstarts/update-cluster-console": {
@@ -2772,7 +2772,7 @@
     "filename": "managed-spark_quickstarts_update-cluster-console.md",
     "size": 7973,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/quickstarts/update-cluster-console",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-26",
     "sha256": "9933ddade60c66f8755c6dc48200e5c95b791efff93d16d391dce94d0dec4760"
   },
   "/managed-spark/docs/reference/libraries": {
@@ -2780,7 +2780,7 @@
     "filename": "managed-spark_reference_libraries.md",
     "size": 17177,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/reference/libraries",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-26",
     "sha256": "9b7fb58ced563e59b63ff2cbb041795bc6cb838dffd405736a6db2aab1c99c5b"
   },
   "/managed-spark/docs/release-notes": {
@@ -2788,7 +2788,7 @@
     "filename": "managed-spark_release-notes.md",
     "size": 1591,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/release-notes",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-26",
     "sha256": "3ed03fbd934f57aa881bb22566c0493ea39a26a3da28fb8898aeee412f1baeb6"
   },
   "/managed-spark/docs/support/diagnose-command": {
@@ -2796,7 +2796,7 @@
     "filename": "managed-spark_support_diagnose-command.md",
     "size": 15208,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/support/diagnose-command",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-26",
     "sha256": "6264328a2e79a0ae04a4d14e1d6c77059beb6f837b8c3a1e74e7fece333eb737"
   },
   "/managed-spark/docs/tpc-differences": {
@@ -2804,7 +2804,7 @@
     "filename": "managed-spark_tpc-differences.md",
     "size": 6303,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/tpc-differences",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-26",
     "sha256": "09b2da10d768a18f4f9507a67604720a38eceb0e10edf0eb8048b1cd89cb8141"
   },
   "/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example": {
@@ -2812,7 +2812,7 @@
     "filename": "managed-spark_tutorials_bigquery-connector-mapreduce-example.md",
     "size": 21312,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-26",
     "sha256": "3aae5e0214eccddc8a71b4f9be2c6cd3f049cf3df21592627b6ef999d3ad4c5d"
   },
   "/managed-spark/docs/tutorials/gcs-connector-spark-tutorial": {
@@ -3114,10 +3114,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 230175,
+    "size": 229913,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-25",
-    "sha256": "dfe0db33b7d47a88a8b571e4cfd3aab6456f3cbe3c9cd723e2de06c470045ad6"
+    "last_updated": "2026-12-26",
+    "sha256": "d22c32b9ccbd8873d0b8c2a03acc6452f09bd70cb4d0acf3331dd111b3f4d3b8"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3732,7 +3732,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-25",
+    "last_updated": "2026-12-26",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {

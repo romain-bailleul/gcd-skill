@@ -1,7 +1,7 @@
 # Quickstart: Create and update counters in Bigtable
 
 Source: https://documentation.s3ns.fr/bigtable/docs/create-update-counters
-Last updated: 2026-12-21
+Last updated: 2026-12-25
 
 # Create and update counters in Bigtable
 
@@ -223,14 +223,14 @@ cbt createtable counters_quickstart_table families=sum_family:never:intsum,min_f
 cbt ls counters_quickstart_table
 ```
 
-The shell displays output similar to the following:
+The output is similar to the following:
 
 ```
-Family Name     GC Policy
------------     ---------
-max_family      <never>
-min_family      <never>
-sum_family      <never>
+Family Name     GC Policy       Value Type
+-----------     ---------       ----------
+max_family      <never>         {"aggregateType":{"inputType":{"int64Type":{"encoding":{"bigEndianBytes":{}}}},"max":{}}}
+min_family      <never>         {"aggregateType":{"inputType":{"int64Type":{"encoding":{"bigEndianBytes":{}}}},"min":{}}}
+sum_family      <never>         {"aggregateType":{"inputType":{"int64Type":{"encoding":{"bigEndianBytes":{}}}},"sum":{}}}
 ```
 
 ## Create counters in the table

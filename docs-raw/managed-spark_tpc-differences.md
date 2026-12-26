@@ -1,7 +1,7 @@
 # Managed Service for Apache Spark in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/managed-spark/docs/tpc-differences
-Last updated: 2026-12-23
+Last updated: 2026-12-26
 
 Managed Service for Apache Spark cluster deployment is a managed Spark and Hadoop service that lets you take advantage of open
 source data tools for batch processing, querying, streaming, and machine learning.
