@@ -3114,10 +3114,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 196473,
+    "size": 178073,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-27",
-    "sha256": "2a12f502fcedc42cb22197f2e55a8d45ae74697b466a23e58c95aa270e44dab0"
+    "last_updated": "2026-12-28",
+    "sha256": "9834192eb2b5a10ec7e8134d19b0f4f9767622047093bb248e1b55c8f2fe3e26"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3732,7 +3732,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-27",
+    "last_updated": "2026-12-28",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {
