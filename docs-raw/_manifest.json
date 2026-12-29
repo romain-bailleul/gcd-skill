@@ -474,10 +474,10 @@
   "/bigquery/docs/tpc-differences": {
     "title": "BigQuery in Google Cloud Dedicated versus Google Cloud",
     "filename": "bigquery_tpc-differences.md",
-    "size": 5427,
+    "size": 5391,
     "url": "https://berlin.devsitetest.how/bigquery/docs/tpc-differences",
-    "last_updated": "2026-12-10",
-    "sha256": "4d88f77cadeb8f60d2e647d3cadc1bfb4dd00e3c13f254a5469505af821e44ec"
+    "last_updated": "2026-12-28",
+    "sha256": "b968e32c1d79d240ecc7f3475ad5d2cac8e794c2f7f7b1a2ce3addac128961a7"
   },
   "/bigquery/docs/troubleshoot-quotas": {
     "title": "Troubleshoot quota and limit errors",
@@ -1658,10 +1658,10 @@
   "/docs/quotas/api-overview": {
     "title": "Cloud Quotas API overview",
     "filename": "quotas_api-overview.md",
-    "size": 14879,
+    "size": 15180,
     "url": "https://berlin.devsitetest.how/docs/quotas/api-overview",
-    "last_updated": "2026-12-21",
-    "sha256": "f36029ce22129aeeb37a3dfe0de0388615322ff66a708e1803cb851861ed402d"
+    "last_updated": "2026-12-28",
+    "sha256": "e1e9a76d2fa11a61a7e27f5753bf35195dc25552e8b158ee2a19a334c1b93b03"
   },
   "/docs/quotas/apis": {
     "title": "APIs and reference",
@@ -1690,10 +1690,10 @@
   "/docs/quotas/configure-vpc-service-controls": {
     "title": "Configure VPC Service Controls for Cloud Quotas",
     "filename": "quotas_configure-vpc-service-controls.md",
-    "size": 2894,
+    "size": 2984,
     "url": "https://berlin.devsitetest.how/docs/quotas/configure-vpc-service-controls",
-    "last_updated": "2026-12-15",
-    "sha256": "a5a60a5651f2984272b42490ee8c823810574a685431d758d7b53b07b345e51b"
+    "last_updated": "2026-12-28",
+    "sha256": "84c5423a5d9573bdcdb77edafe932f6534b1ad26d52bbd30c8c327b03609c6ad"
   },
   "/docs/quotas/custom-constraints": {
     "title": "Use custom organization policies",
@@ -1706,18 +1706,18 @@
   "/docs/quotas/development-environment": {
     "title": "Set up the Cloud Quotas API",
     "filename": "quotas_development-environment.md",
-    "size": 2026,
+    "size": 2117,
     "url": "https://berlin.devsitetest.how/docs/quotas/development-environment",
-    "last_updated": "2026-12-15",
-    "sha256": "877ac2ba02c578ca8b173ff9cfc57d5fd21fe1841fc791cd4bb620e5dff6148d"
+    "last_updated": "2026-12-28",
+    "sha256": "08db1b3792e99a55a46740112e9276fbc58777d64971d06ca2d7651ac9663d6d"
   },
   "/docs/quotas/gcloud-cli-examples": {
     "title": "Manage quotas using the gcloud CLI",
     "filename": "quotas_gcloud-cli-examples.md",
-    "size": 21923,
+    "size": 21829,
     "url": "https://berlin.devsitetest.how/docs/quotas/gcloud-cli-examples",
-    "last_updated": "2026-12-21",
-    "sha256": "c0ab410dac090e4b6f7f14cc28aed88cf25f0feb10e7fad2b978c293dcba3f7d"
+    "last_updated": "2026-12-28",
+    "sha256": "2aa06b878a997f1de51e9993e931faa9de6ad8bdce5ba9e787049a996b3fc2cb"
   },
   "/docs/quotas/help/request_increase": {
     "title": "View and manage quotas",
@@ -1738,10 +1738,10 @@
   "/docs/quotas/known-issues": {
     "title": "Known issues",
     "filename": "quotas_known-issues.md",
-    "size": 5417,
+    "size": 5416,
     "url": "https://berlin.devsitetest.how/docs/quotas/known-issues",
-    "last_updated": "2026-12-21",
-    "sha256": "dbfb3a684240a935fa01e503208ef938a0b80de8dbbaba625f265afa488fce4a"
+    "last_updated": "2026-12-28",
+    "sha256": "0105ad9dbed0ae1abc063cc721b5b7a3b3909ad2c4a2e528d908755376e1709e"
   },
   "/docs/quotas/monitor": {
     "title": "Set up quota alerts and monitoring",
@@ -1754,10 +1754,10 @@
   "/docs/quotas/overview": {
     "title": "Cloud Quotas overview",
     "filename": "quotas_overview.md",
-    "size": 9864,
+    "size": 10141,
     "url": "https://berlin.devsitetest.how/docs/quotas/overview",
-    "last_updated": "2026-12-21",
-    "sha256": "b82c9a9d28f9801225b767f26724ce114152675362a14fa193f2e2bb6538a2d7"
+    "last_updated": "2026-12-28",
+    "sha256": "c306734361456f24d8fd33d1d8ce904d1737d8ffc29ef4c7e0fc7478af755a1b"
   },
   "/docs/quotas/permissions": {
     "title": "Quota permissions",
@@ -1778,10 +1778,10 @@
   "/docs/quotas/quota-project": {
     "title": "Quota project overview",
     "filename": "quotas_quota-project.md",
-    "size": 6014,
+    "size": 5630,
     "url": "https://berlin.devsitetest.how/docs/quotas/quota-project",
-    "last_updated": "2026-12-15",
-    "sha256": "2f70dbda9208859710d14ae935eaf95886b7374453b82ce4ce9d550344d56d74"
+    "last_updated": "2026-12-28",
+    "sha256": "1fa66238cd5f3b61649f01e93cf6e25876e5f529c4fe52a795b340fe558c3b31"
   },
   "/docs/quotas/quotas": {
     "title": "Quotas and system limits",
@@ -1818,10 +1818,10 @@
   "/docs/quotas/set-quota-project": {
     "title": "Set the quota project",
     "filename": "quotas_set-quota-project.md",
-    "size": 8688,
+    "size": 8687,
     "url": "https://berlin.devsitetest.how/docs/quotas/set-quota-project",
-    "last_updated": "2026-12-15",
-    "sha256": "2d6ae3b843c967827b14bb2c6f9a1104d9217bc16253c8f46cbe4c340e9d9db5"
+    "last_updated": "2026-12-28",
+    "sha256": "781072a8b921fb8ec45907ea32f3485fc373bcf67d58b794bdf02876c9255164"
   },
   "/docs/quotas/set-up-quota-alerts": {
     "title": "Set up quota alerts and monitoring",
@@ -1834,26 +1834,26 @@
   "/docs/quotas/terminology": {
     "title": "Quota and system limit terminology",
     "filename": "quotas_terminology.md",
-    "size": 3425,
+    "size": 3422,
     "url": "https://berlin.devsitetest.how/docs/quotas/terminology",
-    "last_updated": "2026-12-15",
-    "sha256": "b99ac7080e711b44e849ce273ad2ad88bdf303e3f89862af8229db9227a548c7"
+    "last_updated": "2026-12-28",
+    "sha256": "a3aa91a2929df145722807034aa8d6b03d66c8053d55e9ea0cfb7cec65910e06"
   },
   "/docs/quotas/terraform-support-for-cloud-quotas": {
     "title": "Terraform support for Cloud Quotas",
     "filename": "quotas_terraform-support-for-cloud-quotas.md",
-    "size": 3162,
+    "size": 2839,
     "url": "https://berlin.devsitetest.how/docs/quotas/terraform-support-for-cloud-quotas",
-    "last_updated": "2026-12-15",
-    "sha256": "a90c62386dcf5116ecd6de07401ced02dc905edcb1ecb037fe07aabcecb1e0c7"
+    "last_updated": "2026-12-28",
+    "sha256": "dbe65fbff854a20bafdc4ff05bbb7855688e35e0774d209803d89611a7c89a88"
   },
   "/docs/quotas/tpc-differences": {
     "title": "Cloud Quotas in Google Cloud Dedicated versus Google Cloud",
     "filename": "quotas_tpc-differences.md",
-    "size": 3017,
+    "size": 2943,
     "url": "https://berlin.devsitetest.how/docs/quotas/tpc-differences",
-    "last_updated": "2026-12-21",
-    "sha256": "13c25150d6df3f1574e9f6a7019a72b857267d40905d180b14a8f734b1f7ac7d"
+    "last_updated": "2026-12-28",
+    "sha256": "049c67173a27d7426ce13a51a1b6481fcdf5bbc98ae83f5a3751ab8552479c00"
   },
   "/docs/quotas/troubleshoot": {
     "title": "Troubleshoot quota errors",
@@ -1874,10 +1874,10 @@
   "/docs/quotas/view-ongoing-rollouts": {
     "title": "View ongoing rollouts",
     "filename": "quotas_view-ongoing-rollouts.md",
-    "size": 6371,
+    "size": 6543,
     "url": "https://berlin.devsitetest.how/docs/quotas/view-ongoing-rollouts",
-    "last_updated": "2026-12-15",
-    "sha256": "947094feaf952872ecc49023e23d53334c6fc5ea4253918b746d8d714d23d5a6"
+    "last_updated": "2026-12-28",
+    "sha256": "2dc5de36c09cfa6cb24f66e1dd7d8c2880adb104072bd92baa22a55cb15f1d4f"
   },
   "/docs/security": {
     "title": "Security",
@@ -3122,10 +3122,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 179007,
+    "size": 178256,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2026-12-28",
-    "sha256": "8f46a3161cf87787dd68f4e01bc079f82d6590bd2a82cd21cf2d3e0b9e124d22"
+    "last_updated": "2026-12-29",
+    "sha256": "fc6f471cb89040a46acf6359655dc0e4648b0dc64aef6128de82c2c9c83e121b"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3740,7 +3740,7 @@
     "filename": "sql_release-notes.md",
     "size": 64385,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2026-12-28",
+    "last_updated": "2026-12-29",
     "sha256": "b4ee0935c6a09bf8ce13663939e4d9a18b60aa1adaa899ce2d8237807c6a65e2"
   },
   "/sql/docs/tpc-differences": {
@@ -3874,10 +3874,10 @@
   "/storage/docs/troubleshooting": {
     "title": "Troubleshooting",
     "filename": "storage_troubleshooting.md",
-    "size": 33914,
+    "size": 38602,
     "url": "https://berlin.devsitetest.how/storage/docs/troubleshooting",
-    "last_updated": "2026-12-18",
-    "sha256": "5994e78556d7b279cef7274fec77cf4c718d42695b22ee609d7578735f2a68ad"
+    "last_updated": "2026-12-28",
+    "sha256": "651d09afb13e64cf030658a92b9ba7bc94f942f93d82ef718bce378d0ecd8fd2"
   },
   "/storage/docs/uploading-objects": {
     "title": "Upload objects from a file system",

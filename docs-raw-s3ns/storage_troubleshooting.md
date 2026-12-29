@@ -1,7 +1,7 @@
 # Troubleshooting
 
 Source: https://documentation.s3ns.fr/storage/docs/troubleshooting
-Last updated: 2026-12-18
+Last updated: 2026-12-28
 
 This page describes troubleshooting methods for common errors you may encounter
 while using Cloud Storage.
@@ -414,6 +414,18 @@ see [Troubleshooting Storage Intelligence issues](/storage/docs/storage-intellig
 an `Authorization` header, even if empty, is validated as if it were an
 authentication attempt.
 
+**Issue**: A service account receives a `401 Unauthorized` error when
+authenticating requests to Cloud Storage.
+
+**Solution**: If you recently deleted and recreated a service account with the
+same email address, then existing credentials and cached tokens associated with
+the previous service account are invalid. Update your application to obtain
+fresh credentials for the new service account. In addition, existing
+IAM allow policy bindings don't automatically transfer to the new
+service account. For details about resolving stale allow policy bindings for
+recreated service accounts, see
+[Deleted and recreated service accounts](#deleted-service-account).
+
 ### 403: Account Disabled
 
 **Issue**: I tried to create a bucket but got a `403 Account Disabled` error.
@@ -428,9 +440,10 @@ the associated project. For steps for enabling billing, see
 when I attempt to do so, I get a `403 - Forbidden` error with a message that is
 similar to: `example@email.com doesn't have storage.objects.get access to the Google Cloud Storage object`.
 
-**Solution**: You are missing an IAM permission for the bucket
-or object that is required to complete the request. If you expect to be able to
-make the request but can't, perform the following checks:
+**Solution**: You might be missing an IAM permission for the
+bucket or object, or another control, such as bucket IP filtering, might be
+blocking the request. If you expect to be able to make the request but can't,
+perform the following checks:
 
 - Is the grantee referenced in the error message the one you expected? If the error message refers to an unexpected email address or to "Anonymous caller", then your request is not using the credentials you intended. This could be because the tool you are using to make the request was set up with the credentials from another alias or entity, or it could be because the request is being made on your behalf by a [service account](/storage/docs/projects#service-accounts).
 
@@ -440,7 +453,27 @@ make the request but can't, perform the following checks:
 
 - Is your permission to access a certain bucket or object given through a [convenience value](/storage/docs/access-control/iam#convenience-values)? The removal of access granted to a convenience value can cause previously enabled principals to lose access to resources. For example, say jane@example.com has the Owner (`roles/owner`) basic role for a project named `my-example-project`, and the project's IAM policy grants the Storage Object Creator (`roles/storage.objectCreator`) role to the convenience value `projectOwner:my-example-project`. Consequently, jane@example.com has the permissions associated with the Storage Object Creator role for buckets within `my-example-project`. If this grant gets removed, jane@example.com loses the permissions associated with the Storage Object Creator role. In such a scenario, you can regain access to the bucket or object by granting yourself the necessary bucket-level or object-level permissions required to perform the actions you need.
 
-- Is there an [IAM Deny policy](/iam/docs/deny-overview) that prevents you from using certain permissions? You can contact your organization administrator to find out whether an IAM Deny policy has been put in place.
+- Is an [IAM deny policy](/iam/docs/deny-overview) blocking your access? IAM deny policies that are defined at the organization, folder, or project level take precedence over IAM allow policies and basic roles such as Owner (`roles/owner`) or Editor (`roles/editor`). A matching deny rule overrides any allow policy, unless the principal is listed as an exception principal or the deny condition evaluates to false. To determine whether a deny policy affects your access, do the following:
+
+  - In the Cloud de Confiance console, use [IAM Policy Troubleshooter](/policy-intelligence/docs/troubleshoot-access) to check whether a principal has a specific permission on the bucket and whether a deny policy blocks it. Policy Troubleshooter also evaluates deny policies that are inherited from parent folders and the organization.
+
+  - To check for deny policies with the Google Cloud CLI, you must have the Deny Reviewer role (`roles/iam.denyReviewer`). Run the following command to list the deny policies that are applied directly to your project:
+
+```
+gcloud iam policies list \
+ --attachment-point=cloudresourcemanager.googleapis.com/projects/PROJECT_ID \
+ --kind=denypolicies
+```
+
+Replace `PROJECT_ID` with your Cloud de Confiance by S3NS project ID. Because this command only lists the policies that are attached directly to the project, you must repeat the command for each parent folder (`cloudresourcemanager.googleapis.com/folders/FOLDER_ID`) and your organization (`cloudresourcemanager.googleapis.com/organizations/ORGANIZATION_ID`) to inspect inherited deny policies.
+
+- Did you delete and recreate a service account with the same email address? When you delete a service account and create a new service account with the same email address, the new service account receives a new, unique numeric ID (`uniqueId`). Existing IAM allow policy bindings don't transfer to the new service account. Instead, existing allow policy bindings remain tied to the previous deleted service account and appear in policies as `deleted:serviceAccount:SA_EMAIL_ADDRESS?uid=UNIQUE_ID`, where `SA_EMAIL_ADDRESS` is the service account email address and `UNIQUE_ID` is the numeric unique ID of the deleted service account. Because the role bindings remain bound to the deleted service account's unique ID, requests made by the new service account fail with `403 Forbidden` errors. To restore access, do the following:
+
+  - Inspect the bucket and project IAM allow policies—as well as any folder, organization, and cross-project allow policies or resource-level roles (such as Service Account Token Creator on the service account itself)—for bindings that start with `deleted:serviceAccount:`. Remove the stale `deleted:serviceAccount:...` bindings and re-grant the required roles to the new service account email address. For more information, see [Policies with deleted principals](/iam/docs/allow-policies#handle-deleted-members).
+
+  - If the deletion occurred recently, an alternative option is to delete the new service account and undelete the original service account within the undelete window, which restores its original unique ID and all existing role bindings. For instructions, see [Undeleting a service account](/iam/docs/service-accounts-delete-undelete).
+
+- Is bucket IP filtering blocking your access? If [bucket IP filtering](/storage/docs/ip-filtering-overview) is configured on your bucket, requests that originate from IP addresses or Virtual Private Cloud (VPC) networks outside the allowed ranges are blocked with a `403 Forbidden` error. If you inadvertently misconfigure IP filter rules and lock yourself out of bucket management operations, then principals who are granted the `storage.buckets.exemptFromIpFilter` permission through a custom role granted at the project level can bypass IP filtering restrictions to view and update the bucket's IP filter configuration. Note that the `storage.buckets.exemptFromIpFilter` permission only exempts bucket metadata operations (`GET`, `PATCH`, and `DELETE` on the bucket resource), and does not restore object read or write access. For recovery instructions, see [Bypass bucket IP filtering rules](/storage/docs/bypass-ip-filter).
 
 ### 403: Permission Denied
 

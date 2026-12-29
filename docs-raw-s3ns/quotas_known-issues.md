@@ -1,7 +1,7 @@
 # Known issues
 
 Source: https://documentation.s3ns.fr/docs/quotas/known-issues
-Last updated: 2026-12-21
+Last updated: 2026-12-28
 
 Known issues for Cloud Quotas include delayed quota value updates
 during rollouts and `QuotaPreference` requirements in the
@@ -28,7 +28,7 @@ For troubleshooting steps, see
 ## Quota preference `contactEmail` field is required
 
 To update the `QuotaPreference` value through the Cloud Quotas API,
-the `contactEmail` field is required. This email address cannot be a group
+the `contactEmail` field is required. This email address can't be a group
 email.
 
 For examples of using `QuotaPreference` in the API, see

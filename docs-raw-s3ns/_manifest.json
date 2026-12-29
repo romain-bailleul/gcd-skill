@@ -474,10 +474,10 @@
   "/bigquery/docs/tpc-differences": {
     "title": "BigQuery in Cloud de Confiance versus Google Cloud",
     "filename": "bigquery_tpc-differences.md",
-    "size": 5344,
+    "size": 5308,
     "url": "https://documentation.s3ns.fr/bigquery/docs/tpc-differences",
-    "last_updated": "2026-12-10",
-    "sha256": "e5abeb16eef82dc3cbe22eb01ff0430c1d3b3a9215205db91e4cf7bce6cc70e9"
+    "last_updated": "2026-12-28",
+    "sha256": "4d0601a97eda61cbca69fff656024c2ef038e2aadf2fee4cbb7f10243562f2fd"
   },
   "/bigquery/docs/troubleshoot-quotas": {
     "title": "Troubleshoot quota and limit errors",
@@ -1650,10 +1650,10 @@
   "/docs/quotas/api-overview": {
     "title": "Cloud Quotas API overview",
     "filename": "quotas_api-overview.md",
-    "size": 14804,
+    "size": 15098,
     "url": "https://documentation.s3ns.fr/docs/quotas/api-overview",
-    "last_updated": "2026-12-21",
-    "sha256": "0a733853c6b430aaed8b392a42f27418a81aafbbd6811cf06adb1c8fc00e72f4"
+    "last_updated": "2026-12-28",
+    "sha256": "3eedd969bdbb5a92f3b63d8c84aeaa920eed7bf32ef45913d1a6ddcef9102596"
   },
   "/docs/quotas/apis": {
     "title": "APIs and reference",
@@ -1682,10 +1682,10 @@
   "/docs/quotas/configure-vpc-service-controls": {
     "title": "Configure VPC Service Controls for Cloud Quotas",
     "filename": "quotas_configure-vpc-service-controls.md",
-    "size": 2879,
+    "size": 2976,
     "url": "https://documentation.s3ns.fr/docs/quotas/configure-vpc-service-controls",
-    "last_updated": "2026-12-15",
-    "sha256": "78c671efb37ba52854928b1e2efed81148b96bda19ed719d38c2418881a434c1"
+    "last_updated": "2026-12-28",
+    "sha256": "1b0c174774b5a671cd0d13a346906157277bc98290219c7e8aa622c35cb85cfd"
   },
   "/docs/quotas/custom-constraints": {
     "title": "Use custom organization policies",
@@ -1698,18 +1698,18 @@
   "/docs/quotas/development-environment": {
     "title": "Set up the Cloud Quotas API",
     "filename": "quotas_development-environment.md",
-    "size": 1993,
+    "size": 2077,
     "url": "https://documentation.s3ns.fr/docs/quotas/development-environment",
-    "last_updated": "2026-12-15",
-    "sha256": "39882dd75c291c0e28ff54d1edefbc0d69afc4731f1a15d49d6df731174e0542"
+    "last_updated": "2026-12-28",
+    "sha256": "cc2787dc1e7350378418e9d70ad61a1d62a2c5fc4728fb4ef0f18468d03e728f"
   },
   "/docs/quotas/gcloud-cli-examples": {
     "title": "Manage quotas using the gcloud CLI",
     "filename": "quotas_gcloud-cli-examples.md",
-    "size": 21864,
+    "size": 21770,
     "url": "https://documentation.s3ns.fr/docs/quotas/gcloud-cli-examples",
-    "last_updated": "2026-12-21",
-    "sha256": "716bd912bbf26fdf4cfb8fbc8691c31ee075e141a5e69ca2fec662ece3c90880"
+    "last_updated": "2026-12-28",
+    "sha256": "8d30dfda61005b94bb380079ca43190d42b3c57e59a55801f94657294405cc6d"
   },
   "/docs/quotas/help/request_increase": {
     "title": "View and manage quotas",
@@ -1730,10 +1730,10 @@
   "/docs/quotas/known-issues": {
     "title": "Known issues",
     "filename": "quotas_known-issues.md",
-    "size": 5361,
+    "size": 5360,
     "url": "https://documentation.s3ns.fr/docs/quotas/known-issues",
-    "last_updated": "2026-12-21",
-    "sha256": "96d0b03792c89197a9ffbafd3feeba9d87861aa3acffd86e52d60f0a2247283c"
+    "last_updated": "2026-12-28",
+    "sha256": "7ea98bc045ecdd4b94d419eca3ea641f826dbd8d54975032ebc899e16eee519f"
   },
   "/docs/quotas/monitor": {
     "title": "Set up quota alerts and monitoring",
@@ -1746,10 +1746,10 @@
   "/docs/quotas/overview": {
     "title": "Cloud Quotas overview",
     "filename": "quotas_overview.md",
-    "size": 9762,
+    "size": 10039,
     "url": "https://documentation.s3ns.fr/docs/quotas/overview",
-    "last_updated": "2026-12-21",
-    "sha256": "2876621132f987e3e66990f3e2c106634b94a41815da2b77d5552ecad3c2dd34"
+    "last_updated": "2026-12-28",
+    "sha256": "3ae00f6f9d34d1fdfc94605011329aec505838b42d08a510f33a3e4ccc7dbde6"
   },
   "/docs/quotas/permissions": {
     "title": "Quota permissions",
@@ -1770,10 +1770,10 @@
   "/docs/quotas/quota-project": {
     "title": "Quota project overview",
     "filename": "quotas_quota-project.md",
-    "size": 6006,
+    "size": 5622,
     "url": "https://documentation.s3ns.fr/docs/quotas/quota-project",
-    "last_updated": "2026-12-15",
-    "sha256": "1bca80f503cf3f5194215bebb6afc330be5cf66165a1f65560497b183c9ab812"
+    "last_updated": "2026-12-28",
+    "sha256": "87ed3a408be1951e6f736343c41fd1e00113a8d5beb3f4761485648e79462caf"
   },
   "/docs/quotas/quotas": {
     "title": "Quotas and system limits",
@@ -1810,10 +1810,10 @@
   "/docs/quotas/set-quota-project": {
     "title": "Set the quota project",
     "filename": "quotas_set-quota-project.md",
-    "size": 8683,
+    "size": 8682,
     "url": "https://documentation.s3ns.fr/docs/quotas/set-quota-project",
-    "last_updated": "2026-12-15",
-    "sha256": "9f9e2c42b41e4dc8aabf6a579bce07fd521dacd58b0c37b4a2441555ba088fcb"
+    "last_updated": "2026-12-28",
+    "sha256": "357a24fc296a74560a377ed2b59a6003a6853a542488780c5487f4be82243e53"
   },
   "/docs/quotas/set-up-quota-alerts": {
     "title": "Set up quota alerts and monitoring",
@@ -1826,26 +1826,26 @@
   "/docs/quotas/terminology": {
     "title": "Quota and system limit terminology",
     "filename": "quotas_terminology.md",
-    "size": 3377,
+    "size": 3374,
     "url": "https://documentation.s3ns.fr/docs/quotas/terminology",
-    "last_updated": "2026-12-15",
-    "sha256": "2dc4613d0e20e84e8778b6c9f2ff18e1343b89ce1bef1060e31c36aa15c11773"
+    "last_updated": "2026-12-28",
+    "sha256": "91bb5eaa3e2fcc4233f66e2e856ac678ae7da0306ab33829a7baf9a7567e7204"
   },
   "/docs/quotas/terraform-support-for-cloud-quotas": {
     "title": "Terraform support for Cloud Quotas",
     "filename": "quotas_terraform-support-for-cloud-quotas.md",
-    "size": 3146,
+    "size": 2822,
     "url": "https://documentation.s3ns.fr/docs/quotas/terraform-support-for-cloud-quotas",
-    "last_updated": "2026-12-15",
-    "sha256": "a2b18148baa303b8489858104cf9a6e7a0da9213c45a37c037c2a97678887559"
+    "last_updated": "2026-12-28",
+    "sha256": "ad526f6f1bd4ad561b8b0c0a7f885d508ee7f3b6c534d186d5e5184216b943bb"
   },
   "/docs/quotas/tpc-differences": {
     "title": "Cloud Quotas in Cloud de Confiance versus Google Cloud",
     "filename": "quotas_tpc-differences.md",
-    "size": 2940,
+    "size": 2866,
     "url": "https://documentation.s3ns.fr/docs/quotas/tpc-differences",
-    "last_updated": "2026-12-21",
-    "sha256": "ef4e2b365b200f56f64cf78340f155911869e5604ee0e72451d165cce106ae8c"
+    "last_updated": "2026-12-28",
+    "sha256": "fd729feb69c7991e5c898fe7d53c37d05a43afa3c6537a8f0aca5892968155de"
   },
   "/docs/quotas/troubleshoot": {
     "title": "Troubleshoot quota errors",
@@ -1866,10 +1866,10 @@
   "/docs/quotas/view-ongoing-rollouts": {
     "title": "View ongoing rollouts",
     "filename": "quotas_view-ongoing-rollouts.md",
-    "size": 6345,
+    "size": 6510,
     "url": "https://documentation.s3ns.fr/docs/quotas/view-ongoing-rollouts",
-    "last_updated": "2026-12-15",
-    "sha256": "5d319819290d9affa4d1586e3e6087014f069d4d007864164a6aae62e710fa51"
+    "last_updated": "2026-12-28",
+    "sha256": "db7c2e5bbf46d1c9f26b2efde5e016995bfbae91dc3a590db9080db7a42851f8"
   },
   "/docs/security": {
     "title": "Security",
@@ -3114,10 +3114,10 @@
   "/release-notes": {
     "title": "Google Cloud release notes",
     "filename": "release-notes.md",
-    "size": 178073,
+    "size": 177323,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-28",
-    "sha256": "9834192eb2b5a10ec7e8134d19b0f4f9767622047093bb248e1b55c8f2fe3e26"
+    "last_updated": "2026-12-29",
+    "sha256": "f3f3d32fad2e9d702e7ea7a255d19e40479f4bf1d9583a02e58e90c50d9670b2"
   },
   "/resource-manager/docs": {
     "title": "Resource Manager documentation",
@@ -3732,7 +3732,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-28",
+    "last_updated": "2026-12-29",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {
@@ -3866,10 +3866,10 @@
   "/storage/docs/troubleshooting": {
     "title": "Troubleshooting",
     "filename": "storage_troubleshooting.md",
-    "size": 33815,
+    "size": 38492,
     "url": "https://documentation.s3ns.fr/storage/docs/troubleshooting",
-    "last_updated": "2026-12-18",
-    "sha256": "f1b828d6d8ef781aa2d4d44195c7c270015473e5002b753bc71826a722dae338"
+    "last_updated": "2026-12-28",
+    "sha256": "b0ee5b8c730cf3b3eda6de33e4e5e1b8b916abaeafc39840fe7e10c2ac9d150b"
   },
   "/storage/docs/uploading-objects": {
     "title": "Upload objects from a file system",

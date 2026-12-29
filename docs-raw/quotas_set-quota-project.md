@@ -1,7 +1,7 @@
 # Set the quota project
 
 Source: https://berlin.devsitetest.how/docs/quotas/set-quota-project
-Last updated: 2026-12-15
+Last updated: 2026-12-28
 
 This document describes how to set a quota project for your
 [client-based APIs.](/docs/quotas/quota-project#project-client-based)
@@ -10,7 +10,7 @@ is, how to set the quota API, and how the quota project is determined,
 see [About the quota project.](/docs/quotas/quota-project)
 
 Requests can fail if you make a request to a client-based API and the quota
-project cannot be identified. The quota project can be set in multiple ways and
+project can't be identified. The quota project can be set in multiple ways and
 is verified by checking the following options. They appear in the order of
 precedence:
 

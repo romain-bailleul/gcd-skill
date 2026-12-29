@@ -1,10 +1,11 @@
 # Set up the Cloud Quotas API
 
 Source: https://documentation.s3ns.fr/docs/quotas/development-environment
-Last updated: 2026-12-15
+Last updated: 2026-12-28
 
-To use the Cloud Quotas API, you must first enable it for your
-Cloud de Confiance project. This document describes how to enable the Cloud Quotas API.
+The Cloud Quotas API lets you programmatically view quota values and manage quota
+preferences across your Cloud de Confiance by S3NS resources. To use the Cloud Quotas API,
+you must first enable it for your Cloud de Confiance project.
 
 ## Enable the API
 

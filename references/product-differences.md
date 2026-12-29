@@ -10,7 +10,7 @@ All products share these platform-wide constraints:
 - **No Cloud Shell:** Install `gcloud` and CLI tools locally or on a sovereign cloud VM.
 
 <!-- AUTO-SYNC:TPC-DIFFERENCES-INDEX:START -->
-> **Auto-synced coverage:** 43 product-specific `tpc-differences` guides tracked across Berlin (`docs-raw/`) and S3NS (`docs-raw-s3ns/`), latest upstream update `2026-12-26`.
+> **Auto-synced coverage:** 43 product-specific `tpc-differences` guides tracked across Berlin (`docs-raw/`) and S3NS (`docs-raw-s3ns/`), latest upstream update `2026-12-28`.
 
 <details>
 <summary>Tracked <code>tpc-differences</code> inventory (43 guides)</summary>
@@ -20,7 +20,7 @@ All products share these platform-wide constraints:
 | Access Context Manager | Qualifié SecNumCloud 3.2 | `access-context-manager_tpc-differences.md` | 2026-12-10 | `74571076b2` |
 | Agent Platform (Gemini Enterprise Agent Platform) | Qualification en cours | `gemini-enterprise-agent-platform_tpc-differences.md` | 2026-12-11 | `becbcc7107` |
 | Artifact Registry | Qualifié SecNumCloud 3.2 | `artifact-registry_tpc-differences.md` | 2026-12-10 | `60a9f34f99` |
-| BigQuery | Qualifié SecNumCloud 3.2 | `bigquery_tpc-differences.md` | 2026-12-10 | `2ac276aa4e` |
+| BigQuery | Qualifié SecNumCloud 3.2 | `bigquery_tpc-differences.md` | 2026-12-28 | `d9f7f7e356` |
 | Bigtable | Qualification en cours | `bigtable_tpc-differences.md` | 2026-12-21 | `79c1013f35` |
 | Cloud Armor | Qualifié SecNumCloud 3.2 | `armor_tpc-differences.md` | 2026-12-10 | `5a62e9796d` |
 | Cloud Asset Inventory | — | `asset-inventory_tpc-differences.md` | 2026-12-10 | `8b17425588` |
@@ -34,7 +34,7 @@ All products share these platform-wide constraints:
 | Cloud Monitoring | Qualifié SecNumCloud 3.2 | `monitoring_tpc-differences.md` | 2026-12-18 | `64c4c68e30` |
 | Cloud NAT | Qualifié SecNumCloud 3.2 | `nat_tpc-differences.md` | 2026-12-10 | `355f0cd2d2` |
 | Cloud NGFW | Qualifié SecNumCloud 3.2 | `firewall_tpc-differences.md` | 2026-12-10 | `b038ad3e50` |
-| Cloud Quotas | Qualification en cours | `quotas_tpc-differences.md` | 2026-12-21 | `8ab8f5aa35` |
+| Cloud Quotas | Qualification en cours | `quotas_tpc-differences.md` | 2026-12-28 | `8ab8f5aa35` |
 | Cloud Router | Qualifié SecNumCloud 3.2 | `network-connectivity_router_tpc-differences.md` | 2026-12-10 | `539f8b73c2` |
 | Cloud Run | Qualification en cours | `run_tpc-differences.md` | 2026-12-18 | `48677180f0` |
 | Cloud SQL | Qualifié SecNumCloud 3.2 | `sql_tpc-differences.md` | 2026-12-22 | `04e0837d24` |
@@ -163,9 +163,9 @@ All products share these platform-wide constraints:
 - No cross-region replication or failover.
 
 <!-- AUTO-SYNC:UPSTREAM-DIFFS:bigquery:START -->
-**Latest upstream documentation updates (`2026-12-03`):**
+**Latest upstream documentation updates (`2026-12-28`):**
 - Most external connections to data sources are unavailable. These include services such as BigQuery Migration Service, BigQuery sharing (formerly known as Analytics Hub), BigQuery Connection API and BigQuery Omni (AWS and Azure connections), and Lakehouse APIs
-- Certain advanced query features are unavailable. These include saved queries and notebooks, Gemini in BigQuery features, and BigQuery ML external models.
+- Certain advanced query features are unavailable. These include saved queries and notebooks, Gemini features, and BigQuery ML external models.
 - **Regions and zones — Regions and zones:** Cloud de Confiance has only a single region, though with multiple zones. Multi-region features and cross-region failover are not supported.
 - **Regions and zones — Cross region replication & failover:** Cross region replication and failover are not available in Cloud de Confiance.
 - **Cost management — Cost saving features:** Cloud de Confiance by S3NS offers spend-based committed use discounts (CUDs) for BigQuery reservations. To purchase spend-based commitments, contact [Cloud de Confiance by S3NS billing support](https://support.s3ns.fr/). For more information, see the [billing differences page](https://documentation.s3ns.fr/billing/docs/tpc-differences). All other cost-saving features aren't available in Cloud de Confiance, including capacity commitments.
@@ -176,7 +176,7 @@ All products share these platform-wide constraints:
 - **Integrations — Active Assist:** Recommendations are unavailable.
 - **Workflows and tools — Terraform support:** Terraform support is unavailable.
 - **Workflows and tools — BigQuery ML:** BigQuery ML supports only [internal models.](https://documentation.s3ns.fr/bigquery/docs/bqml-introduction#internally_trained_models)
-- **Workflows and tools — Gemini in BigQuery:** Gemini in BigQuery is unavailable.
+- **Workflows and tools — Gemini:** Gemini is unavailable.
 - **Workflows and tools — bq command-line tool:** Because Cloud Shell is unavailable in Cloud de Confiance, the bq command-line tool must be installed locally.
 - **Workflows and tools — Public datasets:** BigQuery public datasets are not available in Cloud de Confiance. You must import your own data to try BigQuery, including when following our tutorials.
 - **Workflows and tools — Scheduled queries:** Scheduled queries are unavailable.

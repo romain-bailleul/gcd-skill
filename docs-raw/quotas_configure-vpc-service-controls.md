@@ -1,14 +1,15 @@
 # Configure VPC Service Controls for Cloud Quotas
 
 Source: https://berlin.devsitetest.how/docs/quotas/configure-vpc-service-controls
-Last updated: 2026-12-15
+Last updated: 2026-12-28
 
-Google Cloud Dedicated in Germany Virtual Private Cloud (VPC) Service Controls lets you set up a
-secure perimeter to guard against data exfiltration. Configure
-Cloud Quotas with
-[VPC Service Controls](/vpc-service-controls/docs/overview) so that API
-requests to Cloud Quotas stay within the VPC
-service perimeter boundary.
+[VPC Service Controls](/vpc-service-controls/docs/overview) lets you set up a
+service perimeter for Cloud Quotas to help guard against data
+exfiltration. You can configure Cloud Quotas with
+VPC Service Controls to help keep API requests within the
+Virtual Private Cloud (VPC) service perimeter. Enforcement applies at the project
+level, affects access to organization resources, and covers only specific
+actions.
 
 ## Limitations
 

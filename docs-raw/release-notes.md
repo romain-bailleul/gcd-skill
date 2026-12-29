@@ -1,7 +1,7 @@
 # Google Cloud release notes
 
 Source: https://berlin.devsitetest.how/release-notes
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 The following release notes cover the most recent changes over the last 60 days.
 For a comprehensive list of product-specific release notes, see the
@@ -3338,21 +3338,3 @@ Feature
 **General Availability**: VPC Flow Logs supports logging for IPv6 encapsulation
 flows. For more information, see
 [IpConnection field format](/vpc/docs/about-flow-logs-records#IpConnection).
-
-## October 29, 2026
-
-**Identity and Access Management**
-
-Feature
-
-The Admin (`roles/admin`), Writer (`roles/writer`), and Reader (`roles/reader`)
-basic roles are generally available
-([GA](https://berlin.devsitetest.how/products#product-launch-stages)). For more
-information, see [Basic roles](/iam/docs/roles-overview#basic).
-
-The legacy basic roles—Owner (`roles/owner`), Editor (`roles/editor`), and
-Viewer (`roles/viewer`)—are still available for use and are being
-actively maintained. However, if you need to grant a basic role, we recommend
-granting the Admin, Writer, or Reader role instead of a legacy basic role.
-This is because the newer roles support additional features, such as the use of
-[IAM Conditions](/iam/docs/conditions-overview).

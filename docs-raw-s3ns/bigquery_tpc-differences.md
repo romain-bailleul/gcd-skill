@@ -1,7 +1,7 @@
 # BigQuery in Cloud de Confiance versus Google Cloud
 
 Source: https://documentation.s3ns.fr/bigquery/docs/tpc-differences
-Last updated: 2026-12-10
+Last updated: 2026-12-28
 
 BigQuery is a fully managed, serverless data warehouse that enables scalable analysis over petabytes of data. BigQuery provides features such as built-in machine learning, geospatial analysis, and business intelligence.
 This page describes the differences between the
@@ -19,7 +19,7 @@ Some notable differences include the following:
 
 - Most external connections to data sources are unavailable. These include services such as BigQuery Migration Service, BigQuery sharing (formerly known as Analytics Hub), BigQuery Connection API and BigQuery Omni (AWS and Azure connections), and Lakehouse APIs
 
-- Certain advanced query features are unavailable. These include saved queries and notebooks, Gemini in BigQuery features, and BigQuery ML external models.
+- Certain advanced query features are unavailable. These include saved queries and notebooks, Gemini features, and BigQuery ML external models.
 
 A more detailed list of differences is provided in the rest of this section.
 If you are already familiar with Google Cloud, we recommend that you review these
@@ -85,7 +85,7 @@ The following BigQuery APIs and services are unavailable in Cloud de Confiance b
 | --- | --- |
 | **Terraform support** | Terraform support is unavailable. |
 | **BigQuery ML** | BigQuery ML supports only [internal models.](/bigquery/docs/bqml-introduction#internally_trained_models) |
-| **Gemini in BigQuery** | Gemini in BigQuery is unavailable. |
+| **Gemini** | Gemini is unavailable. |
 | **bq command-line tool** | Because Cloud Shell is unavailable in Cloud de Confiance, the bq command-line tool must be installed locally. |
 | **Public datasets** | BigQuery public datasets are not available in Cloud de Confiance. You must import your own data to try BigQuery, including when following our tutorials. |
 | **Scheduled queries** | Scheduled queries are unavailable. |
