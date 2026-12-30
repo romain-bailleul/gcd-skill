@@ -1140,7 +1140,7 @@
     "filename": "authentication.md",
     "size": 14755,
     "url": "https://documentation.s3ns.fr/docs/authentication",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-29",
     "sha256": "88263142430c9df600439b7caafd97a35627246bfc444216f82d0f5973d28653"
   },
   "/docs/authentication/api-keys": {
@@ -1148,7 +1148,7 @@
     "filename": "authentication_api-keys.md",
     "size": 84737,
     "url": "https://documentation.s3ns.fr/docs/authentication/api-keys",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-29",
     "sha256": "ef9d8130c91eec939019f7da996c55d17336b3a0dfc1a4c6a44142e84df22837"
   },
   "/docs/authentication/api-keys-best-practices": {
@@ -1156,7 +1156,7 @@
     "filename": "authentication_api-keys-best-practices.md",
     "size": 3613,
     "url": "https://documentation.s3ns.fr/docs/authentication/api-keys-best-practices",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "62495e2b18ff35e50b2d2a968396c8c0ce14dbcae7726bf3ef181791cf6eb675"
   },
   "/docs/authentication/api-keys-use": {
@@ -1164,7 +1164,7 @@
     "filename": "authentication_api-keys-use.md",
     "size": 6326,
     "url": "https://documentation.s3ns.fr/docs/authentication/api-keys-use",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "7aa877cc89921274ade19adc22d18e39ed0c7bd0e072c1c5d68d1c92b8c8e3fc"
   },
   "/docs/authentication/application-default-credentials": {
@@ -1172,7 +1172,7 @@
     "filename": "authentication_application-default-credentials.md",
     "size": 5849,
     "url": "https://documentation.s3ns.fr/docs/authentication/application-default-credentials",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "dd6afaf94cfc30cf717c1a89e70b44875cc78d7658ba36ef4adc1d4b522b2293"
   },
   "/docs/authentication/client-libraries": {
@@ -1180,7 +1180,7 @@
     "filename": "authentication_client-libraries.md",
     "size": 16050,
     "url": "https://documentation.s3ns.fr/docs/authentication/client-libraries",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-29",
     "sha256": "2711827f3e23bb0b4780c8ab3074a38cdad06b82878756f5abfe06f48ceefe56"
   },
   "/docs/authentication/external/externally-sourced-credentials": {
@@ -1188,7 +1188,7 @@
     "filename": "authentication_external_externally-sourced-credentials.md",
     "size": 16073,
     "url": "https://documentation.s3ns.fr/docs/authentication/external/externally-sourced-credentials",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-29",
     "sha256": "2711827f3e23bb0b4780c8ab3074a38cdad06b82878756f5abfe06f48ceefe56"
   },
   "/docs/authentication/get-id-token": {
@@ -1196,7 +1196,7 @@
     "filename": "authentication_get-id-token.md",
     "size": 14034,
     "url": "https://documentation.s3ns.fr/docs/authentication/get-id-token",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "3e3ba070e6abd0596c1be9a887f68c42aacca1d9f213068503b30b7da1a2f8db"
   },
   "/docs/authentication/mfa-requirement": {
@@ -1204,7 +1204,7 @@
     "filename": "authentication_mfa-requirement.md",
     "size": 14667,
     "url": "https://documentation.s3ns.fr/docs/authentication/mfa-requirement",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "6793b014fe4e5f68c6a52465da06cd63ac9230d1fb0eadffa9972abc675bef7e"
   },
   "/docs/authentication/provide-credentials-adc": {
@@ -1212,7 +1212,7 @@
     "filename": "authentication_provide-credentials-adc.md",
     "size": 2045,
     "url": "https://documentation.s3ns.fr/docs/authentication/provide-credentials-adc",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "50748eb6eb78789571dbed636717f392315ca175b4002e74059f0293274dc01f"
   },
   "/docs/authentication/reauthentication": {
@@ -1220,7 +1220,7 @@
     "filename": "authentication_reauthentication.md",
     "size": 2989,
     "url": "https://documentation.s3ns.fr/docs/authentication/reauthentication",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "185f8c161375dc4c8f4160af598b3bbbdaaca9ea6fd89249b3d79e9406489053"
   },
   "/docs/authentication/rest": {
@@ -1228,7 +1228,7 @@
     "filename": "authentication_rest.md",
     "size": 14934,
     "url": "https://documentation.s3ns.fr/docs/authentication/rest",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-29",
     "sha256": "7bd397028be8065c1b45aab316cfda0b0401207aec3cd97cc477f6bd5c88c25e"
   },
   "/docs/authentication/set-up-adc-attached-service-account": {
@@ -1236,7 +1236,7 @@
     "filename": "authentication_set-up-adc-attached-service-account.md",
     "size": 3422,
     "url": "https://documentation.s3ns.fr/docs/authentication/set-up-adc-attached-service-account",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "ca03f93cd6cecbeafe72987996074765e3aeb75e4ab427ca1796f207244460b8"
   },
   "/docs/authentication/set-up-adc-cloud-dev-environment": {
@@ -1244,7 +1244,7 @@
     "filename": "authentication_set-up-adc-cloud-dev-environment.md",
     "size": 1349,
     "url": "https://documentation.s3ns.fr/docs/authentication/set-up-adc-cloud-dev-environment",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "fc6543141b37bf7504fe4b0e66bca5379ecc418e089e1adb6709392b9f7707d9"
   },
   "/docs/authentication/set-up-adc-containerized-environment": {
@@ -1252,7 +1252,7 @@
     "filename": "authentication_set-up-adc-containerized-environment.md",
     "size": 1426,
     "url": "https://documentation.s3ns.fr/docs/authentication/set-up-adc-containerized-environment",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "2aaacf30b6b95f3f86944f03448ec5f3715bd8fbd015edb4241344cf941bb2e1"
   },
   "/docs/authentication/set-up-adc-local-dev-environment": {
@@ -1260,7 +1260,7 @@
     "filename": "authentication_set-up-adc-local-dev-environment.md",
     "size": 6116,
     "url": "https://documentation.s3ns.fr/docs/authentication/set-up-adc-local-dev-environment",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-29",
     "sha256": "5bb1c59be0badd1048ba6817469cf12c6846e9080cdc4d6658064798caba98a8"
   },
   "/docs/authentication/set-up-adc-on-premises": {
@@ -1268,7 +1268,7 @@
     "filename": "authentication_set-up-adc-on-premises.md",
     "size": 2770,
     "url": "https://documentation.s3ns.fr/docs/authentication/set-up-adc-on-premises",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "3f8fad7c1d7ccee67fe2c0f5193f6cb65d707a384170484705aabe0e62461353"
   },
   "/docs/authentication/token-types": {
@@ -1276,7 +1276,7 @@
     "filename": "authentication_token-types.md",
     "size": 29591,
     "url": "https://documentation.s3ns.fr/docs/authentication/token-types",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "b50f58d9cfdf87d2433896c963b8af5a63d1429532407578b4f5b144b44dc3ed"
   },
   "/docs/authentication/tokens": {
@@ -1284,7 +1284,7 @@
     "filename": "authentication_tokens.md",
     "size": 4430,
     "url": "https://documentation.s3ns.fr/docs/authentication/tokens",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "cc7d58e93db3eeb70ca63c919206681b1ca2537fce855ff0466ae83cb7d79b14"
   },
   "/docs/authentication/troubleshoot-adc": {
@@ -1292,7 +1292,7 @@
     "filename": "authentication_troubleshoot-adc.md",
     "size": 6774,
     "url": "https://documentation.s3ns.fr/docs/authentication/troubleshoot-adc",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "2a7f27ac313bec681dd87ed299046d8f21a6bda187960276625a6bafdcf491bc"
   },
   "/docs/authentication/use-service-account-impersonation": {
@@ -1300,7 +1300,7 @@
     "filename": "authentication_use-service-account-impersonation.md",
     "size": 7134,
     "url": "https://documentation.s3ns.fr/docs/authentication/use-service-account-impersonation",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "80009a53398970979a35cd19a1eb97cc585c8e67f392ca9d4db18c49637227ae"
   },
   "/docs/compute-area": {
@@ -1714,18 +1714,18 @@
   "/docs/quotas/help/request_increase": {
     "title": "View and manage quotas",
     "filename": "quotas_help_request_increase.md",
-    "size": 24442,
+    "size": 24556,
     "url": "https://documentation.s3ns.fr/docs/quotas/help/request_increase",
-    "last_updated": "2026-12-21",
-    "sha256": "2866e2e85cde4eb5dc7d0192b4f439ca3e6e13507a346361bb52bdae6693b90d"
+    "last_updated": "2026-12-29",
+    "sha256": "b8929af6bdfc65ae2a3f447b4043e055a4f13154f69710a81c7c882a47297908"
   },
   "/docs/quotas/implement-common-use-cases": {
     "title": "Implement common use cases",
     "filename": "quotas_implement-common-use-cases.md",
-    "size": 22798,
+    "size": 22892,
     "url": "https://documentation.s3ns.fr/docs/quotas/implement-common-use-cases",
-    "last_updated": "2026-12-21",
-    "sha256": "318dfe7aaa7d281c691c2d42cbd2f2af2ec3badcf7ca60bd4804ea9b6d111bb3"
+    "last_updated": "2026-12-29",
+    "sha256": "1999eb7b5a38757783e5a385504eaafc3af517f063d8ac0d2544b5453a991b71"
   },
   "/docs/quotas/known-issues": {
     "title": "Known issues",
@@ -1738,10 +1738,10 @@
   "/docs/quotas/monitor": {
     "title": "Set up quota alerts and monitoring",
     "filename": "quotas_monitor.md",
-    "size": 12761,
+    "size": 12776,
     "url": "https://documentation.s3ns.fr/docs/quotas/monitor",
-    "last_updated": "2026-12-15",
-    "sha256": "4c369e0373e0726d2adccbfc44f14fe136fee8408dd54ff1edf905ba648117dd"
+    "last_updated": "2026-12-29",
+    "sha256": "9678f4de3bff6658d211c021dede1e164a304d922f4900f80ae350e004454501"
   },
   "/docs/quotas/overview": {
     "title": "Cloud Quotas overview",
@@ -1762,10 +1762,10 @@
   "/docs/quotas/quota-adjuster": {
     "title": "Use the quota adjuster",
     "filename": "quotas_quota-adjuster.md",
-    "size": 24184,
+    "size": 13807,
     "url": "https://documentation.s3ns.fr/docs/quotas/quota-adjuster",
-    "last_updated": "2026-12-21",
-    "sha256": "41f0a9996ed74ce2a005aa340d193f71344b047f683594f64165eed1b29ebfd2"
+    "last_updated": "2026-12-29",
+    "sha256": "a758ae7c399432262ba482ed29a8dff51fbd5897a64a6c1d9147c81b6b8ed9e2"
   },
   "/docs/quotas/quota-project": {
     "title": "Quota project overview",
@@ -1818,10 +1818,10 @@
   "/docs/quotas/set-up-quota-alerts": {
     "title": "Set up quota alerts and monitoring",
     "filename": "quotas_set-up-quota-alerts.md",
-    "size": 12773,
+    "size": 12788,
     "url": "https://documentation.s3ns.fr/docs/quotas/set-up-quota-alerts",
-    "last_updated": "2026-12-15",
-    "sha256": "4c369e0373e0726d2adccbfc44f14fe136fee8408dd54ff1edf905ba648117dd"
+    "last_updated": "2026-12-29",
+    "sha256": "9678f4de3bff6658d211c021dede1e164a304d922f4900f80ae350e004454501"
   },
   "/docs/quotas/terminology": {
     "title": "Quota and system limit terminology",
@@ -1850,18 +1850,18 @@
   "/docs/quotas/troubleshoot": {
     "title": "Troubleshoot quota errors",
     "filename": "quotas_troubleshoot.md",
-    "size": 15902,
+    "size": 15994,
     "url": "https://documentation.s3ns.fr/docs/quotas/troubleshoot",
-    "last_updated": "2026-12-21",
-    "sha256": "cd817d5f941f3a8ecf66306116ce9328ea31807c37c6d5c3ec2b8fd33fae7f4d"
+    "last_updated": "2026-12-29",
+    "sha256": "aa30b160633c82645324d433981fab5aad569503caa45744cd0827552e47baa3"
   },
   "/docs/quotas/view-manage": {
     "title": "View and manage quotas",
     "filename": "quotas_view-manage.md",
-    "size": 24432,
+    "size": 24546,
     "url": "https://documentation.s3ns.fr/docs/quotas/view-manage",
-    "last_updated": "2026-12-21",
-    "sha256": "2866e2e85cde4eb5dc7d0192b4f439ca3e6e13507a346361bb52bdae6693b90d"
+    "last_updated": "2026-12-29",
+    "sha256": "b8929af6bdfc65ae2a3f447b4043e055a4f13154f69710a81c7c882a47297908"
   },
   "/docs/quotas/view-ongoing-rollouts": {
     "title": "View ongoing rollouts",
@@ -2316,7 +2316,7 @@
     "filename": "gemini-enterprise-agent-platform_machine-learning_model-registry_introduction.md",
     "size": 2439,
     "url": "https://documentation.s3ns.fr/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-29",
     "sha256": "af3e90e685da02a7fd3d2d84ceddc592b1d9013a5731185f51fc669838a66c7f"
   },
   "/gemini-enterprise-agent-platform/machine-learning/predictions": {
@@ -2364,7 +2364,7 @@
     "filename": "iam.md",
     "size": 2414,
     "url": "https://documentation.s3ns.fr/iam/docs",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-29",
     "sha256": "b11ce1e71f5284ecbc7b6fea83387618d236f8c48babb6dd4f2d5828ab89e2ed"
   },
   "/iam/docs/attach-service-accounts": {
@@ -2372,7 +2372,7 @@
     "filename": "iam_attach-service-accounts.md",
     "size": 19458,
     "url": "https://documentation.s3ns.fr/iam/docs/attach-service-accounts",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "9c703f62166319bacbc3f950aa54525a3673b31c3bdf1afe4b466984ee2bdf5e"
   },
   "/iam/docs/configuring-temporary-access": {
@@ -2380,7 +2380,7 @@
     "filename": "iam_configuring-temporary-access.md",
     "size": 27153,
     "url": "https://documentation.s3ns.fr/iam/docs/configuring-temporary-access",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "61a93e2ea48680e8d6795332db49c6c6d3d257468cbbfef57cfcc29051d24b68"
   },
   "/iam/docs/creating-custom-roles": {
@@ -2388,7 +2388,7 @@
     "filename": "iam_creating-custom-roles.md",
     "size": 117843,
     "url": "https://documentation.s3ns.fr/iam/docs/creating-custom-roles",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "79e13d8c03b2b38610bbfd672fc692aea9eca97f331a0c7cc69a5adb46d45685"
   },
   "/iam/docs/grant-role-console": {
@@ -2396,7 +2396,7 @@
     "filename": "iam_grant-role-console.md",
     "size": 6296,
     "url": "https://documentation.s3ns.fr/iam/docs/grant-role-console",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "ea7098d756c2405580bf674fb90d6203d15e2d9f35a4e6456dea5ec802396b1a"
   },
   "/iam/docs/granting-changing-revoking-access": {
@@ -2404,7 +2404,7 @@
     "filename": "iam_granting-changing-revoking-access.md",
     "size": 71415,
     "url": "https://documentation.s3ns.fr/iam/docs/granting-changing-revoking-access",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "3b33606630c91293b9d2ca567aa28a48397a19b467786f782291da9f83a91baa"
   },
   "/iam/docs/manage-access-other-resources": {
@@ -2412,7 +2412,7 @@
     "filename": "iam_manage-access-other-resources.md",
     "size": 24796,
     "url": "https://documentation.s3ns.fr/iam/docs/manage-access-other-resources",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "91f0d656b1a07d4dbc525dad243432b568afa154195eb5c0afe6dfa91671ceec"
   },
   "/iam/docs/permissions-change-log": {
@@ -2420,7 +2420,7 @@
     "filename": "iam_permissions-change-log.md",
     "size": 2334580,
     "url": "https://documentation.s3ns.fr/iam/docs/permissions-change-log",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-29",
     "sha256": "154227c445f05c8a7ba696f3cc64154e297f453d1e7f96cfbafa499272162e40"
   },
   "/iam/docs/reference/rest": {
@@ -2436,7 +2436,7 @@
     "filename": "iam_release-notes.md",
     "size": 5177,
     "url": "https://documentation.s3ns.fr/iam/docs/release-notes",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "9d76e59b3fd4856cef313a38bbb84ea9cab58985e73e13e0caf49777ef4d41d4"
   },
   "/iam/docs/roles-overview": {
@@ -2444,7 +2444,7 @@
     "filename": "iam_roles-overview.md",
     "size": 21488,
     "url": "https://documentation.s3ns.fr/iam/docs/roles-overview",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "681b6f9a400fd800ecd274097a7a6b4bb3011876701920570c6224a24704f90d"
   },
   "/iam/docs/service-account-creds": {
@@ -2452,7 +2452,7 @@
     "filename": "iam_service-account-creds.md",
     "size": 12890,
     "url": "https://documentation.s3ns.fr/iam/docs/service-account-creds",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "0f21a329b7bb259e3e7edd1711cf23d7d59fb118a3a8e7f02872f937e8b61519"
   },
   "/iam/docs/service-accounts-create": {
@@ -2460,7 +2460,7 @@
     "filename": "iam_service-accounts-create.md",
     "size": 23179,
     "url": "https://documentation.s3ns.fr/iam/docs/service-accounts-create",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "40415e806c6f0e797d9dc54a07234af8426bb3e7d07536faea1e1e4d0ef90d12"
   },
   "/iam/docs/service-agents": {
@@ -2468,7 +2468,7 @@
     "filename": "iam_service-agents.md",
     "size": 103870,
     "url": "https://documentation.s3ns.fr/iam/docs/service-agents",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "6f902e0322123cf712d0a9d6d732c0fb51c9e8c23739aea169eb25a5ac1678d8"
   },
   "/iam/docs/tpc-differences": {
@@ -2476,7 +2476,7 @@
     "filename": "iam_tpc-differences.md",
     "size": 5235,
     "url": "https://documentation.s3ns.fr/iam/docs/tpc-differences",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "fbefd40670b860c00b63bb4f2a83a661f45d02a7154d7a4ee96e35b17dc53ab8"
   },
   "/iam/docs/workforce-identity-federation": {
@@ -2484,7 +2484,7 @@
     "filename": "iam_workforce-identity-federation.md",
     "size": 24848,
     "url": "https://documentation.s3ns.fr/iam/docs/workforce-identity-federation",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "76a587fecd13a183f4f4abc2b2db78e21053866f7740262105780c7293542da0"
   },
   "/iam/docs/workload-identity-federation": {
@@ -2492,7 +2492,7 @@
     "filename": "iam_workload-identity-federation.md",
     "size": 13260,
     "url": "https://documentation.s3ns.fr/iam/docs/workload-identity-federation",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "b47d9672663088e81ad9a1de1724c4e2891ff5f98fd5bf6248066170df1e3bbc"
   },
   "/iam/docs/write-policy-client-libraries": {
@@ -3116,7 +3116,7 @@
     "filename": "release-notes.md",
     "size": 177323,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-29",
+    "last_updated": "2026-12-30",
     "sha256": "f3f3d32fad2e9d702e7ea7a255d19e40479f4bf1d9583a02e58e90c50d9670b2"
   },
   "/resource-manager/docs": {
@@ -3732,7 +3732,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-29",
+    "last_updated": "2026-12-30",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {

@@ -1,7 +1,7 @@
 # Manage API keys
 
 Source: https://berlin.devsitetest.how/docs/authentication/api-keys
-Last updated: 2026-12-17
+Last updated: 2026-12-29
 
 This page describes how to create, edit, and restrict API keys. For information
 about how to use API keys to access Google APIs, see

@@ -1140,7 +1140,7 @@
     "filename": "authentication.md",
     "size": 14864,
     "url": "https://berlin.devsitetest.how/docs/authentication",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-29",
     "sha256": "8f0683500eec0ad04bbe25f0ce150a35029151ff41eadaaa76d642067249eb5d"
   },
   "/docs/authentication/api-keys": {
@@ -1148,7 +1148,7 @@
     "filename": "authentication_api-keys.md",
     "size": 85233,
     "url": "https://berlin.devsitetest.how/docs/authentication/api-keys",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-29",
     "sha256": "601252771200bd70cff2b7efa4fc4d2ae70f4c0b12b16c10743f1c5720e71892"
   },
   "/docs/authentication/api-keys-best-practices": {
@@ -1156,7 +1156,7 @@
     "filename": "authentication_api-keys-best-practices.md",
     "size": 3621,
     "url": "https://berlin.devsitetest.how/docs/authentication/api-keys-best-practices",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "e454db6c948d8fe11472aff0673746d014330ab9e99bce7943ba6bb9c2b8a9c1"
   },
   "/docs/authentication/api-keys-use": {
@@ -1164,7 +1164,7 @@
     "filename": "authentication_api-keys-use.md",
     "size": 6365,
     "url": "https://berlin.devsitetest.how/docs/authentication/api-keys-use",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "0df397ce2a45f870a1ac52deb013ac926a3c1062e6971b997022f0440ee83d4d"
   },
   "/docs/authentication/application-default-credentials": {
@@ -1172,7 +1172,7 @@
     "filename": "authentication_application-default-credentials.md",
     "size": 5881,
     "url": "https://berlin.devsitetest.how/docs/authentication/application-default-credentials",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "9fbc2980a964b8817a68a642c889bc1c105f91a615591691833c9b67b8f8dc0f"
   },
   "/docs/authentication/client-libraries": {
@@ -1180,7 +1180,7 @@
     "filename": "authentication_client-libraries.md",
     "size": 16109,
     "url": "https://berlin.devsitetest.how/docs/authentication/client-libraries",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-29",
     "sha256": "a0c880d27649119bb3dadc8ae19b0f6ef1765328627c6649234a46f1287f99de"
   },
   "/docs/authentication/external/externally-sourced-credentials": {
@@ -1188,7 +1188,7 @@
     "filename": "authentication_external_externally-sourced-credentials.md",
     "size": 16132,
     "url": "https://berlin.devsitetest.how/docs/authentication/external/externally-sourced-credentials",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-29",
     "sha256": "a0c880d27649119bb3dadc8ae19b0f6ef1765328627c6649234a46f1287f99de"
   },
   "/docs/authentication/get-id-token": {
@@ -1196,7 +1196,7 @@
     "filename": "authentication_get-id-token.md",
     "size": 14107,
     "url": "https://berlin.devsitetest.how/docs/authentication/get-id-token",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "93e9927a307fc78e19db41889e0d40023dbebb305029fba80b614ab1c71f6b96"
   },
   "/docs/authentication/mfa-requirement": {
@@ -1204,7 +1204,7 @@
     "filename": "authentication_mfa-requirement.md",
     "size": 14820,
     "url": "https://berlin.devsitetest.how/docs/authentication/mfa-requirement",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "f93d4f69783dd25b3c7f990d4d2c26856ccb7bede509078697345084d6437d4d"
   },
   "/docs/authentication/provide-credentials-adc": {
@@ -1212,7 +1212,7 @@
     "filename": "authentication_provide-credentials-adc.md",
     "size": 2053,
     "url": "https://berlin.devsitetest.how/docs/authentication/provide-credentials-adc",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "e2dc3d872f1de1b3e5d2e450d138e4b292a3fd33e8456be32bb8748e64ac59ab"
   },
   "/docs/authentication/reauthentication": {
@@ -1220,7 +1220,7 @@
     "filename": "authentication_reauthentication.md",
     "size": 3026,
     "url": "https://berlin.devsitetest.how/docs/authentication/reauthentication",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "18efc980a4a1997755d4f9037ba066f17c8365c99208c260cefc817353530e2a"
   },
   "/docs/authentication/rest": {
@@ -1228,7 +1228,7 @@
     "filename": "authentication_rest.md",
     "size": 14997,
     "url": "https://berlin.devsitetest.how/docs/authentication/rest",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-29",
     "sha256": "74dac451e3e9dcd13aef5121b44df2109f2956c82d262ce9c9c57cc30eff253c"
   },
   "/docs/authentication/set-up-adc-attached-service-account": {
@@ -1236,7 +1236,7 @@
     "filename": "authentication_set-up-adc-attached-service-account.md",
     "size": 3429,
     "url": "https://berlin.devsitetest.how/docs/authentication/set-up-adc-attached-service-account",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "e4eec59cafa4a07e98e1a84a3fc8cdfa9960b4b6ede6062f155667c7bcc5c44f"
   },
   "/docs/authentication/set-up-adc-cloud-dev-environment": {
@@ -1244,7 +1244,7 @@
     "filename": "authentication_set-up-adc-cloud-dev-environment.md",
     "size": 1358,
     "url": "https://berlin.devsitetest.how/docs/authentication/set-up-adc-cloud-dev-environment",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "64c6a224c8b1c75835edc9dc8fc992610afefa469bed2c42d6507a8e73762c94"
   },
   "/docs/authentication/set-up-adc-containerized-environment": {
@@ -1252,7 +1252,7 @@
     "filename": "authentication_set-up-adc-containerized-environment.md",
     "size": 1439,
     "url": "https://berlin.devsitetest.how/docs/authentication/set-up-adc-containerized-environment",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "d9e7ebf09b902e8f0a76fff9e444d1bcbda927026111efecdb1c7e5e8b7eea8e"
   },
   "/docs/authentication/set-up-adc-local-dev-environment": {
@@ -1260,7 +1260,7 @@
     "filename": "authentication_set-up-adc-local-dev-environment.md",
     "size": 6124,
     "url": "https://berlin.devsitetest.how/docs/authentication/set-up-adc-local-dev-environment",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-29",
     "sha256": "4b6c4f56668c04963ae4d0008266dac00da8b53e00547db647b33979c68f1a43"
   },
   "/docs/authentication/set-up-adc-on-premises": {
@@ -1268,7 +1268,7 @@
     "filename": "authentication_set-up-adc-on-premises.md",
     "size": 2787,
     "url": "https://berlin.devsitetest.how/docs/authentication/set-up-adc-on-premises",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "00f325a6fd1d01ff3ace3fa1ce4e2864c754874b2fc311e440637d8f1ada26e6"
   },
   "/docs/authentication/token-types": {
@@ -1276,7 +1276,7 @@
     "filename": "authentication_token-types.md",
     "size": 29704,
     "url": "https://berlin.devsitetest.how/docs/authentication/token-types",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "63ae9b6d0012f86da8fdec3895ed166233ba514062b9ab8513e0a555de4a6923"
   },
   "/docs/authentication/tokens": {
@@ -1284,7 +1284,7 @@
     "filename": "authentication_tokens.md",
     "size": 4490,
     "url": "https://berlin.devsitetest.how/docs/authentication/tokens",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "b02aee54b302edd85e799093d8493654b50ffa7791c2af0d49fc063842b9bc71"
   },
   "/docs/authentication/troubleshoot-adc": {
@@ -1292,7 +1292,7 @@
     "filename": "authentication_troubleshoot-adc.md",
     "size": 6794,
     "url": "https://berlin.devsitetest.how/docs/authentication/troubleshoot-adc",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "dbf558382efa9b090aa9f496f7f255dc573359432d62dae7601ddaad2297a47c"
   },
   "/docs/authentication/use-service-account-impersonation": {
@@ -1300,7 +1300,7 @@
     "filename": "authentication_use-service-account-impersonation.md",
     "size": 7145,
     "url": "https://berlin.devsitetest.how/docs/authentication/use-service-account-impersonation",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "60ad1ea627a8d32fe36a38a9e4e58b6a328339816f33ff80942f6368b4a22251"
   },
   "/docs/compute-area": {
@@ -1722,18 +1722,18 @@
   "/docs/quotas/help/request_increase": {
     "title": "View and manage quotas",
     "filename": "quotas_help_request_increase.md",
-    "size": 24652,
+    "size": 24762,
     "url": "https://berlin.devsitetest.how/docs/quotas/help/request_increase",
-    "last_updated": "2026-12-21",
-    "sha256": "19e6a492ce739de4354993a7eb28b7ed0eefd97eb196287df2d319240b043c72"
+    "last_updated": "2026-12-29",
+    "sha256": "8063e8c7990c010dc67dc35aef1ca640f99aa4973dd2731736ce711ef6852ddb"
   },
   "/docs/quotas/implement-common-use-cases": {
     "title": "Implement common use cases",
     "filename": "quotas_implement-common-use-cases.md",
-    "size": 22870,
+    "size": 22964,
     "url": "https://berlin.devsitetest.how/docs/quotas/implement-common-use-cases",
-    "last_updated": "2026-12-21",
-    "sha256": "8403f2c7f18efcb7215bc61cf8fe6e9d3c45e7bb477e5178ca1aca2744031706"
+    "last_updated": "2026-12-29",
+    "sha256": "f24a5028091bbc6d7634c1642e7287caa50d85af2313595cf261717d4cb00e9b"
   },
   "/docs/quotas/known-issues": {
     "title": "Known issues",
@@ -1746,10 +1746,10 @@
   "/docs/quotas/monitor": {
     "title": "Set up quota alerts and monitoring",
     "filename": "quotas_monitor.md",
-    "size": 12827,
+    "size": 12842,
     "url": "https://berlin.devsitetest.how/docs/quotas/monitor",
-    "last_updated": "2026-12-15",
-    "sha256": "d9c22f0cf7ce48551613987362c9d88f60dacb829d0e8750ef90d72f0111281d"
+    "last_updated": "2026-12-29",
+    "sha256": "6c2d1e3ac0d247cbf501994fa870308835fa38fea5bbe3961e4b455794c0b2e9"
   },
   "/docs/quotas/overview": {
     "title": "Cloud Quotas overview",
@@ -1770,10 +1770,10 @@
   "/docs/quotas/quota-adjuster": {
     "title": "Use the quota adjuster",
     "filename": "quotas_quota-adjuster.md",
-    "size": 24301,
+    "size": 13923,
     "url": "https://berlin.devsitetest.how/docs/quotas/quota-adjuster",
-    "last_updated": "2026-12-21",
-    "sha256": "be76e606f26574d01acbf738511a82e5875a66c2230bb89c487af3d49f0d4c6a"
+    "last_updated": "2026-12-29",
+    "sha256": "2c5f9b4fa6ba2c10f1395112a27f06ca6647dfb8b90e884351ff341f5075f138"
   },
   "/docs/quotas/quota-project": {
     "title": "Quota project overview",
@@ -1826,10 +1826,10 @@
   "/docs/quotas/set-up-quota-alerts": {
     "title": "Set up quota alerts and monitoring",
     "filename": "quotas_set-up-quota-alerts.md",
-    "size": 12839,
+    "size": 12854,
     "url": "https://berlin.devsitetest.how/docs/quotas/set-up-quota-alerts",
-    "last_updated": "2026-12-15",
-    "sha256": "d9c22f0cf7ce48551613987362c9d88f60dacb829d0e8750ef90d72f0111281d"
+    "last_updated": "2026-12-29",
+    "sha256": "6c2d1e3ac0d247cbf501994fa870308835fa38fea5bbe3961e4b455794c0b2e9"
   },
   "/docs/quotas/terminology": {
     "title": "Quota and system limit terminology",
@@ -1858,18 +1858,18 @@
   "/docs/quotas/troubleshoot": {
     "title": "Troubleshoot quota errors",
     "filename": "quotas_troubleshoot.md",
-    "size": 16000,
+    "size": 16099,
     "url": "https://berlin.devsitetest.how/docs/quotas/troubleshoot",
-    "last_updated": "2026-12-21",
-    "sha256": "f5fd87b77ad72560b17a5f3e1bac9a9cf5ca08d2810473cab5b72dd45acda8eb"
+    "last_updated": "2026-12-29",
+    "sha256": "f0c34cee8c81840ff7901c6b33c01f63788e05fc2f825ea4ba08c7fbc17c8a46"
   },
   "/docs/quotas/view-manage": {
     "title": "View and manage quotas",
     "filename": "quotas_view-manage.md",
-    "size": 24642,
+    "size": 24752,
     "url": "https://berlin.devsitetest.how/docs/quotas/view-manage",
-    "last_updated": "2026-12-21",
-    "sha256": "19e6a492ce739de4354993a7eb28b7ed0eefd97eb196287df2d319240b043c72"
+    "last_updated": "2026-12-29",
+    "sha256": "8063e8c7990c010dc67dc35aef1ca640f99aa4973dd2731736ce711ef6852ddb"
   },
   "/docs/quotas/view-ongoing-rollouts": {
     "title": "View ongoing rollouts",
@@ -2324,7 +2324,7 @@
     "filename": "gemini-enterprise-agent-platform_machine-learning_model-registry_introduction.md",
     "size": 2444,
     "url": "https://berlin.devsitetest.how/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction",
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-29",
     "sha256": "194888c9116c67bb01bfc07446fd22eab857d556749f4cc297727ee9616eefbf"
   },
   "/gemini-enterprise-agent-platform/machine-learning/predictions": {
@@ -2372,7 +2372,7 @@
     "filename": "iam.md",
     "size": 2432,
     "url": "https://berlin.devsitetest.how/iam/docs",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-29",
     "sha256": "be7a23dbcd5a75f904829c9fe0d3d096bbd55a2c66049e9c9d9ff9ebcc3a89fe"
   },
   "/iam/docs/attach-service-accounts": {
@@ -2380,7 +2380,7 @@
     "filename": "iam_attach-service-accounts.md",
     "size": 19492,
     "url": "https://berlin.devsitetest.how/iam/docs/attach-service-accounts",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "f58bb15e78926ed8ec0d9af2010dcf0274b166958bb7e05d08b6d6c2a92a80f3"
   },
   "/iam/docs/configuring-temporary-access": {
@@ -2388,7 +2388,7 @@
     "filename": "iam_configuring-temporary-access.md",
     "size": 27209,
     "url": "https://berlin.devsitetest.how/iam/docs/configuring-temporary-access",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "30c8396c0cabb3b89ae9e7f223f8f701f3bebe1842c51505d1ffb1db9e7c2675"
   },
   "/iam/docs/creating-custom-roles": {
@@ -2396,7 +2396,7 @@
     "filename": "iam_creating-custom-roles.md",
     "size": 118544,
     "url": "https://berlin.devsitetest.how/iam/docs/creating-custom-roles",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "172776161fecfc328632d5206538fd2e4eecb94161ebade99cc04b6630c84c15"
   },
   "/iam/docs/grant-role-console": {
@@ -2404,7 +2404,7 @@
     "filename": "iam_grant-role-console.md",
     "size": 6401,
     "url": "https://berlin.devsitetest.how/iam/docs/grant-role-console",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "30221fd22121487e910caffa93789209197268b5f4f13b0a396d979e37c75ba7"
   },
   "/iam/docs/granting-changing-revoking-access": {
@@ -2412,7 +2412,7 @@
     "filename": "iam_granting-changing-revoking-access.md",
     "size": 71688,
     "url": "https://berlin.devsitetest.how/iam/docs/granting-changing-revoking-access",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "402c7744567b89091c4fae494583c53afbe665996cd218edf2092a97df877410"
   },
   "/iam/docs/manage-access-other-resources": {
@@ -2420,7 +2420,7 @@
     "filename": "iam_manage-access-other-resources.md",
     "size": 24880,
     "url": "https://berlin.devsitetest.how/iam/docs/manage-access-other-resources",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "f2aa49b95f417f33149606a88c9564aaa40cbd3563b9bb2b6874b202282ed4c1"
   },
   "/iam/docs/permissions-change-log": {
@@ -2428,7 +2428,7 @@
     "filename": "iam_permissions-change-log.md",
     "size": 2334653,
     "url": "https://berlin.devsitetest.how/iam/docs/permissions-change-log",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-29",
     "sha256": "fad999d248dcfe4aca0ccc42216d49f96c4e5d550e7530161b6fee640b54442b"
   },
   "/iam/docs/reference/rest": {
@@ -2444,7 +2444,7 @@
     "filename": "iam_release-notes.md",
     "size": 5211,
     "url": "https://berlin.devsitetest.how/iam/docs/release-notes",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "5cf14b9357a4de2b17a77f4b71f72153077f598d1c2b2954e976d859c575b74f"
   },
   "/iam/docs/roles-overview": {
@@ -2452,7 +2452,7 @@
     "filename": "iam_roles-overview.md",
     "size": 21670,
     "url": "https://berlin.devsitetest.how/iam/docs/roles-overview",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "94ed931950f9a547bfcbc821b4174131147462d35791ca68799d51448fa10ede"
   },
   "/iam/docs/service-account-creds": {
@@ -2460,7 +2460,7 @@
     "filename": "iam_service-account-creds.md",
     "size": 12919,
     "url": "https://berlin.devsitetest.how/iam/docs/service-account-creds",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "d6399fef3640e95910b8c58d8b6804e308bef746bb9a8a3be015873be975b960"
   },
   "/iam/docs/service-accounts-create": {
@@ -2468,7 +2468,7 @@
     "filename": "iam_service-accounts-create.md",
     "size": 23336,
     "url": "https://berlin.devsitetest.how/iam/docs/service-accounts-create",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "06f0a52ff75b255e66c1ad0e972d84cd5e0ced25aa21be4f0f608ffafc98e473"
   },
   "/iam/docs/service-agents": {
@@ -2476,7 +2476,7 @@
     "filename": "iam_service-agents.md",
     "size": 103559,
     "url": "https://berlin.devsitetest.how/iam/docs/service-agents",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "e434d64252cbdb46c8681bf7eef890e0b9462268c533ddebd983c28a6e179bdc"
   },
   "/iam/docs/tpc-differences": {
@@ -2484,7 +2484,7 @@
     "filename": "iam_tpc-differences.md",
     "size": 5352,
     "url": "https://berlin.devsitetest.how/iam/docs/tpc-differences",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "b2289e91fcd343ab8c8d3240e0fba76bdb1c8b641368f94b3afb8f0913ae4058"
   },
   "/iam/docs/workforce-identity-federation": {
@@ -2492,7 +2492,7 @@
     "filename": "iam_workforce-identity-federation.md",
     "size": 24983,
     "url": "https://berlin.devsitetest.how/iam/docs/workforce-identity-federation",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "f1b50fa6197dc7da90f2b12ce9fd77b693e1f265d847c5550179154924e0532d"
   },
   "/iam/docs/workload-identity-federation": {
@@ -2500,7 +2500,7 @@
     "filename": "iam_workload-identity-federation.md",
     "size": 13320,
     "url": "https://berlin.devsitetest.how/iam/docs/workload-identity-federation",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-29",
     "sha256": "7ebdf455faaa5fdb0821460d4653d88b5733a6fbd5635f6d14675b9d1e6be958"
   },
   "/iam/docs/write-policy-client-libraries": {
@@ -3124,7 +3124,7 @@
     "filename": "release-notes.md",
     "size": 178256,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2026-12-29",
+    "last_updated": "2026-12-30",
     "sha256": "fc6f471cb89040a46acf6359655dc0e4648b0dc64aef6128de82c2c9c83e121b"
   },
   "/resource-manager/docs": {
@@ -3740,7 +3740,7 @@
     "filename": "sql_release-notes.md",
     "size": 64385,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2026-12-29",
+    "last_updated": "2026-12-30",
     "sha256": "b4ee0935c6a09bf8ce13663939e4d9a18b60aa1adaa899ce2d8237807c6a65e2"
   },
   "/sql/docs/tpc-differences": {

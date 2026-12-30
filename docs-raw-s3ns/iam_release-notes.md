@@ -1,7 +1,7 @@
 # IAM release notes
 
 Source: https://documentation.s3ns.fr/iam/docs/release-notes
-Last updated: 2026-12-16
+Last updated: 2026-12-29
 
 This page documents production updates to Identity and Access Management. Check this page for
 announcements about new or updated features, bug fixes, known issues, and

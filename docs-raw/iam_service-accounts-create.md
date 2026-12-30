@@ -1,7 +1,7 @@
 # Create service accounts
 
 Source: https://berlin.devsitetest.how/iam/docs/service-accounts-create
-Last updated: 2026-12-16
+Last updated: 2026-12-29
 
 Identity and Access Management (IAM) service accounts provide identities for applications
 and automated workloads to authenticate and access Google Cloud Dedicated in Germany resources. You

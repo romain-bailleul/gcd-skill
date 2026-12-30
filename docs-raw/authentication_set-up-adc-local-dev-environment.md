@@ -1,7 +1,7 @@
 # Set up ADC for a local development environment
 
 Source: https://berlin.devsitetest.how/docs/authentication/set-up-adc-local-dev-environment
-Last updated: 2026-12-18
+Last updated: 2026-12-29
 
 To test code locally and authenticate to Google Cloud Dedicated in Germany APIs, you can set up
 Application Default Credentials (ADC). In a local development environment, you

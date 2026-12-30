@@ -1,7 +1,7 @@
 # Authenticate with REST
 
 Source: https://berlin.devsitetest.how/docs/authentication/rest
-Last updated: 2026-12-18
+Last updated: 2026-12-29
 
 To send authenticated REST requests directly to Google APIs, you can include
 credentials such as access tokens or API keys with your HTTP requests. This
