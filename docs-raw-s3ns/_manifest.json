@@ -74,10 +74,10 @@
   "/api-keys/docs/quotas": {
     "title": "Quotas and limits",
     "filename": "api-keys_quotas.md",
-    "size": 715,
+    "size": 1354,
     "url": "https://documentation.s3ns.fr/api-keys/docs/quotas",
-    "last_updated": "2026-12-10",
-    "sha256": "4e4935484f378791e5473b09bcdad966589d1456bea0b88e523fa8c3b4f21e63"
+    "last_updated": "2026-12-30",
+    "sha256": "5fd68fbd0a309d5eb4d1e2e41fc9fec1ecec9d7b2df12bd3b13597abea43347a"
   },
   "/api-keys/docs/reference/rest": {
     "title": "API Keys API Documentation",
@@ -1274,10 +1274,10 @@
   "/docs/authentication/token-types": {
     "title": "Token types",
     "filename": "authentication_token-types.md",
-    "size": 29591,
+    "size": 28559,
     "url": "https://documentation.s3ns.fr/docs/authentication/token-types",
-    "last_updated": "2026-12-29",
-    "sha256": "b50f58d9cfdf87d2433896c963b8af5a63d1429532407578b4f5b144b44dc3ed"
+    "last_updated": "2026-12-30",
+    "sha256": "8e0b59b2903dec2553f483d49ad29532ffa5d50b0fac92ed2048c932e4e4ff95"
   },
   "/docs/authentication/tokens": {
     "title": "Tokens overview",
@@ -2180,7 +2180,7 @@
     "filename": "filestore_create-instance-console.md",
     "size": 8948,
     "url": "https://documentation.s3ns.fr/filestore/docs/create-instance-console",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "02e8c419e319cfdfd8cce9c8404b03d929fc0ac4de85a1e76a23b185230b9b76"
   },
   "/filestore/docs/create-instance-gcloud": {
@@ -2188,7 +2188,7 @@
     "filename": "filestore_create-instance-gcloud.md",
     "size": 11801,
     "url": "https://documentation.s3ns.fr/filestore/docs/create-instance-gcloud",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "b70de5a0da1c4a2ab0fa1571cad94fa3bda30fe0d9bd3bf3f67322e42922eef3"
   },
   "/filestore/docs/creating-instances": {
@@ -2532,7 +2532,7 @@
     "filename": "kms_importing-a-key.md",
     "size": 65941,
     "url": "https://documentation.s3ns.fr/kms/docs/importing-a-key",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "d301f805c09b82459cd6b51152f0a5f6eaaea352d3dfd31b634551c56cfae98c"
   },
   "/kms/docs/reference/rest": {
@@ -2626,10 +2626,10 @@
   "/kubernetes-engine/docs/release-notes": {
     "title": "GKE release notes",
     "filename": "kubernetes-engine_release-notes.md",
-    "size": 1601065,
+    "size": 1604506,
     "url": "https://documentation.s3ns.fr/kubernetes-engine/docs/release-notes",
     "last_updated": "2026-12-22",
-    "sha256": "c01a2fe001172ffe22567131a80f995be7112f222b8a23b4cf9b88476c1f90b4"
+    "sha256": "8fe6c16c43ef25aa66f58a34dfd5e4eb22184cf32446c578856f4f81a7d20073"
   },
   "/kubernetes-engine/docs/tpc-differences": {
     "title": "GKE in Cloud de Confiance versus Google Cloud",
@@ -2740,7 +2740,7 @@
     "filename": "logging_write-query-log-entries-gcloud.md",
     "size": 10877,
     "url": "https://documentation.s3ns.fr/logging/docs/write-query-log-entries-gcloud",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-30",
     "sha256": "71b6d745ab6daf413e7408de9298a655c4bd78dd2e56202e7c1b200a76ceae9b"
   },
   "/managed-spark/docs": {
@@ -2764,7 +2764,7 @@
     "filename": "managed-spark_guides_images.md",
     "size": 22148,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/guides/images",
-    "last_updated": "2026-12-26",
+    "last_updated": "2026-12-30",
     "sha256": "f7ef2a7d571d3f6837ead50864e384b8af1e31c950d84862a219dd463e71edb9"
   },
   "/managed-spark/docs/quickstarts/update-cluster-console": {
@@ -2772,7 +2772,7 @@
     "filename": "managed-spark_quickstarts_update-cluster-console.md",
     "size": 7973,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/quickstarts/update-cluster-console",
-    "last_updated": "2026-12-26",
+    "last_updated": "2026-12-30",
     "sha256": "9933ddade60c66f8755c6dc48200e5c95b791efff93d16d391dce94d0dec4760"
   },
   "/managed-spark/docs/reference/libraries": {
@@ -2802,10 +2802,10 @@
   "/managed-spark/docs/tpc-differences": {
     "title": "Managed Service for Apache Spark in Cloud de Confiance versus Google Cloud",
     "filename": "managed-spark_tpc-differences.md",
-    "size": 6303,
+    "size": 6367,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/tpc-differences",
-    "last_updated": "2026-12-26",
-    "sha256": "09b2da10d768a18f4f9507a67604720a38eceb0e10edf0eb8048b1cd89cb8141"
+    "last_updated": "2026-12-30",
+    "sha256": "379f0b62ceb2be28af388e3c1b11bf641b373ff79b8a9ee083c8b589dd0e54bb"
   },
   "/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example": {
     "title": "Write a MapReduce job with the BigQuery connector",
@@ -2820,7 +2820,7 @@
     "filename": "managed-spark_tutorials_gcs-connector-spark-tutorial.md",
     "size": 21166,
     "url": "https://documentation.s3ns.fr/managed-spark/docs/tutorials/gcs-connector-spark-tutorial",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "b224b5ed0f6ae293ab23082aa1463baf2416382c1de6a89153ee44ebb075059d"
   },
   "/monitoring/docs": {
@@ -3060,7 +3060,7 @@
     "filename": "pubsub_publish-receive-messages-console.md",
     "size": 7048,
     "url": "https://documentation.s3ns.fr/pubsub/docs/publish-receive-messages-console",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "8f0b59610b87cfbea57b32c59ec055f9556625ae9c9772cf094a310d3896a413"
   },
   "/pubsub/docs/publish-receive-messages-gcloud": {
@@ -3068,7 +3068,7 @@
     "filename": "pubsub_publish-receive-messages-gcloud.md",
     "size": 3284,
     "url": "https://documentation.s3ns.fr/pubsub/docs/publish-receive-messages-gcloud",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "f6fa8e066e45116013148fc28bce265207b4434f40d8c65800245ced6c1a7c94"
   },
   "/pubsub/docs/publisher": {
@@ -3116,7 +3116,7 @@
     "filename": "release-notes.md",
     "size": 177323,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2026-12-30",
+    "last_updated": "2026-12-31",
     "sha256": "f3f3d32fad2e9d702e7ea7a255d19e40479f4bf1d9583a02e58e90c50d9670b2"
   },
   "/resource-manager/docs": {
@@ -3460,7 +3460,7 @@
     "filename": "service-usage_enable-disable.md",
     "size": 16258,
     "url": "https://documentation.s3ns.fr/service-usage/docs/enable-disable",
-    "last_updated": "2026-12-11",
+    "last_updated": "2026-12-30",
     "sha256": "dc376d839c7ae914fe14bf171533122f8aec05c870da3f49b4768ac2130d198b"
   },
   "/service-usage/docs/list-services": {
@@ -3508,7 +3508,7 @@
     "filename": "service-usage_set-up-development-environment.md",
     "size": 3726,
     "url": "https://documentation.s3ns.fr/service-usage/docs/set-up-development-environment",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "21f8bf55cfc83e512ac95c8e3d16a81b391ad340b078ebb539ff1a4849e0a989"
   },
   "/service-usage/docs/tpc-differences": {
@@ -3548,7 +3548,7 @@
     "filename": "spanner_create-query-database-console.md",
     "size": 14175,
     "url": "https://documentation.s3ns.fr/spanner/docs/create-query-database-console",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-30",
     "sha256": "82f95e1927da0cb1013b878b87ae7ed25c26545c4750c3dae271e11e227ebb1f"
   },
   "/spanner/docs/dataflow-connector": {
@@ -3596,7 +3596,7 @@
     "filename": "spanner_graph_set-up.md",
     "size": 40297,
     "url": "https://documentation.s3ns.fr/spanner/docs/graph/set-up",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-30",
     "sha256": "d84b21ae198dbbb20d1bc59b6997e07a7aacec91868b8b9976480c43c255ab82"
   },
   "/spanner/docs/import-export-csv": {
@@ -3690,10 +3690,10 @@
   "/spanner/docs/reference/standard-sql/lexical": {
     "title": "Lexical structure and syntax in GoogleSQL",
     "filename": "spanner_reference_standard-sql_lexical.md",
-    "size": 29247,
+    "size": 29357,
     "url": "https://documentation.s3ns.fr/spanner/docs/reference/standard-sql/lexical",
-    "last_updated": "2026-12-17",
-    "sha256": "d03d5f63b844aa40096191664ddd1e64911513f4bb7779edfd23297945ec48e2"
+    "last_updated": "2026-12-30",
+    "sha256": "f7f7ac271365a46d2e75bce42bd050e8d58e737fd1e943e332ad694b7bbc0648"
   },
   "/spanner/docs/release-notes": {
     "title": "Spanner release notes",
@@ -3732,7 +3732,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2026-12-30",
+    "last_updated": "2026-12-31",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {
@@ -3828,7 +3828,7 @@
     "filename": "storage_discover-object-storage-console.md",
     "size": 7556,
     "url": "https://documentation.s3ns.fr/storage/docs/discover-object-storage-console",
-    "last_updated": "2026-12-14",
+    "last_updated": "2026-12-30",
     "sha256": "b4e3393e816edd067826bb4129422ed8db23a41cdbd5e761e4a15a9b2ac9cc81"
   },
   "/storage/docs/json_api": {

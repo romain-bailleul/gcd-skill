@@ -1,7 +1,7 @@
 # Quickstart: Publish and receive messages in Pub/Sub using the Cloud de Confiance console
 
 Source: https://documentation.s3ns.fr/pubsub/docs/publish-receive-messages-console
-Last updated: 2026-12-10
+Last updated: 2026-12-30
 
 # Publish and receive messages in Pub/Sub using the Cloud de Confiance console
 

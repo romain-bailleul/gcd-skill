@@ -1,7 +1,7 @@
 # Quickstart: Discover object storage with the Cloud de Confiance console
 
 Source: https://documentation.s3ns.fr/storage/docs/discover-object-storage-console
-Last updated: 2026-12-14
+Last updated: 2026-12-30
 
 # Discover object storage with the Cloud de Confiance console
 

@@ -1,7 +1,7 @@
 # Quickstart: Set up Service Usage for a development environment
 
 Source: https://documentation.s3ns.fr/service-usage/docs/set-up-development-environment
-Last updated: 2026-12-10
+Last updated: 2026-12-30
 
 # Set up Service Usage for a development environment
 

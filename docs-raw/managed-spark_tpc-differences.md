@@ -1,7 +1,7 @@
 # Managed Service for Apache Spark in Google Cloud Dedicated versus Google Cloud
 
 Source: https://berlin.devsitetest.how/managed-spark/docs/tpc-differences
-Last updated: 2026-12-26
+Last updated: 2026-12-30
 
 Managed Service for Apache Spark cluster deployment is a managed Spark and Hadoop service that lets you take advantage of open
 source data tools for batch processing, querying, streaming, and machine learning.
@@ -35,7 +35,7 @@ A more detailed list of differences is provided in the rest of this section. If 
 | **Flexible VMs** | Flexible VMs are not supported. |
 | **Local solid state drives** | Local SSDs are not supported. |
 | **Persistent boot disks** | Only hyperdisk boot disks are supported. |
-| **Cluster image versions** | Only [2.3+ image versions](/managed-spark/docs/concepts/versioning/dataproc-version-clusters#supported-dataproc-image-versions) are supported. |
+| **Cluster image versions** | Only `2.3-debian12` and `2.3-ubuntu22` [image versions](/managed-spark/docs/concepts/versioning/image-version-lists#supported-image-versions) are supported. Rocky Linux, ML, and ARM images aren't supported. |
 | **Kubernetes clusters** | Kubernetes clusters are not supported. |
 
 ### Integrations

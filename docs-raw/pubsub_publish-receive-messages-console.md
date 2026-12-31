@@ -1,7 +1,7 @@
 # Quickstart: Publish and receive messages in Pub/Sub using the Google Cloud Dedicated console
 
 Source: https://berlin.devsitetest.how/pubsub/docs/publish-receive-messages-console
-Last updated: 2026-12-10
+Last updated: 2026-12-30
 
 # Publish and receive messages in Pub/Sub using the Google Cloud Dedicated console
 

@@ -74,10 +74,10 @@
   "/api-keys/docs/quotas": {
     "title": "Quotas and limits",
     "filename": "api-keys_quotas.md",
-    "size": 726,
+    "size": 1372,
     "url": "https://berlin.devsitetest.how/api-keys/docs/quotas",
-    "last_updated": "2026-12-10",
-    "sha256": "5974f1fd265ad44cdab4bc530184ae68b2448f0ccf0d7fe99194048299a84b16"
+    "last_updated": "2026-12-30",
+    "sha256": "20c13c8113cf711756a7e9bb159467c0aaeb74de9d4a8def318435c3dcec8e1c"
   },
   "/api-keys/docs/reference/rest": {
     "title": "API Keys API Documentation",
@@ -1274,10 +1274,10 @@
   "/docs/authentication/token-types": {
     "title": "Token types",
     "filename": "authentication_token-types.md",
-    "size": 29704,
+    "size": 28673,
     "url": "https://berlin.devsitetest.how/docs/authentication/token-types",
-    "last_updated": "2026-12-29",
-    "sha256": "63ae9b6d0012f86da8fdec3895ed166233ba514062b9ab8513e0a555de4a6923"
+    "last_updated": "2026-12-30",
+    "sha256": "0aabd9cc2b7b90852f6ca0a5279697275ce7806c207e371d5a04d84df0c3bf9e"
   },
   "/docs/authentication/tokens": {
     "title": "Tokens overview",
@@ -2188,7 +2188,7 @@
     "filename": "filestore_create-instance-console.md",
     "size": 9060,
     "url": "https://berlin.devsitetest.how/filestore/docs/create-instance-console",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "9f607834e9bc7963dff6c7166e2d228321f5402c3b4dd3fb05f5d8b47b7a3802"
   },
   "/filestore/docs/create-instance-gcloud": {
@@ -2196,7 +2196,7 @@
     "filename": "filestore_create-instance-gcloud.md",
     "size": 11843,
     "url": "https://berlin.devsitetest.how/filestore/docs/create-instance-gcloud",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "606186b9d8199fab11a80847cfbf6950701721352bb00a959e92ce033685b141"
   },
   "/filestore/docs/creating-instances": {
@@ -2540,7 +2540,7 @@
     "filename": "kms_importing-a-key.md",
     "size": 66061,
     "url": "https://berlin.devsitetest.how/kms/docs/importing-a-key",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "29c1f7f9dcb4882ad226215ffc7358e30107683c0457e4b57026b188e4b8a43e"
   },
   "/kms/docs/reference/rest": {
@@ -2634,10 +2634,10 @@
   "/kubernetes-engine/docs/release-notes": {
     "title": "GKE release notes",
     "filename": "kubernetes-engine_release-notes.md",
-    "size": 1603457,
+    "size": 1606921,
     "url": "https://berlin.devsitetest.how/kubernetes-engine/docs/release-notes",
     "last_updated": "2026-12-22",
-    "sha256": "33d6002213594ea335ecc2abb84ceec98c67075dd37679ed7f465bb7ebddfbe0"
+    "sha256": "427cc19ff7bc233ba29341e531f331a7bd891e8fcbddb093747448c5b8528809"
   },
   "/kubernetes-engine/docs/tpc-differences": {
     "title": "GKE in Google Cloud Dedicated versus Google Cloud",
@@ -2748,7 +2748,7 @@
     "filename": "logging_write-query-log-entries-gcloud.md",
     "size": 10970,
     "url": "https://berlin.devsitetest.how/logging/docs/write-query-log-entries-gcloud",
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-30",
     "sha256": "caee029ce98f34aa950bd98ed8d213eac010b0c69fd387b880c27474765c9829"
   },
   "/managed-spark/docs": {
@@ -2772,7 +2772,7 @@
     "filename": "managed-spark_guides_images.md",
     "size": 22286,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/guides/images",
-    "last_updated": "2026-12-26",
+    "last_updated": "2026-12-30",
     "sha256": "0113eaf6d6a76dd5a14e15a05f8b369ffd97dc6fe4e12fd829b379d19f7aee87"
   },
   "/managed-spark/docs/quickstarts/update-cluster-console": {
@@ -2780,7 +2780,7 @@
     "filename": "managed-spark_quickstarts_update-cluster-console.md",
     "size": 8028,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/quickstarts/update-cluster-console",
-    "last_updated": "2026-12-26",
+    "last_updated": "2026-12-30",
     "sha256": "b44354deb033c600273c42946c4010d07f6249fce5ee5d0bc33ac74e49f28258"
   },
   "/managed-spark/docs/reference/libraries": {
@@ -2810,10 +2810,10 @@
   "/managed-spark/docs/tpc-differences": {
     "title": "Managed Service for Apache Spark in Google Cloud Dedicated versus Google Cloud",
     "filename": "managed-spark_tpc-differences.md",
-    "size": 6392,
+    "size": 6456,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/tpc-differences",
-    "last_updated": "2026-12-26",
-    "sha256": "e317b48a01a92136d01d92f9a507062557332d1297968414b13e2d0034e21d11"
+    "last_updated": "2026-12-30",
+    "sha256": "bcbb540beb299cc40d0bdde2b006ea47d54f5a5440cbd374e4e3f46339a294c7"
   },
   "/managed-spark/docs/tutorials/bigquery-connector-mapreduce-example": {
     "title": "Write a MapReduce job with the BigQuery connector",
@@ -2828,7 +2828,7 @@
     "filename": "managed-spark_tutorials_gcs-connector-spark-tutorial.md",
     "size": 21255,
     "url": "https://berlin.devsitetest.how/managed-spark/docs/tutorials/gcs-connector-spark-tutorial",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "ff9431028fadf98cecff33e0c496b3332b2c2a887d6cf84ba58330ed9ced5f38"
   },
   "/monitoring/docs": {
@@ -3068,7 +3068,7 @@
     "filename": "pubsub_publish-receive-messages-console.md",
     "size": 7159,
     "url": "https://berlin.devsitetest.how/pubsub/docs/publish-receive-messages-console",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "82a5831c4c8b98cd6485f244769195e4d1d93f24785f920827b96f741fe50c2f"
   },
   "/pubsub/docs/publish-receive-messages-gcloud": {
@@ -3076,7 +3076,7 @@
     "filename": "pubsub_publish-receive-messages-gcloud.md",
     "size": 3299,
     "url": "https://berlin.devsitetest.how/pubsub/docs/publish-receive-messages-gcloud",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "f99a6476173295923f6e79d05b4e516fae2dff8923cf0982a9afc1d8e0c3589d"
   },
   "/pubsub/docs/publisher": {
@@ -3124,7 +3124,7 @@
     "filename": "release-notes.md",
     "size": 178256,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2026-12-30",
+    "last_updated": "2026-12-31",
     "sha256": "fc6f471cb89040a46acf6359655dc0e4648b0dc64aef6128de82c2c9c83e121b"
   },
   "/resource-manager/docs": {
@@ -3468,7 +3468,7 @@
     "filename": "service-usage_enable-disable.md",
     "size": 16366,
     "url": "https://berlin.devsitetest.how/service-usage/docs/enable-disable",
-    "last_updated": "2026-12-11",
+    "last_updated": "2026-12-30",
     "sha256": "893b56887b45bac9c693da1ed4e99669e5f2b725a24ba432ee154acf0cd09d54"
   },
   "/service-usage/docs/list-services": {
@@ -3516,7 +3516,7 @@
     "filename": "service-usage_set-up-development-environment.md",
     "size": 3767,
     "url": "https://berlin.devsitetest.how/service-usage/docs/set-up-development-environment",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-30",
     "sha256": "31ed99e0ef5c699982840bb408ffb063acdcf9cc4ecc35e4e4a8434e99595b56"
   },
   "/service-usage/docs/tpc-differences": {
@@ -3556,7 +3556,7 @@
     "filename": "spanner_create-query-database-console.md",
     "size": 14279,
     "url": "https://berlin.devsitetest.how/spanner/docs/create-query-database-console",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-30",
     "sha256": "ea5045f7df6afa74d8c808c85649a71ee8d6f5206176d5be111b50e6dfea5ea2"
   },
   "/spanner/docs/dataflow-connector": {
@@ -3604,7 +3604,7 @@
     "filename": "spanner_graph_set-up.md",
     "size": 40394,
     "url": "https://berlin.devsitetest.how/spanner/docs/graph/set-up",
-    "last_updated": "2026-12-17",
+    "last_updated": "2026-12-30",
     "sha256": "b3d55f9a7b609331019a8d3ac9c3f359765497a22a79be86595fd1d8a55e9607"
   },
   "/spanner/docs/import-export-csv": {
@@ -3698,10 +3698,10 @@
   "/spanner/docs/reference/standard-sql/lexical": {
     "title": "Lexical structure and syntax in GoogleSQL",
     "filename": "spanner_reference_standard-sql_lexical.md",
-    "size": 29248,
+    "size": 29358,
     "url": "https://berlin.devsitetest.how/spanner/docs/reference/standard-sql/lexical",
-    "last_updated": "2026-12-17",
-    "sha256": "d03d5f63b844aa40096191664ddd1e64911513f4bb7779edfd23297945ec48e2"
+    "last_updated": "2026-12-30",
+    "sha256": "f7f7ac271365a46d2e75bce42bd050e8d58e737fd1e943e332ad694b7bbc0648"
   },
   "/spanner/docs/release-notes": {
     "title": "Spanner release notes",
@@ -3740,7 +3740,7 @@
     "filename": "sql_release-notes.md",
     "size": 64385,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2026-12-30",
+    "last_updated": "2026-12-31",
     "sha256": "b4ee0935c6a09bf8ce13663939e4d9a18b60aa1adaa899ce2d8237807c6a65e2"
   },
   "/sql/docs/tpc-differences": {
@@ -3836,7 +3836,7 @@
     "filename": "storage_discover-object-storage-console.md",
     "size": 7643,
     "url": "https://berlin.devsitetest.how/storage/docs/discover-object-storage-console",
-    "last_updated": "2026-12-14",
+    "last_updated": "2026-12-30",
     "sha256": "f7fda3bc443a8734e6a3892f40a8977b91e0082b05d07a921d726047d553358b"
   },
   "/storage/docs/json_api": {

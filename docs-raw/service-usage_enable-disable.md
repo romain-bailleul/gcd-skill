@@ -1,7 +1,7 @@
 # Enable and disable services
 
 Source: https://berlin.devsitetest.how/service-usage/docs/enable-disable
-Last updated: 2026-12-11
+Last updated: 2026-12-30
 
 This page describes how to enable and disable services for a Google Cloud Dedicated project.
 You can use Service Usage to enable or disable any available

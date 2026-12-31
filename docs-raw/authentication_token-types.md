@@ -1,7 +1,7 @@
 # Token types
 
 Source: https://berlin.devsitetest.how/docs/authentication/token-types
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 Google Cloud Dedicated in Germany uses multiple types of tokens for authentication. You can
 categorize these types of tokens by their purpose and parties they're exchanged
@@ -81,31 +81,6 @@ The following table summarizes the differences between the access token types.
 
 Service account access tokens are bearer tokens that authenticate a service
 account. The tokens are opaque.
-
-For a service account access token, the API returns output similar to the
-following example:
-
-```
-{
-  "azp": "000000000000000000000",
-  "aud": "000000000000000000000",
-  "scope": "https://www.googleapis.com/auth/userinfo.email",
-  "exp": "1744687132",
-  "expires_in": "3568",
-  "email": "service-account@example.eu0.iam.gserviceaccount.com",
-  "email_verified": "true",
-  "access_type": "online"
-}
-```
-
-A service account token includes the following fields:
-
-| Field | Name | Description |
-| --- | --- | --- |
-| `aud` | Audience | The service account that the token is for, equivalent to the authorized party. |
-| `azp` | Authorized party | The service account that requested the token, identified by its unique ID. |
-| `email` | Primary email address | The service account's email address. This field is only present if the token includes the [`https://www.googleapis.com/auth/userinfo.email`](https://www.googleapis.com/auth/userinfo.email) scope. |
-| `exp` | Expiry | The expiry time of the token, in Unix epoch time format. |
 
 Service account access tokens can't be revoked and stay valid until they expire.
 

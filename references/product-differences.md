@@ -10,7 +10,7 @@ All products share these platform-wide constraints:
 - **No Cloud Shell:** Install `gcloud` and CLI tools locally or on a sovereign cloud VM.
 
 <!-- AUTO-SYNC:TPC-DIFFERENCES-INDEX:START -->
-> **Auto-synced coverage:** 43 product-specific `tpc-differences` guides tracked across Berlin (`docs-raw/`) and S3NS (`docs-raw-s3ns/`), latest upstream update `2026-12-29`.
+> **Auto-synced coverage:** 43 product-specific `tpc-differences` guides tracked across Berlin (`docs-raw/`) and S3NS (`docs-raw-s3ns/`), latest upstream update `2026-12-30`.
 
 <details>
 <summary>Tracked <code>tpc-differences</code> inventory (43 guides)</summary>
@@ -47,7 +47,7 @@ All products share these platform-wide constraints:
 | Google Kubernetes Engine (GKE) | Qualifié SecNumCloud 3.2 | `kubernetes-engine_tpc-differences.md` | 2026-12-21 | `aebc82e8c3` |
 | IAM | Qualifié SecNumCloud 3.2 | `iam_tpc-differences.md` | 2026-12-29 | `b8139f9fcd` |
 | Managed Airflow (Cloud Composer 3) | Qualification en cours | `composer_tpc-differences.md` | 2026-12-21 | `1030e2162c` |
-| Managed Service for Apache Spark (Dataproc) | Qualification en cours | `managed-spark_tpc-differences.md` | 2026-12-26 | `0ff12753c7` |
+| Managed Service for Apache Spark (Dataproc) | Qualification en cours | `managed-spark_tpc-differences.md` | 2026-12-30 | `5bce4208b4` |
 | NCC | — | `network-connectivity_network-connectivity-center_tpc-differences.md` | 2026-12-10 | `dc5de9e5c4` |
 | Network Service Tiers | Qualifié SecNumCloud 3.2 | `network-tiers_tpc-differences.md` | 2026-12-10 | `2dbc42433d` |
 | Organization Policy | Qualifié SecNumCloud 3.2 | `organization-policy_tpc-differences.md` | 2026-12-10 | `637ff01af6` |
@@ -936,7 +936,7 @@ Google Accounts, Google Groups, and Cloud Identity are unavailable.
   - Granular IAM and Kerberos / secure multi-tenancy
 
 <!-- AUTO-SYNC:UPSTREAM-DIFFS:managed-spark:START -->
-**Latest upstream documentation updates (`2026-12-10`):**
+**Latest upstream documentation updates (`2026-12-30`):**
 - Managed Service for Apache Spark serverless (formerly known as Cloud de Confiance by S3NS for Serverless for Apache Spark) is unavailable in Cloud de Confiance.
 - Managed Service for Apache Spark cluster optional OSS components are unavailable in Cloud de Confiance.
 - Managed Service for Apache Spark cluster autoscaling is unavailable in Cloud de Confiance. A more detailed list of differences is provided in the rest of this section. If you are already familiar with Google Cloud, we recommend that you review these differences carefully, particularly before designing an application to run on Cloud de Confiance. We also recommend reviewing the [general differences between Cloud de Confiance and Google Cloud](https://documentation.s3ns.fr/docs/overview/tpc-key-differences). If you would like to use a particular Managed Service for Apache Spark feature that isn't currently available in Cloud de Confiance, contact [Cloud de Confiance support](https://support.s3ns.fr). To be notified when new features roll out in Cloud de Confiance, subscribe to the [release notes](https://documentation.s3ns.fr/release-notes). Unless otherwise specified, features that are in preview are not available in Cloud de Confiance.
@@ -946,7 +946,7 @@ Google Accounts, Google Groups, and Cloud Identity are unavailable.
 - **Hardware and OS — Flexible VMs:** Flexible VMs are not supported.
 - **Hardware and OS — Local solid state drives:** Local SSDs are not supported.
 - **Hardware and OS — Persistent boot disks:** Only hyperdisk boot disks are supported.
-- **Hardware and OS — Cluster image versions:** Only [2.3+ image versions](https://documentation.s3ns.fr/managed-spark/docs/concepts/versioning/dataproc-version-clusters#supported-dataproc-image-versions) are supported.
+- **Hardware and OS — Cluster image versions:** Only `2.3-debian12` and `2.3-ubuntu22` [image versions](https://documentation.s3ns.fr/managed-spark/docs/concepts/versioning/image-version-lists#supported-image-versions) are supported. Rocky Linux, ML, and ARM images aren't supported.
 - **Hardware and OS — Kubernetes clusters:** Kubernetes clusters are not supported.
 - **Integrations — Optional OSS components:** Managed Service for Apache Spark cluster optional OSS components, and cluster properties related to these components, are not supported.
 - **Integrations — Notebooks:** Notebooks, such as Jupyter, are not supported.

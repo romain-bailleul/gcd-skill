@@ -1,7 +1,7 @@
 # Import a key version into Cloud KMS
 
 Source: https://berlin.devsitetest.how/kms/docs/importing-a-key
-Last updated: 2026-12-10
+Last updated: 2026-12-30
 
 This guide shows you how to import a cryptographic key
 into Cloud HSM or Cloud Key Management Service as a new key version.
