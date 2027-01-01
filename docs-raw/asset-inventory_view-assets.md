@@ -1,7 +1,7 @@
 # View your assets
 
 Source: https://berlin.devsitetest.how/asset-inventory/docs/view-assets
-Last updated: 2026-12-10
+Last updated: 2026-12-30
 
 This document shows you how to view your assets using Cloud Asset Inventory and the
 Google Cloud CLI in Cloud Shell.

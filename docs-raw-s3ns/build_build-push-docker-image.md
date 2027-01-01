@@ -1,7 +1,7 @@
 # Quickstart: Build and push a Docker image with Cloud Build
 
 Source: https://documentation.s3ns.fr/build/docs/build-push-docker-image
-Last updated: 2026-12-10
+Last updated: 2026-12-30
 
 # Build and push a Docker image with Cloud Build
 

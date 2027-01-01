@@ -1,7 +1,7 @@
 # Quickstart: Automate builds by using Cloud Build
 
 Source: https://documentation.s3ns.fr/build/docs/automate-builds
-Last updated: 2026-12-10
+Last updated: 2026-12-30
 
 # Automate builds by using Cloud Build
 
