@@ -3124,7 +3124,7 @@
     "filename": "release-notes.md",
     "size": 184763,
     "url": "https://berlin.devsitetest.how/release-notes",
-    "last_updated": "2027-01-01",
+    "last_updated": "2027-01-02",
     "sha256": "597ff9c6c10d4cd09a7ca0bbf022237f86f431e5e9b38255beb4dcb8dc239b74"
   },
   "/resource-manager/docs": {
@@ -3740,7 +3740,7 @@
     "filename": "sql_release-notes.md",
     "size": 64385,
     "url": "https://berlin.devsitetest.how/sql/docs/release-notes",
-    "last_updated": "2027-01-01",
+    "last_updated": "2027-01-02",
     "sha256": "b4ee0935c6a09bf8ce13663939e4d9a18b60aa1adaa899ce2d8237807c6a65e2"
   },
   "/sql/docs/tpc-differences": {

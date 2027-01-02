@@ -3116,7 +3116,7 @@
     "filename": "release-notes.md",
     "size": 183786,
     "url": "https://documentation.s3ns.fr/release-notes",
-    "last_updated": "2027-01-01",
+    "last_updated": "2027-01-02",
     "sha256": "f2dade738a3c3d05b6c4c8f36c7c0be153072989c83112271cdea852f052879f"
   },
   "/resource-manager/docs": {
@@ -3732,7 +3732,7 @@
     "filename": "sql_release-notes.md",
     "size": 64319,
     "url": "https://documentation.s3ns.fr/sql/docs/release-notes",
-    "last_updated": "2027-01-01",
+    "last_updated": "2027-01-02",
     "sha256": "7c20fede7bb85e346100c5f39943ea6e6e38faacb502ffb86774d4a5bdcf90c5"
   },
   "/sql/docs/tpc-differences": {
